@@ -1,0 +1,1111 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>آموزش پاورپوینت</title>
+<script id="ui-theme-boot">(function(){var t=null;try{t=localStorage.getItem("ui:theme")}catch(e){}if(t!=="light"&&t!=="dark"){var d=false;try{d=!!(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)}catch(e){}t=d?"dark":"light"}var r=document.documentElement;r.setAttribute("data-theme",t);r.style.colorScheme=t;})();</script>
+<style>
+:root { --acc1: #8F2F10; --acc2: #D15C22; }
+
+@font-face{font-family:"Vazirmatn";src:url("fonts/Vazirmatn-Regular.ttf") format("truetype");font-weight:400 500;font-display:swap;}
+@font-face{font-family:"Vazirmatn";src:url("fonts/Vazirmatn-Bold.ttf") format("truetype");font-weight:600 800;font-display:swap;}
+:root {
+  --ground: #F6F7F9;
+  --card: #FFFFFF;
+  --fill: #F1F3F5;
+  --fill-strong: #E4E7EB;
+  --text: #111214;
+  --quiet: #5F6570;
+  --faint: #8A909B;
+  --key: #111214;
+  --on-key: #FFFFFF;
+  --green: #147D4B;
+  --green-bg: rgb(20 125 75 / .11);
+  --amber: #8E5305;
+  --amber-bg: rgb(154 91 6 / .13);
+  --red: #C0322B;
+  --red-bg: rgb(192 50 43 / .11);
+  --blue: #2258AD;
+  --blue-bg: rgb(34 88 173 / .11);
+  --code-bg: #12171F;
+  --code-fg: #E8EEF6;
+  --code-edge: transparent;
+  --shadow: 0 8px 26px rgb(0 0 0 / .16);
+  --r-card: 18px;
+  --font: "Vazirmatn", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "Vazirmatn", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #101114;
+    --card: #1B1D22;
+    --fill: rgb(255 255 255 / .07);
+    --fill-strong: rgb(255 255 255 / .14);
+    --text: #F4F5F7;
+    --quiet: #B4BAC6;
+    --faint: #8B919D;
+    --key: #F4F5F7;
+    --on-key: #111214;
+    --green: #4ADE80;
+    --green-bg: rgb(74 222 128 / .14);
+    --amber: #FBBF24;
+    --amber-bg: rgb(251 191 36 / .13);
+    --red: #F87171;
+    --red-bg: rgb(248 113 113 / .14);
+    --blue: #7FB3FF;
+    --blue-bg: rgb(127 179 255 / .14);
+    --code-bg: #0B0D11;
+    --code-fg: #E8EEF6;
+    --code-edge: rgb(255 255 255 / .08);
+    --shadow: 0 10px 30px rgb(0 0 0 / .45);
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--ground); -webkit-text-size-adjust: 100%; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--ground);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+  -webkit-tap-highlight-color: transparent;
+  overflow-x: hidden;
+  min-height: 100vh;
+  overflow-wrap: break-word;
+}
+button, input, textarea, select {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+  padding: 0;
+  margin: 0;
+}
+button { cursor: pointer; appearance: none; -webkit-appearance: none; }
+button, .tap { transition: transform 120ms ease-out, background-color 150ms ease-out, color 150ms ease-out, opacity 150ms ease-out; }
+button:active { transform: scale(.97); }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--key); outline-offset: 2px; }
+h1, h2, h3, p { margin: 0; }
+[hidden] { display: none !important; }
+
+.wrap {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: calc(14px + env(safe-area-inset-top)) 16px calc(44px + env(safe-area-inset-bottom));
+  min-width: 0;
+}
+
+/* Header */
+.topbar { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+.brand-text { min-width: 0; }
+.brand h1 { font-size: 22px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.3; }
+.brand .sub { font-size: 12.5px; color: var(--quiet); line-height: 1.5; margin-top: 2px; }
+
+.lang-pill {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px;
+  padding: 4px; background: var(--fill); border-radius: 14px; margin-bottom: 12px;
+}
+.lang-pill button {
+  height: 44px; border-radius: 10px; font-size: 13px; font-weight: 800; letter-spacing: .02em;
+  color: var(--quiet); display: flex; align-items: center; justify-content: center;
+}
+.lang-pill button[aria-pressed="true"] { background: var(--key); color: var(--on-key); }
+
+/* Hero */
+.hero {
+  background: linear-gradient(135deg, var(--acc1), var(--acc2));
+  color: #FFFFFF; border-radius: 22px; padding: 18px 18px 16px; margin-bottom: 12px;
+  box-shadow: var(--shadow); min-width: 0;
+}
+.hero-main { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.hero-text { min-width: 0; }
+.h-quiet { color: rgb(255 255 255 / .82); font-size: 12.5px; line-height: 1.5; }
+.hero-count { font-size: 34px; font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; }
+.hero-total { font-size: 16px; font-weight: 600; color: rgb(255 255 255 / .82); margin-inline-start: 2px; }
+.ring { position: relative; width: 72px; height: 72px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+.ring svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.ring circle { fill: none; stroke-width: 6; stroke-linecap: round; }
+.ring-bg { stroke: rgb(255 255 255 / .24); }
+.ring-fg { stroke: #FFFFFF; stroke-dasharray: 163.36; stroke-dashoffset: 163.36; transition: stroke-dashoffset 260ms ease-out; }
+#ringPct { font-size: 16px; font-weight: 800; letter-spacing: -0.02em; }
+.hero-progress { height: 8px; border-radius: 999px; background: rgb(255 255 255 / .24); overflow: hidden; margin-top: 14px; min-width: 0; }
+.hero-progress > span { display: block; height: 100%; border-radius: 999px; background: #FFFFFF; transition: width 220ms ease-out; }
+
+/* Tabs */
+.seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; padding: 4px; background: var(--fill); border-radius: 14px; min-width: 0; }
+.seg button {
+  height: 44px; border-radius: 10px; padding: 0 6px; font-size: 13.5px; font-weight: 700; color: var(--quiet);
+  display: flex; align-items: center; justify-content: center; white-space: nowrap; min-width: 0;
+}
+.seg button[aria-selected="true"] { background: var(--key); color: var(--on-key); }
+
+.panel { margin-top: 14px; min-width: 0; }
+
+/* Filter pills */
+.pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; min-width: 0; }
+.pill {
+  min-height: 44px; padding: 0 12px; border-radius: 999px; background: var(--fill);
+  font-size: 12.5px; font-weight: 700; color: var(--quiet);
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px; white-space: nowrap;
+}
+.pill[aria-pressed="true"] { background: var(--key); color: var(--on-key); }
+
+/* Chapters */
+.chapters { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.chapter { min-width: 0; }
+.chapter-head {
+  width: 100%; display: flex; align-items: center; gap: 10px; text-align: start;
+  background: var(--card); border-radius: var(--r-card); padding: 12px 14px; min-height: 64px;
+  min-width: 0;
+}
+.ch-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 7px; }
+.ch-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; min-width: 0; }
+.ch-title { font-size: 14.5px; font-weight: 800; line-height: 1.45; min-width: 0; overflow-wrap: anywhere; }
+.ch-count { font-size: 11.5px; font-weight: 600; color: var(--quiet); white-space: nowrap; flex-shrink: 0; }
+.ch-bar { display: block; height: 6px; border-radius: 999px; background: var(--fill-strong); overflow: hidden; }
+.ch-bar > span { display: block; height: 100%; border-radius: 999px; background: var(--key); transition: width 220ms ease-out; }
+.ch-chev { width: 20px; height: 20px; color: var(--faint); transition: transform 160ms ease-out; flex-shrink: 0; }
+.chapter.open .ch-chev { transform: rotate(180deg); }
+.chapter-body { padding-top: 10px; }
+
+/* Lessons */
+.lessons { display: grid; grid-template-columns: 1fr; gap: 10px; min-width: 0; }
+.lesson { background: var(--card); border-radius: var(--r-card); overflow: hidden; min-width: 0; }
+.lesson-head { display: flex; align-items: center; gap: 4px; padding: 6px 8px 6px 6px; }
+.lesson-toggle {
+  flex: 1; display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 6px 6px;
+  text-align: start; min-width: 0;
+}
+.num { font-size: 12.5px; font-weight: 700; color: var(--faint); min-width: 20px; flex-shrink: 0; }
+.lesson-title { flex: 1; font-size: 15px; font-weight: 700; line-height: 1.5; min-width: 0; }
+.lesson.done .lesson-title { color: var(--quiet); }
+.chev { width: 20px; height: 20px; color: var(--faint); transition: transform 160ms ease-out; flex-shrink: 0; }
+.lesson.open .chev { transform: rotate(180deg); }
+.tick {
+  width: 44px; height: 44px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center;
+  color: var(--quiet); border: 1.5px solid var(--fill-strong); flex-shrink: 0;
+}
+.tick svg { width: 20px; height: 20px; }
+.tick.on { background: var(--key); border-color: var(--key); color: var(--on-key); }
+.lesson-body { padding: 2px 14px 14px; display: flex; flex-direction: column; gap: 10px; }
+.lesson-desc { font-size: 14px; color: var(--quiet); line-height: 1.8; margin: 0; }
+
+.code-wrap { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.code {
+  margin: 0; background: var(--code-bg); color: var(--code-fg); border-radius: 12px; padding: 12px 14px;
+  font-family: var(--mono); font-size: 12.8px; line-height: 1.7; direction: ltr; text-align: left;
+  white-space: pre; overflow-x: auto; max-width: 100%; border: 1px solid var(--code-edge);
+  -webkit-overflow-scrolling: touch; scrollbar-width: thin;
+}
+.copy-btn, .got-btn {
+  height: 44px; padding: 0 14px; border-radius: 12px; background: var(--fill); color: var(--text);
+  font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  white-space: nowrap; flex-shrink: 0;
+}
+.code-wrap .copy-btn { align-self: flex-start; }
+.tip { display: flex; gap: 8px; align-items: flex-start; background: var(--amber-bg); border-radius: 12px; padding: 10px 12px; font-size: 13px; line-height: 1.7; }
+.tip-lbl { font-weight: 800; color: var(--amber); white-space: nowrap; }
+.tip-text { color: var(--text); min-width: 0; }
+.got-btn { width: 100%; }
+.got-btn svg { width: 18px; height: 18px; }
+.got-btn.on { background: var(--green-bg); color: var(--green); }
+
+/* Subnet calculator */
+.calc { background: var(--fill); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.calc-title { font-size: 13px; font-weight: 800; }
+.calc-row { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 8px; }
+.calc label { display: block; min-width: 0; }
+.calc .cl { display: block; font-size: 11.5px; color: var(--quiet); margin-bottom: 4px; }
+.calc .input { width: 100%; height: 46px; border-radius: 11px; background: var(--card); padding: 0 10px; font-size: 14.5px; font-weight: 600; color: var(--text); outline: none; }
+.calc .input:focus { box-shadow: 0 0 0 2px var(--key); }
+.calc select.input { appearance: auto; -webkit-appearance: auto; }
+.calc-err { font-size: 12.5px; font-weight: 700; color: var(--red); }
+.calc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.calc-cell { background: var(--card); border-radius: 10px; padding: 8px 10px; min-width: 0; }
+.calc-cell .cv { font-size: 13.5px; font-weight: 700; margin-top: 2px; overflow-wrap: anywhere; }
+
+/* Cheat sheet */
+.search-wrap { margin-bottom: 10px; }
+.search-input {
+  width: 100%; height: 48px; border-radius: 14px; background: var(--card); padding: 0 14px;
+  font-size: 15px; color: var(--text); outline: none; border: 1.5px solid transparent;
+}
+.search-input:focus { border-color: var(--key); }
+.search-input::placeholder { color: var(--faint); }
+.search-count { display: block; margin: 6px 4px 0; font-size: 12px; color: var(--quiet); }
+.cheat-list { display: grid; grid-template-columns: 1fr; gap: 10px; min-width: 0; }
+.card { background: var(--card); border-radius: var(--r-card); padding: 14px; min-width: 0; }
+.cheat-item { display: flex; flex-direction: column; gap: 8px; }
+.cheat-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.cheat-title { font-size: 14.5px; font-weight: 700; line-height: 1.5; min-width: 0; }
+.cheat-desc { font-size: 13px; color: var(--quiet); line-height: 1.7; margin: 0; }
+.empty { padding: 26px 14px; text-align: center; color: var(--quiet); font-size: 13.5px; background: var(--card); border-radius: var(--r-card); grid-column: 1 / -1; }
+
+/* Quiz */
+.quiz-card { display: flex; flex-direction: column; gap: 12px; padding: 16px; }
+.quiz-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12.5px; color: var(--quiet); }
+.q-best { font-weight: 600; text-align: end; }
+.q-prog { height: 6px; border-radius: 999px; background: var(--fill-strong); overflow: hidden; }
+.q-prog > span { display: block; height: 100%; border-radius: 999px; background: var(--key); transition: width 200ms ease-out; }
+.q-text { font-size: 16.5px; font-weight: 700; line-height: 1.65; margin: 0; }
+.opts { display: flex; flex-direction: column; gap: 8px; }
+.opt {
+  min-height: 50px; padding: 10px 12px; border-radius: 13px; background: var(--fill);
+  display: flex; align-items: center; gap: 10px; text-align: start; font-size: 14px; font-weight: 600; line-height: 1.55; width: 100%;
+}
+.opt:disabled { cursor: default; transform: none; }
+.opt-letter {
+  width: 26px; height: 26px; border-radius: 8px; background: var(--card); display: inline-flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 800; color: var(--quiet); flex-shrink: 0;
+}
+.opt-text { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.opt.correct { background: var(--green-bg); color: var(--green); }
+.opt.correct .opt-letter { background: var(--green); color: var(--card); }
+.opt.wrong { background: var(--red-bg); color: var(--red); }
+.opt.wrong .opt-letter { background: var(--red); color: var(--card); }
+.opt.dim { opacity: .5; }
+.explain { border-radius: 12px; padding: 10px 12px; font-size: 13.5px; line-height: 1.75; color: var(--text); }
+.explain.ok { background: var(--green-bg); }
+.explain.bad { background: var(--red-bg); }
+.explain b { display: block; font-size: 13px; margin-bottom: 2px; }
+.explain.ok b { color: var(--green); }
+.explain.bad b { color: var(--red); }
+.btn {
+  height: 48px; border-radius: 14px; padding: 0 16px; display: inline-flex; align-items: center; justify-content: center;
+  gap: 6px; font-size: 15px; font-weight: 700; background: var(--fill); color: var(--text); width: 100%;
+}
+.btn.key { background: var(--key); color: var(--on-key); }
+.quiz-end { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+.q-big { font-size: 38px; font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; }
+.q-big-total { font-size: 18px; font-weight: 600; color: var(--quiet); }
+.q-done { font-size: 15px; font-weight: 700; }
+.q-desc { font-size: 13.5px; color: var(--quiet); line-height: 1.7; }
+.tag { display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+.tag.green { color: var(--green); background: var(--green-bg); }
+
+#toast {
+  position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom));
+  transform: translateX(-50%) translateY(12px);
+  background: var(--key); color: var(--on-key);
+  padding: 10px 18px; border-radius: 999px; font-size: 13.5px; font-weight: 700;
+  opacity: 0; pointer-events: none; transition: opacity 160ms ease-out, transform 160ms ease-out;
+  z-index: 120; max-width: 84vw; text-align: center;
+}
+#toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+@media (min-width: 700px) {
+  .lessons, .cheat-list { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  .wrap { max-width: 920px; }
+}
+
+</style>
+<style id="ui-polish">:root { color-scheme: light; --acc1: #8D3507; --acc2: #C94C0A; --ground: #F5F6FA; --card: #FFFFFF; --fill: #EEF0F6; --fill-strong: #DDE1EC; --text: #15171C; --quiet: #555B6A; --faint: #858B99; --key: #C94C0A; --on-key: #FFFFFF; --green: #147D4B; --green-bg: rgb(20 125 75 / .11); --amber: #8E5305; --amber-bg: rgb(154 91 6 / .13); --red: #C0322B; --red-bg: rgb(192 50 43 / .11); --blue: #2258AD; --blue-bg: rgb(34 88 173 / .11); --code-bg: #12171F; --code-fg: #E8EEF6; --code-edge: transparent; --shadow: 0 1px 2px rgb(16 24 40 / .05), 0 10px 24px rgb(30 27 75 / .08); --r-card: 18px; --font: "Vazirmatn", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif; --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "Vazirmatn", monospace; --key-soft: rgb(234 88 12 / 0.12); --hair: rgb(15 23 42 / .08); --glass: rgb(245 246 250 / .72); --shadow-sm: 0 1px 2px rgb(16 24 40 / .05), 0 3px 10px rgb(30 27 75 / .06); --accent: #EA580C; --accent-strong: #C94C0A; --accent-soft: rgb(234 88 12 / 0.12); --accent-ring: rgb(234 88 12 / 0.38) }
+@media (prefers-color-scheme: dark) { html:not([data-theme="light"]) { color-scheme: dark; --ground: #0C0E16; --card: #161A26; --fill: rgb(255 255 255 / .06); --fill-strong: rgb(255 255 255 / .12); --text: #F2F4FA; --quiet: #B3B9CB; --faint: #858CA0; --key: #EA5B11; --on-key: #0C0E16; --green: #4ADE80; --green-bg: rgb(74 222 128 / .14); --amber: #FBBF24; --amber-bg: rgb(251 191 36 / .13); --red: #F87171; --red-bg: rgb(248 113 113 / .14); --blue: #7FB3FF; --blue-bg: rgb(127 179 255 / .14); --code-bg: #0B0D11; --code-fg: #E8EEF6; --code-edge: rgb(255 255 255 / .08); --shadow: 0 1px 2px rgb(0 0 0 / .4), 0 12px 28px rgb(0 0 0 / .38); --key-soft: rgb(234 91 17 / 0.16); --hair: rgb(255 255 255 / .09); --glass: rgb(12 14 22 / .68); --shadow-sm: 0 1px 2px rgb(0 0 0 / .35), 0 4px 12px rgb(0 0 0 / .28); --accent: #EA5B11; --accent-strong: #EA5B11; --accent-soft: rgb(234 91 17 / 0.16); --accent-ring: rgb(234 91 17 / 0.34); --acc1: #8D3507; --acc2: #C94C0A } }
+html[data-theme="light"] { color-scheme: light; --acc1: #8D3507; --acc2: #C94C0A; --ground: #F5F6FA; --card: #FFFFFF; --fill: #EEF0F6; --fill-strong: #DDE1EC; --text: #15171C; --quiet: #555B6A; --faint: #858B99; --key: #C94C0A; --on-key: #FFFFFF; --green: #147D4B; --green-bg: rgb(20 125 75 / .11); --amber: #8E5305; --amber-bg: rgb(154 91 6 / .13); --red: #C0322B; --red-bg: rgb(192 50 43 / .11); --blue: #2258AD; --blue-bg: rgb(34 88 173 / .11); --code-bg: #12171F; --code-fg: #E8EEF6; --code-edge: transparent; --shadow: 0 1px 2px rgb(16 24 40 / .05), 0 10px 24px rgb(30 27 75 / .08); --r-card: 18px; --font: "Vazirmatn", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif; --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "Vazirmatn", monospace; --key-soft: rgb(234 88 12 / 0.12); --hair: rgb(15 23 42 / .08); --glass: rgb(245 246 250 / .72); --shadow-sm: 0 1px 2px rgb(16 24 40 / .05), 0 3px 10px rgb(30 27 75 / .06); --accent: #EA580C; --accent-strong: #C94C0A; --accent-soft: rgb(234 88 12 / 0.12); --accent-ring: rgb(234 88 12 / 0.38) }
+html[data-theme="dark"] { color-scheme: dark; --ground: #0C0E16; --card: #161A26; --fill: rgb(255 255 255 / .06); --fill-strong: rgb(255 255 255 / .12); --text: #F2F4FA; --quiet: #B3B9CB; --faint: #858CA0; --key: #EA5B11; --on-key: #0C0E16; --green: #4ADE80; --green-bg: rgb(74 222 128 / .14); --amber: #FBBF24; --amber-bg: rgb(251 191 36 / .13); --red: #F87171; --red-bg: rgb(248 113 113 / .14); --blue: #7FB3FF; --blue-bg: rgb(127 179 255 / .14); --code-bg: #0B0D11; --code-fg: #E8EEF6; --code-edge: rgb(255 255 255 / .08); --shadow: 0 1px 2px rgb(0 0 0 / .4), 0 12px 28px rgb(0 0 0 / .38); --key-soft: rgb(234 91 17 / 0.16); --hair: rgb(255 255 255 / .09); --glass: rgb(12 14 22 / .68); --shadow-sm: 0 1px 2px rgb(0 0 0 / .35), 0 4px 12px rgb(0 0 0 / .28); --accent: #EA5B11; --accent-strong: #EA5B11; --accent-soft: rgb(234 91 17 / 0.16); --accent-ring: rgb(234 91 17 / 0.34); --acc1: #8D3507; --acc2: #C94C0A }
+
+@keyframes uiFadeSlide { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+@keyframes uiToastPop {
+  0% { transform: translateX(-50%) translateY(14px) scale(.9); opacity: 0; }
+  60% { transform: translateX(-50%) translateY(-2px) scale(1.03); opacity: 1; }
+  100% { transform: translateX(-50%) translateY(0) scale(1); opacity: 1; }
+}
+.theme-btn {
+  width: 44px; height: 44px; border-radius: 13px; flex-shrink: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--fill); color: var(--text); font-size: 19px; line-height: 1;
+  box-shadow: var(--shadow-sm);
+  transition: transform 140ms ease-out, background-color 160ms ease-out, box-shadow 180ms ease-out;
+}
+.theme-btn:active { transform: scale(.92); }
+html { accent-color: var(--accent); }
+::selection { background: var(--accent-soft); }
+body { transition: background-color 200ms ease-out, color 200ms ease-out; }
+@supports (overflow-x: clip) { body { overflow-x: clip; } }
+#toast.show { animation: uiToastPop 240ms ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+/* ===== Flagship visual polish: glass header, accent system, light/dark, motion ===== */
+.wrap { padding-top: 0; }
+.glasshead {
+  position: sticky; top: 0; z-index: 40;
+  margin: 0 -16px 12px; padding: calc(8px + env(safe-area-inset-top)) 16px 10px;
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(14px) saturate(1.6); backdrop-filter: blur(14px) saturate(1.6);
+  border-bottom: 1px solid var(--hair);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glasshead { background: var(--ground); }
+}
+.topbar { align-items: center; margin-bottom: 8px; gap: 10px; }
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.brand-text { min-width: 0; }
+.brand .sub { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lang-pill { margin-bottom: 0; }
+
+.hero {
+  position: relative; overflow: hidden;
+  background: linear-gradient(135deg, var(--acc1), var(--acc2));
+  padding: 20px 18px 16px; border-radius: 24px;
+  box-shadow: 0 1px 2px rgb(16 24 40 / .12), 0 14px 30px var(--accent-ring);
+  transition: box-shadow 250ms ease-out;
+}
+.hero::before {
+  content: ""; position: absolute; inset: -40% -20% auto auto; width: 220px; height: 220px; border-radius: 50%;
+  background: radial-gradient(circle, rgb(255 255 255 / .22), transparent 68%); pointer-events: none;
+}
+.hero::after {
+  content: ""; position: absolute; inset: auto auto -60% -15%; width: 200px; height: 200px; border-radius: 50%;
+  background: radial-gradient(circle, rgb(255 255 255 / .14), transparent 70%); pointer-events: none;
+}
+.hero > * { position: relative; z-index: 1; }
+.hero-progress > span { transition: width 260ms ease-out; }
+
+.ch-bar > span, .q-prog > span { background: linear-gradient(90deg, var(--acc1), var(--acc2)); }
+
+.chapter-head, .lesson, .card, .empty, .search-input, .calc-cell, .calc .input {
+  box-shadow: var(--shadow-sm);
+}
+.opt { box-shadow: inset 0 0 0 1px var(--hair); }
+.btn.key, .got-btn.on, .tick.on { box-shadow: 0 6px 16px -8px var(--accent-ring); }
+
+.chapter-head, .lesson, .card, .pill, .seg button, .btn, .tick {
+  transition: transform 140ms ease-out, background-color 160ms ease-out, color 160ms ease-out,
+              box-shadow 180ms ease-out, border-color 160ms ease-out, opacity 160ms ease-out;
+}
+.seg button[aria-selected="true"], .pill[aria-pressed="true"], .lang-pill button[aria-pressed="true"] {
+  box-shadow: 0 6px 14px -8px var(--accent-ring);
+}
+.panel:not([hidden]) { animation: uiFadeSlide 200ms ease-out; }
+.chapter-body:not([hidden]) > .lessons { animation: uiFadeSlide 200ms ease-out; }
+.lesson-body:not([hidden]) { animation: uiFadeSlide 200ms ease-out; }
+
+@media (hover: hover) and (pointer: fine) {
+  .chapter-head:hover, .lesson:hover, .card:hover { transform: translateY(-1px); box-shadow: var(--shadow); }
+  .btn.key:hover, .seg button[aria-selected="true"]:hover, .pill[aria-pressed="true"]:hover,
+  .lang-pill button[aria-pressed="true"]:hover, .theme-btn:hover, .copy-btn:hover, .got-btn:hover { filter: brightness(1.06); }
+}
+</style>
+<style id="lang-strip">
+/* ===== Flag + code language strip: single-line horizontal scroll (batch 2) ===== */
+#langPill {
+  --_lang-bg: var(--accent-strong, var(--accent, var(--key)));
+  --_lang-ink: var(--accent-ink, var(--on-key));
+  --_lang-ring: var(--accent-ring, var(--key-soft, rgb(79 70 229 / .3)));
+  --_lang-line: var(--hairline, var(--hair, rgb(15 23 42 / .08)));
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  flex: 0 0 100%;
+  order: 10;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  height: auto;
+  margin: 0;
+  padding: 2px 2px 4px;
+  background: transparent;
+  border-radius: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  overscroll-behavior-x: contain;
+  box-sizing: border-box;
+}
+#langPill::-webkit-scrollbar { display: none; width: 0; height: 0; }
+#langPill button {
+  flex: 0 0 auto;
+  flex-shrink: 0;
+  white-space: nowrap;
+  width: auto;
+  min-width: 0;
+  height: 38px;
+  min-height: 38px;
+  padding: 0 13px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: .04em;
+  color: var(--quiet, var(--text));
+  background: var(--fill);
+  box-shadow: inset 0 0 0 1px var(--_lang-line);
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 140ms ease, background-color .18s ease, color .18s ease, box-shadow .2s ease, opacity .18s ease;
+}
+#langPill button .lang-flag {
+  font-size: 16px;
+  line-height: 1;
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+}
+#langPill button .lang-code {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .05em;
+  line-height: 1;
+  transform: translateY(-.5px);
+}
+#langPill button:active { transform: scale(.96); }
+#langPill button[aria-pressed="true"] {
+  background: var(--_lang-bg);
+  color: var(--_lang-ink);
+  box-shadow: 0 1px 2px rgb(0 0 0 / .10), 0 8px 18px -10px var(--_lang-ring);
+  font-weight: 800;
+}
+@media (hover: hover) {
+  #langPill button[aria-pressed="false"]:hover {
+    color: var(--text);
+    box-shadow: inset 0 0 0 1px var(--_lang-ring);
+  }
+}
+/* ===== Batch 2: header title row stays on one line, strip takes its own full line ===== */
+header.topbar, header.top { flex-wrap: wrap; row-gap: 8px; }
+header.topbar .brand, header.top .brand { flex: 1 1 0; min-width: 0; }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="glasshead" id="glassHead">
+    <div class="topbar">
+      <div class="brand">
+        <div class="brand-text">
+          <h1 id="appTitle"></h1>
+          <div class="sub" id="appSub"></div>
+        </div>
+      </div>
+      <button type="button" class="theme-btn" id="themeBtn" aria-label="تغییر حالت روشن/تاریک" title="تغییر حالت روشن/تاریک">🌙</button>
+    </div>
+    <div class="lang-pill" id="langPill" role="group">
+        <button type="button" data-lang="fa" aria-pressed="false" aria-label="فارسی"><span class="lang-flag" aria-hidden="true">🇮🇷</span> <span class="lang-code">FA</span></button>
+        <button type="button" data-lang="en" aria-pressed="false" aria-label="English"><span class="lang-flag" aria-hidden="true">🇬🇧</span> <span class="lang-code">EN</span></button>
+        <button type="button" data-lang="ar" aria-pressed="false" aria-label="العربية"><span class="lang-flag" aria-hidden="true">🇸🇦</span> <span class="lang-code">AR</span></button>
+        <button type="button" data-lang="zh" aria-pressed="false" aria-label="中文"><span class="lang-flag" aria-hidden="true">🇨🇳</span> <span class="lang-code">ZH</span></button>
+      </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-main">
+      <div class="hero-text">
+        <div class="h-quiet" id="heroLabel" data-i18n="learned"></div>
+        <div class="hero-count"><span id="heroDone">0</span><span class="hero-total">/ <span id="heroTotal">24</span></span></div>
+        <div class="h-quiet" id="heroBest"></div>
+      </div>
+      <div class="ring" aria-hidden="true">
+        <svg viewBox="0 0 64 64"><circle class="ring-bg" cx="32" cy="32" r="26"></circle><circle class="ring-fg" id="ringFg" cx="32" cy="32" r="26"></circle></svg>
+        <span id="ringPct"></span>
+      </div>
+    </div>
+    <div class="hero-progress"><span id="heroBar" style="width:0%"></span></div>
+  </section>
+
+  <div class="seg" id="tabSeg" role="tablist">
+    <button type="button" role="tab" data-tab="lessons" aria-selected="true" data-i18n="tab_lessons"></button>
+    <button type="button" role="tab" data-tab="cheat" aria-selected="false" data-i18n="tab_cheat"></button>
+    <button type="button" role="tab" data-tab="quiz" aria-selected="false" data-i18n="tab_quiz"></button>
+  </div>
+
+  <main>
+    <section class="panel" id="panel-lessons" role="tabpanel">
+      <div class="pills" id="chFilter" role="group"></div>
+      <div class="chapters" id="chapterList"></div>
+    </section>
+
+    <section class="panel" id="panel-cheat" role="tabpanel" hidden>
+      <div class="search-wrap">
+        <input id="cheatSearch" class="search-input" type="search" autocomplete="off" inputmode="search" data-i18n-ph="search_ph" aria-label="Search">
+        <span class="search-count" id="cheatCount"></span>
+      </div>
+      <div class="cheat-list" id="cheatList"></div>
+    </section>
+
+    <section class="panel" id="panel-quiz" role="tabpanel" hidden>
+      <div class="pills" id="quizFilter" role="group"></div>
+      <div class="quiz-card card" id="quizCard"></div>
+    </section>
+  </main>
+</div>
+<div id="toast" role="status"></div>
+
+<script>
+var APP = {"slug": "learn-ppt-fa", "icon": "📽️", "icon_image": "skills/mini-app/assets/presentation-screen.png", "acc1": "#8F2F10", "acc2": "#D15C22", "title": {"fa": "آموزش پاورپوینت", "en": "Learn PowerPoint", "ar": "تعلّم PowerPoint", "zh": "PowerPoint 课程"}, "sub": {"fa": "۲۴ درس در ۴ فصل: از ساخت اسلاید تا ارائه حرفه‌ای", "en": "24 lessons in 4 chapters: slides to polished presenting", "ar": "٢٤ درسًا في ٤ فصول: من إنشاء الشرائح إلى العرض الاحترافي", "zh": "4 章 24 课：从建幻灯片到专业演示"}, "chapters": [{"n": 1, "t": {"fa": "ساخت و چیدمان اسلاید", "en": "Building slides", "ar": "إنشاء الشرائح وتخطيطها", "zh": "创建与排版幻灯片"}}, {"n": 2, "t": {"fa": "محتوا، نمودار و ابزارها", "en": "Content, charts & tools", "ar": "المحتوى والمخططات والأدوات", "zh": "内容、图表与工具"}}, {"n": 3, "t": {"fa": "طراحی و انیمیشن", "en": "Design & animation", "ar": "التصميم والحركات", "zh": "设计与动画"}}, {"n": 4, "t": {"fa": "ارائه و تحویل حرفه‌ای", "en": "Presenting & delivery", "ar": "العرض والتسليم الاحترافي", "zh": "演示与专业交付"}}], "lessons": [{"id": "pp1", "ch": 1, "t": {"fa": "ساخت اسلاید و چیدمان سریع", "en": "New slides & quick layouts", "ar": "إنشاء الشرائح والتخطيطات السريعة", "zh": "新建幻灯片与快速版式"}, "d": {"fa": "اسلاید جدید با Ctrl+M، تکرار اسلاید فعلی با Ctrl+D. چیدمان را از Home > Layout انتخاب کن: برای اسلاید عنوان از Title Slide و برای محتوا از Title and Content استفاده کن.", "en": "Ctrl+M adds a slide; Ctrl+D duplicates the current one. Pick a layout from Home > Layout: Title Slide for covers, Title and Content for body slides.", "ar": "Ctrl+M يضيف شريحة وCtrl+D يكرّر الحالية. اختر التخطيط من Home > Layout: Title Slide للغلاف وTitle and Content للمحتوى.", "zh": "Ctrl+M 新建幻灯片，Ctrl+D 复制当前页；从 Home > Layout 选版式：封面用 Title Slide，正文用 Title and Content。"}, "code": "Ctrl+M   New slide\nCtrl+D   Duplicate slide\nHome › Layout → Title and Content", "tip": {"fa": "Ctrl+Shift+D اسلاید جدید با همان چیدمان اسلاید قبلی می‌سازد.", "en": "Ctrl+Shift+D adds a new slide using the previous slide's layout.", "ar": "Ctrl+Shift+D يضيف شريحة جديدة بتخطيط الشريحة السابقة.", "zh": "Ctrl+Shift+D 按上一页版式新建幻灯片。"}}, {"id": "pp11", "ch": 1, "t": {"fa": "اندازه اسلاید (۱۶:۹) و تم", "en": "Slide size (16:9) & themes", "ar": "حجم الشريحة (16:9) والسمات", "zh": "幻灯片尺寸（16:9）与主题"}, "d": {"fa": "اکثر نمایشگرها و پروژکتورها ۱۶:۹ هستند؛ از Design › Slide Size › Widescreen استفاده کن. تم از Design › Themes انتخاب می‌شود و Variants رنگ‌ها و قلم‌ها را عوض می‌کند.", "en": "Most screens and projectors are 16:9 — use Design › Slide Size › Widescreen. Pick a theme from Design › Themes and use Variants to swap its colours and fonts.", "ar": "معظم الشاشات والمسلّطات بنسبة 16:9 — استخدم Design › Slide Size › Widescreen. واختر Theme من Design › Themes وبدّل الألوان والخطوط عبر Variants.", "zh": "大多数屏幕和投影仪是 16:9，用 Design › Slide Size › Widescreen；主题在 Design › Themes 选，Variants 可换配色与字体。"}, "code": "Design › Slide Size › Widescreen (16:9)\nDesign › Themes  →  Variants\nDesign ▸ Slide Size › Custom Slide Size…", "tip": {"fa": "قبل از تغییر اندازه، محتوای اسلاید را ذخیره کن؛ تغییر اندازه جای‌گاه‌ها را جابه‌جا می‌کند و ممکن است متن‌ها بریده شوند.", "en": "Save your slides before changing size; it shifts placeholders and can clip text.", "ar": "احفظ الشرائح قبل تغيير الحجم؛ فالتغيير يزيح المواضع وقد يقصّ النص.", "zh": "更改尺寸前先保存；尺寸变化会移动占位符，可能裁掉文字。"}}, {"id": "pp12", "ch": 1, "t": {"fa": "متن، فهرست و AutoFit", "en": "Text, lists & AutoFit", "ar": "النص والقوائم وAutoFit", "zh": "文本、列表与自动调整"}, "d": {"fa": "متن اسلاید را کوتاه و کلیدی‌نگار بنویس. Tab و Shift+Tab سطح فهرست را عوض می‌کند و Enter شکل هم‌سطح می‌سازد. اگر متن از کادر بیرون زد، Home › AutoFit گزینه Shrink text on overflow را بزن.", "en": "Keep slide text short and key-worded. Tab and Shift+Tab change the list level and Enter adds a same-level line. If text overflows, use Home › AutoFit › Shrink text on overflow.", "ar": "اجعل نص الشريحة قصيرًا ومكثّفًا. يغيّر Tab وShift+Tab مستوى القائمة ويضيف Enter سطرًا بالمستوى نفسه. وعند فيضان النص استخدم Home › AutoFit › Shrink text on overflow.", "zh": "幻灯片文字要短而抓要点；Tab 与 Shift+Tab 改变列表层级，Enter 添加同级项；文字溢出时用 Home › AutoFit › Shrink text on overflow。"}, "code": "Home › Paragraph › Increase / Decrease List Level\nShift+Enter  →  line break inside a bullet\nHome › AutoFit › Shrink text on overflow", "tip": {"fa": "اگر اسلاید بیش از ۶ خط شد، آن را به دو اسلاید تقسیم کن؛ اسلاید شلوغ مخاطب را از پیام اصلی دور می‌کند.", "en": "If a slide passes six lines, split it into two; a crowded slide buries the main message.", "ar": "إن تجاوزت الشريحة ستة أسطر فاقسمها إلى شريحتين؛ الازدحام يدفن الرسالة الأساسية.", "zh": "一页超过 6 行就拆成两页；拥挤的幻灯片会淹没核心信息。"}}, {"id": "pp13", "ch": 1, "t": {"fa": "تصویر، شکل و آیکون", "en": "Pictures, shapes & icons", "ar": "الصور والأشكال والأيقونات", "zh": "图片、形状与图标"}, "d": {"fa": "از Insert › Pictures، Icons و Shapes برای محتوای بصری استفاده کن. Picture Format › Crop به نسبت یکسان (مثلاً ۱۶:۹) تصویر را هم‌اندازه می‌کند و Remove Background پس‌زمینه را پاک می‌کند.", "en": "Use Insert › Pictures, Icons and Shapes for visuals. Picture Format › Crop with one aspect ratio (say 16:9) makes images match, and Remove Background clears the backdrop.", "ar": "استخدم Insert › Pictures وIcons وShapes للمحتوى البصري. وCrop بنسبة موحّدة (16:9) يجعل الصور متساوية، وRemove Background يزيل الخلفية.", "zh": "用 Insert › Pictures、Icons 和 Shapes 添加视觉内容；Picture Format › Crop 按同一比例（如 16:9）裁剪；Remove Background 可去掉背景。"}, "code": "Insert › Pictures / Icons / Shapes\nPicture Format › Crop ▾ › Aspect Ratio 16:9\nPicture Format › Remove Background", "tip": {"fa": "برای هم‌اندازه بودن چند عکس، از Crop به نسبت یکسان استفاده کن، نه تغییر کشیدهٔ ابعاد؛ کشیدن تصویر آن را کشیده و بی‌کیفیت می‌کند.", "en": "Make several photos equal with the same Crop ratio, never by stretching — dragging flattens and blurs the image.", "ar": "وحّد الصور بـ Crop بنسبة واحدة لا بالتمديد؛ التمديد يشوّه الصورة.", "zh": "多张图片要统一大小，请按同一比例裁剪，不要拉伸；拉伸会变形模糊。"}}, {"id": "pp10", "ch": 1, "t": {"fa": "میانبرهای طلایی PowerPoint", "en": "Golden PowerPoint shortcuts", "ar": "اختصارات PowerPoint الذهبية", "zh": "PowerPoint 黄金快捷键"}, "d": {"fa": "F5 از اول، Shift+F5 از اسلاید فعلی، Ctrl+M اسلاید جدید، Ctrl+D تکرار، Ctrl+Z برگشت. در حین نمایش، کلیدهای شماره + Enter به اسلاید مشخص می‌رود و G نمای همه اسلایدها را نشان می‌دهد.", "en": "F5 from the start, Shift+F5 from the current slide, Ctrl+M new slide, Ctrl+D duplicate, Ctrl+Z undo. While presenting, slide number + Enter jumps there and G shows the slide grid.", "ar": "F5 من البداية، Shift+F5 من الشريحة الحالية، Ctrl+M شريحة جديدة، Ctrl+D تكرار، Ctrl+Z تراجع. وأثناء العرض يقفز رقم+Enter إلى شريحة وG يعرض شبكة الشرائح.", "zh": "F5 从头、Shift+F5 从当前页、Ctrl+M 新幻灯片、Ctrl+D 复制、Ctrl+Z 撤销；放映时输入页码+Enter 跳页，按 G 查看所有幻灯片。"}, "code": "F5 / Shift+F5   Start show  /  from current slide\nCtrl+M / Ctrl+D  New slide  /  duplicate\n5 + Enter        Jump to slide 5\nG                See all slides", "tip": {"fa": "Ctrl+S را مرتب بزن؛ اگر فایل در OneDrive است ذخیره خودکار هم دارد.", "en": "Save often with Ctrl+S; files on OneDrive also autosave.", "ar": "احفظ بـ Ctrl+S بانتظام؛ الملفات على OneDrive تُحفظ تلقائيًا أيضًا.", "zh": "常按 Ctrl+S 保存；放在 OneDrive 的文件还会自动保存。"}}, {"id": "pp14", "ch": 1, "t": {"fa": "نمای Outline و مرتب‌سازی اسلایدها", "en": "Outline view & reordering slides", "ar": "عرض Outline وإعادة ترتيب الشرائح", "zh": "大纲视图与幻灯片排序"}, "d": {"fa": "View › Outline View سریع‌ترین راه برای دیدن و بازنویسی ساختار ارائه است: عنوان هر اسلاید را تایپ کن، با Tab زیرسطح بساز و با Shift+Tab سطح را بالا ببر. در Slide Sorter اسلایدها را بکش و جابه‌جا کن.", "en": "View › Outline View is the fastest way to see and rewrite the whole outline: type a title, use Tab to demote and Shift+Tab to promote. In Slide Sorter drag thumbnails to reorder.", "ar": "عرض View › Outline View أسرع طريقة لمراجعة الهيكل: اكتب العنوان وTab للتنزيل وShift+Tab للرفع. وفي Slide Sorter اسحب المصغّرات لإعادة الترتيب.", "zh": "View › Outline View 是查看和改写整体结构最快的方式：输入标题，Tab 降级、Shift+Tab 升级；在 Slide Sorter 拖动缩略图排序。"}, "code": "View › Outline View\nTab / Shift+Tab  →  demote / promote a line\nView › Slide Sorter  →  drag thumbnails\nHome › New Slide ▾ › Slides from Outline…", "tip": {"fa": "Outline View متن‌های کادرهای غیرعنوان را هم نشان می‌دهد؛ برای بازنویسی سریع متن اسلایدها بی‌نظیر است.", "en": "Outline View also shows text from non-title boxes; it is unbeatable for fast copy-editing of slides.", "ar": "يعرض Outline View أيضًا نصوص المربعات غير العنوانية؛ مثالي للتحرير السريع.", "zh": "大纲视图也会显示非标题占位符的文字，是快速改写幻灯片文本的利器。"}}, {"id": "pp2", "ch": 2, "t": {"fa": "سلسله‌مراتب و بخش‌ها (Sections)", "en": "Hierarchy & sections", "ar": "الهيكل والأقسام", "zh": "结构层级与分节"}, "d": {"fa": "در View > Slide Sorter کل ارائه را یک‌جا ببین و اسلایدهای شبیه را جابه‌جا کن. با راست‌کلیک > Add Section اسلایدها را به بخش‌های منطقی (مثلاً «مسئله»، «تحلیل»، «تصمیم») تقسیم کن.", "en": "View > Slide Sorter shows the whole deck at once so you can reorder quickly. Right-click > Add Section groups slides into logical parts (e.g. Problem, Analysis, Decision).", "ar": "يعرض View > Slide Sorter الشرائح كلها معًا لإعادة ترتيبها، وAdd Section (بالزر الأيمن) يجمعها في أقسام منطقية (المشكلة، التحليل، القرار).", "zh": "View > Slide Sorter 可一眼看完整个演示并拖拽排序；右键 Add Section 把幻灯片分成分节（如问题、分析、决策）。"}, "code": "View › Slide Sorter\nRight-click a slide › Add Section\nRight-click section › Rename Section", "tip": {"fa": "برای هر بخش یک پیام کلیدی بنویس؛ عنوان اسلایدها را فعل‌محور و کوتاه نگه دار.", "en": "Give each section one key message; keep slide titles short and action-oriented.", "ar": "اجعل لكل قسم رسالة رئيسية واحدة وعناوين قصيرة قائمة على الفعل.", "zh": "每个分节只讲一个核心信息；标题要短，用动作词开头。"}}, {"id": "pp5", "ch": 2, "t": {"fa": "نمودار و جدول خوانا", "en": "Readable charts & tables", "ar": "مخططات وجداول واضحة", "zh": "清晰易读的图表与表格"}, "d": {"fa": "Insert > Chart و داده را در پنجره کوچک اکسل وارد کن. تعداد سری‌ها را کم، عنوان نمودار را یک جمله کامل بگذار و از Change Colors رنگ هماهنگ با قالب انتخاب کن.", "en": "Insert > Chart and enter data in the small Excel window. Keep series few, make the chart title a full sentence, and pick palette colours via Change Colors.", "ar": "استخدم Insert > Chart وأدخل البيانات في نافذة Excel الصغيرة. قلّل السلاسل واجعل عنوان المخطط جملة كاملة واختر ألوانًا متناسقة من Change Colors.", "zh": "用 Insert > Chart 在小 Excel 窗口输入数据；系列要少，图表标题写成一句完整结论，用 Change Colors 选协调配色。"}, "code": "Insert › Chart › Column or Line\nChart Design › Change Colors\nChart Elements (+) › Data Labels", "tip": {"fa": "برای نمودارهای زیاد، یک اسلاید را الگو کن و بقیه را با Ctrl+D کپی کن. جدول را ساده نگه دار: حداکثر ۴ تا ۵ ستون و حذف خطوط اضافه.", "en": "With many charts, style one slide as a template and duplicate it with Ctrl+D. Keep tables lean: 4–5 columns at most and drop extra gridlines.", "ar": "مع كثرة المخططات نسّق شريحة واحدة كقالب وكرّرها بـ Ctrl+D. وأبقِ الجدول بسيطًا: 4–5 أعمدة كحد أقصى.", "zh": "图表多时，先做好一页模板再用 Ctrl+D 复制；表格保持精简，最多 4–5 列并去掉多余网格线。"}}, {"id": "pp8", "ch": 2, "t": {"fa": "ترازبندی، راهنماها و گروه‌بندی", "en": "Alignment, guides & grouping", "ar": "المحاذاة والأدلة والتجميع", "zh": "对齐、参考线与组合"}, "d": {"fa": "چند شکل را با Shift یا کشیدن کادر انتخاب کن و Format > Align > Align Center را بزن. Ctrl+G گروه و Ctrl+Shift+G از گروه خارج می‌کند. با View > Guides راهنماهای ترازبندی را روشن کن.", "en": "Shift-click shapes and use Format > Align > Align Center. Ctrl+G groups, Ctrl+Shift+G ungroups. Turn on alignment guides from View > Guides.", "ar": "حدّد الأشكال بـ Shift واستخدم Format > Align > Align Center. Ctrl+G تجمّع وCtrl+Shift+G تفكّك. فعّل الأدلة من View > Guides.", "zh": "按住 Shift 多选形状后用 Format > Align 对齐；Ctrl+G 组合、Ctrl+Shift+G 取消组合；View > Guides 打开参考线。"}, "code": "Ctrl+G        Group\nCtrl+Shift+G  Ungroup\nFormat › Align › Align Center\nView › Guides", "tip": {"fa": "با نگه داشتن Alt هنگام جابه‌جایی، شکل به لبه‌ها و خطوط ترازبندی می‌لغزد. Ctrl+Drag برای کپی و Shift+Drag برای جابه‌جایی در همان محور.", "en": "Hold Alt while dragging to snap shapes to edges and guides. Use Ctrl+Drag to copy and Shift+Drag to move along one axis.", "ar": "أبقِ Alt أثناء السحب لتلتصق الأشكال بالحواف والأدلة. وCtrl+Drag للنسخ وShift+Drag للتحريك على محور واحد.", "zh": "拖动时按住 Alt 让形状吸附边缘和参考线；Ctrl+拖动复制，Shift+拖动沿单轴移动。"}}, {"id": "pp16", "ch": 2, "t": {"fa": "SmartArt برای فرایند و نمودار سازمانی", "en": "SmartArt for process & org charts", "ar": "SmartArt للعمليات والهيكل التنظيمي", "zh": "用 SmartArt 做流程图与组织架构"}, "d": {"fa": "Insert › SmartArt › Process برای مراحل و Hierarchy برای نمودار سازمانی استفاده کن. متن را در Text Pane بنویس: Enter شکل هم‌سطح و Tab زیرشکل می‌سازد. اگر بخواهی آزادانه ویرایش کنی، SmartArt Design › Convert › Shapes را بزن.", "en": "Use Insert › SmartArt › Process for steps and Hierarchy for an org chart. Type in the Text Pane: Enter adds a same-level shape and Tab a sub-shape. For free editing use SmartArt Design › Convert › Shapes.", "ar": "استخدم Insert › SmartArt › Process للخطوات وHierarchy للهيكل التنظيمي. واكتب في Text Pane: Enter شكلًا بمستوى نفسه وTab شكلًا فرعيًا. وللتحرير الحر: Convert › Shapes.", "zh": "Insert › SmartArt › Process 做流程，Hierarchy 做组织架构；在 Text Pane 输入：Enter 加同级形状，Tab 加子级；想自由编辑用 SmartArt Design › Convert › Shapes。"}, "code": "Insert › SmartArt › Process / Hierarchy\nSmartArt Design › Text Pane\nEnter = same level   Tab = sub-level\nSmartArt Design › Convert › Shapes", "tip": {"fa": "متن SmartArt را در Text Pane بنویس نه روی شکل‌ها؛ سریع‌تر است و ساختار را درست نگه می‌دارد.", "en": "Type SmartArt text in the Text Pane rather than on shapes; it is faster and keeps the structure right.", "ar": "اكتب نص SmartArt في Text Pane لا على الأشكال؛ أسرع ويحفظ البنية.", "zh": "在 Text Pane 里输入 SmartArt 文本，而不是逐个形状输入；更快且结构正确。"}}, {"id": "pp17", "ch": 2, "t": {"fa": "یادداشت سخنران، چاپ و Handout", "en": "Speaker notes, printing & handouts", "ar": "ملاحظات المتحدث والطباعة والنشرات", "zh": "备注、打印与讲义"}, "d": {"fa": "برای هر اسلاید یادداشت سخنران را در Notes pane بنویس؛ در Presenter View فقط برای تو دیده می‌شود. از File › Print می‌توانی Notes Pages یا Handout چند اسلاید در یک صفحه چاپ کنی.", "en": "Write speaker notes per slide in the Notes pane; in Presenter View only you see them. File › Print can print Notes Pages or handouts with several slides per page.", "ar": "اكتب ملاحظات المتحدث لكل شريحة في Notes pane؛ تظهر لك فقط في Presenter View. ويمكنك من File › Print طباعة Notes Pages أو نشرات بعدة شرائح.", "zh": "在 Notes pane 为每页写备注，演示者视图里只有你能看到；File › Print 可打印 Notes Pages 或每页多张幻灯片的讲义。"}, "code": "View › Notes Page  (write speaker notes)\nFile › Print › Full Page Slides ▾\n  → Notes Pages / 3 Slides (handout)", "tip": {"fa": "در یادداشت‌ها زمان هر اسلاید را بنویس («۲ دقیقه») تا در ارائه از زمان‌بندی بیرون نزنی.", "en": "Note the timing on each slide (“2 min”) so you stay on schedule while presenting.", "ar": "دوّن زمن كل شريحة («دقيقتان») لتبقى ضمن الجدول.", "zh": "在备注里标注每页时间（“2 分钟”），演示时就不会超时。"}}, {"id": "pp18", "ch": 2, "t": {"fa": "پیوند، دکمه اکشن و ناوبری", "en": "Links, action buttons & navigation", "ar": "الروابط وأزرار الإجراء والتنقل", "zh": "超链接、动作按钮与导航"}, "d": {"fa": "با Ctrl+K یا Insert › Link متن یا شکل را به یک اسلاید، نشانی وب یا فایل وصل کن. Insert › Action به یک دکمه رفتار می‌دهد: رفتن به اسلاید، آخرین اسلاید دیده‌شده، یا اجرای برنامه.", "en": "Use Ctrl+K or Insert › Link to connect text or a shape to a slide, web address or file. Insert › Action gives a button behaviour: go to a slide, last slide viewed, or run a program.", "ar": "استخدم Ctrl+K أو Insert › Link لربط نص أو شكل بشريحة أو موقع أو ملف. ويضيف Insert › Action سلوكًا للزر: الانتقال لشريحة أو آخر شريحة أو تشغيل برنامج.", "zh": "Ctrl+K 或 Insert › Link 可把文字/形状链接到幻灯片、网址或文件；Insert › Action 给按钮加行为：跳到某页、上一张看过的页或运行程序。"}, "code": "Insert › Link  (Ctrl+K)\nInsert › Shapes › Action Buttons\nInsert › Action › Hyperlink to: Last Slide Viewed", "tip": {"fa": "برای منوی ناوبری، اسلاید فهرست را با دکمهٔ اکشن «Go to slide…» به هر بخش وصل کن؛ در حالت نمایش کار می‌کند.", "en": "Build a navigation menu by linking the agenda slide to each section with an Action button “Go to slide…” — it works in slide show mode.", "ar": "ابنِ قائمة تنقّل بربط شريحة الفهرس بكل قسم عبر زر Action › Go to slide…؛ تعمل في وضع العرض.", "zh": "做导航菜单：用动作按钮“Go to slide…”把目录页连到各章节，放映模式下有效。"}}, {"id": "pp3", "ch": 3, "t": {"fa": "راست‌چین فارسی و جاسازی فونت", "en": "RTL Persian & font embedding", "ar": "الفارسية من اليمين وتضمين الخطوط", "zh": "波斯语从右到左与字体嵌入"}, "d": {"fa": "متن فارسی را راست‌چین کن (Ctrl+Right Shift). برای اینکه فونت روی هر سیستمی درست نمایش داده شود، File > Options > Save > Embed fonts in the file را فعال کن و وزیر/دیگر فونت‌ها را همراه فایل بفرست.", "en": "Set Persian text right-to-left (Ctrl+Right Shift). So the font looks right on any computer, enable File > Options > Save > Embed fonts in the file and ship the font with the deck.", "ar": "اجعل النص الفارسي من اليمين (Ctrl+Right Shift). ولضمان ظهور الخط على أي جهاز فعّل File > Options > Save > Embed fonts in the file.", "zh": "把波斯语文字设为从右到左（Ctrl+Right Shift）；为保证任何电脑显示一致，开启 File > Options › Save › Embed fonts in the file。"}, "code": "File › Options › Save › Embed fonts in the file\n☑ Embed all characters (best for editing)\nCtrl+Right Shift  →  RTL paragraph", "tip": {"fa": "فونت‌های امبدشده حجم فایل را کمی بیشتر می‌کنند ولی نمایش را تضمین می‌کنند؛ گزینه Embed all characters را بزن تا ویرایش هم ممکن بماند.", "en": "Embedded fonts make the file a bit larger but guarantee the look; choose Embed all characters so the text stays editable.", "ar": "تضمين الخطوط يزيد حجم الملف قليلًا لكنه يضمن المظهر؛ اختر Embed all characters ليبقى النص قابلًا للتحرير.", "zh": "嵌入字体会略微增大文件，但能保证展示效果；选 Embed all characters 还能继续编辑。"}}, {"id": "pp4", "ch": 3, "t": {"fa": "Slide Master؛ یک‌بار تغییر، همه‌جا اعمال", "en": "Slide Master — change once, apply to all", "ar": "Slide Master — تغيير واحد للجميع", "zh": "幻灯片母版——改一次，全篇生效"}, "d": {"fa": "View > Slide Master را باز کن؛ فونت عنوان‌ها، رنگ‌ها، لوگو و جایگاه‌ها را همان‌جا عوض کن تا روی همه اسلایدها اعمال شود، نه یکی‌یکی. برای ذخیره به‌عنوان الگو، Close Master View را بزن.", "en": "Open View > Slide Master and change title fonts, colours, logo and placeholders there so every slide updates at once instead of slide by slide. Close Master View when done.", "ar": "افتح View > Slide Master وغيّر خطوط العناوين والألوان والشعار والمواضع ليطبَّق على كل الشرائح دفعة واحدة ثم Close Master View.", "zh": "打开 View > Slide Master，在母版里改标题字体、颜色、徽标和占位符，一次应用到全部幻灯片；完成后 Close Master View。"}, "code": "View › Slide Master\n(edit layout) → Close Master View\nInsert › Header & Footer  (applies to all)", "tip": {"fa": "اگر تغییری روی اسلاید اعمال نشد، احتمالاً آن اسلاید جایگاه را از مستر به ارث نبرده یا دستی جابه‌جا شده. از Home › Reset برای برگرداندن چیدمان استفاده کن.", "en": "If a change does not apply, that slide's placeholder was probably moved or overridden manually. Use Home › Reset to restore the layout.", "ar": "إذا لم يُطبَّق التغيير فربما تم تحريك موضع الشريحة يدويًا. استخدم Home › Reset لاستعادة التخطيط.", "zh": "若某页没生效，多半是该页占位符被手动移动或覆盖了；用 Home › Reset 恢复版式。"}}, {"id": "pp6", "ch": 3, "t": {"fa": "انیمیشن و ترنزیشن Morph", "en": "Animation & Morph transition", "ar": "الحركات وانتقال Morph", "zh": "动画与 Morph 切换"}, "d": {"fa": "برای حرکت نرم بین دو اسلاید مشابه، Transitions > Morph را انتخاب کن؛ پاورپوینت عناصر هم‌نام را خودکار جابه‌جا می‌کند. مدت را کوتاه (۰٫۷ تا ۱ ثانیه) نگه دار و از افکت‌های اضافه پرهیز کن.", "en": "Choose Transitions > Morph for a smooth move between similar slides; PowerPoint animates matching objects automatically. Keep it short (0.7–1s) and avoid extra effects.", "ar": "اختر Transitions > Morph لانتقال سلس بين شريحتين متشابهتين؛ يحرّك PowerPoint العناصر المتطابقة تلقائيًا. أبقِ المدة قصيرة (0.7–1 ثانية).", "zh": "两页相似幻灯片之间用 Transitions > Morph 能平滑过渡，PowerPoint 会自动移动同名对象；时长保持 0.7–1 秒，少用多余特效。"}, "code": "Transitions › Morph\nDuration: 0.75s\nHome › Arrange › Selection Pane  (name objects)", "tip": {"fa": "نام شکل‌ها را در Selection Pane یکسان بگذار تا Morph دقیق‌تر جابه‌جا کند.", "en": "Give matching shapes the same name in Selection Pane so Morph moves them precisely.", "ar": "أعطِ الأشكال المتطابقة الاسم نفسه في Selection Pane لحركة أدق.", "zh": "在 Selection Pane 里给对应形状起相同的名字，Morph 会更准确。"}}, {"id": "pp19", "ch": 3, "t": {"fa": "ترنزیشن زمان‌بندی‌شده و Rehearse Timings", "en": "Timed transitions & Rehearse Timings", "ar": "الانتقالات الموقوتة وRehearse Timings", "zh": "定时切换与排练计时"}, "d": {"fa": "در Transitions › Timing گزینه After را بزن تا اسلاید بدون کلیک و پس از مدتی مشخص عوض شود. با Slide Show › Rehearse Timings زمان هر اسلاید را ضبط کن تا ارائه خودکار دقیقاً هم‌زمان با صحبت تو جلو برود.", "en": "In Transitions › Timing tick After so a slide advances on its own after a set time. Use Slide Show › Rehearse Timings to record how long each slide takes so the talk matches the slides.", "ar": "في Transitions › Timing فعّل After لتتغيّر الشريحة تلقائيًا بعد مدة. واستخدم Slide Show › Rehearse Timings لتسجيل زمن كل شريحة.", "zh": "在 Transitions › Timing 勾选 After，幻灯片到点自动切换；用 Slide Show › Rehearse Timings 录制每页用时，让演示与讲解同步。"}, "code": "Transitions › Timing › After: 00:05.00\n☑ After  (uncheck On Mouse Click)\nSlide Show › Rehearse Timings", "tip": {"fa": "اگر اسلاید باید خودکار عوض شود، تیک After را بزن (نه فقط On Mouse Click)؛ Rehearse Timings زمان‌ها را برای کل ارائه ثبت می‌کند و در پایان پیشنهاد ذخیره می‌دهد.", "en": "For auto-advance tick After (not just On Mouse Click); Rehearse Timings records timings for the whole deck and offers to save them at the end.", "ar": "للتقدّم التلقائي فعّل After لا On Mouse Click فقط؛ وRehearse Timings يسجّل الأزمنة ويعرض حفظها في النهاية.", "zh": "要自动换页须勾选 After（不只是 On Mouse Click）；排练计时会记录整场用时并在结束时提示保存。"}}, {"id": "pp20", "ch": 3, "t": {"fa": "پنجره انیمیشن، مسیر حرکت و Trigger", "en": "Animation Pane, motion paths & triggers", "ar": "جزء الحركة ومسارات الحركة والمشغّلات", "zh": "动画窗格、运动路径与触发器"}, "d": {"fa": "Animations › Animation Pane ترتیب و زمان انیمیشن‌ها را نشان می‌دهد؛ Start With Previous برای اجرای پشت‌سرهم است. Motion Paths شیء را روی مسیر دلخواه می‌برد و Trigger یک انیمیشن را به کلیک روی شکل مشخصی گره می‌زند.", "en": "Animations › Animation Pane shows order and timing; pick Start With Previous to run them in a chain. Motion Paths move an object along a custom path, and a Trigger ties an animation to clicking a specific shape.", "ar": "يعرض Animation Pane الترتيب والتوقيت؛ اختر Start With Previous للتسلسل. وتحريك Motion Paths الجسم على مسار مخصص، ويشدّ Trigger حَركةً بنقرة على شكل محدد.", "zh": "Animations › Animation Pane 查看顺序与时间，Start With Previous 可连续播放；Motion Paths 让对象沿自定义路径运动；Trigger 把动画绑定到点击某个形状。"}, "code": "Animations › Animation Pane\nAnimations › Motion Paths\nAnimations › Trigger › On Click of ▾", "tip": {"fa": "برای انیمیشن پشت‌سرهم، از Animation Pane گزینه Start With Previous را انتخاب کن و ترتیب را با فلش‌های بالا/پایین بچین.", "en": "For chained animation choose Start With Previous in the Animation Pane and order items with the up/down arrows.", "ar": "للتسلسل اختر Start With Previous في Animation Pane ورتّب العناصر بالأسهم.", "zh": "连续动画在 Animation Pane 选 Start With Previous，用上下箭头调整顺序。"}}, {"id": "pp21", "ch": 3, "t": {"fa": "ویدیو، صدا و GIF", "en": "Video, audio & GIFs", "ar": "الفيديو والصوت وGIF", "zh": "视频、音频与 GIF"}, "d": {"fa": "از Insert › Video گزینه This Device را انتخاب کن تا ویدیو داخل فایل جاسازی شود. در Playback می‌توانی Start را روی Automatically یا When Clicked بگذاری، ویدیو را Trim کنی و Fade بگذاری.", "en": "Use Insert › Video › This Device so the video is embedded in the file. In Playback you can set Start to Automatically or When Clicked, trim the clip and add a fade.", "ar": "استخدم Insert › Video › This Device لتُدمج المقاطع داخل الملف. وفي Playback اضبط Start على Automatically أو When Clicked واقتطع المقطع وأضف تلاشيًا.", "zh": "用 Insert › Video › This Device 把视频嵌入文件；在 Playback 可设 Start 为 Automatically 或 When Clicked，还能剪辑和加淡入淡出。"}, "code": "Insert › Video › This Device\nVideo Format › Start: Automatically / When Clicked\nPlayback › Trim Video / Fade Duration", "tip": {"fa": "ویدیو را جاسازی کن نه لینک؛ لینک در ارائه آفلاین پخش نمی‌شود. فایل را بعد از افزودن ویدیو سبک نگه دار (رزولوشن 720p کافی است).", "en": "Embed the video rather than linking it — a link fails in an offline talk. Keep the deck light after adding video (720p is enough).", "ar": "ادمج الفيديو لا تربطه؛ الرابط لا يعمل في عرض بلا إنترنت. وأبقِ الملف خفيفًا (720p يكفي).", "zh": "视频要嵌入而不是链接，离线放映时链接会失效；加入视频后控制文件大小（720p 足够）。"}}, {"id": "pp7", "ch": 4, "t": {"fa": "Presenter View و کنترل ارائه", "en": "Presenter View & presenting", "ar": "Presenter View والتحكم بالعرض", "zh": "演示者视图与放映控制"}, "d": {"fa": "با Alt+F5 نمای ارائه‌دهنده باز می‌شود: اسلاید فعلی، اسلاید بعدی، یادداشت‌ها و تایمر. Shift+F5 از اسلاید فعلی شروع می‌کند و F5 از اول. در حین ارائه، B صفحه را سیاه می‌کند و شماره+Enter به اسلاید می‌پرد.", "en": "Alt+F5 opens Presenter View: current slide, next slide, notes and timer. Shift+F5 starts from the current slide; F5 from the beginning. While presenting, B blacks out the screen and number+Enter jumps to a slide.", "ar": "يفتح Alt+F5 عرض المقدّم: الشريحة الحالية والتالية والملاحظات والمؤقّت. Shift+F5 يبدأ من الشريحة الحالية وF5 من البداية. وأثناء العرض يُسوّد B الشاشة ورقم+Enter يقفز إلى شريحة.", "zh": "Alt+F5 打开演示者视图（当前页、下一页、备注、计时）；Shift+F5 从当前页开始，F5 从头开始；放映时按 B 黑屏，输入页码+Enter 跳页。"}, "code": "Alt+F5    Presenter View\nShift+F5  Start from current slide\nF5        Start from beginning\nB         Blank screen", "tip": {"fa": "یادداشت‌ها را در Notes pane بنویس؛ در Presenter View فقط برای تو دیده می‌شوند. اگر Presenter View باز نشد، Slide Show › Use Presenter View را چک کن.", "en": "Write notes in the Notes pane; in Presenter View only you see them. If Presenter View does not open, check Slide Show › Use Presenter View.", "ar": "اكتب ملاحظاتك في Notes pane؛ تظهر لك فقط في Presenter View. وإن لم يُفتح فتحقق من Slide Show › Use Presenter View.", "zh": "在 Notes pane 写讲稿备注，演示者视图里只有你能看到；若未打开，检查 Slide Show › Use Presenter View。"}}, {"id": "pp9", "ch": 4, "t": {"fa": "قفل ویرایش و فایل نهایی", "en": "Lock the file & final delivery", "ar": "قفل التحرير وتسليم الملف النهائي", "zh": "保护文件与最终交付"}, "d": {"fa": "برای اعلام نسخه نهایی از File > Info > Protect Presentation > Mark as Final استفاده کن؛ برای جلوگیری از ویرایش، Password to Modify بگذار. خروجی PDF، تصویر و ویدیو از File > Export در دسترس است.", "en": "Use File > Info > Protect Presentation > Mark as Final to flag the final version; set Password to Modify to stop edits. PDF, images and video are under File > Export.", "ar": "استخدم File > Info > Protect Presentation > Mark as Final لإعلان النسخة النهائية، وضع Password to Modify لمنع التحرير. تصدير PDF والصور والفيديو من File > Export.", "zh": "用 File > Info > Protect Presentation > Mark as Final 标记最终版；要防改可设 Password to Modify；PDF、图片和视频在 File > Export 里导出。"}, "code": "File › Info › Protect Presentation › Mark as Final\nProtect Presentation › Encrypt with Password\nFile › Export › Create PDF/XPS", "tip": {"fa": "Mark as Final مهر «فقط خواندن» نیست؛ رمز ویرایش را جدی‌تر بگیر. برای ارائهٔ نهایی یک نسخه PDF هم کنار فایل اصلی نگه دار.", "en": "Mark as Final is not real read-only — Password to Modify is stronger. Keep a PDF copy beside the master for the final handoff.", "ar": "Mark as Final ليس حماية حقيقية — Password to Modify أقوى. واحفظ نسخة PDF بجانب الملف الأصلي.", "zh": "Mark as Final 并非真正只读，Password to Modify 更可靠；最终交付时在原文件旁留一份 PDF。"}}, {"id": "pp15", "ch": 4, "t": {"fa": "ذخیره، AutoSave و نسخه‌ها", "en": "Saving, AutoSave & version history", "ar": "الحفظ وAutoSave وسجل الإصدارات", "zh": "保存、自动保存与版本历史"}, "d": {"fa": "با Ctrl+S ذخیره کن و در File › Options › Save فاصله AutoRecover را کوتاه بگذار. اگر فایل روی OneDrive است، AutoSave بالای پنجره را روشن کن و با File › Info › Version History به نسخه‌های قبلی برگرد.", "en": "Save with Ctrl+S and shorten the AutoRecover interval in File › Options › Save. For files on OneDrive turn on AutoSave at the top and use File › Info › Version History to roll back.", "ar": "احفظ بـ Ctrl+S وقصّر فاصله AutoRecover في File › Options › Save. وإن كان الملف على OneDrive فشغّل AutoSave واستخدم Version History للرجوع.", "zh": "Ctrl+S 保存，并在 File › Options › Save 缩短自动恢复间隔；文件在 OneDrive 时打开顶部 AutoSave，用 File › Info › Version History 回退旧版。"}, "code": "File › Options › Save › Save AutoRecover every 5 minutes\nFile › Info › Version History\nFile › Export › Create PDF/XPS", "tip": {"fa": "قبل از تحویل فایل، یک نسخه با تاریخ در نام ذخیره کن (Project_1405-09-10.pptx) تا نسخه‌ها قابل تشخیص باشند.", "en": "Before handing over, save a dated copy (Project_2026-12-31.pptx) so versions stay distinguishable.", "ar": "قبل التسليم احفظ نسخة بتاريخ في الاسم (Project_2026-12-31.pptx) لتمييز الإصدارات.", "zh": "交付前另存一份带日期的副本（Project_2026-12-31.pptx），方便区分版本。"}}, {"id": "pp22", "ch": 4, "t": {"fa": "طراحی حرفه‌ای: Grid، Ruler و Selection Pane", "en": "Pro layout: grid, ruler & Selection Pane", "ar": "التصميم الاحترافي: الشبكة والمسطرة وSelection Pane", "zh": "专业排版：网格、标尺与选择窗格"}, "d": {"fa": "با View › Guides شبکهٔ راهنما را روشن کن تا همه عناصر روی یک ستون و عرض یکسان بنشینند. Selection Pane فهرست همه اشیای اسلاید را می‌دهد تا قفل، نام‌گذاری یا مخفی‌شان کنی.", "en": "Turn on View › Guides so every element sits on the same margins and columns. The Selection Pane lists every object on the slide so you can rename, hide or reorder them.", "ar": "فعّل View › Guides لتستقر العناصر على الهوامش والأعمدة نفسها. ويعرض Selection Pane كل عناصر الشريحة لتسميتها أو إخفائها أو إعادة ترتيبها.", "zh": "打开 View › Guides 让所有元素对齐同一栏与边距；Selection Pane 列出本页所有对象，可重命名、隐藏或调整层级。"}, "code": "View › Guides  (right-click › Add Vertical Guide)\nView › Gridlines\nHome › Arrange › Selection Pane  (rename / reorder)\nAlt+F9  →  toggle guides", "tip": {"fa": "چیدمان را با راهنمای عمودی و افقی استاندارد کن: حاشیه ۰٫۵ اینچ، عنوان بالا، یک نقطه تمرکز در هر اسلاید.", "en": "Standardise layout with guides: 0.5-inch margins, title at the top, one focal point per slide.", "ar": "وحّد التخطيط بالأدلة: هوامش 0.5 إنش، عنوان في الأعلى، ونقطة تركيز واحدة لكل شريحة.", "zh": "用参考线统一版式：0.5 英寸边距、标题在顶部、每页只有一个视觉焦点。"}}, {"id": "pp23", "ch": 4, "t": {"fa": "Zoom و ارائه تعاملی", "en": "Zoom & interactive presenting", "ar": "Zoom والعرض التفاعلي", "zh": "Zoom 与交互式演示"}, "d": {"fa": "Slide Show › Zoom › Summary Zoom یک اسلاید فهرست می‌سازد که با کلیک به هر بخش می‌پرد و برمی‌گردد. Section Zoom همان کار را برای یک بخش می‌کند؛ برای جلسهٔ پرسش‌وپاسخ عالی است.", "en": "Slide Show › Zoom › Summary Zoom builds an agenda slide that jumps into any section and back. Section Zoom does the same for one section — ideal for Q&A sessions.", "ar": "يبني Slide Show › Zoom › Summary Zoom شريحة فهرس تقفز إلى أي قسم وتعود. ويفعل Section Zoom الأمر نفسه لقسم واحد — مثالي للأسئلة والأجوبة.", "zh": "Slide Show › Zoom › Summary Zoom 会生成目录页，点击可跳入任一章节并返回；Section Zoom 针对单节，适合问答环节。"}, "code": "Slide Show › Zoom › Summary Zoom\nSlide Show › Zoom › Section Zoom\nSlide Show › Zoom › Slide Zoom", "tip": {"fa": "برای ارائهٔ غیرخطی (پرسش‌وپاسخ)، اسلایدهای پشتیبان را در انتهای فایل بگذار و با Zoom به آن‌ها لینک بده؛ در حین ارائه سریع می‌رسی.", "en": "For non-linear talks (Q&A) keep backup slides at the end and link them with Zoom so you can jump to them live.", "ar": "للعروض غير الخطية (الأسئلة) اجعل شرائح دعم في النهاية واربطها بـ Zoom للوصول السريع.", "zh": "非线性演示（问答）可把备用幻灯片放在最后，用 Zoom 链接，现场随时跳转。"}}, {"id": "pp24", "ch": 4, "t": {"fa": "نمایش خودکار: Kiosk، Loop و Custom Show", "en": "Auto show: kiosk, loop & custom shows", "ar": "العرض التلقائي: Kiosk وLoop وCustom Show", "zh": "自动放映：Kiosk、循环与自定义放映"}, "d": {"fa": "در Slide Show › Set Up Show گزینه Browsed at a kiosk نمایش را خودکار و تمام‌صفحه می‌کند و Loop continuously آن را مرتب تکرار می‌کند. با Custom Slide Show می‌توانی از یک فایل چند نسخهٔ ارائه برای مخاطب‌های مختلف بسازی.", "en": "In Slide Show › Set Up Show, Browsed at a kiosk runs it full-screen and automatic, and Loop continuously repeats it. Custom Slide Show lets one file serve different audiences.", "ar": "في Slide Show › Set Up Show يجعل Browsed at a kiosk العرض تلقائيًا وملء الشاشة، ويكرّره Loop continuously. وCustom Slide Show يتيح إصدارات لمخاطبين مختلفين من ملف واحد.", "zh": "Slide Show › Set Up Show 里选 Browsed at a kiosk 可全屏自动播放，Loop continuously 循环；Custom Slide Show 可用同一文件为不同听众做多个版本。"}, "code": "Slide Show › Set Up Show › Browsed at a kiosk (full screen)\nSlide Show › Set Up Show › Loop continuously\nSlide Show › Custom Slide Show › New…", "tip": {"fa": "در حالت Kiosk اگر Loop و After را نگذاری، نمایش در آخرین اسلاید متوقف می‌شود؛ برای نمایشگاه هر دو را تنظیم کن.", "en": "In kiosk mode without Loop and After the show stops on the last slide; set both for an exhibition.", "ar": "في وضع Kiosk دون Loop وAfter يتوقف العرض عند آخر شريحة؛ اضبطهما للمعارض.", "zh": "Kiosk 模式下若不设 Loop 和 After，放映会停在最后一页；展台展示两者都要设置。"}}], "cheat": [{"t": {"fa": "اسلاید جدید", "en": "New slide", "ar": "شريحة جديدة", "zh": "新建幻灯片"}, "code": "Ctrl+M", "d": {"fa": "با چیدمان اسلاید قبلی: Ctrl+Shift+D", "en": "Same layout as previous: Ctrl+Shift+D", "ar": "بنفس تخطيط السابقة: Ctrl+Shift+D", "zh": "沿用上一页版式：Ctrl+Shift+D"}}, {"t": {"fa": "تکرار اسلاید", "en": "Duplicate slide", "ar": "تكرار الشريحة", "zh": "复制幻灯片"}, "code": "Ctrl+D", "d": {"fa": "اسلاید انتخاب‌شده را کپی می‌کند.", "en": "Copies the selected slide.", "ar": "ينسخ الشريحة المحددة.", "zh": "复制所选幻灯片。"}}, {"t": {"fa": "شروع ارائه", "en": "Start show", "ar": "بدء العرض", "zh": "开始放映"}, "code": "F5", "d": {"fa": "از اسلاید اول.", "en": "From the first slide.", "ar": "من الشريحة الأولى.", "zh": "从第一页开始。"}}, {"t": {"fa": "از اسلاید فعلی", "en": "From current slide", "ar": "من الشريحة الحالية", "zh": "从当前页放映"}, "code": "Shift+F5", "d": {"fa": "شروع سریع برای تست.", "en": "Quick start for testing.", "ar": "بداية سريعة للاختبار.", "zh": "便于快速测试。"}}, {"t": {"fa": "نمای ارائه‌دهنده", "en": "Presenter View", "ar": "عرض المقدّم", "zh": "演示者视图"}, "code": "Alt+F5", "d": {"fa": "یادداشت، تایمر و اسلاید بعدی.", "en": "Notes, timer and next slide.", "ar": "الملاحظات والمؤقت والشريحة التالية.", "zh": "备注、计时与下一页。"}}, {"t": {"fa": "صفحه سیاه", "en": "Blank screen", "ar": "شاشة سوداء", "zh": "黑屏"}, "code": "B", "d": {"fa": "در حین نمایش؛ دوباره B برمی‌گردد.", "en": "While presenting; press B again to return.", "ar": "أثناء العرض؛ اضغط B مرة أخرى للعودة.", "zh": "放映中按 B 黑屏，再按恢复。"}}, {"t": {"fa": "Slide Master", "en": "Slide Master", "ar": "Slide Master", "zh": "幻灯片母版"}, "code": "View › Slide Master", "d": {"fa": "تغییر یک‌باره فونت و چیدمان همه اسلایدها.", "en": "Change fonts and layout for all slides once.", "ar": "غيّر خطوط وتخطيط كل الشرائح مرة واحدة.", "zh": "一次修改全部幻灯片的字体与版式。"}}, {"t": {"fa": "جاسازی فونت", "en": "Embed fonts", "ar": "تضمين الخطوط", "zh": "嵌入字体"}, "code": "File › Options › Save › Embed fonts in the file", "d": {"fa": "فونت را همراه فایل بفرست.", "en": "Ship the font inside the file.", "ar": "أرسل الخط داخل الملف.", "zh": "把字体内嵌到文件中。"}}, {"t": {"fa": "ترنزیشن Morph", "en": "Morph transition", "ar": "انتقال Morph", "zh": "Morph 切换"}, "code": "Transitions › Morph", "d": {"fa": "حرکت نرم بین اسلایدهای مشابه.", "en": "Smooth motion between similar slides.", "ar": "حركة سلسة بين الشرائح المتشابهة.", "zh": "相似幻灯片间平滑过渡。"}}, {"t": {"fa": "گروه / خروج از گروه", "en": "Group / ungroup", "ar": "تجميع / فك التجميع", "zh": "组合 / 取消组合"}, "code": "Ctrl+G / Ctrl+Shift+G", "d": {"fa": "برای جابه‌جایی چند شکل با هم.", "en": "Move several shapes together.", "ar": "تحريك عدة أشكال معًا.", "zh": "整体移动多个形状。"}}, {"t": {"fa": "نسخه نهایی", "en": "Mark as final", "ar": "تعليم كنهائي", "zh": "标记为最终"}, "code": "File › Info › Protect Presentation › Mark as Final", "d": {"fa": "برای جلوگیری از ویرایش رمز بگذار.", "en": "Add a password to block edits.", "ar": "أضف كلمة مرور لمنع التحرير.", "zh": "需要防改时设置修改密码。"}}, {"t": {"fa": "خروجی PDF", "en": "Export PDF", "ar": "تصدير PDF", "zh": "导出 PDF"}, "code": "File › Export › Create PDF/XPS", "d": {"fa": "نسخه ثابت برای ارسال.", "en": "A fixed copy for sharing.", "ar": "نسخة ثابتة للمشاركة.", "zh": "便于发送的固定版本。"}}, {"t": {"fa": "ذخیره با نام", "en": "Save As", "ar": "حفظ باسم", "zh": "另存为"}, "code": "F12", "d": {"fa": "ذخیره در مسیر/نام جدید.", "en": "Save to a new path or name.", "ar": "احفظ في مسار أو اسم جديد.", "zh": "保存到新路径或名称。"}}, {"t": {"fa": "اندازه ۱۶:۹", "en": "Widescreen 16:9", "ar": "الحجم 16:9", "zh": "16:9 宽屏"}, "code": "Design › Slide Size › Widescreen", "d": {"fa": "اندازه استاندارد نمایشگرها و پروژکتورها.", "en": "Standard for screens and projectors.", "ar": "المعيار للشاشات والمسلّطات.", "zh": "屏幕与投影仪的标准尺寸。"}}, {"t": {"fa": "نمای Outline", "en": "Outline view", "ar": "عرض Outline", "zh": "大纲视图"}, "code": "View › Outline View", "d": {"fa": "بازنویسی سریع ساختار ارائه.", "en": "Rewrite the outline quickly.", "ar": "إعادة كتابة الهيكل بسرعة.", "zh": "快速改写演示结构。"}}, {"t": {"fa": "یادداشت سخنران", "en": "Speaker notes", "ar": "ملاحظات المتحدث", "zh": "演讲者备注"}, "code": "View › Notes Page", "d": {"fa": "یادداشت هر اسلاید؛ فقط در نمای ارائه‌دهنده.", "en": "Notes per slide; visible only to you.", "ar": "ملاحظات كل شريحة لك فقط.", "zh": "每页备注，仅演示者可见。"}}, {"t": {"fa": "ترتیب انیمیشن‌ها", "en": "Animation Pane", "ar": "جزء الحركة", "zh": "动画窗格"}, "code": "Animations › Animation Pane", "d": {"fa": "ترتیب و زمان انیمیشن‌ها.", "en": "Order and timing of animations.", "ar": "ترتيب الحركات وتوقيتها.", "zh": "查看并调整动画顺序与时间。"}}, {"t": {"fa": "شروع خودکار ترنزیشن", "en": "Auto-advance timing", "ar": "توقيت الانتقال التلقائي", "zh": "自动换片计时"}, "code": "Transitions › Timing › After", "d": {"fa": "تغییر اسلاید بعد از زمان مشخص.", "en": "Advance after a set time.", "ar": "التقدّم بعد زمن محدد.", "zh": "到时间自动换页。"}}, {"t": {"fa": "ثبت زمان ارائه", "en": "Rehearse Timings", "ar": "Rehearse Timings", "zh": "排练计时"}, "code": "Slide Show › Rehearse Timings", "d": {"fa": "زمان هر اسلاید را ضبط می‌کند.", "en": "Records the time of each slide.", "ar": "يسجّل زمن كل شريحة.", "zh": "记录每页用时。"}}, {"t": {"fa": "پیوند", "en": "Insert link", "ar": "إدراج رابط", "zh": "插入链接"}, "code": "Ctrl+K", "d": {"fa": "متن یا شکل را به اسلاید/وب وصل کن.", "en": "Link text or a shape to a slide/web.", "ar": "اربط النص أو الشكل بشريحة أو ويب.", "zh": "把文字或形状链到幻灯片/网页。"}}, {"t": {"fa": "دکمه اکشن", "en": "Action button", "ar": "زر إجراء", "zh": "动作按钮"}, "code": "Insert › Action › Hyperlink to", "d": {"fa": "ناوبری درون ارائه (Go to slide…).", "en": "Navigate inside the deck (Go to slide…).", "ar": "التنقّل داخل العرض (Go to slide…).", "zh": "在演示内跳转（Go to slide…）。"}}, {"t": {"fa": "نمایشگاه (Kiosk)", "en": "Kiosk mode", "ar": "وضع Kiosk", "zh": "展台模式"}, "code": "Slide Show › Set Up Show › Browsed at a kiosk", "d": {"fa": "نمایش تمام‌صفحه و خودکار.", "en": "Full-screen automatic show.", "ar": "عرض ملء الشاشة وتلقائي.", "zh": "全屏自动播放。"}}], "quiz": [{"ch": 1, "q": {"fa": "میانبر ساخت اسلاید جدید در PowerPoint کدام است؟", "en": "Which shortcut adds a new slide in PowerPoint?", "ar": "ما اختصار إضافة شريحة جديدة في PowerPoint؟", "zh": "在 PowerPoint 中新建幻灯片的快捷键是？"}, "o": ["Ctrl+M", "Ctrl+N", "Ctrl+Shift+M", "F5"], "a": 0, "e": {"fa": "Ctrl+M اسلاید جدید؛ Ctrl+N فایل جدید می‌سازد.", "en": "Ctrl+M adds a slide; Ctrl+N creates a new file.", "ar": "Ctrl+M شريحة جديدة، وCtrl+N ملف جديد.", "zh": "Ctrl+M 新建幻灯片，Ctrl+N 新建文件。"}}, {"ch": 1, "q": {"fa": "کدام میانبر اسلاید انتخاب‌شده را تکرار می‌کند؟", "en": "Which shortcut duplicates the selected slide?", "ar": "أي اختصار يكرّر الشريحة المحددة؟", "zh": "哪个快捷键复制所选幻灯片？"}, "o": ["Ctrl+D", "Ctrl+M", "Ctrl+Shift+D", "Ctrl+C"], "a": 0, "e": {"fa": "Ctrl+D تکرار اسلاید؛ Ctrl+Shift+D اسلاید جدید با همان چیدمان قبلی.", "en": "Ctrl+D duplicates; Ctrl+Shift+D adds a new slide with the previous layout.", "ar": "Ctrl+D يكرّر، وCtrl+Shift+D يضيف شريحة بتخطيط السابقة.", "zh": "Ctrl+D 复制当前页；Ctrl+Shift+D 按上一页版式新建。"}}, {"ch": 1, "q": {"fa": "تغییر اندازه اسلاید به ۱۶:۹ از کدام مسیر است؟", "en": "Where do you switch the slide size to 16:9?", "ar": "من أين تغيّر حجم الشريحة إلى 16:9؟", "zh": "把幻灯片尺寸改为 16:9 的路径是？"}, "o": [{"fa": "Design › Slide Size › Widescreen", "en": "Design › Slide Size › Widescreen", "ar": "Design › Slide Size › Widescreen", "zh": "Design › Slide Size › Widescreen"}, {"fa": "Home › Layout", "en": "Home › Layout", "ar": "Home › Layout", "zh": "Home › Layout"}, {"fa": "View › Slide Master", "en": "View › Slide Master", "ar": "View › Slide Master", "zh": "View › Slide Master"}, {"fa": "File › Options", "en": "File › Options", "ar": "File › Options", "zh": "File › Options"}], "a": 0, "e": {"fa": "Widescreen همان نسبت ۱۶:۹ است.", "en": "Widescreen is the 16:9 ratio.", "ar": "Widescreen هي نسبة 16:9.", "zh": "Widescreen 即 16:9 比例。"}}, {"ch": 2, "q": {"fa": "برای ساخت سریع نمودار سازمانی از کدام گزینه استفاده می‌کنیم؟", "en": "Which tool quickly builds an org chart?", "ar": "أي أداة تبني الهيكل التنظيمي سريعًا؟", "zh": "快速制作组织架构图用哪个工具？"}, "o": [{"fa": "SmartArt › Hierarchy", "en": "SmartArt › Hierarchy", "ar": "SmartArt › Hierarchy", "zh": "SmartArt › Hierarchy"}, {"fa": "SmartArt › Process", "en": "SmartArt › Process", "ar": "SmartArt › Process", "zh": "SmartArt › Process"}, {"fa": "Insert › Table", "en": "Insert › Table", "ar": "Insert › Table", "zh": "Insert › Table"}, {"fa": "Insert › Chart", "en": "Insert › Chart", "ar": "Insert › Chart", "zh": "Insert › Chart"}], "a": 0, "e": {"fa": "Hierarchy برای نمودار سازمانی و Process برای مراحل است.", "en": "Hierarchy is for org charts and Process for steps.", "ar": "Hierarchy للهيكل التنظيمي وProcess للخطوات.", "zh": "Hierarchy 用于组织架构，Process 用于流程步骤。"}}, {"ch": 2, "q": {"fa": "برای چاپ اسلایدها همراه با یادداشت سخنران چه گزینه‌ای را انتخاب می‌کنیم؟", "en": "Which print option includes the speaker notes?", "ar": "أي خيار طباعة يتضمن ملاحظات المتحدث؟", "zh": "哪种打印方式会带上演讲者备注？"}, "o": [{"fa": "Notes Pages", "en": "Notes Pages", "ar": "Notes Pages", "zh": "Notes Pages"}, {"fa": "Full Page Slides", "en": "Full Page Slides", "ar": "Full Page Slides", "zh": "Full Page Slides"}, {"fa": "Outline", "en": "Outline", "ar": "Outline", "zh": "Outline"}, {"fa": "Handouts", "en": "Handouts", "ar": "Handouts", "zh": "Handouts"}], "a": 0, "e": {"fa": "File › Print › Notes Pages یادداشت‌ها را زیر هر اسلاید چاپ می‌کند.", "en": "File › Print › Notes Pages prints notes under each slide.", "ar": "File › Print › Notes Pages يطبع الملاحظات أسفل كل شريحة.", "zh": "File › Print › Notes Pages 会把备注打印在每页下方。"}}, {"ch": 2, "q": {"fa": "در Text Pane یک SmartArt، کلید Enter چه می‌کند؟", "en": "In a SmartArt Text Pane, what does Enter do?", "ar": "في Text Pane لـ SmartArt ماذا يفعل Enter؟", "zh": "在 SmartArt 的 Text Pane 中按 Enter 会怎样？"}, "o": [{"fa": "شکل هم‌سطح جدید می‌سازد", "en": "Adds a new shape at the same level", "ar": "يضيف شكلًا جديدًا بالمستوى نفسه", "zh": "新增一个同级形状"}, {"fa": "زیرشکل می‌سازد", "en": "Adds a sub-shape", "ar": "يضيف شكلًا فرعيًا", "zh": "新增一个子形状"}, {"fa": "متن را پررنگ می‌کند", "en": "Bolds the text", "ar": "يجعل النص عريضًا", "zh": "加粗文字"}, {"fa": "از SmartArt خارج می‌شود", "en": "Exits SmartArt", "ar": "يخرج من SmartArt", "zh": "退出 SmartArt"}], "a": 0, "e": {"fa": "Enter هم‌سطح و Tab زیرشکل می‌سازد.", "en": "Enter adds a same-level shape and Tab a sub-shape.", "ar": "Enter يضيف بالمستوى نفسه وTab شكلًا فرعيًا.", "zh": "Enter 加同级，Tab 加子级。"}}, {"ch": 3, "q": {"fa": "برای اعمال یک تغییر فونت یا چیدمان روی همه اسلایدها چه چیزی را ویرایش کنیم؟", "en": "To apply one font or layout change to every slide, what do you edit?", "ar": "لتطبيق تغيير خط أو تخطيط على كل الشرائح، ماذا تعدّل؟", "zh": "要用一次改动统一全部幻灯片的字体或版式，应编辑？"}, "o": [{"fa": "Slide Master", "en": "Slide Master", "ar": "Slide Master", "zh": "Slide Master"}, {"fa": "هر اسلاید جداگانه", "en": "Each slide separately", "ar": "كل شريحة على حدة", "zh": "逐页单独修改"}, {"fa": "Slide Sorter", "en": "Slide Sorter", "ar": "Slide Sorter", "zh": "幻灯片浏览"}, {"fa": "Presenter View", "en": "Presenter View", "ar": "Presenter View", "zh": "演示者视图"}], "a": 0, "e": {"fa": "Slide Master قالب همه اسلایدها را کنترل می‌کند.", "en": "The Slide Master controls the template for all slides.", "ar": "الـ Slide Master يتحكم في قالب كل الشرائح.", "zh": "Slide Master 控制全部幻灯片的版式。"}}, {"ch": 3, "q": {"fa": "ترنزیشن Morph چه کاری انجام می‌دهد؟", "en": "What does the Morph transition do?", "ar": "ماذا يفعل انتقال Morph؟", "zh": "Morph 切换有什么作用？"}, "o": [{"fa": "حرکت نرم بین دو اسلاید با عناصر مشترک", "en": "Smoothly moves shared objects between two slides", "ar": "ينقل العناصر المشتركة بسلاسة بين شريحتين", "zh": "让两页中的对应对象平滑移动"}, {"fa": "ویدیو را پخش می‌کند", "en": "Plays a video", "ar": "يشغّل فيديو", "zh": "播放视频"}, {"fa": "اسلاید را قفل می‌کند", "en": "Locks the slide", "ar": "يقفل الشريحة", "zh": "锁定幻灯片"}, {"fa": "اسلایدها را چاپ می‌کند", "en": "Prints the slides", "ar": "يطبع الشرائح", "zh": "打印幻灯片"}], "a": 0, "e": {"fa": "Morph شکل‌های هم‌نام را بین دو اسلاید انیمیت می‌کند.", "en": "Morph animates matching shapes across the two slides.", "ar": "يحرّك Morph الأشكال المتطابقة بين الشريحتين.", "zh": "Morph 会在两页间为同名形状做补间动画。"}}, {"ch": 3, "q": {"fa": "جاسازی فونت‌ها در فایل پاورپوینت از کدام مسیر است؟", "en": "Where do you embed fonts in a PowerPoint file?", "ar": "من أين تضمّن الخطوط في ملف PowerPoint؟", "zh": "在 PowerPoint 中从哪里嵌入字体？"}, "o": [{"fa": "File › Options › Save › Embed fonts in the file", "en": "File › Options › Save › Embed fonts in the file", "ar": "File › Options › Save › Embed fonts in the file", "zh": "File › Options › Save › Embed fonts in the file"}, {"fa": "Insert › Font", "en": "Insert › Font", "ar": "Insert › Font", "zh": "Insert › Font"}, {"fa": "Design › Fonts", "en": "Design › Fonts", "ar": "Design › Fonts", "zh": "Design › Fonts"}, {"fa": "Review › Protect Presentation", "en": "Review › Protect Presentation", "ar": "Review › Protect Presentation", "zh": "Review › Protect Presentation"}], "a": 0, "e": {"fa": "این گزینه فونت را همراه فایل ذخیره می‌کند.", "en": "This option stores the font inside the file.", "ar": "هذا الخيار يحفظ الخط داخل الملف.", "zh": "该选项会随文件保存字体。"}}, {"ch": 4, "q": {"fa": "شروع ارائه از اسلاید فعلی با کدام کلید است؟", "en": "Which key starts the show from the current slide?", "ar": "أي مفتاح يبدأ العرض من الشريحة الحالية؟", "zh": "从当前幻灯片开始放映用哪个键？"}, "o": ["Shift+F5", "F5", "Alt+F5", "Ctrl+F5"], "a": 0, "e": {"fa": "Shift+F5 از اسلاید فعلی؛ F5 از اول؛ Alt+F5 نمای ارائه‌دهنده.", "en": "Shift+F5 from current; F5 from start; Alt+F5 Presenter View.", "ar": "Shift+F5 من الحالية، F5 من البداية، Alt+F5 عرض المقدّم.", "zh": "Shift+F5 从当前页，F5 从头，Alt+F5 演示者视图。"}}, {"ch": 4, "q": {"fa": "در حین ارائه برای سیاه کردن موقت صفحه کدام کلید را بزنیم؟", "en": "Which key blanks the screen during a show?", "ar": "أي مفتاح يُسوّد الشاشة أثناء العرض؟", "zh": "放映时临时黑屏按哪个键？"}, "o": ["B", "Esc", "S", "N"], "a": 0, "e": {"fa": "B صفحه را سیاه و دوباره B آن را برمی‌گرداند.", "en": "B blacks the screen; B again brings it back.", "ar": "B يُسوّد الشاشة وإعادة الضغط تعيدها.", "zh": "按 B 黑屏，再按一次恢复。"}}, {"ch": 4, "q": {"fa": "برای نمایش تمام‌صفحه و خودکار در یک نمایشگاه از کدام حالت استفاده می‌کنیم؟", "en": "Which show setup runs full-screen and automatic at an exhibition?", "ar": "أي إعداد عرض يشغّل ملء الشاشة وتلقائيًا في معرض؟", "zh": "展会展台要全屏自动播放，应选哪种放映方式？"}, "o": [{"fa": "Browsed at a kiosk (full screen)", "en": "Browsed at a kiosk (full screen)", "ar": "Browsed at a kiosk (full screen)", "zh": "Browsed at a kiosk (full screen)"}, {"fa": "Presented by a speaker (full screen)", "en": "Presented by a speaker (full screen)", "ar": "Presented by a speaker (full screen)", "zh": "Presented by a speaker (full screen)"}, {"fa": "Browsed by an individual (window)", "en": "Browsed by an individual (window)", "ar": "Browsed by an individual (window)", "zh": "Browsed by an individual (window)"}, {"fa": "Record Slide Show", "en": "Record Slide Show", "ar": "Record Slide Show", "zh": "Record Slide Show"}], "a": 0, "e": {"fa": "Kiosk نمایش را خودکار و تمام‌صفحه می‌کند؛ با Loop پیوسته تکرار می‌شود.", "en": "Kiosk runs it automatic and full-screen; with Loop it repeats.", "ar": "Kiosk يجعله تلقائيًا وملء الشاشة؛ ومع Loop يتكرر.", "zh": "Kiosk 全屏自动播放，配合 Loop 循环。"}}]};
+var I18N = {"lang": {"fa": "زبان", "en": "Language", "ar": "اللغة", "zh": "语言"}, "tab_lessons": {"fa": "درس‌ها", "en": "Lessons", "ar": "الدروس", "zh": "课程"}, "tab_cheat": {"fa": "خلاصه", "en": "Cheat sheet", "ar": "ورقة الغش", "zh": "速查表"}, "tab_quiz": {"fa": "آزمونک", "en": "Quiz", "ar": "اختبار", "zh": "小测验"}, "learned": {"fa": "درس آموخته‌شده", "en": "lessons learned", "ar": "دروس متعلَّمة", "zh": "已学课程"}, "best": {"fa": "بهترین آزمونک: {s} از {t}", "en": "Best quiz: {s} of {t}", "ar": "أفضل اختبار: {s} من {t}", "zh": "最佳测验：{s} / {t}"}, "best_none": {"fa": "هنوز آزمون نداده‌ای", "en": "No quiz taken yet", "ar": "لم تجرِ الاختبار بعد", "zh": "尚未测验"}, "got": {"fa": "یاد گرفتم", "en": "Got it", "ar": "فهمت", "zh": "学会了"}, "got_toast": {"fa": "آموخته شد ✓", "en": "Marked as learned ✓", "ar": "تم وضع علامة التعلّم ✓", "zh": "已标记为学会 ✓"}, "undone_toast": {"fa": "از آموخته‌ها برداشته شد", "en": "Removed from learned", "ar": "أُزيل من المتعلَّم", "zh": "已取消标记"}, "copy": {"fa": "کپی", "en": "Copy", "ar": "نسخ", "zh": "复制"}, "copied": {"fa": "کپی شد ✓", "en": "Copied ✓", "ar": "تم النسخ ✓", "zh": "已复制 ✓"}, "copy_failed": {"fa": "کپی نشد", "en": "Copy failed", "ar": "فشل النسخ", "zh": "复制失败"}, "tip": {"fa": "نکته", "en": "Tip", "ar": "نصيحة", "zh": "提示"}, "search_ph": {"fa": "جستجو در خلاصه…", "en": "Search the cheat sheet…", "ar": "ابحث في ورقة الغش…", "zh": "搜索速查表…"}, "cheat_count": {"fa": "{n} مورد", "en": "{n} items", "ar": "{n} عنصرًا", "zh": "{n} 项"}, "cheat_empty": {"fa": "چیزی پیدا نشد", "en": "Nothing found", "ar": "لا توجد نتائج", "zh": "没有找到结果"}, "q_of": {"fa": "سؤال {a} از {b}", "en": "Question {a} of {b}", "ar": "السؤال {a} من {b}", "zh": "第 {a} 题，共 {b} 题"}, "correct": {"fa": "درست است!", "en": "Correct!", "ar": "إجابة صحيحة!", "zh": "答对了！"}, "wrong": {"fa": "اشتباه بود", "en": "Not quite", "ar": "إجابة خاطئة", "zh": "答错了"}, "next_q": {"fa": "سؤال بعدی", "en": "Next question", "ar": "السؤال التالي", "zh": "下一题"}, "see_result": {"fa": "دیدن نتیجه", "en": "See result", "ar": "عرض النتيجة", "zh": "查看结果"}, "quiz_done": {"fa": "آزمونک تمام شد", "en": "Quiz complete", "ar": "انتهى الاختبار", "zh": "测验完成"}, "score_line": {"fa": "{s} از {t} درست", "en": "{s} of {t} correct", "ar": "{s} من {t} صحيحة", "zh": "答对 {s} / {t}"}, "new_best": {"fa": "رکورد جدید!", "en": "New best!", "ar": "رقم قياسي جديد!", "zh": "新纪录！"}, "retry": {"fa": "تلاش دوباره", "en": "Try again", "ar": "إعادة المحاولة", "zh": "再试一次"}, "calc_ip": {"fa": "آدرس IPv4", "en": "IPv4 address", "ar": "عنوان IPv4", "zh": "IPv4 地址"}, "calc_prefix": {"fa": "پیشوند CIDR", "en": "CIDR prefix", "ar": "بادئة CIDR", "zh": "CIDR 前缀"}, "calc_net": {"fa": "آدرس شبکه", "en": "Network address", "ar": "عنوان الشبكة", "zh": "网络地址"}, "calc_bcast": {"fa": "آدرس Broadcast", "en": "Broadcast address", "ar": "عنوان البث", "zh": "广播地址"}, "calc_first": {"fa": "اولین میزبان", "en": "First host", "ar": "أول مضيف", "zh": "首个主机"}, "calc_last": {"fa": "آخرین میزبان", "en": "Last host", "ar": "آخر مضيف", "zh": "最后主机"}, "calc_mask": {"fa": "ماسک زیرشبکه", "en": "Subnet mask", "ar": "قناع الشبكة", "zh": "子网掩码"}, "calc_wild": {"fa": "ماسک Wildcard", "en": "Wildcard mask", "ar": "قناع Wildcard", "zh": "通配符掩码"}, "calc_hosts": {"fa": "میزبان‌های قابل استفاده", "en": "Usable hosts", "ar": "المضيفات القابلة للاستخدام", "zh": "可用主机数"}, "calc_total": {"fa": "کل آدرس‌ها", "en": "Total addresses", "ar": "إجمالي العناوين", "zh": "地址总数"}, "calc_class": {"fa": "کلاس", "en": "Class", "ar": "الفئة", "zh": "类别"}, "calc_bad": {"fa": "آدرس IPv4 معتبر نیست", "en": "Invalid IPv4 address", "ar": "عنوان IPv4 غير صالح", "zh": "IPv4 地址无效"}, "calc_title": {"fa": "ماشین‌حساب زیرشبکه IPv4", "en": "IPv4 subnet calculator", "ar": "حاسبة الشبكة الفرعية IPv4", "zh": "IPv4 子网计算器"}, "all_chapters": {"fa": "همه فصل‌ها", "en": "All chapters", "ar": "كل الفصول", "zh": "全部章节"}, "chapter_short": {"fa": "فصل {n}", "en": "Ch. {n}", "ar": "فصل {n}", "zh": "第 {n} 章"}, "chapter_prefix": {"fa": "فصل {n}", "en": "Chapter {n}", "ar": "الفصل {n}", "zh": "第 {n} 章"}, "ch_progress": {"fa": "{d} از {t} درس", "en": "{d} of {t} lessons", "ar": "{d} من {t} دروس", "zh": "{d} / {t} 课"}, "quiz_all": {"fa": "همه {n} سؤال", "en": "All {n} questions", "ar": "كل {n} سؤالًا", "zh": "全部 {n} 题"}, "quiz_chapter": {"fa": "فصل {n} · {k} سؤال", "en": "Ch. {n} · {k} Q", "ar": "فصل {n} · {k} أسئلة", "zh": "第 {n} 章 · {k} 题"}};
+
+"use strict";
+
+var LANGS = ["fa", "en", "ar", "zh"];
+var lng = "fa";
+var activeTab = "lessons";
+var doneSet = new Set();
+var openSet = new Set();
+var closedChapters = new Set([2, 3, 4]);
+var chFilter = 0;
+var quizFilter = 0;
+var cheatQuery = "";
+var quiz = { i: 0, picked: [], finished: false, score: 0, newBest: false };
+var calcState = { ip: "192.168.1.10", prefix: 24 };
+var lessonIdx = {};
+
+var chapterList = document.getElementById("chapterList");
+var chFilterEl = document.getElementById("chFilter");
+var cheatList = document.getElementById("cheatList");
+var cheatSearch = document.getElementById("cheatSearch");
+var cheatCount = document.getElementById("cheatCount");
+var quizCard = document.getElementById("quizCard");
+var quizFilterEl = document.getElementById("quizFilter");
+var tabSeg = document.getElementById("tabSeg");
+var langPill = document.getElementById("langPill");
+var toastEl = document.getElementById("toast");
+
+function S(o) {
+  if (o == null) return "";
+  if (typeof o === "string") return o;
+  return o[lng] != null ? o[lng] : (o.en != null ? o.en : "");
+}
+function T(key, vars) {
+  var d = I18N[key] || {};
+  var s = d[lng] != null ? d[lng] : (d.en != null ? d.en : key);
+  if (vars) {
+    s = s.replace(/\{(\w+)\}/g, function (m, k) { return (k in vars) ? String(vars[k]) : m; });
+  }
+  return s;
+}
+function esc(s) {
+  return String(s == null ? "" : s)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+var NF = {};
+function loc() { return lng === "fa" ? "fa-IR" : lng === "ar" ? "ar-EG" : "en-US"; }
+function fmt(n) {
+  try {
+    if (!NF[loc()]) NF[loc()] = new Intl.NumberFormat(loc());
+    return NF[loc()].format(n);
+  } catch (e) { return String(n); }
+}
+function pctFmt(frac) {
+  try { return new Intl.NumberFormat(loc(), { style: "percent", maximumFractionDigits: 0 }).format(frac); }
+  catch (e) { return Math.round(frac * 100) + "%"; }
+}
+function getBest(key) {
+  var k = key || "quiz:best";
+  var v = 0;
+  try { v = Number(localStorage.getItem(k) || 0) || 0; } catch (e) {}
+  return v;
+}
+function curBestKey() { return quizFilter ? "quiz:best:ch" + quizFilter : "quiz:best"; }
+function toast(msg) {
+  if (!toastEl) return;
+  toastEl.textContent = msg;
+  toastEl.classList.add("show");
+  clearTimeout(toast._t);
+  toast._t = setTimeout(function () { toastEl.classList.remove("show"); }, 1900);
+}
+function copyText(text) {
+  function fallback() {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      toast(ok ? T("copied") : T("copy_failed"));
+    } catch (e) { toast(T("copy_failed")); }
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function () { toast(T("copied")); }, fallback);
+  } else fallback();
+}
+
+/* ---------- Language & chrome ---------- */
+function applyLangAttrs() {
+  document.documentElement.lang = lng;
+  document.documentElement.dir = (lng === "fa" || lng === "ar") ? "rtl" : "ltr";
+  document.title = S(APP.title);
+}
+function applyChrome() {
+  var els = document.querySelectorAll("[data-i18n]");
+  for (var i = 0; i < els.length; i++) els[i].textContent = T(els[i].getAttribute("data-i18n"));
+  var phs = document.querySelectorAll("[data-i18n-ph]");
+  for (var j = 0; j < phs.length; j++) phs[j].placeholder = T(phs[j].getAttribute("data-i18n-ph"));
+  document.getElementById("appTitle").textContent = S(APP.title);
+  document.getElementById("appSub").textContent = S(APP.sub);
+  langPill.setAttribute("aria-label", T("lang"));
+  var btns = langPill.querySelectorAll("button[data-lang]");
+  for (var k = 0; k < btns.length; k++) {
+    btns[k].setAttribute("aria-pressed", btns[k].getAttribute("data-lang") === lng ? "true" : "false");
+  }
+  cheatSearch.setAttribute("aria-label", T("search_ph"));
+}
+function setLang(l) {
+  if (LANGS.indexOf(l) === -1) return;
+  lng = l;
+  try { localStorage.setItem("lang", l); } catch (e) {}
+  applyLangAttrs();
+  applyChrome();
+  renderLessons();
+  renderCheat();
+  renderQuizFilter();
+  renderQuiz();
+  updateHero();
+}
+function updateHero() {
+  var total = APP.lessons.length;
+  var done = doneSet.size;
+  var pct = total ? done / total : 0;
+  document.getElementById("heroDone").textContent = fmt(done);
+  document.getElementById("heroTotal").textContent = fmt(total);
+  document.getElementById("heroLabel").textContent = T("learned");
+  document.getElementById("ringPct").textContent = pctFmt(pct);
+  var C = 2 * Math.PI * 26;
+  var fg = document.getElementById("ringFg");
+  fg.style.strokeDasharray = C + " " + C;
+  fg.style.strokeDashoffset = String(C * (1 - pct));
+  document.getElementById("heroBar").style.width = (pct * 100) + "%";
+  var best = getBest("quiz:best");
+  document.getElementById("heroBest").textContent = best ? T("best", { s: fmt(best), t: fmt(APP.quiz.length) }) : T("best_none");
+}
+
+/* ---------- Subnet calculator ---------- */
+function parseIp(s) {
+  var p = String(s || "").trim().split(".");
+  if (p.length !== 4) return null;
+  var out = [];
+  for (var i = 0; i < 4; i++) {
+    var part = p[i];
+    if (!/^\d{1,3}$/.test(part)) return null;
+    if (part.length > 1 && part.charAt(0) === "0") return null;
+    var v = Number(part);
+    if (v < 0 || v > 255) return null;
+    out.push(v);
+  }
+  return out;
+}
+function intToIp(n) {
+  n = n >>> 0;
+  return [(n >>> 24) & 255, (n >>> 16) & 255, (n >>> 8) & 255, n & 255].join(".");
+}
+function calcHtml() {
+  var opts = [];
+  for (var p = 0; p <= 32; p++) {
+    opts.push('<option value="' + p + '"' + (p === calcState.prefix ? " selected" : "") + ">/" + p + "</option>");
+  }
+  return '<div class="calc" id="calc">' +
+    '<div class="calc-title">' + esc(T("calc_title")) + "</div>" +
+    '<div class="calc-row">' +
+      '<label><span class="cl">' + esc(T("calc_ip")) + '</span><input class="input" id="calcIp" type="text" dir="ltr" inputmode="decimal" autocomplete="off" spellcheck="false" value="' + esc(calcState.ip) + '"></label>' +
+      '<label><span class="cl">' + esc(T("calc_prefix")) + '</span><select class="input" id="calcPrefix">' + opts.join("") + "</select></label>" +
+    "</div>" +
+    '<div class="calc-err" id="calcErr" hidden>' + esc(T("calc_bad")) + "</div>" +
+    '<div class="calc-grid" id="calcOut"></div>' +
+    "</div>";
+}
+function updateCalc() {
+  var ipEl = document.getElementById("calcIp");
+  var preEl = document.getElementById("calcPrefix");
+  var outEl = document.getElementById("calcOut");
+  var errEl = document.getElementById("calcErr");
+  if (!ipEl || !preEl || !outEl || !errEl) return;
+  calcState.ip = ipEl.value;
+  calcState.prefix = Number(preEl.value);
+  var parsed = parseIp(ipEl.value);
+  if (!parsed) {
+    errEl.hidden = false;
+    outEl.innerHTML = "";
+    return;
+  }
+  errEl.hidden = true;
+  var p = calcState.prefix;
+  var ipNum = ((parsed[0] << 24) | (parsed[1] << 16) | (parsed[2] << 8) | parsed[3]) >>> 0;
+  var mask = p === 0 ? 0 : (0xFFFFFFFF << (32 - p)) >>> 0;
+  var net = (ipNum & mask) >>> 0;
+  var wild = (~mask) >>> 0;
+  var bcast = (net | wild) >>> 0;
+  var total = Math.pow(2, 32 - p);
+  var usable = p >= 31 ? (p === 32 ? 1 : 2) : total - 2;
+  var first = p >= 31 ? net : (net + 1) >>> 0;
+  var last = p >= 31 ? bcast : (bcast - 1) >>> 0;
+  var cls = "—";
+  var o1 = parsed[0];
+  if (o1 < 128) cls = "A (1–126)";
+  else if (o1 < 192) cls = "B (128–191)";
+  else if (o1 < 224) cls = "C (192–223)";
+  else if (o1 < 240) cls = "D (multicast)";
+  else cls = "E (reserved)";
+  var rows = [
+    [T("calc_net"), intToIp(net)],
+    [T("calc_bcast"), intToIp(bcast)],
+    [T("calc_first"), intToIp(first)],
+    [T("calc_last"), intToIp(last)],
+    [T("calc_mask"), intToIp(mask)],
+    [T("calc_wild"), intToIp(wild)],
+    [T("calc_hosts"), fmt(usable)],
+    [T("calc_total"), fmt(total)],
+    [T("calc_class"), cls]
+  ];
+  outEl.innerHTML = rows.map(function (r) {
+    return '<div class="calc-cell"><div class="cl">' + esc(r[0]) + '</div><div class="cv"><span dir="ltr">' + esc(r[1]) + "</span></div></div>";
+  }).join("");
+}
+
+/* ---------- Lessons & chapters ---------- */
+function renderChFilter() {
+  var html = '<button type="button" class="pill" data-ch="0" aria-pressed="' + (chFilter === 0 ? "true" : "false") + '">' + esc(T("all_chapters")) + "</button>";
+  APP.chapters.forEach(function (ch) {
+    html += '<button type="button" class="pill" data-ch="' + ch.n + '" aria-pressed="' + (chFilter === ch.n ? "true" : "false") + '" title="' + esc(S(ch.t)) + '">' + esc(T("chapter_short", { n: fmt(ch.n) })) + "</button>";
+  });
+  chFilterEl.innerHTML = html;
+}
+function lessonHtml(ls) {
+  var open = openSet.has(ls.id);
+  var done = doneSet.has(ls.id);
+  var body = '<p class="lesson-desc">' + esc(S(ls.d)) + "</p>";
+  if (ls.code) {
+    body += '<div class="code-wrap"><pre class="code" dir="ltr"><code>' + esc(ls.code) + '</code></pre><button class="copy-btn" type="button" data-copy>' + esc(T("copy")) + "</button></div>";
+  }
+  if (ls.calc) body += calcHtml();
+  if (ls.tip) body += '<div class="tip"><span class="tip-lbl">' + esc(T("tip")) + '</span><span class="tip-text">' + esc(S(ls.tip)) + "</span></div>";
+  body += '<button class="got-btn' + (done ? " on" : "") + '" type="button" data-tick="' + ls.id + '" aria-pressed="' + (done ? "true" : "false") + '">' +
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>' +
+    "<span>" + esc(T("got")) + "</span></button>";
+  return '<article class="lesson' + (open ? " open" : "") + (done ? " done" : "") + '" data-id="' + ls.id + '">' +
+    '<div class="lesson-head">' +
+      '<button class="lesson-toggle" type="button" data-toggle="' + ls.id + '" aria-expanded="' + (open ? "true" : "false") + '">' +
+        '<span class="num">' + esc(fmt(lessonIdx[ls.id] || 0)) + "</span>" +
+        '<span class="lesson-title">' + esc(S(ls.t)) + "</span>" +
+        '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>' +
+      "</button>" +
+      '<button class="tick' + (done ? " on" : "") + '" type="button" data-tick="' + ls.id + '" aria-pressed="' + (done ? "true" : "false") + '" aria-label="' + esc(T("got")) + '">' +
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>' +
+      "</button>" +
+    "</div>" +
+    '<div class="lesson-body"' + (open ? "" : " hidden") + ">" + body + "</div>" +
+    "</article>";
+}
+function chapterHtml(ch) {
+  var n = ch.n;
+  var ls = APP.lessons.filter(function (l) { return l.ch === n; });
+  var done = ls.filter(function (l) { return doneSet.has(l.id); }).length;
+  var pct = ls.length ? done / ls.length : 0;
+  var open = !closedChapters.has(n);
+  return '<section class="chapter' + (open ? " open" : "") + '" data-chapter="' + n + '">' +
+    '<button class="chapter-head" type="button" data-chtoggle="' + n + '" aria-expanded="' + (open ? "true" : "false") + '">' +
+      '<span class="ch-info">' +
+        '<span class="ch-top">' +
+          '<span class="ch-title">' + esc(T("chapter_prefix", { n: fmt(n) }) + " · " + S(ch.t)) + "</span>" +
+          '<span class="ch-count">' + esc(T("ch_progress", { d: fmt(done), t: fmt(ls.length) })) + "</span>" +
+        "</span>" +
+        '<span class="ch-bar" aria-hidden="true"><span style="width:' + (pct * 100) + '%"></span></span>' +
+      "</span>" +
+      '<svg class="ch-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>' +
+    "</button>" +
+    '<div class="chapter-body"' + (open ? "" : " hidden") + ">" +
+      '<div class="lessons">' + ls.map(lessonHtml).join("") + "</div>" +
+    "</div>" +
+    "</section>";
+}
+function renderLessons() {
+  renderChFilter();
+  var chs = APP.chapters.filter(function (ch) { return chFilter === 0 || ch.n === chFilter; });
+  chapterList.innerHTML = chs.map(chapterHtml).join("");
+  if (APP.lessons.some(function (l) { return l.calc; })) updateCalc();
+}
+function toggleDone(id) {
+  if (doneSet.has(id)) {
+    doneSet.delete(id);
+    try { localStorage.removeItem("done:" + id); } catch (e) {}
+    toast(T("undone_toast"));
+  } else {
+    doneSet.add(id);
+    try { localStorage.setItem("done:" + id, "1"); } catch (e) {}
+    toast(T("got_toast"));
+  }
+  renderLessons();
+  updateHero();
+}
+
+/* ---------- Cheat sheet ---------- */
+function renderCheat() {
+  var q = cheatQuery.trim().toLowerCase();
+  var items = APP.cheat.filter(function (it) {
+    if (!q) return true;
+    return JSON.stringify(it).toLowerCase().indexOf(q) !== -1;
+  });
+  cheatCount.textContent = T("cheat_count", { n: fmt(items.length) });
+  if (!items.length) {
+    cheatList.innerHTML = '<div class="empty">' + esc(T("cheat_empty")) + "</div>";
+    return;
+  }
+  cheatList.innerHTML = items.map(function (it) {
+    return '<article class="cheat-item card">' +
+      '<div class="cheat-top"><h3 class="cheat-title">' + esc(S(it.t)) + '</h3><button class="copy-btn" type="button" data-copy>' + esc(T("copy")) + "</button></div>" +
+      '<pre class="code" dir="ltr"><code>' + esc(it.code) + "</code></pre>" +
+      '<p class="cheat-desc">' + esc(S(it.d)) + "</p>" +
+      "</article>";
+  }).join("");
+}
+
+/* ---------- Quiz ---------- */
+function quizQuestions() {
+  if (!quizFilter) return APP.quiz;
+  return APP.quiz.filter(function (q) { return q.ch === quizFilter; });
+}
+function renderQuizFilter() {
+  var total = APP.quiz.length;
+  var html = '<button type="button" class="pill" data-qch="0" aria-pressed="' + (quizFilter === 0 ? "true" : "false") + '">' + esc(T("quiz_all", { n: fmt(total) })) + "</button>";
+  APP.chapters.forEach(function (ch) {
+    var k = APP.quiz.filter(function (q) { return q.ch === ch.n; }).length;
+    html += '<button type="button" class="pill" data-qch="' + ch.n + '" aria-pressed="' + (quizFilter === ch.n ? "true" : "false") + '" title="' + esc(S(ch.t)) + '">' + esc(T("quiz_chapter", { n: fmt(ch.n), k: fmt(k) })) + "</button>";
+  });
+  quizFilterEl.innerHTML = html;
+}
+function renderQuiz() {
+  var Q = quizQuestions();
+  if (quiz.finished) {
+    var bestNow = getBest(curBestKey());
+    quizCard.innerHTML = '<div class="quiz-end">' +
+      '<div class="q-big">' + esc(fmt(quiz.score)) + '<span class="q-big-total"> / ' + esc(fmt(Q.length)) + "</span></div>" +
+      '<div class="q-done">' + esc(T("quiz_done")) + "</div>" +
+      '<div class="q-desc">' + esc(T("score_line", { s: fmt(quiz.score), t: fmt(Q.length) })) + "</div>" +
+      (quiz.newBest ? '<span class="tag green">' + esc(T("new_best")) + "</span>" : "") +
+      '<div class="q-desc">' + esc(bestNow ? T("best", { s: fmt(bestNow), t: fmt(Q.length) }) : T("best_none")) + "</div>" +
+      '<button class="btn key" type="button" data-quiz="retry">' + esc(T("retry")) + "</button>" +
+      "</div>";
+    return;
+  }
+  var q = Q[quiz.i];
+  var picked = quiz.picked[quiz.i];
+  var answered = picked != null;
+  var best = getBest(curBestKey());
+  var pct = ((quiz.i + (answered ? 1 : 0)) / Q.length) * 100;
+  var optsHtml = q.o.map(function (op, idx) {
+    var cls = "opt";
+    if (answered) {
+      if (idx === q.a) cls += " correct";
+      else if (idx === picked) cls += " wrong";
+      else cls += " dim";
+    }
+    return '<button class="' + cls + '" type="button" data-opt="' + idx + '"' + (answered ? " disabled" : "") + ">" +
+      '<span class="opt-letter">' + "ABCD".charAt(idx) + "</span>" +
+      '<span class="opt-text">' + esc(S(op)) + "</span></button>";
+  }).join("");
+  quizCard.innerHTML =
+    '<div class="quiz-top"><span class="q-num">' + esc(T("q_of", { a: fmt(quiz.i + 1), b: fmt(Q.length) })) + "</span>" +
+      '<span class="q-best">' + esc(best ? T("best", { s: fmt(best), t: fmt(Q.length) }) : "") + "</span></div>" +
+    '<div class="q-prog"><span style="width:' + pct + '%"></span></div>' +
+    '<h2 class="q-text">' + esc(S(q.q)) + "</h2>" +
+    '<div class="opts">' + optsHtml + "</div>" +
+    (answered
+      ? '<div class="explain ' + (picked === q.a ? "ok" : "bad") + '"><b>' + esc(picked === q.a ? T("correct") : T("wrong")) + "</b>" + esc(S(q.e)) + "</div>" +
+        '<button class="btn key" type="button" data-quiz="next">' + esc(quiz.i === Q.length - 1 ? T("see_result") : T("next_q")) + "</button>"
+      : "");
+}
+
+/* ---------- Tabs ---------- */
+function setTab(name) {
+  activeTab = name;
+  try { sessionStorage.setItem("tab", name); } catch (e) {}
+  var btns = tabSeg.querySelectorAll("[data-tab]");
+  for (var i = 0; i < btns.length; i++) {
+    btns[i].setAttribute("aria-selected", btns[i].getAttribute("data-tab") === name ? "true" : "false");
+  }
+  ["lessons", "cheat", "quiz"].forEach(function (t) {
+    document.getElementById("panel-" + t).hidden = (t !== name);
+  });
+  if (name === "quiz") renderQuiz();
+}
+
+/* ---------- Events ---------- */
+tabSeg.addEventListener("click", function (e) {
+  var b = e.target.closest("[data-tab]");
+  if (b) setTab(b.getAttribute("data-tab"));
+});
+langPill.addEventListener("click", function (e) {
+  var b = e.target.closest("[data-lang]");
+  if (b) setLang(b.getAttribute("data-lang"));
+});
+chFilterEl.addEventListener("click", function (e) {
+  var b = e.target.closest("[data-ch]");
+  if (!b) return;
+  chFilter = Number(b.getAttribute("data-ch"));
+  if (chFilter) closedChapters.delete(chFilter);
+  renderLessons();
+});
+quizFilterEl.addEventListener("click", function (e) {
+  var b = e.target.closest("[data-qch]");
+  if (!b) return;
+  quizFilter = Number(b.getAttribute("data-qch"));
+  quiz = { i: 0, picked: [], finished: false, score: 0, newBest: false };
+  renderQuizFilter();
+  renderQuiz();
+});
+chapterList.addEventListener("click", function (e) {
+  var cp = e.target.closest("[data-copy]");
+  if (cp) {
+    var wrap = cp.closest(".code-wrap");
+    var code = wrap ? wrap.querySelector("code") : null;
+    if (code) copyText(code.textContent);
+    return;
+  }
+  var tk = e.target.closest("[data-tick]");
+  if (tk) { toggleDone(tk.getAttribute("data-tick")); return; }
+  var tg = e.target.closest("[data-toggle]");
+  if (tg) {
+    var id = tg.getAttribute("data-toggle");
+    if (openSet.has(id)) openSet.delete(id); else openSet.add(id);
+    renderLessons();
+    return;
+  }
+  var ct = e.target.closest("[data-chtoggle]");
+  if (ct) {
+    var n = Number(ct.getAttribute("data-chtoggle"));
+    if (closedChapters.has(n)) closedChapters.delete(n); else closedChapters.add(n);
+    renderLessons();
+  }
+});
+chapterList.addEventListener("input", function (e) {
+  if (e.target && (e.target.id === "calcIp" || e.target.id === "calcPrefix")) updateCalc();
+});
+chapterList.addEventListener("change", function (e) {
+  if (e.target && (e.target.id === "calcIp" || e.target.id === "calcPrefix")) updateCalc();
+});
+cheatList.addEventListener("click", function (e) {
+  var cp = e.target.closest("[data-copy]");
+  if (!cp) return;
+  var item = cp.closest(".cheat-item");
+  var code = item ? item.querySelector("code") : null;
+  if (code) copyText(code.textContent);
+});
+cheatSearch.addEventListener("input", function () {
+  cheatQuery = cheatSearch.value;
+  renderCheat();
+});
+quizCard.addEventListener("click", function (e) {
+  var opt = e.target.closest("[data-opt]");
+  if (opt) {
+    if (opt.disabled) return;
+    if (quiz.picked[quiz.i] == null) {
+      quiz.picked[quiz.i] = Number(opt.getAttribute("data-opt"));
+      renderQuiz();
+    }
+    return;
+  }
+  var act = e.target.closest("[data-quiz]");
+  if (!act) return;
+  var action = act.getAttribute("data-quiz");
+  var Q = quizQuestions();
+  if (action === "next") {
+    if (quiz.i < Q.length - 1) {
+      quiz.i++;
+      renderQuiz();
+    } else {
+      var score = Q.reduce(function (s, q, i) { return s + (quiz.picked[i] === q.a ? 1 : 0); }, 0);
+      quiz.score = score;
+      var key = curBestKey();
+      var prev = getBest(key);
+      quiz.newBest = score > prev;
+      if (score > prev) { try { localStorage.setItem(key, String(score)); } catch (e) {} }
+      quiz.finished = true;
+      renderQuiz();
+      updateHero();
+    }
+  } else if (action === "retry") {
+    quiz = { i: 0, picked: [], finished: false, score: 0, newBest: false };
+    renderQuiz();
+  }
+});
+
+/* ---------- Init ---------- */
+function init() {
+  var saved = null;
+  try { saved = localStorage.getItem("lang"); } catch (e) {}
+  if (saved && LANGS.indexOf(saved) !== -1) {
+    lng = saved;
+  } else {
+    var nl = (navigator.language || "en").toLowerCase();
+    if (nl.indexOf("fa") === 0) lng = "fa";
+    else if (nl.indexOf("ar") === 0) lng = "ar";
+    else if (nl.indexOf("zh") === 0) lng = "zh";
+    else lng = "en";
+  }
+  APP.lessons.forEach(function (ls, i) {
+    lessonIdx[ls.id] = i + 1;
+    var v = null;
+    try { v = localStorage.getItem("done:" + ls.id); } catch (e) {}
+    if (v) doneSet.add(ls.id);
+  });
+  try {
+    var t = sessionStorage.getItem("tab");
+    if (t === "lessons" || t === "cheat" || t === "quiz") activeTab = t;
+  } catch (e) {}
+  applyLangAttrs();
+  applyChrome();
+  renderLessons();
+  renderCheat();
+  renderQuizFilter();
+  renderQuiz();
+  updateHero();
+  setTab(activeTab);
+}
+init();
+
+</script>
+<div style="text-align:center;padding:18px 0 calc(20px + env(safe-area-inset-bottom));font-size:11.5px;color:#8E95A2;letter-spacing:0.2px;"><a id="dev-sig" href="https://mehdiaskari.ir" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;">توسعه داده شده توسط مهدی عسکری · @m38d1</a></div><script>(function(){var m={fa:"توسعه داده شده توسط مهدی عسکری · @m38d1",en:"Developed by Mehdi Askari · @m38d1",ar:"تم التطوير بواسطة مهدي عسكري · @m38d1",zh:"由 Mehdi Askari 开发 · @m38d1"};function u(){var e=document.getElementById("dev-sig");if(e)e.textContent=m[document.documentElement.lang]||m.fa;}u();new MutationObserver(u).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});})();</script>
+<script id="ui-theme">
+(function(){
+  var KEY="ui:theme", root=document.documentElement;
+  var btn=document.getElementById("themeBtn");
+  var LAB={
+    toLight:{fa:"تغییر به حالت روشن",en:"Switch to light mode",ar:"التبديل إلى الوضع الفاتح",zh:"切换到浅色模式"},
+    toDark:{fa:"تغییر به حالت تاریک",en:"Switch to dark mode",ar:"التبديل إلى الوضع الداكن",zh:"切换到深色模式"}
+  };
+  function lang(){var l=root.getAttribute("lang")||"fa";return LAB.toLight[l]?l:"fa";}
+  function paint(){
+    var dark=root.getAttribute("data-theme")==="dark";
+    if(btn){
+      btn.textContent=dark?"☀️":"🌙";
+      var lab=(dark?LAB.toLight:LAB.toDark)[lang()];
+      btn.setAttribute("aria-label",lab);btn.setAttribute("title",lab);
+      btn.setAttribute("aria-pressed",String(dark));
+    }
+  }
+  function set(t,persist){
+    t=t==="dark"?"dark":"light";
+    root.setAttribute("data-theme",t);
+    root.style.colorScheme=t;
+    if(persist){try{localStorage.setItem(KEY,t);}catch(e){}}
+    paint();
+  }
+  if(btn){btn.addEventListener("click",function(){set(root.getAttribute("data-theme")==="dark"?"light":"dark",true);});}
+  window.addEventListener("storage",function(e){if(e.key===KEY&&(e.newValue==="dark"||e.newValue==="light"))set(e.newValue,false);});
+  new MutationObserver(paint).observe(root,{attributes:true,attributeFilter:["lang"]});
+  paint();
+  var head=document.querySelector(".glasshead, header.top, .topbar");
+  if(head){
+    var setH=function(){root.style.setProperty("--head-h",head.offsetHeight+"px");};
+    if(window.ResizeObserver){new ResizeObserver(setH).observe(head);}
+    window.addEventListener("resize",setH);setH();
+  }
+})();
+</script>
+</body>
+</html>

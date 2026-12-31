@@ -1,0 +1,1596 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>(function(){try{var t=localStorage.getItem("ui:theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<title>حسابگر ارز و طلا</title>
+<style>
+@font-face{font-family:"Vazirmatn";src:url("fonts/Vazirmatn-Regular.ttf") format("truetype");font-weight:400 500;font-display:swap;}
+@font-face{font-family:"Vazirmatn";src:url("fonts/Vazirmatn-Bold.ttf") format("truetype");font-weight:600 800;font-display:swap;}
+:root {
+  --ground: #F6F7F9;
+  --card: #FFFFFF;
+  --fill: #F1F3F5;
+  --fill-strong: #E4E7EB;
+  --text: #111214;
+  --quiet: #5F6570;
+  --faint: #9298A3;
+  --key: #111214;
+  --on-key: #FFFFFF;
+  --green: #147D4B;
+  --green-bg: rgb(20 125 75 / .11);
+  --amber: #9A5B06;
+  --amber-bg: rgb(154 91 6 / .13);
+  --red: #C0322B;
+  --red-bg: rgb(192 50 43 / .11);
+  --blue: #2258AD;
+  --blue-bg: rgb(34 88 173 / .11);
+  --violet: #6842BC;
+  --violet-bg: rgb(104 66 188 / .12);
+  --teal: #0E6E6A;
+  --teal-bg: rgb(14 110 106 / .11);
+  --star: #B97606;
+  --shadow: 0 8px 28px rgb(0 0 0 / .14);
+  --r-card: 20px;
+  --r-part: 12px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ground: #101114;
+    --card: #1B1D22;
+    --fill: rgb(255 255 255 / .07);
+    --fill-strong: rgb(255 255 255 / .14);
+    --text: #F4F5F7;
+    --quiet: #B4BAC6;
+    --faint: #7E8490;
+    --key: #F4F5F7;
+    --on-key: #111214;
+    --green: #4ADE80;
+    --green-bg: rgb(74 222 128 / .14);
+    --amber: #FBBF24;
+    --amber-bg: rgb(251 191 36 / .14);
+    --red: #F87171;
+    --red-bg: rgb(248 113 113 / .14);
+    --blue: #7FB3FF;
+    --blue-bg: rgb(127 179 255 / .14);
+    --violet: #B79CFF;
+    --violet-bg: rgb(183 156 255 / .15);
+    --teal: #5ED3C8;
+    --teal-bg: rgb(94 211 200 / .14);
+    --star: #FBBF24;
+    --shadow: 0 10px 32px rgb(0 0 0 / .45);
+  }
+}
+/* forced dark via manual toggle */
+:root[data-theme="dark"] {
+    --ground: #101114;
+    --card: #1B1D22;
+    --fill: rgb(255 255 255 / .07);
+    --fill-strong: rgb(255 255 255 / .14);
+    --text: #F4F5F7;
+    --quiet: #B4BAC6;
+    --faint: #7E8490;
+    --key: #F4F5F7;
+    --on-key: #111214;
+    --green: #4ADE80;
+    --green-bg: rgb(74 222 128 / .14);
+    --amber: #FBBF24;
+    --amber-bg: rgb(251 191 36 / .14);
+    --red: #F87171;
+    --red-bg: rgb(248 113 113 / .14);
+    --blue: #7FB3FF;
+    --blue-bg: rgb(127 179 255 / .14);
+    --violet: #B79CFF;
+    --violet-bg: rgb(183 156 255 / .15);
+    --teal: #5ED3C8;
+    --teal-bg: rgb(94 211 200 / .14);
+    --star: #FBBF24;
+    --shadow: 0 10px 32px rgb(0 0 0 / .45);
+  }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--ground); -webkit-text-size-adjust: 100%; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--ground);
+  color: var(--text);
+  font-family: "Vazirmatn", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+  -webkit-tap-highlight-color: transparent;
+  overflow-x: hidden;
+  min-height: 100vh;
+  overflow-wrap: break-word;
+}
+button, input, textarea, select {
+  font: inherit;
+  font-family: "Vazirmatn", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  color: inherit;
+  appearance: none;
+  -webkit-appearance: none;
+  border: 0;
+  background: none;
+  padding: 0;
+  margin: 0;
+  border-radius: 0;
+}
+button { cursor: pointer; }
+button, .tap {
+  transition: transform 120ms ease-out, background-color 150ms ease-out, color 150ms ease-out, opacity 150ms ease-out;
+}
+button:active, .tap:active { transform: scale(.97); }
+button:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--key); outline-offset: 2px; }
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+a { color: inherit; }
+h1, h2, h3, p { margin: 0; }
+
+.glyph { width: 20px; height: 20px; flex-shrink: 0; display: inline-block; vertical-align: middle; }
+.sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+.wrap {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: calc(14px + env(safe-area-inset-top)) 16px calc(44px + env(safe-area-inset-bottom));
+  min-width: 0;
+}
+
+/* Header */
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.brand img { width: 38px; height: 38px; object-fit: contain; flex-shrink: 0; }
+.brand-text { min-width: 0; }
+.brand h1 { font-size: 20px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.25; text-wrap: balance; }
+.brand .sub { font-size: 12.5px; color: var(--quiet); line-height: 1.4; }
+.top-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+.icon-btn {
+  width: 44px; height: 44px; border-radius: 999px;
+  background: var(--fill); color: var(--text);
+  display: inline-flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.icon-btn.key { background: var(--key); color: var(--on-key); }
+.pill-btn {
+  height: 44px; padding: 0 16px; border-radius: 999px;
+  background: var(--fill); color: var(--text);
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  font-size: 13.5px; font-weight: 600; white-space: nowrap; flex-shrink: 0;
+}
+.pill-btn.key { background: var(--key); color: var(--on-key); }
+
+/* Hero card (one backdrop) */
+.hero {
+  position: relative;
+  border-radius: var(--r-card);
+  padding: 18px;
+  margin-bottom: 14px;
+  background: #14181F center / cover no-repeat;
+  color: #FFFFFF;
+  overflow: hidden;
+  min-width: 0;
+}
+.hero .h-quiet { color: rgb(255 255 255 / .74); font-size: 12.5px; }
+.hero .h-fill { background: rgb(255 255 255 / .12); border-radius: var(--r-part); }
+.hero input::placeholder, .hero textarea::placeholder { color: rgb(255 255 255 / .55); }
+.hero-input {
+  width: 100%; height: 48px; border-radius: var(--r-part);
+  background: rgb(255 255 255 / .14); color: #FFFFFF;
+  padding: 0 12px; font-size: 15px; font-weight: 600; outline: none;
+}
+.hero-input:focus { box-shadow: 0 0 0 2px #FFFFFF; }
+.hero .progress { background: rgb(255 255 255 / .2); }
+.hero .progress > span { background: #FFFFFF; }
+.hero-btn {
+  height: 50px; padding: 0 22px; border-radius: 14px;
+  background: #FFFFFF; color: #111214;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  font-size: 15px; font-weight: 700; white-space: nowrap;
+}
+.hero-btn.ghost { background: rgb(255 255 255 / .14); color: #FFFFFF; padding: 0 16px; }
+.hero-big { font-size: 30px; font-weight: 800; line-height: 1.12; letter-spacing: -0.02em; }
+.hero-big .unit { font-size: 14px; font-weight: 600; color: rgb(255 255 255 / .74); margin-inline-start: 4px; letter-spacing: 0; }
+.hero-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+.hero-row.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.hero-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.hero-mini {
+  height: 44px; padding: 0 14px; border-radius: 999px;
+  background: rgb(255 255 255 / .14); color: #FFFFFF;
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12.5px; font-weight: 600; white-space: nowrap; flex-shrink: 0;
+}
+.hero-mini .glyph { width: 16px; height: 16px; }
+.hero-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 8px; }
+
+/* Chips */
+.chips {
+  display: flex; gap: 8px; overflow-x: auto;
+  margin: 0 -16px; padding: 2px 16px 2px;
+  scrollbar-width: none; min-width: 0;
+}
+.chips::-webkit-scrollbar { display: none; }
+.chip {
+  height: 44px; padding: 0 14px; border-radius: 999px;
+  background: var(--fill); color: var(--text);
+  font-size: 13.5px; font-weight: 600; white-space: nowrap;
+  display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0;
+}
+.chip .cnt { font-size: 12px; color: var(--quiet); font-weight: 500; }
+.chip[aria-pressed="true"] { background: var(--key); color: var(--on-key); }
+.chip[aria-pressed="true"] .cnt { color: inherit; opacity: .72; }
+
+/* Segmented control */
+.seg {
+  display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px;
+  padding: 4px; background: var(--fill); border-radius: 14px; min-width: 0;
+}
+.seg button {
+  height: 44px; border-radius: 10px; padding: 0 6px;
+  font-size: 13.5px; font-weight: 600; color: var(--quiet);
+  display: flex; align-items: center; justify-content: center; gap: 5px;
+  white-space: nowrap; min-width: 0;
+}
+.seg button[aria-pressed="true"] { background: var(--key); color: var(--on-key); }
+.seg button .cnt { font-size: 11.5px; opacity: .72; }
+
+/* Sections and cards */
+.sec { margin-top: 18px; }
+.sec-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 2px 8px; }
+.sec-head h2 { font-size: 15px; font-weight: 700; }
+.sec-head .more { font-size: 12.5px; color: var(--quiet); }
+.card { background: var(--card); border-radius: var(--r-card); padding: 16px; min-width: 0; }
+.list { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.item { background: var(--card); border-radius: var(--r-card); padding: 10px 14px; min-width: 0; }
+.item.tap-row { cursor: pointer; }
+.item-top { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.item-main { flex: 1; min-width: 0; }
+.item-title { font-size: 15px; font-weight: 600; line-height: 1.45; overflow-wrap: anywhere; }
+.item-title.done { color: var(--quiet); text-decoration: line-through; text-decoration-thickness: 1.5px; }
+.title-line { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+.meta { font-size: 12.5px; color: var(--quiet); line-height: 1.55; display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.note { font-size: 13px; color: var(--quiet); margin-top: 4px; line-height: 1.65; overflow-wrap: anywhere; }
+
+.rating { display: inline-flex; align-items: center; gap: 3px; color: var(--quiet); font-size: 12.5px; font-weight: 600; flex-shrink: 0; }
+.rating.on { color: var(--star); }
+.rating .glyph { width: 16px; height: 16px; }
+.rating .max { color: var(--quiet); font-weight: 500; }
+
+/* Stats */
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+.stats.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.stat { background: var(--card); border-radius: 16px; padding: 10px 12px; min-width: 0; }
+.stat .lbl { font-size: 12px; color: var(--quiet); display: flex; align-items: center; gap: 4px; }
+.stat .val { font-size: 15px; font-weight: 700; line-height: 1.4; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.stat .val .unit { font-size: 11px; font-weight: 500; color: var(--quiet); margin-inline-start: 3px; }
+
+/* Tags and dots */
+.tag {
+  display: inline-flex; align-items: center; gap: 4px;
+  height: 22px; padding: 0 8px; border-radius: 999px;
+  font-size: 11.5px; font-weight: 600; white-space: nowrap; flex-shrink: 0;
+}
+.tag .glyph { width: 13px; height: 13px; }
+.tag.green { color: var(--green); background: var(--green-bg); }
+.tag.amber { color: var(--amber); background: var(--amber-bg); }
+.tag.red { color: var(--red); background: var(--red-bg); }
+.tag.blue { color: var(--blue); background: var(--blue-bg); }
+.tag.violet { color: var(--violet); background: var(--violet-bg); }
+.tag.teal { color: var(--teal); background: var(--teal-bg); }
+.tag.plain { color: var(--quiet); background: var(--fill); }
+.dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; background: var(--quiet); display: inline-block; }
+.dot.red { background: var(--red); }
+.dot.amber { background: var(--amber); }
+.dot.green { background: var(--green); }
+.dot.blue { background: var(--blue); }
+.dot.violet { background: var(--violet); }
+.dot.teal { background: var(--teal); }
+
+/* Progress */
+.progress { height: 8px; border-radius: 999px; background: var(--fill-strong); overflow: hidden; min-width: 0; }
+.progress > span { display: block; height: 100%; border-radius: 999px; background: var(--key); transition: width 180ms ease-out; }
+.progress.green > span { background: var(--green); }
+.progress.amber > span { background: var(--amber); }
+.progress.red > span { background: var(--red); }
+.progress.blue > span { background: var(--blue); }
+.progress.violet > span { background: var(--violet); }
+.progress.teal > span { background: var(--teal); }
+.progress-row { display: flex; align-items: center; gap: 10px; margin-top: 8px; min-width: 0; }
+
+/* Buttons */
+.btn {
+  height: 48px; border-radius: 14px; padding: 0 16px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  font-size: 15px; font-weight: 600; flex: 1; min-width: 0;
+  background: var(--fill); color: var(--text); white-space: nowrap;
+}
+.btn.key { background: var(--key); color: var(--on-key); }
+.btn.danger { background: var(--red-bg); color: var(--red); }
+.btn.danger.armed { background: var(--red); color: #FFFFFF; }
+.btn.auto { flex: 0 0 auto; }
+.mini-btn {
+  height: 44px; padding: 0 12px; border-radius: 12px;
+  background: var(--fill); color: var(--text);
+  font-size: 12.5px; font-weight: 600; white-space: nowrap; flex-shrink: 0;
+  display: inline-flex; align-items: center; gap: 5px;
+}
+.mini-btn .glyph { width: 15px; height: 15px; }
+
+/* Checkbox */
+.check-hit {
+  width: 44px; height: 44px; margin: -8px;
+  display: inline-flex; align-items: center; justify-content: center;
+  flex-shrink: 0; border-radius: 12px; color: inherit;
+}
+.check {
+  width: 24px; height: 24px; border-radius: 8px;
+  border: 1.5px solid var(--quiet);
+  display: flex; align-items: center; justify-content: center;
+  color: transparent; flex-shrink: 0;
+  transition: background-color 140ms ease-out, border-color 140ms ease-out;
+}
+.check .glyph { width: 14px; height: 14px; }
+.check.on { background: var(--key); border-color: var(--key); color: var(--on-key); }
+
+/* Forms */
+.field { display: block; margin-bottom: 12px; min-width: 0; }
+.field > .lbl { display: block; font-size: 12.5px; color: var(--quiet); margin: 0 2px 5px; }
+.input {
+  display: block; width: 100%; height: 46px; border-radius: var(--r-part);
+  background: var(--fill); padding: 0 12px; font-size: 15px; color: var(--text); outline: none;
+}
+textarea.input { height: auto; min-height: 82px; padding: 10px 12px; resize: vertical; line-height: 1.6; }
+.input:focus { box-shadow: 0 0 0 2px var(--key); }
+.input::placeholder { color: var(--faint); }
+.row2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.row3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.sel-wrap { position: relative; display: block; min-width: 0; }
+.sel-wrap select { padding-inline-end: 34px; }
+.sel-wrap .sel-chev {
+  position: absolute; inset-inline-end: 10px; top: 50%; transform: translateY(-50%);
+  width: 18px; height: 18px; pointer-events: none; opacity: .7;
+}
+.hero .sel-wrap .sel-chev { opacity: .85; }
+.pick-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.pick-grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pick {
+  height: 44px; padding: 0 10px; border-radius: 12px;
+  background: var(--fill); color: var(--text);
+  font-size: 13px; font-weight: 600;
+  display: flex; align-items: center; justify-content: center; gap: 5px; min-width: 0; white-space: nowrap;
+}
+.pick[aria-pressed="true"] { background: var(--key); color: var(--on-key); }
+.pick .dot { width: 7px; height: 7px; }
+
+/* Sheet */
+.sheet-backdrop {
+  position: fixed; inset: 0; background: rgb(0 0 0 / .45); z-index: 60;
+  display: flex; align-items: flex-end; justify-content: center;
+}
+.sheet-backdrop[hidden] { display: none; }
+.sheet {
+  width: 100%; max-width: 560px; max-height: 88vh; overflow-y: auto;
+  background: var(--card); border-radius: 22px 22px 0 0;
+  padding: 10px 16px calc(18px + env(safe-area-inset-bottom));
+  box-shadow: var(--shadow);
+  animation: sheet-in 180ms ease-out;
+}
+@keyframes sheet-in { from { transform: translateY(22px); opacity: .6; } to { transform: none; opacity: 1; } }
+.grab { width: 38px; height: 4px; border-radius: 999px; background: var(--fill-strong); margin: 2px auto 12px; }
+.sheet-title { font-size: 17px; font-weight: 700; margin: 0 0 12px; }
+.actions { display: flex; gap: 8px; margin-top: 16px; }
+.hint { font-size: 12px; color: var(--quiet); margin-top: 6px; line-height: 1.5; }
+
+.empty { padding: 28px 16px; text-align: center; color: var(--quiet); font-size: 13.5px; background: var(--card); border-radius: var(--r-card); }
+
+#toast {
+  position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom));
+  transform: translateX(-50%) translateY(12px);
+  background: var(--key); color: var(--on-key);
+  padding: 10px 18px; border-radius: 999px; font-size: 13.5px; font-weight: 600;
+  opacity: 0; pointer-events: none; transition: opacity 160ms ease-out, transform 160ms ease-out;
+  z-index: 120; max-width: 82vw; text-align: center;
+}
+#toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+.pos { color: var(--green); }
+.neg { color: var(--red); }
+.num-big { font-size: 26px; font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; }
+.nowrap { white-space: nowrap; }
+
+.hero-conv { background-image: url(assets/backdrops/a2.jpg); }
+.conv-field { display: block; min-width: 0; }
+.conv-field > .h-quiet { display: block; margin: 0 2px 4px; }
+.conv-row2 {
+  display: grid; grid-template-columns: minmax(0, 1fr) 48px minmax(0, 1fr);
+  gap: 8px; align-items: end; margin-top: 12px;
+}
+.hero-select { padding-inline-end: 32px; }
+.conv-swap { width: 48px; height: 48px; }
+.conv-out { margin-top: 16px; }
+.conv-res { font-size: 32px; font-weight: 800; line-height: 1.2; letter-spacing: -0.02em; margin-top: 2px; }
+.conv-unit { font-size: 14px; font-weight: 600; color: rgb(255 255 255 / .74); letter-spacing: 0; }
+.src-line { display: flex; align-items: center; gap: 4px 8px; flex-wrap: wrap; margin: -2px 2px 10px; font-size: 12px; color: var(--quiet); }
+.src-line[hidden] { display: none; }
+.src-chip { display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 9px; border-radius: 999px; background: var(--green-bg); color: var(--green); font-size: 11.5px; font-weight: 700; }
+.src-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); flex-shrink: 0; }
+.src-time { font-weight: 600; }
+.src-unit { color: var(--faint); font-size: 11.5px; }
+.rate-pick {
+  flex: 1; min-width: 0; min-height: 44px;
+  display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 1px;
+  text-align: start;
+}
+.price { text-align: end; flex-shrink: 0; display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
+.price-btn { min-height: 44px; padding: 2px 6px; margin: -2px -4px; border-radius: 10px; }
+.price-btn:active { background: var(--fill); }
+.chg { font-size: 11.5px; font-weight: 700; direction: ltr; display: inline-block; }
+.chg.up { color: var(--green); }
+.chg.down { color: var(--red); }
+.price .num { font-size: 16.5px; font-weight: 700; line-height: 1.3; white-space: nowrap; }
+.price .unit { font-size: 11.5px; color: var(--quiet); }
+.item { padding-top: 12px; padding-bottom: 12px; }
+.hold-sum { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.hs-col { min-width: 0; }
+.hs-val { font-size: 20px; font-weight: 700; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Language pill (FA · EN · AR · ZH) */
+.topbar { flex-wrap: wrap; row-gap: 8px; }
+.lang-pill {
+  display: inline-flex; align-items: center; gap: 2px; height: 44px; padding: 0 2px;
+  border-radius: 999px; background: var(--fill); flex-shrink: 0;
+}
+.lang-pill button {
+  height: 44px; min-width: 30px; padding: 0 5px; border-radius: 999px;
+  font-size: 11px; font-weight: 700; letter-spacing: .03em; color: var(--quiet);
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.lang-pill button[aria-pressed="true"] { background: var(--key); color: var(--on-key); }
+@media (max-width: 430px) {
+  .brand h1 { font-size: 17px; }
+  .brand img { width: 32px; height: 32px; }
+  .brand { gap: 8px; }
+  .top-actions { gap: 6px; }
+  .lang-pill button { min-width: 28px; padding: 0 4px; font-size: 10.5px; }
+}
+.sig { text-align: center; font-size: 11px; color: var(--faint); letter-spacing: .02em; margin-top: 20px; opacity: .85; }
+.sig a { color: inherit; text-decoration: none; }
+</style>
+
+<style id="ui-polish">
+/* ===== Flagship polish: glass header · accent · theme toggle · micro-motion ===== */
+:root {
+  --wrap-top: 14px;
+  --wrap-x: 16px;
+  --wrap-mb: 14px;
+  --accent: #B45309;
+  --accent-strong: #B45309;
+  --accent-ink: #FFFFFF;
+  --accent-soft: rgb(180 83 9 / .12);
+  --accent-ring: rgb(180 83 9 / .3);
+  --glass: rgb(255 255 255 / .74);
+  --hairline: rgb(17 24 39 / .07);
+  --sh-1: 0 1px 2px rgb(17 24 39 / .04), 0 2px 8px -2px rgb(17 24 39 / .05);
+  --sh-2: 0 1px 2px rgb(17 24 39 / .05), 0 10px 24px -10px rgb(17 24 39 / .16);
+  --sh-3: 0 2px 4px rgb(17 24 39 / .06), 0 20px 46px -14px rgb(17 24 39 / .3);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --accent: #FBBF24;
+    --accent-strong: #F59E0B;
+    --accent-ink: #231604;
+    --accent-soft: rgb(251 191 36 / .16);
+    --accent-ring: rgb(251 191 36 / .32);
+    --glass: rgb(16 17 20 / .66);
+    --hairline: rgb(255 255 255 / .08);
+    --sh-1: 0 1px 2px rgb(0 0 0 / .4), 0 2px 8px -2px rgb(0 0 0 / .35);
+    --sh-2: 0 1px 2px rgb(0 0 0 / .45), 0 10px 26px -10px rgb(0 0 0 / .55);
+    --sh-3: 0 2px 6px rgb(0 0 0 / .5), 0 20px 48px -14px rgb(0 0 0 / .65);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --accent: #FBBF24;
+  --accent-strong: #F59E0B;
+  --accent-ink: #231604;
+  --accent-soft: rgb(251 191 36 / .16);
+  --accent-ring: rgb(251 191 36 / .32);
+  --glass: rgb(16 17 20 / .66);
+  --hairline: rgb(255 255 255 / .08);
+  --sh-1: 0 1px 2px rgb(0 0 0 / .4), 0 2px 8px -2px rgb(0 0 0 / .35);
+  --sh-2: 0 1px 2px rgb(0 0 0 / .45), 0 10px 26px -10px rgb(0 0 0 / .55);
+  --sh-3: 0 2px 6px rgb(0 0 0 / .5), 0 20px 48px -14px rgb(0 0 0 / .65);
+}
+
+/* 1 · Sticky translucent glass header */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  margin: calc(-1 * var(--wrap-top) - env(safe-area-inset-top)) calc(-1 * var(--wrap-x)) var(--wrap-mb);
+  padding: calc(8px + env(safe-area-inset-top)) var(--wrap-x) 8px;
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(14px) saturate(1.5);
+  backdrop-filter: blur(14px) saturate(1.5);
+  border-bottom: 1px solid var(--hairline);
+  box-shadow: 0 10px 30px -22px rgb(0 0 0 / .5);
+  border-radius: 0;
+  transition: background-color .25s ease, box-shadow .25s ease;
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .topbar { background: var(--ground); }
+}
+
+/* Theme toggle */
+.theme-btn {
+  width: 44px; height: 44px; border-radius: 999px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--fill); color: var(--text);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  flex-shrink: 0;
+}
+.theme-btn .theme-ico { display: block; font-size: 18px; line-height: 1; transform: translateY(-1px); }
+.theme-btn:active { transform: scale(.94); }
+
+/* 2 · Accent tokens on primaries, active tabs/pills, bars, focus */
+::selection { background: var(--accent-ring); }
+.btn.key, .icon-btn.key, .pill-btn.key, .btn.primary, .act-btn.key, .hero-btn:not(.ghost) {
+  background: var(--accent-strong); color: var(--accent-ink);
+  box-shadow: 0 1px 2px rgb(0 0 0 / .12), 0 10px 22px -12px var(--accent-ring);
+}
+.chip[aria-pressed="true"], .seg button[aria-pressed="true"], .seg button[aria-selected="true"],
+.pick[aria-pressed="true"], .pl-pick[aria-pressed="true"], .rating-grid button[aria-pressed="true"],
+.poll-opt[aria-pressed="true"], .poll-option[aria-pressed="true"] {
+  background: var(--accent-strong); color: var(--accent-ink);
+  box-shadow: 0 1px 2px rgb(0 0 0 / .08), 0 6px 16px -10px var(--accent-ring);
+}
+.check.on { background: var(--accent-strong); border-color: var(--accent-strong); color: var(--accent-ink); }
+.progress > span { background: var(--accent); }
+.sec-head .pill-btn { background: var(--accent-soft); color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent-ring); }
+button:focus-visible, [tabindex]:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.input:focus { box-shadow: 0 0 0 2px var(--accent), 0 0 0 6px var(--accent-ring); }
+.hero-input:focus { box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 6px rgb(255 255 255 / .22); }
+
+/* Cards: crisp soft borders + layered shadows */
+.card, .item, .stat, .empty {
+  box-shadow: var(--sh-1);
+  border: 1px solid var(--hairline);
+}
+.card, .item, .stat, .empty, .sheet, .chip, .seg button, .pick, .btn, .icon-btn, .pill-btn, .mini-btn, .lang-pill button, .theme-btn {
+  transition: transform 140ms ease, background-color .18s ease, color .18s ease, box-shadow .2s ease, border-color .2s ease, opacity .18s ease;
+}
+@media (hover: hover) {
+  .item:hover, .card:hover, .stat:hover { box-shadow: var(--sh-2); }
+  .item.tap-row:hover, .rate-row:hover { border-color: var(--accent-ring); }
+}
+
+@media (max-width: 430px) {
+  .topbar { gap: 4px; }
+  .top-actions { gap: 3px; }
+  .brand { gap: 6px; }
+  .brand img { width: 28px; height: 28px; }
+  .brand h1 { font-size: 15px; }
+  .lang-pill { padding: 0 1px; }
+  .lang-pill button { min-width: 24px; padding: 0 2px; font-size: 10px; }
+}
+
+/* 4 · Hero polish */
+.hero {
+  border-radius: calc(var(--r-card) + 2px);
+  box-shadow: var(--sh-3), inset 0 0 0 1px rgb(255 255 255 / .14), inset 0 -70px 90px -70px rgb(0 0 0 / .38);
+  scroll-margin-top: 92px;
+}
+.hero .h-fill, .hero-mini, .hero-input, .hero-btn.ghost { box-shadow: inset 0 0 0 1px rgb(255 255 255 / .16); }
+.hero-big { letter-spacing: -0.025em; text-shadow: 0 2px 16px rgb(0 0 0 / .28); }
+
+/* 3 · Micro-animations */
+@keyframes rise-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.wrap > *:not(.topbar):not([hidden]) { animation: rise-in .34s cubic-bezier(.2, .7, .3, 1) both; }
+.list > * { animation: rise-in .24s cubic-bezier(.2, .7, .3, 1) both; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Category pills + section tabs (currency-gold-fa) */
+.view-pane[hidden] { display: none; }
+.view-tabs { margin-bottom: 12px; }
+.rates-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin: 12px 2px 10px; }
+.rates-meta .src-line { margin: 0; }
+.rates-meta .more { font-size: 12.5px; color: var(--quiet); white-space: nowrap; }
+.cat-chips { margin-top: 0; }
+
+</style>
+<style id="lang-strip">
+/* ===== Flag + code language strip: single-line horizontal scroll (batch 1) ===== */
+#langPill {
+  --_lang-bg: var(--accent-strong, var(--accent, var(--key)));
+  --_lang-ink: var(--accent-ink, var(--on-key));
+  --_lang-ring: var(--accent-ring, var(--key-soft, rgb(79 70 229 / .3)));
+  --_lang-line: var(--hairline, var(--hair, rgb(15 23 42 / .08)));
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  flex: 0 0 100%;
+  order: 10;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  height: auto;
+  margin: 0;
+  padding: 2px 2px 4px;
+  background: transparent;
+  border-radius: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  overscroll-behavior-x: contain;
+  box-sizing: border-box;
+}
+#langPill::-webkit-scrollbar { display: none; width: 0; height: 0; }
+#langPill button {
+  flex: 0 0 auto;
+  flex-shrink: 0;
+  white-space: nowrap;
+  width: auto;
+  min-width: 0;
+  height: 38px;
+  min-height: 38px;
+  padding: 0 13px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: .04em;
+  color: var(--quiet, var(--text));
+  background: var(--fill);
+  box-shadow: inset 0 0 0 1px var(--_lang-line);
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 140ms ease, background-color .18s ease, color .18s ease, box-shadow .2s ease, opacity .18s ease;
+}
+#langPill button .lang-flag {
+  font-size: 16px;
+  line-height: 1;
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+}
+#langPill button .lang-code {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .05em;
+  line-height: 1;
+  transform: translateY(-.5px);
+}
+#langPill button:active { transform: scale(.96); }
+#langPill button[aria-pressed="true"] {
+  background: var(--_lang-bg);
+  color: var(--_lang-ink);
+  box-shadow: 0 1px 2px rgb(0 0 0 / .10), 0 8px 18px -10px var(--_lang-ring);
+  font-weight: 800;
+}
+@media (hover: hover) {
+  #langPill button[aria-pressed="false"]:hover {
+    color: var(--text);
+    box-shadow: inset 0 0 0 1px var(--_lang-ring);
+  }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand">
+      <img src="assets/pictures/currency-exchange.svg" alt="">
+      <div class="brand-text">
+        <h1 data-i18n="appTitle">حسابگر ارز و طلا</h1>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button type="button" class="icon-btn theme-btn" id="themeBtn" aria-label="تغییر حالت روشن/تیره" data-i18n-aria="themeAria"><span class="theme-ico" aria-hidden="true">🌙</span></button>
+    </div>
+    <div class="lang-pill" id="langPill" role="group" aria-label="Language" data-i18n-aria="langAria">
+        <button type="button" data-lang="fa" aria-pressed="true" aria-label="فارسی"><span class="lang-flag" aria-hidden="true">🇮🇷</span> <span class="lang-code">FA</span></button>
+        <button type="button" data-lang="en" aria-pressed="false" aria-label="English"><span class="lang-flag" aria-hidden="true">🇬🇧</span> <span class="lang-code">EN</span></button>
+        <button type="button" data-lang="ar" aria-pressed="false" aria-label="العربية"><span class="lang-flag" aria-hidden="true">🇸🇦</span> <span class="lang-code">AR</span></button>
+        <button type="button" data-lang="zh" aria-pressed="false" aria-label="中文"><span class="lang-flag" aria-hidden="true">🇨🇳</span> <span class="lang-code">ZH</span></button>
+      </div>
+  </header>
+
+  <div class="seg view-tabs" id="viewTabs" role="tablist" aria-label="بخش‌های برنامه" data-i18n-aria="tabsAria">
+    <button type="button" role="tab" id="tabRates" data-view="rates" aria-controls="viewRates" aria-selected="true" aria-pressed="true"><span data-i18n="ratesTitle">نرخ‌ها</span></button>
+    <button type="button" role="tab" id="tabTools" data-view="tools" aria-controls="viewTools" aria-selected="false" aria-pressed="false"><span data-i18n="tabTools">مبدل و دارایی</span></button>
+  </div>
+
+  <div class="view-pane" id="viewRates" role="tabpanel" aria-labelledby="tabRates">
+    <div class="chips cat-chips" id="catChips" role="group" aria-label="دسته‌بندی نرخ‌ها" data-i18n-aria="catAria">
+      <button type="button" class="chip" data-cat="all" aria-pressed="true"><span data-i18n="catAll">همه</span> <span class="cnt" id="cntAll"></span></button>
+      <button type="button" class="chip" data-cat="currency" aria-pressed="false"><span data-i18n="catCurrency">ارز</span> <span class="cnt" id="cntCurrency"></span></button>
+      <button type="button" class="chip" data-cat="gold" aria-pressed="false"><span data-i18n="catGold">طلا و سکه</span> <span class="cnt" id="cntGold"></span></button>
+      <button type="button" class="chip" data-cat="crypto" aria-pressed="false"><span data-i18n="catCrypto">رمزارز</span> <span class="cnt" id="cntCrypto"></span></button>
+    </div>
+    <div class="rates-meta">
+      <div class="src-line" id="rateSource" hidden></div>
+      <span class="more" id="rateCount"></span>
+    </div>
+    <div class="list" id="rateList"></div>
+  </div>
+
+  <div class="view-pane" id="viewTools" role="tabpanel" aria-labelledby="tabTools" hidden>
+
+  <section class="hero hero-conv">
+    <div class="h-quiet" data-i18n="heroKicker">تبدیل سریع</div>
+    <label class="conv-field" style="margin-top:8px">
+      <span class="h-quiet" data-i18n="lblAmount">مبلغ</span>
+      <input id="convAmount" class="hero-input" inputmode="decimal" autocomplete="off" value="۱۰۰" aria-label="مبلغ" data-i18n-aria="lblAmount">
+    </label>
+    <div class="conv-row2">
+      <label class="conv-field">
+        <span class="h-quiet" data-i18n="from">از</span>
+        <span class="sel-wrap">
+          <select id="convFrom" class="hero-input hero-select" aria-label="از واحد" data-i18n-aria="fromAria"></select>
+          <svg class="glyph sel-chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg>
+        </span>
+      </label>
+      <button class="icon-btn hero-btn ghost conv-swap" id="swapBtn" aria-label="جابه‌جایی واحدها" data-i18n-aria="swapAria">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-repeat"></use></svg>
+      </button>
+      <label class="conv-field">
+        <span class="h-quiet" data-i18n="to">به</span>
+        <span class="sel-wrap">
+          <select id="convTo" class="hero-input hero-select" aria-label="به واحد" data-i18n-aria="toAria"></select>
+          <svg class="glyph sel-chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg>
+        </span>
+      </label>
+    </div>
+    <div class="conv-out">
+      <div class="h-quiet" data-i18n="equivalent">معادل</div>
+      <div class="conv-res"><span id="convNum">—</span> <span class="conv-unit" id="convUnit"></span></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head">
+      <h2 data-i18n="holdingsTitle">دارایی‌های من</h2>
+      <button class="pill-btn" id="addHoldBtn">
+        <svg class="glyph" style="width:16px;height:16px" aria-hidden="true"><use href="#glyph-plus"></use></svg>
+        <span data-i18n="addBtn">افزودن</span>
+      </button>
+    </div>
+    <div class="card hold-sum">
+      <div class="hs-col">
+        <div class="meta" data-i18n="totalValue">ارزش کل</div>
+        <div class="hs-val" id="hvTotal">—</div>
+        <div class="meta" data-i18n="toman">تومان</div>
+      </div>
+      <div class="hs-col">
+        <div class="meta" data-i18n="profitLoss">سود / زیان</div>
+        <div class="hs-val" id="hvProfit">—</div>
+        <div class="meta" id="hvPct"></div>
+      </div>
+    </div>
+    <div class="list" id="holdList" style="margin-top:10px"></div>
+  </section>
+  </div>
+  <footer class="sig"><a href="https://mehdiaskari.ir" target="_blank" rel="noopener" data-i18n="footerSig">توسعه داده شده توسط مهدی عسکری · @m38d1</a></footer>
+</div>
+<div class="sheet-backdrop" id="sheet" hidden></div>
+<script>
+"use strict";
+
+/* ---------- i18n: FA · EN · AR · ZH ---------- */
+const LANG_LIST = ["fa", "en", "ar", "zh"];
+const I18N = {
+  appTitle: ["حسابگر ارز و طلا", "Currency & Gold", "حاسبة العملات والذهب", "货币与黄金换算"],
+  langAria: ["زبان", "Language", "اللغة", "语言"],
+    themeAria: ["تغییر حالت روشن/تیره", "Toggle light/dark mode", "تبديل الوضع الفاتح/الداكن", "切换浅色/深色模式"],
+    tabTools: ["مبدل و دارایی", "Converter & holdings", "المحوّل والأصول", "换算与资产"],
+    tabsAria: ["بخش‌های برنامه", "App sections", "أقسام التطبيق", "应用分区"],
+    catAria: ["دسته‌بندی نرخ‌ها", "Rate categories", "فئات الأسعار", "汇率分类"],
+    catAll: ["همه", "All", "الكل", "全部"],
+    catCurrency: ["ارز", "Currency", "عملات", "外汇"],
+    catGold: ["طلا و سکه", "Gold & Coin", "ذهب وعملات", "黄金与金币"],
+    catCrypto: ["رمزارز", "Crypto", "عملات رقمية", "加密货币"],
+    emptyCat: ["در این دسته نرخی نیست.", "No rates in this category.", "لا أسعار في هذه الفئة.", "该分类下没有汇率。"],
+  heroKicker: ["تبدیل سریع", "Quick convert", "تحويل سريع", "快速换算"],
+  lblAmount: ["مبلغ", "Amount", "المبلغ", "金额"],
+  from: ["از", "From", "من", "从"],
+  to: ["به", "To", "إلى", "到"],
+  fromAria: ["از واحد", "From unit", "من الوحدة", "起始单位"],
+  toAria: ["به واحد", "To unit", "إلى الوحدة", "目标单位"],
+  swapAria: ["جابه‌جایی واحدها", "Swap units", "تبديل الوحدتين", "交换单位"],
+  equivalent: ["معادل", "Equals", "المعادل", "等于"],
+  ratesTitle: ["نرخ‌ها", "Rates", "الأسعار", "汇率"],
+  holdingsTitle: ["دارایی‌های من", "My holdings", "أصولي", "我的资产"],
+  addBtn: ["افزودن", "Add", "إضافة", "添加"],
+  totalValue: ["ارزش کل", "Total value", "القيمة الإجمالية", "总价值"],
+  toman: ["تومان", "Toman", "تومان", "托曼"],
+  profitLoss: ["سود / زیان", "Profit / loss", "ربح / خسارة", "盈亏"],
+  rateCount: ["{n} مورد", "{n} items", "{n} عنصر", "{n} 项"],
+  emptyRates: ["هنوز نرخی ثبت نشده است.", "No rates yet.", "لم تُسجَّل أسعار بعد.", "还没有汇率。"],
+  updatedUnset: ["به‌روزرسانی نشده", "Not updated", "لم يُحدَّث", "未更新"],
+  updatedPrefix: ["به‌روزرسانی", "Updated", "آخر تحديث", "更新于"],
+  toconvAria: ["تبدیل با {name}", "Convert with {name}", "التحويل بـ {name}", "用 {name} 换算"],
+  perUnitToman: ["هر واحد به تومان", "Per unit in Toman", "لكل وحدة بالتومان", "每单位折合托曼"],
+  copyPriceAria: ["کپی قیمت {name}", "Copy price of {name}", "نسخ سعر {name}", "复制 {name} 的价格"],
+  pickToast: ["{name} در مبدل انتخاب شد", "{name} selected in converter", "تم اختيار {name} في المحوّل", "已选择 {name} 作为换算单位"],
+  copyToast: ["{name} کپی شد: {price}", "{name} copied: {price}", "تم نسخ {name}: {price}", "已复制 {name}：{price}"],
+  copyFailed: ["کپی در این دستگاه ممکن نشد", "Copy isn't available on this device", "النسخ غير متاح على هذا الجهاز", "此设备无法复制"],
+  emptyHolds: ["دارایی‌ای ثبت نشده. با «افزودن» مقدار و قیمت خریدت را وارد کن.", "No holdings yet — tap “Add” to enter quantity and purchase price.", "لم تُسجَّل أصول بعد — اضغط «إضافة» لإدخال الكمية وسعر الشراء.", "还没有资产——点击“添加”输入数量和买入价。"],
+  noRate: ["نرخ ندارد", "No rate", "لا سعر", "无汇率"],
+  buyLabel: ["خرید {buy} · الان {cur}", "Buy {buy} · Now {cur}", "الشراء {buy} · الآن {cur}", "买入 {buy} · 现价 {cur}"],
+  toastNoRates: ["هنوز نرخی برای انتخاب دارایی نیست", "No rates to pick an asset from yet", "لا توجد أسعار لاختيار أصل منها بعد", "还没有可用于选择资产的汇率"],
+  sheetEdit: ["ویرایش دارایی", "Edit holding", "تعديل الأصل", "编辑资产"],
+  sheetAdd: ["دارایی جدید", "New holding", "أصل جديد", "新资产"],
+  lblAsset: ["دارایی", "Asset", "الأصل", "资产"],
+  lblQty: ["مقدار", "Quantity", "الكمية", "数量"],
+  phQty: ["مثلاً ۵۰۰", "e.g. 500", "مثال: 500", "例如：500"],
+  lblBuy: ["قیمت خرید (تومان)", "Purchase price (Toman)", "سعر الشراء (تومان)", "买入价（托曼）"],
+  phBuy: ["قیمت هر واحد", "Price per unit", "سعر الوحدة", "每单位价格"],
+  hintRate: ["نرخ فعلی هر واحد: {price} تومان", "Current rate per unit: {price} Toman", "السعر الحالي للوحدة: {price} تومان", "当前每单位汇率：{price} 托曼"],
+  toastPickAsset: ["دارایی را انتخاب کن", "Choose an asset", "اختر أصلًا", "请选择资产"],
+  toastBadQty: ["مقدار را درست وارد کن", "Enter a valid quantity", "أدخل كمية صحيحة", "请输入有效的数量"],
+  toastBadBuy: ["قیمت خرید را درست وارد کن", "Enter a valid purchase price", "أدخل سعر شراء صحيحًا", "请输入有效的买入价"],
+  toastAssetEdited: ["دارایی ویرایش شد", "Holding updated", "تم تعديل الأصل", "资产已更新"],
+  toastAssetAdded: ["دارایی اضافه شد", "Holding added", "أُضيف الأصل", "资产已添加"],
+  toastAssetDeleted: ["دارایی حذف شد", "Holding deleted", "تم حذف الأصل", "资产已删除"],
+  del: ["حذف", "Delete", "حذف", "删除"],
+  confirmDelete: ["تأیید حذف", "Confirm delete", "تأكيد الحذف", "确认删除"],
+  cancel: ["انصراف", "Cancel", "إلغاء", "取消"],
+  save: ["ذخیره", "Save", "حفظ", "保存"],
+  footerSig: ["توسعه داده شده توسط مهدی عسکری · @m38d1", "Developed by Mehdi Askari · @m38d1", "تم التطوير بواسطة مهدي عسكري · @m38d1", "由 Mehdi Askari 开发 · @m38d1"]
+};
+function detectLang() {
+  try {
+    const saved = localStorage.getItem("ui:lang");
+    if (LANG_LIST.includes(saved)) return saved;
+  } catch (_) {}
+  const nav = String((navigator.languages && navigator.languages[0]) || navigator.language || "").toLowerCase();
+  if (nav.startsWith("fa")) return "fa";
+  if (nav.startsWith("ar")) return "ar";
+  if (nav.startsWith("zh")) return "zh";
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (!k || k === "ui:lang") continue;
+      if (/[\u0600-\u06FF]/.test(localStorage.getItem(k) || "")) return "fa";
+    }
+  } catch (_) {}
+  return "en";
+}
+let LANG = detectLang();
+let LANG_IDX = Math.max(0, LANG_LIST.indexOf(LANG));
+function t(k, vars) {
+  const row = I18N[k];
+  let s = row ? (row[LANG_IDX] != null ? row[LANG_IDX] : row[0]) : k;
+  if (vars) s = s.replace(/\{(\w+)\}/g, (m, n) => (vars[n] == null ? "" : String(vars[n])));
+  return s;
+}
+function pctSign() { return (LANG === "en" || LANG === "zh") ? "%" : "٪"; }
+function applyStaticTexts() {
+  document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
+  document.querySelectorAll("[data-i18n-ph]").forEach(el => { el.setAttribute("placeholder", t(el.dataset.i18nPh)); });
+  document.querySelectorAll("[data-i18n-aria]").forEach(el => { el.setAttribute("aria-label", t(el.dataset.i18nAria)); });
+}
+function applyLang(l, persist) {
+  if (!LANG_LIST.includes(l)) l = "fa";
+  LANG = l; LANG_IDX = LANG_LIST.indexOf(l);
+  if (persist) { try { localStorage.setItem("ui:lang", l); } catch (_) {} }
+  document.documentElement.lang = l;
+  document.documentElement.dir = (l === "fa" || l === "ar") ? "rtl" : "ltr";
+  document.title = t("appTitle");
+  document.querySelectorAll("#langPill [data-lang]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === l)));
+  applyStaticTexts();
+  if (typeof window.__i18nRefresh === "function") window.__i18nRefresh();
+}
+
+/* ---------- Numbers and text ---------- */
+const FA_DIGITS = "۰۱۲۳۴۵۶۷۸۹";
+const EN_DIGITS = "0123456789";
+
+function toFa(v) {
+  if (LANG !== "fa") return String(v == null ? "" : v);
+  return String(v).replace(/\d/g, d => FA_DIGITS[+d]);
+}
+function toEn(v) {
+  return String(v == null ? "" : v)
+    .replace(/[۰-۹]/g, d => EN_DIGITS[FA_DIGITS.indexOf(d)])
+    .replace(/[٠-٩]/g, d => String("٠١٢٣٤٥٦٧٨٩".indexOf(d)));
+}
+function parseNum(v) {
+  const s = toEn(v).replace(/[,٬\s]/g, "").replace(/٫/g, ".");
+  if (s === "" || s === "-" || s === ".") return NaN;
+  const n = Number(s);
+  return Number.isFinite(n) ? n : NaN;
+}
+function faInt(n) {
+  if (!Number.isFinite(n)) return "—";
+  const neg = n < 0;
+  const s = Math.round(Math.abs(n)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, LANG === "fa" ? "٬" : ",");
+  return (neg ? "−" : "") + toFa(s);
+}
+function faDec(n, d) {
+  if (!Number.isFinite(n)) return "—";
+  const neg = n < 0;
+  const fixed = Math.abs(n).toFixed(d);
+  const parts = fixed.split(".");
+  const ip = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, LANG === "fa" ? "٬" : ",");
+  const out = parts.length > 1 ? ip + (LANG === "fa" ? "٫" : ".") + parts[1] : ip;
+  return (neg ? "−" : "") + toFa(out);
+}
+function fmtAmount(n) {
+  if (!Number.isFinite(n)) return "—";
+  const a = Math.abs(n);
+  if (a >= 1000 || Math.round(a) === a) return faInt(n);
+  return faDec(n, 2);
+}
+function escapeHtml(s) {
+  return String(s == null ? "" : s)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+function clamp(n, lo, hi) { return Math.max(lo, Math.min(hi, n)); }
+
+/* ---------- Dates (Gregorian ISO <-> Jalali) ---------- */
+const FA_MONTHS = ["فروردین", "اردیبهشت", "خرداد", "تیر", "مرداد", "شهریور", "مهر", "آبان", "آذر", "دی", "بهمن", "اسفند"];
+
+function todayISO() {
+  const d = new Date();
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+}
+function isoAddDays(iso, delta) {
+  const p = iso.split("-").map(Number);
+  const d = new Date(p[0], p[1] - 1, p[2]);
+  d.setDate(d.getDate() + delta);
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+}
+function gregorianToJalali(gy, gm, gd) {
+  const g_d_m = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334];
+  let jy = (gy <= 1600) ? 0 : 979;
+  let y = (gy <= 1600) ? gy - 621 : gy - 1600;
+  const y2 = (gm > 2) ? (y + 1) : y;
+  let days = (365 * y) + Math.floor((y2 + 3) / 4) - Math.floor((y2 + 99) / 100) + Math.floor((y2 + 399) / 400) - 80 + gd + g_d_m[gm - 1];
+  jy += 33 * Math.floor(days / 12053);
+  days %= 12053;
+  jy += 4 * Math.floor(days / 1461);
+  days %= 1461;
+  if (days > 365) {
+    jy += Math.floor((days - 1) / 365);
+    days = (days - 1) % 365;
+  }
+  const jm = (days < 186) ? 1 + Math.floor(days / 31) : 7 + Math.floor((days - 186) / 30);
+  const jd = 1 + ((days < 186) ? (days % 31) : ((days - 186) % 30));
+  return [jy, jm, jd];
+}
+function isoToJalali(iso) {
+  const p = String(iso || "").split("-").map(Number);
+  if (p.length !== 3 || p.some(x => !Number.isFinite(x))) return null;
+  return gregorianToJalali(p[0], p[1], p[2]);
+}
+function todayJalali() {
+  const j = isoToJalali(todayISO());
+  return j[0] + "/" + String(j[1]).padStart(2, "0") + "/" + String(j[2]).padStart(2, "0");
+}
+function faJalaliFull(iso) {
+  const j = isoToJalali(iso);
+  if (!j) return "";
+  return toFa(j[2]) + " " + FA_MONTHS[j[1] - 1] + " " + toFa(j[0]);
+}
+function faJalaliShortFromISO(iso) {
+  const j = isoToJalali(iso);
+  if (!j) return "";
+  return toFa(j[2]) + " " + FA_MONTHS[j[1] - 1];
+}
+function faJalaliFromStored(str) {
+  // "1405/10/05" -> "۵ دی"
+  const p = String(str || "").split("/").map(x => Number(toEn(x)));
+  if (p.length !== 3 || p.some(x => !Number.isFinite(x)) || p[1] < 1 || p[1] > 12) return toFa(String(str || ""));
+  return toFa(p[2]) + " " + FA_MONTHS[p[1] - 1];
+}
+function normalizeJalaliInput(str) {
+  const p = toEn(str).trim().replace(/[-.]/g, "/").split("/").map(x => x.trim());
+  if (p.length !== 3) return null;
+  const y = Number(p[0]), m = Number(p[1]), d = Number(p[2]);
+  if (!Number.isFinite(y) || !Number.isFinite(m) || !Number.isFinite(d)) return null;
+  if (y < 1300 || y > 1500 || m < 1 || m > 12 || d < 1 || d > 31) return null;
+  return y + "/" + String(m).padStart(2, "0") + "/" + String(d).padStart(2, "0");
+}
+
+/* ---------- Storage (one key per item) ---------- */
+const ID_CHARS = "abcdefghijkmnpqrstuvwxyz23456789";
+function makeId(prefix) {
+  let out = prefix;
+  for (let i = 0; i < 5; i++) out += ID_CHARS[Math.floor(Math.random() * ID_CHARS.length)];
+  return out;
+}
+function readItems(prefix) {
+  const out = [];
+  let keys = [];
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith(prefix)) keys.push(k);
+    }
+  } catch (_) { return out; }
+  for (const k of keys) {
+    const raw = localStorage.getItem(k);
+    if (!raw) continue;
+    try {
+      const obj = JSON.parse(raw);
+      if (obj && typeof obj === "object") {
+        obj._key = k;
+        if (!obj.id) obj.id = k.slice(prefix.length);
+        out.push(obj);
+      }
+    } catch (_) {}
+  }
+  return out;
+}
+function saveItem(prefix, obj) {
+  try { localStorage.setItem(prefix + obj.id, JSON.stringify(obj)); } catch (_) {}
+}
+function removeItem(prefix, id) {
+  try { localStorage.removeItem(prefix + id); } catch (_) {}
+}
+function nextOrder(items) {
+  let max = 0;
+  for (const it of items) {
+    const o = Number(it.order);
+    if (Number.isFinite(o) && o > max) max = o;
+  }
+  return max + 1;
+}
+
+/* ---------- UI helpers ---------- */
+function toast(msg) {
+  let el = document.getElementById("toast");
+  if (!el) {
+    el = document.createElement("div");
+    el.id = "toast";
+    el.setAttribute("role", "status");
+    document.body.appendChild(el);
+  }
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => el.classList.remove("show"), 1900);
+}
+
+const sheetEl = document.getElementById("sheet");
+function openSheet(html) {
+  if (!sheetEl) return;
+  sheetEl.innerHTML = '<div class="sheet" role="dialog" aria-modal="true">' + html + "</div>";
+  sheetEl.hidden = false;
+  document.documentElement.style.overflow = "hidden";
+  const f = sheetEl.querySelector("[data-autofocus]") || sheetEl.querySelector("input:not([type=hidden]), textarea");
+  if (f) setTimeout(() => { try { f.focus({ preventScroll: true }); } catch (_) {} }, 70);
+}
+function closeSheet() {
+  if (!sheetEl) return;
+  sheetEl.hidden = true;
+  sheetEl.innerHTML = "";
+  document.documentElement.style.overflow = "";
+}
+if (sheetEl) {
+  sheetEl.addEventListener("click", e => {
+    if (e.target === sheetEl) closeSheet();
+    else if (e.target.closest("[data-close]")) closeSheet();
+  });
+}
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && sheetEl && !sheetEl.hidden) closeSheet();
+});
+
+/* Event delegation for list rows:
+   - click on [data-act] -> onAct(action, id, el, event)
+   - click on [data-row] -> onRow(id, el, event)
+   - Enter/Space on focused row/action also fires. */
+function bindRows(container, onRow, onAct) {
+  if (!container) return;
+  container.addEventListener("click", e => {
+    const act = e.target.closest("[data-act]");
+    if (act && container.contains(act)) {
+      e.stopPropagation();
+      if (onAct) onAct(act.dataset.act, act.dataset.id || "", act, e);
+      return;
+    }
+    const row = e.target.closest("[data-row]");
+    if (row && container.contains(row)) {
+      if (onRow) onRow(row.dataset.row || row.dataset.id || "", row, e);
+    }
+  });
+  container.addEventListener("keydown", e => {
+    if (e.key !== "Enter" && e.key !== " " && e.key !== "Spacebar") return;
+    const act = e.target.closest("[data-act]");
+    if (act && container.contains(act)) {
+      e.preventDefault();
+      if (onAct) onAct(act.dataset.act, act.dataset.id || "", act, e);
+      return;
+    }
+    const row = e.target.closest("[data-row]");
+    if (row && container.contains(row) && e.target === row) {
+      e.preventDefault();
+      if (onRow) onRow(row.dataset.row || row.dataset.id || "", row, e);
+    }
+  });
+}
+
+/* Build a 2-step armed delete button behavior inside a sheet. */
+function armDelete(btn, onConfirm) {
+  let armed = false;
+  let timer = null;
+  btn.addEventListener("click", () => {
+    if (!armed) {
+      armed = true;
+      btn.classList.add("armed");
+      btn.dataset.label = btn.textContent;
+      btn.textContent = t("confirmDelete");
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        armed = false;
+        btn.classList.remove("armed");
+        btn.textContent = btn.dataset.label || t("del");
+      }, 3200);
+      return;
+    }
+    clearTimeout(timer);
+    onConfirm();
+  });
+}
+
+(() => {
+  const RATE_P = "rate:";
+  const HOLD_P = "hold:";
+  const TOMAN = "toman";
+  const RATE_NAME_I18N = {
+    "دلار آمریکا": ["دلار آمریکا", "US Dollar", "دولار أمريكي", "美元"],
+    "یورو": ["یورو", "Euro", "يورو", "欧元"],
+    "درهم امارات": ["درهم امارات", "UAE Dirham", "درهم إماراتي", "阿联酋迪拉姆"],
+    "طلای ۱۸ عیار (گرم)": ["طلای ۱۸ عیار (گرم)", "18K Gold (gram)", "ذهب 18 قيراط (غرام)", "18K 黄金（克）"],
+    "سکه امامی": ["سکه امامی", "Emami Coin", "عملة إمامي", "伊玛米金币"],
+    "تتر": ["تتر", "Tether", "تيثر", "泰达币"]
+  };
+  function assetName(raw) {
+    const key = String(raw || "").trim();
+    const row = RATE_NAME_I18N[key];
+    return row ? row[LANG_IDX] : key;
+  }
+
+  const conv = {
+    from: sessionStorage.getItem("cur_from") || null,
+    to: sessionStorage.getItem("cur_to") || TOMAN
+  };
+
+  const rateList = document.getElementById("rateList");
+  const holdList = document.getElementById("holdList");
+  const CATS = ["all", "currency", "gold", "crypto"];
+  let CAT = (() => { try { const v = sessionStorage.getItem("cur_cat"); return CATS.includes(v) ? v : "all"; } catch (_) { return "all"; } })();
+  function rateCat(name) {
+    const s = String(name || "");
+    if (/تتر|بیت|اتریوم|رمزارز|کریپتو|usdt|btc|eth|trx|ltc|xrp|doge|solana|crypto|tether|bitcoin|ethereum/i.test(s)) return "crypto";
+    if (/طلا|سکه|مثقال|نقره|عیار|gold|coin|silver/i.test(s)) return "gold";
+    if (/دلار|یورو|درهم|پوند|لیر|یوان|یوآن|فرانک|دینار|روبل|کرون|ین|currency|dollar|euro|dirham|pound|lira|yuan|yen|franc/i.test(s)) return "currency";
+    return "other";
+  }
+
+  function readRates() {
+    return readItems(RATE_P).sort((a, b) => {
+      const ao = Number.isFinite(Number(a.order)) ? Number(a.order) : 9999;
+      const bo = Number.isFinite(Number(b.order)) ? Number(b.order) : 9999;
+      return ao - bo || String(a.name).localeCompare(String(b.name), "fa");
+    });
+  }
+  function readHolds() {
+    return readItems(HOLD_P).sort((a, b) => {
+      const ao = Number.isFinite(Number(a.order)) ? Number(a.order) : 9999;
+      const bo = Number.isFinite(Number(b.order)) ? Number(b.order) : 9999;
+      return ao - bo;
+    });
+  }
+  function priceMap(rates) {
+    const m = { [TOMAN]: 1 };
+    for (const r of rates) m[r.id] = Number(r.price) || 0;
+    return m;
+  }
+  function unitName(id, rates) {
+    if (id === TOMAN) return t("toman");
+    const r = rates.find(x => x.id === id);
+    return r ? assetName(r.name) : "";
+  }
+  function syncSelects(rates) {
+    const ids = new Set([TOMAN, ...rates.map(r => r.id)]);
+    if (!conv.from || !ids.has(conv.from)) conv.from = rates[0] ? rates[0].id : TOMAN;
+    if (!conv.to || !ids.has(conv.to)) conv.to = TOMAN;
+    let opts = `<option value="${TOMAN}">${escapeHtml(t("toman"))}</option>`;
+    for (const r of rates) opts += `<option value="${escapeHtml(r.id)}">${escapeHtml(assetName(r.name))}</option>`;
+    const fromSel = document.getElementById("convFrom");
+    const toSel = document.getElementById("convTo");
+    fromSel.innerHTML = opts;
+    toSel.innerHTML = opts;
+    fromSel.value = conv.from;
+    toSel.value = conv.to;
+  }
+
+  function updateConv() {
+    const rates = readRates();
+    const m = priceMap(rates);
+    const amt = parseNum(document.getElementById("convAmount").value);
+    const outNum = document.getElementById("convNum");
+    const outUnit = document.getElementById("convUnit");
+    const fromRate = m[conv.from];
+    const toRate = m[conv.to];
+    if (!Number.isFinite(amt) || !(fromRate > 0) || !(toRate > 0)) {
+      outNum.textContent = "—";
+      outUnit.textContent = "";
+      return;
+    }
+    const val = amt * fromRate / toRate;
+    outNum.textContent = fmtAmount(val);
+    outUnit.textContent = unitName(conv.to, rates);
+  }
+
+  function readRateMeta() {
+    const metas = readItems("meta:");
+    return metas.find(m => m._key === "meta:rates") || null;
+  }
+  function chgHtml(r) {
+    const pct = Number(r.chgPct);
+    if (!Number.isFinite(pct) || pct === 0) return "";
+    const up = pct > 0;
+    return `<span class="chg ${up ? "up" : "down"}">${up ? "▲" : "▼"} ${faDec(Math.abs(pct), 2)}${pctSign()}</span>`;
+  }
+  function fmtWhen(meta, fallback) {
+    if (LANG === "fa" || !meta || !meta.ts) return fallback || "";
+    const d = new Date(meta.ts);
+    if (isNaN(d.getTime())) return fallback || "";
+    const loc = LANG === "en" ? "en-GB" : LANG === "ar" ? "ar-EG-u-nu-latn" : "zh-CN";
+    const opts = { timeZone: "Asia/Tehran", year: "numeric", month: "short", day: "numeric" };
+    if (/[—–]/.test(fallback || "")) { opts.hour = "2-digit"; opts.minute = "2-digit"; }
+    try { return new Intl.DateTimeFormat(loc, opts).format(d); } catch (_) { return fallback || ""; }
+  }
+  function renderSource() {
+    const el = document.getElementById("rateSource");
+    if (!el) return;
+    const meta = readRateMeta();
+    const rawLabel = (meta && meta.label) ? meta.label : "";
+    let label;
+    if (LANG === "fa") label = rawLabel || t("updatedUnset");
+    else {
+      const when = fmtWhen(meta, rawLabel);
+      label = when ? t("updatedPrefix") + ": " + when : t("updatedUnset");
+    }
+    let unit = (meta && meta.unit) ? meta.unit : "";
+    if (LANG !== "fa") unit = toEn(unit.replace(/تومان/g, t("toman")));
+    el.innerHTML = `<span class="src-chip"><span class="src-dot"></span>${escapeHtml(label)}</span>`
+      + (unit ? `<span class="src-unit">${escapeHtml(unit)}</span>` : "");
+    el.hidden = false;
+  }
+
+  function renderRates() {
+    const all = readRates();
+    const counts = { all: all.length, currency: 0, gold: 0, crypto: 0 };
+    for (const r of all) { const c = rateCat(r.name); if (c in counts) counts[c]++; }
+    for (const c of CATS) {
+      const el = document.getElementById("cnt" + c.charAt(0).toUpperCase() + c.slice(1));
+      if (el) el.textContent = all.length ? toFa(counts[c]) : "";
+    }
+    document.querySelectorAll("#catChips [data-cat]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.cat === CAT)));
+    const rates = CAT === "all" ? all : all.filter(r => rateCat(r.name) === CAT);
+    document.getElementById("rateCount").textContent = rates.length ? t("rateCount", { n: toFa(rates.length) }) : "";
+    if (!all.length) {
+      rateList.innerHTML = `<div class="empty">${escapeHtml(t("emptyRates"))}</div>`;
+      return;
+    }
+    if (!rates.length) {
+      rateList.innerHTML = `<div class="empty">${escapeHtml(t("emptyCat"))}</div>`;
+      return;
+    }
+    rateList.innerHTML = rates.map(r => `
+      <div class="item rate-row" data-row="${escapeHtml(r.id)}">
+        <div class="item-top">
+          <button class="rate-pick" data-act="toconv" data-id="${escapeHtml(r.id)}" aria-label="${escapeHtml(t("toconvAria", { name: assetName(r.name) }))}">
+            <span class="item-title">${escapeHtml(assetName(r.name))}</span>
+            <span class="meta">${escapeHtml(t("perUnitToman"))} ${chgHtml(r)}</span>
+          </button>
+          <button class="price price-btn" data-act="copy" data-id="${escapeHtml(r.id)}" aria-label="${escapeHtml(t("copyPriceAria", { name: assetName(r.name) }))}">
+            <span class="num">${faInt(Number(r.price) || 0)}</span>
+            <span class="unit">${escapeHtml(t("toman"))}</span>
+          </button>
+        </div>
+      </div>`).join("");
+  }
+
+  function pickForConvert(id) {
+    const rates = readRates();
+    const r = rates.find(x => x.id === id);
+    if (!r) return;
+    conv.from = r.id;
+    sessionStorage.setItem("cur_from", conv.from);
+    document.getElementById("convFrom").value = conv.from;
+    updateConv();
+    setView("tools");
+    const hero = document.querySelector(".hero-conv");
+    if (hero && hero.scrollIntoView) hero.scrollIntoView({ behavior: "smooth", block: "start" });
+    toast(t("pickToast", { name: assetName(r.name) }));
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(() => true, () => fallbackCopy(text));
+    }
+    return Promise.resolve(fallbackCopy(text));
+  }
+  function fallbackCopy(text) {
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand("copy");
+      ta.remove();
+      return ok;
+    } catch (_) { return false; }
+  }
+  function copyPrice(id) {
+    const r = readRates().find(x => x.id === id);
+    if (!r) return;
+    const text = faInt(Number(r.price) || 0) + " " + t("toman");
+    copyText(text).then(ok => {
+      toast(ok ? t("copyToast", { name: assetName(r.name), price: text }) : t("copyFailed"));
+    });
+  }
+
+  function computeHolds(rates, holds) {
+    const m = priceMap(rates);
+    let totalValue = 0, totalCost = 0;
+    const rows = holds.map(h => {
+      const cur = m[h.assetId];
+      const qty = Number(h.qty) || 0;
+      const buy = Number(h.buy) || 0;
+      const hasRate = Number.isFinite(cur) && cur > 0;
+      const value = hasRate ? qty * cur : 0;
+      const cost = qty * buy;
+      totalValue += value;
+      totalCost += cost;
+      return { h, qty, buy, cur: hasRate ? cur : null, value, cost, profit: value - cost, pct: cost > 0 ? (value - cost) / cost * 100 : 0 };
+    });
+    return { rows, totalValue, totalCost, profit: totalValue - totalCost, pct: totalCost > 0 ? (totalValue - totalCost) / totalCost * 100 : 0 };
+  }
+
+  function qtyText(q) {
+    const r = Math.round(q);
+    return Math.abs(q - r) < 1e-6 ? faInt(q) : faDec(q, 2);
+  }
+
+  function renderHolds() {
+    const rates = readRates();
+    const holds = readHolds();
+    const sum = computeHolds(rates, holds);
+
+    document.getElementById("hvTotal").textContent = holds.length ? faInt(sum.totalValue) : "—";
+    const pEl = document.getElementById("hvProfit");
+    const pctEl = document.getElementById("hvPct");
+    if (holds.length) {
+      pEl.textContent = (sum.profit > 0 ? "+" : "") + faInt(sum.profit);
+      pEl.className = "hs-val " + (sum.profit > 0 ? "pos" : sum.profit < 0 ? "neg" : "");
+      pctEl.textContent = (sum.pct > 0 ? "+" : "") + faDec(sum.pct, 1) + pctSign();
+      pctEl.className = "meta " + (sum.pct > 0 ? "pos" : sum.pct < 0 ? "neg" : "");
+    } else {
+      pEl.textContent = "—";
+      pEl.className = "hs-val";
+      pctEl.textContent = "";
+    }
+
+    if (!holds.length) {
+      holdList.innerHTML = `<div class="empty">${escapeHtml(t("emptyHolds"))}</div>`;
+      return;
+    }
+    holdList.innerHTML = sum.rows.map(r => {
+      const h = r.h;
+      const pctTxt = (r.pct > 0 ? "+" : "") + faDec(r.pct, 1) + pctSign();
+      const tone = r.profit > 0 ? "green" : r.profit < 0 ? "red" : "plain";
+      const curTxt = r.cur != null ? faInt(r.cur) : t("noRate");
+      return `
+      <div class="item tap-row" data-row="${escapeHtml(h.id)}" role="button" tabindex="0">
+        <div class="item-top">
+          <div class="item-main">
+            <div class="item-title">${qtyText(r.qty)} ${escapeHtml(assetName(h.assetName || ""))}</div>
+            <div class="meta">${escapeHtml(t("buyLabel", { buy: faInt(r.buy), cur: curTxt }))}</div>
+          </div>
+          <div class="price">
+            <span class="num">${faInt(r.value)}</span>
+            <span class="tag ${tone}">${pctTxt}</span>
+          </div>
+        </div>
+      </div>`;
+    }).join("");
+  }
+
+  function renderAll() {
+    const rates = readRates();
+    syncSelects(rates);
+    renderSource();
+    renderRates();
+    renderHolds();
+    updateConv();
+  }
+
+  function openHoldSheet(id) {
+    const rates = readRates();
+    const holds = readHolds();
+    const it = id ? holds.find(h => h.id === id) : null;
+    if (!rates.length) { toast(t("toastNoRates")); return; }
+    const selId = it && rates.some(r => r.id === it.assetId) ? it.assetId : rates[0].id;
+    const opts = rates.map(r => `<option value="${escapeHtml(r.id)}"${r.id === selId ? " selected" : ""}>${escapeHtml(assetName(r.name))}</option>`).join("");
+    openSheet(`
+      <div class="grab"></div>
+      <h3 class="sheet-title">${escapeHtml(it ? t("sheetEdit") : t("sheetAdd"))}</h3>
+      <label class="field"><span class="lbl">${escapeHtml(t("lblAsset"))}</span>
+        <span class="sel-wrap">
+          <select class="input" id="fAsset">${opts}</select>
+          <svg class="glyph sel-chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg>
+        </span>
+        <span class="hint" id="curHint"></span>
+      </label>
+      <div class="row2">
+        <label class="field"><span class="lbl">${escapeHtml(t("lblQty"))}</span>
+          <input class="input" id="fQty" inputmode="decimal" value="${it ? toFa(it.qty) : ""}" placeholder="${escapeHtml(t("phQty"))}">
+        </label>
+        <label class="field"><span class="lbl">${escapeHtml(t("lblBuy"))}</span>
+          <input class="input" id="fBuy" inputmode="decimal" value="${it ? faInt(Number(it.buy) || 0) : ""}" placeholder="${escapeHtml(t("phBuy"))}">
+        </label>
+      </div>
+      <div class="actions">
+        ${it ? `<button class="btn danger" id="delBtn">${escapeHtml(t("del"))}</button>` : ""}
+        <button class="btn" data-close>${escapeHtml(t("cancel"))}</button>
+        <button class="btn key" id="saveBtn">${escapeHtml(t("save"))}</button>
+      </div>`);
+    const assetSel = document.getElementById("fAsset");
+    const hint = document.getElementById("curHint");
+    const buyEl = document.getElementById("fBuy");
+    function updateHint() {
+      const r = rates.find(x => x.id === assetSel.value);
+      hint.textContent = r ? t("hintRate", { price: faInt(Number(r.price) || 0) }) : "";
+      if (r && !buyEl.value.trim()) buyEl.placeholder = faInt(Number(r.price) || 0);
+    }
+    assetSel.addEventListener("change", updateHint);
+    updateHint();
+    document.getElementById("saveBtn").addEventListener("click", () => {
+      const r = rates.find(x => x.id === assetSel.value);
+      const qty = parseNum(document.getElementById("fQty").value);
+      const buy = parseNum(buyEl.value);
+      if (!r) { toast(t("toastPickAsset")); return; }
+      if (!(qty > 0)) { toast(t("toastBadQty")); return; }
+      if (!(buy > 0)) { toast(t("toastBadBuy")); return; }
+      const obj = it ? Object.assign({}, it) : { id: makeId("h_"), order: nextOrder(holds) };
+      delete obj._key;
+      obj.assetId = r.id;
+      obj.assetName = r.name;
+      obj.qty = qty;
+      obj.buy = buy;
+      saveItem(HOLD_P, obj);
+      closeSheet();
+      renderAll();
+      toast(it ? t("toastAssetEdited") : t("toastAssetAdded"));
+    });
+    const del = document.getElementById("delBtn");
+    if (del) armDelete(del, () => {
+      removeItem(HOLD_P, it.id);
+      closeSheet();
+      renderAll();
+      toast(t("toastAssetDeleted"));
+    });
+  }
+
+  document.getElementById("convAmount").addEventListener("input", updateConv);
+  document.getElementById("convFrom").addEventListener("change", e => {
+    conv.from = e.target.value;
+    sessionStorage.setItem("cur_from", conv.from);
+    updateConv();
+  });
+  document.getElementById("convTo").addEventListener("change", e => {
+    conv.to = e.target.value;
+    sessionStorage.setItem("cur_to", conv.to);
+    updateConv();
+  });
+  document.getElementById("swapBtn").addEventListener("click", () => {
+    const tmp = conv.from;
+    conv.from = conv.to;
+    conv.to = tmp;
+    sessionStorage.setItem("cur_from", conv.from);
+    sessionStorage.setItem("cur_to", conv.to);
+    document.getElementById("convFrom").value = conv.from;
+    document.getElementById("convTo").value = conv.to;
+    updateConv();
+  });
+  document.getElementById("addHoldBtn").addEventListener("click", () => openHoldSheet(null));
+  bindRows(rateList, id => pickForConvert(id), (act, id) => {
+    if (act === "toconv") pickForConvert(id);
+    else if (act === "copy") copyPrice(id);
+  });
+  bindRows(holdList, id => openHoldSheet(id));
+
+  const viewTabs = document.getElementById("viewTabs");
+  const panes = { rates: document.getElementById("viewRates"), tools: document.getElementById("viewTools") };
+  let VIEW = (() => { try { const v = sessionStorage.getItem("cur_view"); return (v === "rates" || v === "tools") ? v : "rates"; } catch (_) { return "rates"; } })();
+  function setView(v, persist) {
+    if (!panes[v]) v = "rates";
+    VIEW = v;
+    if (persist) { try { sessionStorage.setItem("cur_view", v); } catch (_) {} }
+    for (const k in panes) panes[k].hidden = k !== v;
+    viewTabs.querySelectorAll("[data-view]").forEach(b => {
+      const on = b.dataset.view === v;
+      b.setAttribute("aria-selected", String(on));
+      b.setAttribute("aria-pressed", String(on));
+    });
+  }
+  viewTabs.querySelectorAll("[data-view]").forEach(b => b.addEventListener("click", () => setView(b.dataset.view, true)));
+  document.getElementById("catChips").addEventListener("click", e => {
+    const b = e.target.closest("[data-cat]");
+    if (!b || !CATS.includes(b.dataset.cat)) return;
+    CAT = b.dataset.cat;
+    try { sessionStorage.setItem("cur_cat", CAT); } catch (_) {}
+    renderRates();
+  });
+  setView(VIEW, false);
+
+  window.__i18nRefresh = renderAll;
+  document.querySelectorAll("#langPill [data-lang]").forEach(b => {
+    b.addEventListener("click", () => applyLang(b.dataset.lang, true));
+  });
+  applyLang(LANG, false);
+})();
+</script>
+<script>
+/* ---------- Light / dark theme toggle ---------- */
+(function () {
+  var root = document.documentElement;
+  var btn = document.getElementById("themeBtn");
+  if (!btn) return;
+  var ico = btn.querySelector(".theme-ico") || btn;
+  var mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+  function current() {
+    var t = root.getAttribute("data-theme");
+    if (t === "light" || t === "dark") return t;
+    return mq && mq.matches ? "dark" : "light";
+  }
+  function paint() {
+    var dark = current() === "dark";
+    ico.textContent = dark ? "\u2600\uFE0F" : "\uD83C\uDF19";
+    btn.setAttribute("aria-pressed", String(dark));
+  }
+  btn.addEventListener("click", function () {
+    var next = current() === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("ui:theme", next); } catch (_) {}
+    paint();
+  });
+  if (mq) {
+    if (mq.addEventListener) mq.addEventListener("change", paint);
+    else if (mq.addListener) mq.addListener(paint);
+  }
+  paint();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1707 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>سرویس و خرج ماشین</title>
+<script>(function(){try{var m=localStorage.getItem("ui:theme");var t=(m==="light"||m==="dark")?m:((window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light");document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<style>
+@font-face{font-family:"Vazirmatn";src:url("fonts/Vazirmatn-Regular.ttf") format("truetype");font-weight:400 500;font-display:swap;}
+@font-face{font-family:"Vazirmatn";src:url("fonts/Vazirmatn-Bold.ttf") format("truetype");font-weight:600 800;font-display:swap;}
+:root {
+  --ground: #F6F7F9;
+  --card: #FFFFFF;
+  --fill: #F1F3F5;
+  --fill-strong: #E4E7EB;
+  --text: #111214;
+  --quiet: #5F6570;
+  --faint: #9298A3;
+  --key: var(--accent-strong);
+  --on-key: #FFFFFF;
+  --accent: #0284C7;
+  --accent-strong: #0278B5;
+  --accent-soft: rgb(2 132 199 / .12);
+  --accent-ring: rgb(2 132 199 / .34);
+  --line: rgb(15 23 42 / .08);
+  --glass: rgb(255 255 255 / .74);
+  --glass-line: rgb(15 23 42 / .07);
+  --shadow-card: 0 1px 2px rgb(16 24 40 / .04), 0 10px 26px -10px rgb(16 24 40 / .16);
+  --shadow-float: 0 14px 36px -12px rgb(16 24 40 / .22);
+  --hero-a: #015682;
+  --hero-b: #0278B5;
+  --green: #147D4B;
+  --green-bg: rgb(20 125 75 / .11);
+  --amber: #9A5B06;
+  --amber-bg: rgb(154 91 6 / .13);
+  --red: #C0322B;
+  --red-bg: rgb(192 50 43 / .11);
+  --blue: #2258AD;
+  --blue-bg: rgb(34 88 173 / .11);
+  --violet: #6842BC;
+  --violet-bg: rgb(104 66 188 / .12);
+  --teal: #0E6E6A;
+  --teal-bg: rgb(14 110 106 / .11);
+  --star: #B97606;
+  --shadow: 0 8px 28px rgb(0 0 0 / .14);
+  --r-card: 20px;
+  --r-part: 12px;
+}
+:root[data-theme="dark"] {
+    --ground: #101114;
+    --card: #1B1D22;
+    --fill: rgb(255 255 255 / .07);
+    --fill-strong: rgb(255 255 255 / .14);
+    --text: #F4F5F7;
+    --quiet: #B4BAC6;
+    --faint: #7E8490;
+    --key: var(--accent-strong);
+    --on-key: #07202E;
+    --green: #4ADE80;
+    --green-bg: rgb(74 222 128 / .14);
+    --amber: #FBBF24;
+    --amber-bg: rgb(251 191 36 / .14);
+    --red: #F87171;
+    --red-bg: rgb(248 113 113 / .14);
+    --blue: #7FB3FF;
+    --blue-bg: rgb(127 179 255 / .14);
+    --violet: #B79CFF;
+    --violet-bg: rgb(183 156 255 / .15);
+    --teal: #5ED3C8;
+    --teal-bg: rgb(94 211 200 / .14);
+    --star: #FBBF24;
+    --shadow: 0 10px 32px rgb(0 0 0 / .45);
+    --accent: #38BDF8;
+    --accent-strong: #38BDF8;
+    --accent-soft: rgb(56 189 248 / .16);
+    --accent-ring: rgb(56 189 248 / .42);
+    --line: rgb(255 255 255 / .09);
+    --glass: rgb(18 20 25 / .74);
+    --glass-line: rgb(255 255 255 / .08);
+    --shadow-card: 0 1px 2px rgb(0 0 0 / .35), 0 12px 28px -10px rgb(0 0 0 / .55);
+    --shadow-float: 0 16px 40px -12px rgb(0 0 0 / .6);
+    --hero-a: #015682;
+    --hero-b: #0278B5;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ground: #101114;
+    --card: #1B1D22;
+    --fill: rgb(255 255 255 / .07);
+    --fill-strong: rgb(255 255 255 / .14);
+    --text: #F4F5F7;
+    --quiet: #B4BAC6;
+    --faint: #7E8490;
+    --key: var(--accent-strong);
+    --on-key: #07202E;
+    --green: #4ADE80;
+    --green-bg: rgb(74 222 128 / .14);
+    --amber: #FBBF24;
+    --amber-bg: rgb(251 191 36 / .14);
+    --red: #F87171;
+    --red-bg: rgb(248 113 113 / .14);
+    --blue: #7FB3FF;
+    --blue-bg: rgb(127 179 255 / .14);
+    --violet: #B79CFF;
+    --violet-bg: rgb(183 156 255 / .15);
+    --teal: #5ED3C8;
+    --teal-bg: rgb(94 211 200 / .14);
+    --star: #FBBF24;
+    --shadow: 0 10px 32px rgb(0 0 0 / .45);
+    --accent: #38BDF8;
+    --accent-strong: #38BDF8;
+    --accent-soft: rgb(56 189 248 / .16);
+    --accent-ring: rgb(56 189 248 / .42);
+    --line: rgb(255 255 255 / .09);
+    --glass: rgb(18 20 25 / .74);
+    --glass-line: rgb(255 255 255 / .08);
+    --shadow-card: 0 1px 2px rgb(0 0 0 / .35), 0 12px 28px -10px rgb(0 0 0 / .55);
+    --shadow-float: 0 16px 40px -12px rgb(0 0 0 / .6);
+    --hero-a: #015682;
+    --hero-b: #0278B5;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--ground); -webkit-text-size-adjust: 100%; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--ground);
+  color: var(--text);
+  font-family: "Vazirmatn", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+  -webkit-tap-highlight-color: transparent;
+  overflow-x: hidden;
+  min-height: 100vh;
+  overflow-wrap: break-word;
+}
+button, input, textarea, select {
+  font: inherit;
+  font-family: "Vazirmatn", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  color: inherit;
+  appearance: none;
+  -webkit-appearance: none;
+  border: 0;
+  background: none;
+  padding: 0;
+  margin: 0;
+  border-radius: 0;
+}
+button { cursor: pointer; }
+button, .tap {
+  transition: transform 120ms ease-out, background-color 150ms ease-out, color 150ms ease-out, opacity 150ms ease-out;
+}
+button:active, .tap:active { transform: scale(.97); }
+button:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--key); outline-offset: 2px; }
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+a { color: inherit; }
+h1, h2, h3, p { margin: 0; }
+
+.glyph { width: 20px; height: 20px; flex-shrink: 0; display: inline-block; vertical-align: middle; }
+.sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+.wrap {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: calc(14px + env(safe-area-inset-top)) 16px calc(44px + env(safe-area-inset-bottom));
+  min-width: 0;
+}
+
+/* Header */
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.brand img { width: 38px; height: 38px; object-fit: contain; flex-shrink: 0; }
+.brand-text { min-width: 0; }
+.brand h1 { font-size: 20px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.25; text-wrap: balance; }
+.brand .sub { font-size: 12.5px; color: var(--quiet); line-height: 1.4; }
+.top-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+.icon-btn {
+  width: 44px; height: 44px; border-radius: 999px;
+  background: var(--fill); color: var(--text);
+  display: inline-flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.icon-btn.key { background: var(--key); color: var(--on-key); }
+.pill-btn {
+  height: 44px; padding: 0 16px; border-radius: 999px;
+  background: var(--fill); color: var(--text);
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  font-size: 13.5px; font-weight: 600; white-space: nowrap; flex-shrink: 0;
+}
+.pill-btn.key { background: var(--key); color: var(--on-key); }
+
+/* Hero card (one backdrop) */
+.hero {
+  position: relative;
+  border-radius: var(--r-card);
+  padding: 18px;
+  margin-bottom: 14px;
+  background: #14181F center / cover no-repeat;
+  color: #FFFFFF;
+  overflow: hidden;
+  min-width: 0;
+}
+.hero .h-quiet { color: rgb(255 255 255 / .74); font-size: 12.5px; }
+.hero .h-fill { background: rgb(255 255 255 / .12); border-radius: var(--r-part); }
+.hero input::placeholder, .hero textarea::placeholder { color: rgb(255 255 255 / .55); }
+.hero-input {
+  width: 100%; height: 48px; border-radius: var(--r-part);
+  background: rgb(255 255 255 / .14); color: #FFFFFF;
+  padding: 0 12px; font-size: 15px; font-weight: 600; outline: none;
+}
+.hero-input:focus { box-shadow: 0 0 0 2px #FFFFFF; }
+.hero .progress { background: rgb(255 255 255 / .2); }
+.hero .progress > span { background: #FFFFFF; }
+.hero-btn {
+  height: 50px; padding: 0 22px; border-radius: 14px;
+  background: #FFFFFF; color: #111214;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  font-size: 15px; font-weight: 700; white-space: nowrap;
+}
+.hero-btn.ghost { background: rgb(255 255 255 / .14); color: #FFFFFF; padding: 0 16px; }
+.hero-big { font-size: 30px; font-weight: 800; line-height: 1.12; letter-spacing: -0.02em; }
+.hero-big .unit { font-size: 14px; font-weight: 600; color: rgb(255 255 255 / .74); margin-inline-start: 4px; letter-spacing: 0; }
+.hero-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+.hero-row.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.hero-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.hero-mini {
+  height: 44px; padding: 0 14px; border-radius: 999px;
+  background: rgb(255 255 255 / .14); color: #FFFFFF;
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12.5px; font-weight: 600; white-space: nowrap; flex-shrink: 0;
+}
+.hero-mini .glyph { width: 16px; height: 16px; }
+.hero-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 8px; }
+
+/* Chips */
+.chips {
+  display: flex; gap: 8px; overflow-x: auto;
+  margin: 0 -16px; padding: 2px 16px 2px;
+  scrollbar-width: none; min-width: 0;
+}
+.chips::-webkit-scrollbar { display: none; }
+.chip {
+  height: 44px; padding: 0 14px; border-radius: 999px;
+  background: var(--fill); color: var(--text);
+  font-size: 13.5px; font-weight: 600; white-space: nowrap;
+  display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0;
+}
+.chip .cnt { font-size: 12px; color: var(--quiet); font-weight: 500; }
+.chip[aria-pressed="true"] { background: var(--key); color: var(--on-key); }
+.chip[aria-pressed="true"] .cnt { color: inherit; opacity: .72; }
+
+/* Segmented control */
+.seg {
+  display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px;
+  padding: 4px; background: var(--fill); border-radius: 14px; min-width: 0;
+}
+.seg button {
+  height: 44px; border-radius: 10px; padding: 0 6px;
+  font-size: 13.5px; font-weight: 600; color: var(--quiet);
+  display: flex; align-items: center; justify-content: center; gap: 5px;
+  white-space: nowrap; min-width: 0;
+}
+.seg button[aria-pressed="true"] { background: var(--key); color: var(--on-key); }
+.seg button .cnt { font-size: 11.5px; opacity: .72; }
+
+/* Sections and cards */
+.sec { margin-top: 18px; }
+.sec-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 2px 8px; }
+.sec-head h2 { font-size: 15px; font-weight: 700; }
+.sec-head .more { font-size: 12.5px; color: var(--quiet); }
+.card { background: var(--card); border-radius: var(--r-card); padding: 16px; min-width: 0; }
+.list { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.item { background: var(--card); border-radius: var(--r-card); padding: 10px 14px; min-width: 0; }
+.item.tap-row { cursor: pointer; }
+.item-top { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.item-main { flex: 1; min-width: 0; }
+.item-title { font-size: 15px; font-weight: 600; line-height: 1.45; overflow-wrap: anywhere; }
+.item-title.done { color: var(--quiet); text-decoration: line-through; text-decoration-thickness: 1.5px; }
+.title-line { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+.meta { font-size: 12.5px; color: var(--quiet); line-height: 1.55; display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.note { font-size: 13px; color: var(--quiet); margin-top: 4px; line-height: 1.65; overflow-wrap: anywhere; }
+
+.rating { display: inline-flex; align-items: center; gap: 3px; color: var(--quiet); font-size: 12.5px; font-weight: 600; flex-shrink: 0; }
+.rating.on { color: var(--star); }
+.rating .glyph { width: 16px; height: 16px; }
+.rating .max { color: var(--quiet); font-weight: 500; }
+
+/* Stats */
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+.stats.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.stat { background: var(--card); border-radius: 16px; padding: 10px 12px; min-width: 0; }
+.stat .lbl { font-size: 12px; color: var(--quiet); display: flex; align-items: center; gap: 4px; }
+.stat .val { font-size: 15px; font-weight: 700; line-height: 1.4; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.stat .val .unit { font-size: 11px; font-weight: 500; color: var(--quiet); margin-inline-start: 3px; }
+
+/* Tags and dots */
+.tag {
+  display: inline-flex; align-items: center; gap: 4px;
+  height: 22px; padding: 0 8px; border-radius: 999px;
+  font-size: 11.5px; font-weight: 600; white-space: nowrap; flex-shrink: 0;
+}
+.tag .glyph { width: 13px; height: 13px; }
+.tag.green { color: var(--green); background: var(--green-bg); }
+.tag.amber { color: var(--amber); background: var(--amber-bg); }
+.tag.red { color: var(--red); background: var(--red-bg); }
+.tag.blue { color: var(--blue); background: var(--blue-bg); }
+.tag.violet { color: var(--violet); background: var(--violet-bg); }
+.tag.teal { color: var(--teal); background: var(--teal-bg); }
+.tag.plain { color: var(--quiet); background: var(--fill); }
+.dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; background: var(--quiet); display: inline-block; }
+.dot.red { background: var(--red); }
+.dot.amber { background: var(--amber); }
+.dot.green { background: var(--green); }
+.dot.blue { background: var(--blue); }
+.dot.violet { background: var(--violet); }
+.dot.teal { background: var(--teal); }
+
+/* Progress */
+.progress { height: 8px; border-radius: 999px; background: var(--fill-strong); overflow: hidden; min-width: 0; }
+.progress > span { display: block; height: 100%; border-radius: 999px; background: var(--key); transition: width 180ms ease-out; }
+.progress.green > span { background: var(--green); }
+.progress.amber > span { background: var(--amber); }
+.progress.red > span { background: var(--red); }
+.progress.blue > span { background: var(--blue); }
+.progress.violet > span { background: var(--violet); }
+.progress.teal > span { background: var(--teal); }
+.progress-row { display: flex; align-items: center; gap: 10px; margin-top: 8px; min-width: 0; }
+
+/* Buttons */
+.btn {
+  height: 48px; border-radius: 14px; padding: 0 16px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  font-size: 15px; font-weight: 600; flex: 1; min-width: 0;
+  background: var(--fill); color: var(--text); white-space: nowrap;
+}
+.btn.key { background: var(--key); color: var(--on-key); }
+.btn.danger { background: var(--red-bg); color: var(--red); }
+.btn.danger.armed { background: var(--red); color: #FFFFFF; }
+.btn.auto { flex: 0 0 auto; }
+.mini-btn {
+  height: 44px; padding: 0 12px; border-radius: 12px;
+  background: var(--fill); color: var(--text);
+  font-size: 12.5px; font-weight: 600; white-space: nowrap; flex-shrink: 0;
+  display: inline-flex; align-items: center; gap: 5px;
+}
+.mini-btn .glyph { width: 15px; height: 15px; }
+
+/* Checkbox */
+.check-hit {
+  width: 44px; height: 44px; margin: -8px;
+  display: inline-flex; align-items: center; justify-content: center;
+  flex-shrink: 0; border-radius: 12px; color: inherit;
+}
+.check {
+  width: 24px; height: 24px; border-radius: 8px;
+  border: 1.5px solid var(--quiet);
+  display: flex; align-items: center; justify-content: center;
+  color: transparent; flex-shrink: 0;
+  transition: background-color 140ms ease-out, border-color 140ms ease-out;
+}
+.check .glyph { width: 14px; height: 14px; }
+.check.on { background: var(--key); border-color: var(--key); color: var(--on-key); }
+
+/* Forms */
+.field { display: block; margin-bottom: 12px; min-width: 0; }
+.field > .lbl { display: block; font-size: 12.5px; color: var(--quiet); margin: 0 2px 5px; }
+.input {
+  display: block; width: 100%; height: 46px; border-radius: var(--r-part);
+  background: var(--fill); padding: 0 12px; font-size: 15px; color: var(--text); outline: none;
+}
+textarea.input { height: auto; min-height: 82px; padding: 10px 12px; resize: vertical; line-height: 1.6; }
+.input:focus { box-shadow: 0 0 0 2px var(--key); }
+.input::placeholder { color: var(--faint); }
+.row2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.row3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.sel-wrap { position: relative; display: block; min-width: 0; }
+.sel-wrap select { padding-inline-end: 34px; }
+.sel-wrap .sel-chev {
+  position: absolute; inset-inline-end: 10px; top: 50%; transform: translateY(-50%);
+  width: 18px; height: 18px; pointer-events: none; opacity: .7;
+}
+.hero .sel-wrap .sel-chev { opacity: .85; }
+.pick-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.pick-grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pick {
+  height: 44px; padding: 0 10px; border-radius: 12px;
+  background: var(--fill); color: var(--text);
+  font-size: 13px; font-weight: 600;
+  display: flex; align-items: center; justify-content: center; gap: 5px; min-width: 0; white-space: nowrap;
+}
+.pick[aria-pressed="true"] { background: var(--key); color: var(--on-key); }
+.pick .dot { width: 7px; height: 7px; }
+
+/* Sheet */
+.sheet-backdrop {
+  position: fixed; inset: 0; background: rgb(0 0 0 / .45); z-index: 60;
+  display: flex; align-items: flex-end; justify-content: center;
+}
+.sheet-backdrop[hidden] { display: none; }
+.sheet {
+  width: 100%; max-width: 560px; max-height: 88vh; overflow-y: auto;
+  background: var(--card); border-radius: 22px 22px 0 0;
+  padding: 10px 16px calc(18px + env(safe-area-inset-bottom));
+  box-shadow: var(--shadow);
+  animation: sheet-in 180ms ease-out;
+}
+@keyframes sheet-in { from { transform: translateY(22px); opacity: .6; } to { transform: none; opacity: 1; } }
+.grab { width: 38px; height: 4px; border-radius: 999px; background: var(--fill-strong); margin: 2px auto 12px; }
+.sheet-title { font-size: 17px; font-weight: 700; margin: 0 0 12px; }
+.actions { display: flex; gap: 8px; margin-top: 16px; }
+.hint { font-size: 12px; color: var(--quiet); margin-top: 6px; line-height: 1.5; }
+
+.empty { padding: 28px 16px; text-align: center; color: var(--quiet); font-size: 13.5px; background: var(--card); border-radius: var(--r-card); }
+
+#toast {
+  position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom));
+  transform: translateX(-50%) translateY(12px);
+  background: var(--key); color: var(--on-key);
+  padding: 10px 18px; border-radius: 999px; font-size: 13.5px; font-weight: 600;
+  opacity: 0; pointer-events: none; transition: opacity 160ms ease-out, transform 160ms ease-out;
+  z-index: 120; max-width: 82vw; text-align: center;
+}
+#toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+.pos { color: var(--green); }
+.neg { color: var(--red); }
+.num-big { font-size: 26px; font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; }
+.nowrap { white-space: nowrap; }
+
+.hero-car { background-image: url(assets/backdrops/e8.jpg); }
+.list[hidden], #logView[hidden] { display: none; }
+.field[hidden] { display: none; }
+.stats.two .stat .val { font-size: 17px; }
+.log-amt { font-size: 15.5px; font-weight: 700; white-space: nowrap; flex-shrink: 0; }
+.item { padding-top: 12px; padding-bottom: 12px; }
+.rem-item .tag { min-width: 62px; justify-content: center; }
+.rem-pct { font-size: 12px; color: var(--quiet); white-space: nowrap; flex-shrink: 0; min-width: 34px; text-align: end; }
+
+.hero-badges { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+.hbadge {
+  min-height: 34px; padding: 6px 12px; border-radius: 999px;
+  background: rgb(255 255 255 / .14); color: #FFFFFF;
+  font-size: 13px; font-weight: 700; display: inline-flex; align-items: baseline; gap: 5px;
+  white-space: nowrap;
+}
+.hbadge small { font-size: 11px; font-weight: 500; color: rgb(255 255 255 / .74); }
+
+.chart-card { padding: 12px 10px 8px; }
+.month-chart { display: block; width: 100%; height: auto; overflow: visible; }
+.month-chart text { font-family: inherit; }
+
+.rem-presets { margin: 0 -16px; padding: 2px 16px 4px; }
+.rem-presets .chip { max-width: 220px; }
+
+/* Signature */
+.sign { margin-top: 28px; text-align: center; font-size: 11.5px; font-weight: 500; color: var(--faint); letter-spacing: .01em; }
+
+/* Language pill (FA · EN · AR · ZH) */
+.topbar { flex-wrap: wrap; row-gap: 8px; }
+.lang-pill {
+  display: inline-flex; align-items: center; gap: 2px; height: 44px; padding: 0 2px;
+  border-radius: 999px; background: var(--fill); flex-shrink: 0;
+}
+.lang-pill button {
+  height: 44px; min-width: 30px; padding: 0 5px; border-radius: 999px;
+  font-size: 11px; font-weight: 700; letter-spacing: .03em; color: var(--quiet);
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.lang-pill button[aria-pressed="true"] { background: var(--key); color: var(--on-key); }
+@media (max-width: 430px) {
+  .brand h1 { font-size: 17px; }
+  .brand img { width: 32px; height: 32px; }
+  .brand { gap: 8px; }
+  .top-actions { gap: 6px; }
+  .lang-pill button { min-width: 28px; padding: 0 4px; font-size: 10.5px; }
+}
+
+/* ---------- Flagship polish: glass header, signature accent, theme toggle, micro-motion ---------- */
+html { background: var(--ground); }
+body { overflow-x: clip; }
+.wrap { padding-top: 0; }
+
+.topbar {
+  position: -webkit-sticky;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  margin: 0 -16px 14px;
+  padding: calc(8px + env(safe-area-inset-top)) 16px 8px;
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  backdrop-filter: blur(14px) saturate(160%);
+  border-bottom: 1px solid var(--glass-line);
+  box-shadow: 0 10px 24px -20px rgb(15 23 42 / .45);
+}
+.theme-btn {
+  width: 44px; height: 44px; border-radius: 999px; flex-shrink: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--fill); color: var(--text);
+  border: 1px solid var(--line);
+  font-size: 18px; line-height: 1;
+  box-shadow: var(--shadow-card);
+  transition: transform 140ms ease-out, background-color 180ms ease, border-color 180ms ease;
+}
+.theme-btn:hover { background: var(--fill-strong); }
+.theme-btn:active { transform: scale(.94); }
+.theme-btn:focus-visible { outline: 2px solid var(--accent-ring); outline-offset: 2px; }
+
+/* Signature accent on controls */
+button:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--accent-ring); outline-offset: 2px; }
+.icon-btn.key, .pill-btn.key, .btn.key {
+  background: var(--accent-strong);
+  background-image: linear-gradient(135deg, rgb(255 255 255 / .16), rgb(255 255 255 / 0) 62%);
+  color: var(--on-key);
+  box-shadow: 0 10px 20px -10px var(--accent-ring);
+}
+.lang-pill button[aria-pressed="true"] { background: var(--key); color: var(--on-key); box-shadow: 0 4px 12px -6px var(--accent-ring); }
+.seg button[aria-pressed="true"], .chip[aria-pressed="true"], .pick[aria-pressed="true"] {
+  background: var(--key); color: var(--on-key);
+  box-shadow: 0 6px 14px -8px var(--accent-ring);
+}
+.check.on { background: var(--key); border-color: var(--key); color: var(--on-key); }
+.progress { box-shadow: inset 0 1px 2px rgb(15 23 42 / .10); }
+.progress > span { background: linear-gradient(90deg, var(--accent-strong), var(--accent)); }
+.hero .progress > span { background: linear-gradient(90deg, #FFFFFF, rgb(255 255 255 / .78)); }
+.input:focus { box-shadow: 0 0 0 2px var(--accent-ring); }
+.today-tag { box-shadow: 0 4px 10px -6px var(--accent-ring); }
+#toast { box-shadow: var(--shadow-float); }
+::selection { background: var(--accent-soft); }
+
+/* Crisp soft card borders + layered shadows */
+.card, .item, .stat, .empty, .sheet { border: 1px solid var(--line); }
+.card, .item, .stat, .empty { box-shadow: var(--shadow-card); }
+.sheet { border-bottom: 0; box-shadow: var(--shadow-float); }
+
+/* Elevated hero */
+.hero {
+  border-radius: 24px;
+  padding: 20px 18px;
+  border: 1px solid rgb(255 255 255 / .12);
+  box-shadow: var(--shadow-float), inset 0 1px 0 rgb(255 255 255 / .16);
+  isolation: isolate;
+}
+.hero::before {
+  content: "";
+  position: absolute; inset: 0; z-index: -1; border-radius: inherit;
+  background:
+    radial-gradient(115% 130% at 0% 0%, var(--hero-a) 0%, transparent 62%),
+    radial-gradient(90% 110% at 100% 100%, var(--hero-b) 0%, transparent 58%);
+  opacity: .84;
+}
+.hero-mini, .hbadge, .hero-delta, .hero-btn.ghost { border: 1px solid rgb(255 255 255 / .18); }
+.hero-mini:hover { background: rgb(255 255 255 / .2); }
+.hero-btn { color: var(--hero-a); box-shadow: 0 10px 22px -12px rgb(0 0 0 / .5); }
+
+/* Micro-motion */
+@keyframes polish-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.hero, .seg, .stats, .sec, .list { animation: polish-rise .34s cubic-bezier(.2, .8, .2, 1) both; }
+.hero { animation-delay: .03s; }
+.seg { animation-delay: .06s; }
+.stats, .sec, .list { animation-delay: .09s; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* Keep the header on one compact row; let the title wrap inside its space */
+.topbar { flex-wrap: nowrap; }
+.brand-text h1 { overflow-wrap: anywhere; }
+@media (max-width: 430px) {
+  .brand h1 { font-size: 16px; }
+  .brand img { width: 30px; height: 30px; }
+  .brand { gap: 7px; }
+  .top-actions { gap: 5px; }
+  .lang-pill { padding: 0 2px; gap: 1px; }
+  .lang-pill button { min-width: 26px; padding: 0 3px; font-size: 10px; }
+  .theme-btn { width: 44px; height: 44px; font-size: 17px; }
+}
+
+/* Explicit colour-scheme per active theme */
+:root[data-theme="dark"] { color-scheme: dark; }
+:root[data-theme="light"] { color-scheme: light; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { color-scheme: dark; } }
+</style>
+<style id="lang-strip">
+/* ===== Flag + code language strip: single-line horizontal scroll (batch 2) ===== */
+#langPill {
+  --_lang-bg: var(--accent-strong, var(--accent, var(--key)));
+  --_lang-ink: var(--accent-ink, var(--on-key));
+  --_lang-ring: var(--accent-ring, var(--key-soft, rgb(79 70 229 / .3)));
+  --_lang-line: var(--hairline, var(--hair, rgb(15 23 42 / .08)));
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  flex: 0 0 100%;
+  order: 10;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  height: auto;
+  margin: 0;
+  padding: 2px 2px 4px;
+  background: transparent;
+  border-radius: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  overscroll-behavior-x: contain;
+  box-sizing: border-box;
+}
+#langPill::-webkit-scrollbar { display: none; width: 0; height: 0; }
+#langPill button {
+  flex: 0 0 auto;
+  flex-shrink: 0;
+  white-space: nowrap;
+  width: auto;
+  min-width: 0;
+  height: 38px;
+  min-height: 38px;
+  padding: 0 13px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: .04em;
+  color: var(--quiet, var(--text));
+  background: var(--fill);
+  box-shadow: inset 0 0 0 1px var(--_lang-line);
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 140ms ease, background-color .18s ease, color .18s ease, box-shadow .2s ease, opacity .18s ease;
+}
+#langPill button .lang-flag {
+  font-size: 16px;
+  line-height: 1;
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+}
+#langPill button .lang-code {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .05em;
+  line-height: 1;
+  transform: translateY(-.5px);
+}
+#langPill button:active { transform: scale(.96); }
+#langPill button[aria-pressed="true"] {
+  background: var(--_lang-bg);
+  color: var(--_lang-ink);
+  box-shadow: 0 1px 2px rgb(0 0 0 / .10), 0 8px 18px -10px var(--_lang-ring);
+  font-weight: 800;
+}
+@media (hover: hover) {
+  #langPill button[aria-pressed="false"]:hover {
+    color: var(--text);
+    box-shadow: inset 0 0 0 1px var(--_lang-ring);
+  }
+}
+/* ===== Batch 2: header title row stays on one line, strip takes its own full line ===== */
+header.topbar, header.top { flex-wrap: wrap; row-gap: 8px; }
+header.topbar .brand, header.top .brand { flex: 1 1 0; min-width: 0; }
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="glyph-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+<symbol id="glyph-pencil" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="glyph-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="glyph-shopping-bag" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z M3 6h18 M16 10a4 4 0 0 1-8 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="glyph-flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z M4 22v-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand">
+      <img src="assets/pictures/car-coins.svg" alt="">
+      <div class="brand-text">
+        <h1 data-i18n="appTitle">سرویس و خرج ماشین</h1>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="تغییر حالت روشن / تیره" data-i18n-aria="themeToggle" aria-pressed="false"><span id="themeIcon" aria-hidden="true">🌙</span></button>
+      <button class="icon-btn key" id="addBtn" aria-label="افزودن" data-i18n-aria="addAria">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-plus"></use></svg>
+      </button>
+    </div>
+    <div class="lang-pill" id="langPill" role="group" aria-label="Language">
+        <button type="button" data-lang="fa" aria-pressed="true" aria-label="فارسی"><span class="lang-flag" aria-hidden="true">🇮🇷</span> <span class="lang-code">FA</span></button>
+        <button type="button" data-lang="en" aria-pressed="false" aria-label="English"><span class="lang-flag" aria-hidden="true">🇬🇧</span> <span class="lang-code">EN</span></button>
+        <button type="button" data-lang="ar" aria-pressed="false" aria-label="العربية"><span class="lang-flag" aria-hidden="true">🇸🇦</span> <span class="lang-code">AR</span></button>
+        <button type="button" data-lang="zh" aria-pressed="false" aria-label="中文"><span class="lang-flag" aria-hidden="true">🇨🇳</span> <span class="lang-code">ZH</span></button>
+      </div>
+  </header>
+
+  <section class="hero hero-car">
+    <div class="hero-top">
+      <span class="h-quiet" data-i18n="odoNow">کیلومترشمار فعلی</span>
+      <button class="hero-mini" id="editOdoBtn">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-pencil"></use></svg><span data-i18n="update">به‌روزرسانی</span>
+      </button>
+    </div>
+    <div class="hero-big" id="heroOdo" style="margin-top:6px">۰ <span class="unit">کیلومتر</span></div>
+    <div class="hero-badges">
+      <span class="hbadge" id="badgeL100">— <small>L/100km</small></span>
+      <span class="hbadge" id="badgeTkm">— <small data-i18n="tomanPerKm">تومان بر کیلومتر</small></span>
+    </div>
+  </section>
+
+  <div class="stats two">
+    <div class="stat">
+      <div class="lbl" data-i18n="monthSpend">خرج این ماه</div>
+      <div class="val" id="stMonth">۰</div>
+      <div class="meta" id="stMonthSub" style="font-size:11.5px"></div>
+    </div>
+    <div class="stat">
+      <div class="lbl" data-i18n="totalSpend">خرج کل</div>
+      <div class="val" id="stTotal">۰</div>
+      <div class="meta" id="stTotalSub" style="font-size:11.5px"></div>
+    </div>
+  </div>
+
+  <div class="seg" id="tabSeg" style="margin-top:14px">
+    <button data-tab="service" aria-pressed="true"><span data-i18n="tabService">سرویس‌ها</span> <span class="cnt" id="remCnt"></span></button>
+    <button data-tab="log" aria-pressed="false"><span data-i18n="tabLog">دفترچه خرج</span> <span class="cnt" id="logCnt"></span></button>
+  </div>
+
+  <div class="list" id="remList" style="margin-top:14px"></div>
+
+  <div id="logView" hidden>
+    <section class="sec" style="margin-top:14px">
+      <div class="sec-head">
+        <h2 data-i18n="recentChart">خرج ماه‌های اخیر</h2>
+        <span class="more" id="chartMore"></span>
+      </div>
+      <div class="card chart-card">
+        <svg id="monthChart" class="month-chart" role="img" aria-label="نمودار خرج ماهانه" data-i18n-aria="chartAria"></svg>
+      </div>
+    </section>
+    <div class="list" id="logList" style="margin-top:14px"></div>
+  </div>
+  <footer class="sign"><a href="https://mehdiaskari.ir" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;" data-i18n="sign">توسعه داده شده توسط مهدی عسکری · @m38d1</a></footer>
+</div>
+<div class="sheet-backdrop" id="sheet" hidden></div>
+<script>
+"use strict";
+
+/* ---------- i18n: FA · EN · AR · ZH ---------- */
+const LANG_LIST = ["fa", "en", "ar", "zh"];
+const I18N = {
+  appTitle: ["سرویس و خرج ماشین", "Car Service & Costs", "سجل صيانة السيارة ومصاريفها", "车辆保养与开销"],
+  sign: ["توسعه داده شده توسط مهدی عسکری · \u200e@m38d1", "Developed by Mehdi Askari · @m38d1", "تم التطوير بواسطة مهدي عسكري · \u200e@m38d1", "由 Mehdi Askari 开发 · @m38d1"],
+  themeToggle: ["تغییر حالت روشن / تیره", "Toggle light / dark theme", "تبديل الوضع الفاتح / الداكن", "切换浅色 / 深色主题"],
+  addAria: ["افزودن", "Add", "إضافة", "添加"],
+  odoNow: ["کیلومترشمار فعلی", "Current odometer", "عداد الكيلومترات الحالي", "当前里程"],
+  update: ["به‌روزرسانی", "Update", "تحديث", "更新"],
+  kmUnit: ["کیلومتر", "km", "كم", "公里"],
+  tomanPerKm: ["تومان بر کیلومتر", "Toman per km", "تومان لكل كم", "每公里托曼"],
+  monthSpend: ["خرج این ماه", "This month's spend", "مصروف هذا الشهر", "本月支出"],
+  totalSpend: ["خرج کل", "Total spend", "إجمالي المصروف", "总支出"],
+  tabService: ["سرویس‌ها", "Services", "الخدمات", "保养"],
+  tabLog: ["دفترچه خرج", "Expense log", "سجل المصاريف", "支出记录"],
+  recentChart: ["خرج ماه‌های اخیر", "Recent months' spending", "مصاريف الأشهر الأخيرة", "近几个月支出"],
+  chartAria: ["نمودار خرج ماهانه", "Monthly spending chart", "مخطط المصاريف الشهرية", "每月支出图表"],
+  confirmDelete: ["تأیید حذف", "Confirm delete", "تأكيد الحذف", "确认删除"],
+  del: ["حذف", "Delete", "حذف", "删除"],
+  cancel: ["انصراف", "Cancel", "إلغاء", "取消"],
+  save: ["ذخیره", "Save", "حفظ", "保存"],
+  typeFuel: ["سوخت", "Fuel", "وقود", "燃油"],
+  typeService: ["سرویس", "Service", "صيانة", "保养"],
+  typeOther: ["سایر", "Other", "أخرى", "其他"],
+  toneGreen: ["مهلت دارد", "On track", "في الموعد", "尚未到期"],
+  toneAmber: ["نزدیک", "Due soon", "قريب", "即将到期"],
+  toneRed: ["گذشته", "Overdue", "متأخر", "已过期"],
+  kmLeft: ["{n} کیلومتر مانده", "{n} km left", "بقي {n} كم", "还剩 {n} 公里"],
+  kmPast: ["{n} کیلومتر گذشته", "{n} km overdue", "تجاوزت {n} كم", "已超 {n} 公里"],
+  serviceAtKm: ["سرویس در {n} کیلومتر", "Service at {n} km", "الصيانة عند {n} كم", "保养里程 {n} 公里"],
+  daysLeft: ["{n} روز مانده", "{n} days left", "بقي {n} يوم", "还剩 {n} 天"],
+  daysPast: ["{n} روز گذشته", "{n} days overdue", "تأخرت {n} يوم", "已超 {n} 天"],
+  dueOn: ["سررسید {d}", "Due {d}", "الاستحقاق {d}", "到期 {d}"],
+  noDate: ["بدون تاریخ", "No date", "بدون تاريخ", "无日期"],
+  tomanAmount: ["{n} تومان", "{n} Toman", "{n} تومان", "{n} 托曼"],
+  toman: ["تومان", "Toman", "تومان", "托曼"],
+  nItemsToman: ["{n} مورد · تومان", "{n} entries · Toman", "{n} عنصر · تومان", "{n} 条 · 托曼"],
+  remEmpty: ["سرویسی ثبت نکردی؛ با دکمه‌ی + یادآور اضافه کن.", "No services yet — tap + to add a reminder.", "لم تسجّل أي خدمة بعد — اضغط + لإضافة تذكير.", "还没有保养记录，点击 + 添加提醒。"],
+  logEmpty: ["هنوز خرجی ثبت نکردی؛ با دکمه‌ی + سوخت‌گیری یا هزینه‌ات را وارد کن.", "No expenses yet — tap + to log fuel or a cost.", "لم تسجّل أي مصروف بعد — اضغط + لتسجيل وقود أو تكلفة.", "还没有支出记录，点击 + 记录加油或开销。"],
+  percentSign: ["٪", "%", "٪", "%"],
+  litersN: ["{n} لیتر", "{n} L", "{n} لتر", "{n} 升"],
+  kmN: ["{n} کیلومتر", "{n} km", "{n} كم", "{n} 公里"],
+  odoSheetTitle: ["به‌روزرسانی کیلومترشمار", "Update odometer", "تحديث عداد الكيلومترات", "更新里程表"],
+  odoCurrent: ["کیلومتر فعلی", "Current odometer", "الكيلومترات الحالية", "当前里程"],
+  odoPh: ["مثلاً ۴۸٬۲۵۰", "e.g. 48,250", "مثال: 48,250", "例如：48,250"],
+  odoInvalid: ["عدد کیلومتر را درست وارد کن", "Enter a valid odometer number", "أدخل عدد الكيلومترات بشكل صحيح", "请输入有效的里程数"],
+  odoSaved: ["کیلومترشمار به‌روز شد", "Odometer updated", "تم تحديث العداد", "里程表已更新"],
+  remEditTitle: ["ویرایش یادآور", "Edit reminder", "تعديل التذكير", "编辑提醒"],
+  remNewTitle: ["یادآور سرویس", "Service reminder", "تذكير بالصيانة", "保养提醒"],
+  quickPresets: ["پیشنهاد سریع", "Quick presets", "اقتراحات سريعة", "快速预设"],
+  nameLbl: ["نام", "Name", "الاسم", "名称"],
+  remNamePh: ["مثلاً تعویض روغن", "e.g. Oil change", "مثال: تغيير الزيت", "例如：更换机油"],
+  remBasis: ["مبنای یادآوری", "Remind me by", "أساس التذكير", "提醒依据"],
+  byKm: ["بر اساس کیلومتر", "By kilometer", "حسب الكيلومترات", "按里程"],
+  byDate: ["بر اساس تاریخ", "By date", "حسب التاريخ", "按日期"],
+  dueKmLbl: ["سرویس در کیلومتر", "Service at km", "الصيانة عند كم", "保养里程（公里）"],
+  dueKmPh: ["مثلاً ۵۰٬۰۰۰", "e.g. 50,000", "مثال: 50,000", "例如：50,000"],
+  dueDateLbl: ["تاریخ سررسید (مثل ۱۴۰۵/۱۱/۰۵)", "Due date (e.g. 1405/11/05)", "تاريخ الاستحقاق (مثل 1405/11/05)", "到期日期（如 1405/11/05）"],
+  datePh1: ["۱۴۰۵/۱۱/۰۵", "1405/11/05", "1405/11/05", "1405/11/05"],
+  enterRemName: ["نام یادآور را وارد کن", "Enter the reminder name", "أدخل اسم التذكير", "请输入提醒名称"],
+  enterKm: ["عدد کیلومتر را وارد کن", "Enter the kilometer number", "أدخل عدد الكيلومترات", "请输入里程数"],
+  enterDate1: ["تاریخ را مثل ۱۴۰۵/۱۱/۰۵ وارد کن", "Enter the date like 1405/11/05", "أدخل التاريخ مثل 1405/11/05", "请按 1405/11/05 格式输入日期"],
+  edited: ["ویرایش شد", "Updated", "تم التعديل", "已更新"],
+  remAdded: ["یادآور اضافه شد", "Reminder added", "تمت إضافة التذكير", "提醒已添加"],
+  deleted: ["حذف شد", "Deleted", "تم الحذف", "已删除"],
+  logEditTitle: ["ویرایش مورد", "Edit entry", "تعديل العنصر", "编辑记录"],
+  logNewTitle: ["ثبت خرج جدید", "New expense", "تسجيل مصروف جديد", "记录新支出"],
+  typeLbl: ["نوع", "Type", "النوع", "类型"],
+  titleLbl: ["عنوان", "Title", "العنوان", "标题"],
+  titlePh: ["مثلاً بنزین سوپر", "e.g. Premium petrol", "مثال: بنزين سوبر", "例如：高级汽油"],
+  amountLbl: ["مبلغ (تومان)", "Amount (Toman)", "المبلغ (تومان)", "金额（托曼）"],
+  amountPh: ["مثلاً ۲٬۰۰۰٬۰۰۰", "e.g. 2,000,000", "مثال: 2,000,000", "例如：2,000,000"],
+  dateLbl: ["تاریخ (مثل ۱۴۰۵/۱۰/۰۸)", "Date (e.g. 1405/10/08)", "التاريخ (مثل 1405/10/08)", "日期（如 1405/10/08）"],
+  datePh2: ["۱۴۰۵/۱۰/۰۸", "1405/10/08", "1405/10/08", "1405/10/08"],
+  odoLbl: ["کیلومترشمار", "Odometer", "عداد الكيلومترات", "里程表"],
+  odoPh2: ["مثلاً ۴۸٬۰۰۰", "e.g. 48,000", "مثال: 48,000", "例如：48,000"],
+  litersLbl: ["مقدار سوخت (لیتر)", "Fuel amount (liters)", "كمية الوقود (لتر)", "燃油量（升）"],
+  litersPh: ["مثلاً ۴۲", "e.g. 42", "مثال: 42", "例如：42"],
+  enterTitle: ["عنوان را وارد کن", "Enter the title", "أدخل العنوان", "请输入标题"],
+  enterAmount: ["مبلغ را درست وارد کن", "Enter a valid amount", "أدخل المبلغ بشكل صحيح", "请输入有效金额"],
+  enterDate2: ["تاریخ را مثل ۱۴۰۵/۱۰/۰۸ وارد کن", "Enter the date like 1405/10/08", "أدخل التاريخ مثل 1405/10/08", "请按 1405/10/08 格式输入日期"],
+  enterOdo: ["کیلومترشمار را وارد کن", "Enter the odometer", "أدخل عداد الكيلومترات", "请输入里程表读数"],
+  enterLiters: ["مقدار سوخت (لیتر) را وارد کن", "Enter the fuel amount (liters)", "أدخل كمية الوقود (لتر)", "请输入燃油量（升）"],
+  saved: ["ثبت شد", "Saved", "تم التسجيل", "已记录"],
+  unitB: [" میلیارد", "B", " مليار", "十亿"],
+  unitM: ["م", "M", "م", "百万"],
+  unitK: ["هز", "K", "ألف", "千"],
+  months: [["فروردین", "اردیبهشت", "خرداد", "تیر", "مرداد", "شهریور", "مهر", "آبان", "آذر", "دی", "بهمن", "اسفند"], ["Farvardin", "Ordibehesht", "Khordad", "Tir", "Mordad", "Shahrivar", "Mehr", "Aban", "Azar", "Dey", "Bahman", "Esfand"], ["فروردين", "أرديبهشت", "خرداد", "تیر", "مرداد", "شهریور", "مهر", "آبان", "آذر", "دي", "بهمن", "اسفند"], ["1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月", "12月"]],
+  presets: [
+    ["تعویض روغن موتور", "فیلتر روغن", "فیلتر هوا", "فیلتر کابین", "لنت ترمز", "شمع موتور", "تایرها", "تعویض ضد یخ", "بیمه شخص ثالث", "معاینه فنی"],
+    ["Engine oil change", "Oil filter", "Air filter", "Cabin filter", "Brake pads", "Spark plugs", "Tires", "Coolant change", "Third-party insurance", "Technical inspection"],
+    ["تغيير زيت المحرك", "فلتر الزيت", "فلتر الهواء", "فلتر المقصورة", "فحمات الفرامل", "بواجي المحرك", "الإطارات", "تغيير سائل التبريد", "تأمين الطرف الثالث", "الفحص الفني"],
+    ["更换机油", "机油滤清器", "空气滤清器", "空调滤清器", "刹车片", "火花塞", "轮胎", "更换防冻液", "第三者保险", "车辆年检"]
+  ]
+};
+
+function detectLang() {
+  try {
+    const saved = localStorage.getItem("ui:lang");
+    if (LANG_LIST.includes(saved)) return saved;
+  } catch (_) {}
+  const nav = String((navigator.languages && navigator.languages[0]) || navigator.language || "").toLowerCase();
+  if (nav.startsWith("fa")) return "fa";
+  if (nav.startsWith("ar")) return "ar";
+  if (nav.startsWith("zh")) return "zh";
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (!k || k === "ui:lang") continue;
+      if (/[\u0600-\u06FF]/.test(localStorage.getItem(k) || "")) return "fa";
+    }
+  } catch (_) {}
+  return "en";
+}
+let LANG = detectLang();
+let LANG_IDX = Math.max(0, LANG_LIST.indexOf(LANG));
+function t(k, vars) {
+  const row = I18N[k];
+  let s = row ? (row[LANG_IDX] != null ? row[LANG_IDX] : row[0]) : k;
+  if (vars) s = s.replace(/\{(\w+)\}/g, (m, n) => (vars[n] == null ? "" : String(vars[n])));
+  return s;
+}
+function nd(v) { return LANG === "fa" ? toFa(v) : String(v == null ? "" : v); }
+function monthName(i) { const row = I18N.months[LANG_IDX] || I18N.months[0]; return row[i] != null ? row[i] : I18N.months[0][i]; }
+function presetLabel(i) { const row = I18N.presets[LANG_IDX] || I18N.presets[0]; return row[i] != null ? row[i] : I18N.presets[0][i]; }
+function typeLabel(k) { return t(k === "fuel" ? "typeFuel" : k === "service" ? "typeService" : "typeOther"); }
+function toneLabel(tone) { return t(tone === "green" ? "toneGreen" : tone === "amber" ? "toneAmber" : "toneRed"); }
+function applyStaticTexts() {
+  document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
+  document.querySelectorAll("[data-i18n-ph]").forEach(el => { el.setAttribute("placeholder", t(el.dataset.i18nPh)); });
+  document.querySelectorAll("[data-i18n-aria]").forEach(el => { el.setAttribute("aria-label", t(el.dataset.i18nAria)); });
+}
+/* ---------- Theme: manual light/dark toggle (persisted in ui:theme) ---------- */
+const THEME_KEY = "ui:theme";
+function systemTheme() {
+  try { return (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light"; }
+  catch (_) { return "light"; }
+}
+function storedTheme() {
+  try { const v = localStorage.getItem(THEME_KEY); if (v === "light" || v === "dark") return v; } catch (_) {}
+  return null;
+}
+function currentTheme() { return storedTheme() || systemTheme(); }
+function applyTheme(theme, persist) {
+  const v = theme === "dark" ? "dark" : "light";
+  document.documentElement.setAttribute("data-theme", v);
+  if (persist) { try { localStorage.setItem(THEME_KEY, v); } catch (_) {} }
+  const btn = document.getElementById("themeBtn");
+  if (btn) {
+    btn.setAttribute("aria-pressed", String(v === "dark"));
+    const ic = document.getElementById("themeIcon");
+    if (ic) ic.textContent = v === "dark" ? "☀️" : "🌙";
+  }
+}
+function initTheme() {
+  applyTheme(currentTheme(), false);
+  const btn = document.getElementById("themeBtn");
+  if (btn) btn.addEventListener("click", () => applyTheme(currentTheme() === "dark" ? "light" : "dark", true));
+  try {
+    const mq = window.matchMedia("(prefers-color-scheme: dark)");
+    const onChange = () => { if (!storedTheme()) applyTheme(systemTheme(), false); };
+    if (mq.addEventListener) mq.addEventListener("change", onChange);
+    else if (mq.addListener) mq.addListener(onChange);
+  } catch (_) {}
+}
+
+function applyLang(l, persist) {
+  if (!LANG_LIST.includes(l)) l = "fa";
+  LANG = l; LANG_IDX = LANG_LIST.indexOf(l);
+  if (persist) { try { localStorage.setItem("ui:lang", l); } catch (_) {} }
+  document.documentElement.lang = l;
+  document.documentElement.dir = (l === "fa" || l === "ar") ? "rtl" : "ltr";
+  document.title = t("appTitle");
+  document.querySelectorAll("#langPill [data-lang]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === l)));
+  applyStaticTexts();
+  if (typeof window.__i18nRefresh === "function") window.__i18nRefresh();
+}
+
+/* ---------- Numbers and text ---------- */
+const FA_DIGITS = "۰۱۲۳۴۵۶۷۸۹";
+const EN_DIGITS = "0123456789";
+
+function toFa(v) {
+  return String(v).replace(/\d/g, d => FA_DIGITS[+d]);
+}
+function toEn(v) {
+  return String(v == null ? "" : v)
+    .replace(/[۰-۹]/g, d => EN_DIGITS[FA_DIGITS.indexOf(d)])
+    .replace(/[٠-٩]/g, d => String("٠١٢٣٤٥٦٧٨٩".indexOf(d)));
+}
+function parseNum(v) {
+  const s = toEn(v).replace(/[,٬\s]/g, "").replace(/٫/g, ".");
+  if (s === "" || s === "-" || s === ".") return NaN;
+  const n = Number(s);
+  return Number.isFinite(n) ? n : NaN;
+}
+function faInt(n) {
+  if (!Number.isFinite(n)) return "—";
+  const neg = n < 0;
+  const s = Math.round(Math.abs(n)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, LANG === "fa" ? "٬" : ",");
+  return (neg ? "−" : "") + nd(s);
+}
+function faDec(n, d) {
+  if (!Number.isFinite(n)) return "—";
+  const neg = n < 0;
+  const fixed = Math.abs(n).toFixed(d);
+  const parts = fixed.split(".");
+  const ip = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, LANG === "fa" ? "٬" : ",");
+  const out = parts.length > 1 ? ip + (LANG === "fa" ? "٫" : ".") + parts[1] : ip;
+  return (neg ? "−" : "") + nd(out);
+}
+function fmtAmount(n) {
+  if (!Number.isFinite(n)) return "—";
+  const a = Math.abs(n);
+  if (a >= 1000 || Math.round(a) === a) return faInt(n);
+  return faDec(n, 2);
+}
+function escapeHtml(s) {
+  return String(s == null ? "" : s)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+function clamp(n, lo, hi) { return Math.max(lo, Math.min(hi, n)); }
+
+/* ---------- Dates (Gregorian ISO <-> Jalali) ---------- */
+const FA_MONTHS = ["فروردین", "اردیبهشت", "خرداد", "تیر", "مرداد", "شهریور", "مهر", "آبان", "آذر", "دی", "بهمن", "اسفند"];
+
+function todayISO() {
+  const d = new Date();
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+}
+function isoAddDays(iso, delta) {
+  const p = iso.split("-").map(Number);
+  const d = new Date(p[0], p[1] - 1, p[2]);
+  d.setDate(d.getDate() + delta);
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+}
+function gregorianToJalali(gy, gm, gd) {
+  const g_d_m = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334];
+  let jy = (gy <= 1600) ? 0 : 979;
+  let y = (gy <= 1600) ? gy - 621 : gy - 1600;
+  const y2 = (gm > 2) ? (y + 1) : y;
+  let days = (365 * y) + Math.floor((y2 + 3) / 4) - Math.floor((y2 + 99) / 100) + Math.floor((y2 + 399) / 400) - 80 + gd + g_d_m[gm - 1];
+  jy += 33 * Math.floor(days / 12053);
+  days %= 12053;
+  jy += 4 * Math.floor(days / 1461);
+  days %= 1461;
+  if (days > 365) {
+    jy += Math.floor((days - 1) / 365);
+    days = (days - 1) % 365;
+  }
+  const jm = (days < 186) ? 1 + Math.floor(days / 31) : 7 + Math.floor((days - 186) / 30);
+  const jd = 1 + ((days < 186) ? (days % 31) : ((days - 186) % 30));
+  return [jy, jm, jd];
+}
+function isoToJalali(iso) {
+  const p = String(iso || "").split("-").map(Number);
+  if (p.length !== 3 || p.some(x => !Number.isFinite(x))) return null;
+  return gregorianToJalali(p[0], p[1], p[2]);
+}
+function todayJalali() {
+  const j = isoToJalali(todayISO());
+  return j[0] + "/" + String(j[1]).padStart(2, "0") + "/" + String(j[2]).padStart(2, "0");
+}
+function faJalaliFull(iso) {
+  const j = isoToJalali(iso);
+  if (!j) return "";
+  return nd(j[2]) + " " + monthName(j[1] - 1) + " " + nd(j[0]);
+}
+function faJalaliShortFromISO(iso) {
+  const j = isoToJalali(iso);
+  if (!j) return "";
+  return nd(j[2]) + " " + monthName(j[1] - 1);
+}
+function faJalaliFromStored(str) {
+  // "1405/10/05" -> "۵ دی"
+  const p = String(str || "").split("/").map(x => Number(toEn(x)));
+  if (p.length !== 3 || p.some(x => !Number.isFinite(x)) || p[1] < 1 || p[1] > 12) return nd(String(str || ""));
+  return nd(p[2]) + " " + monthName(p[1] - 1);
+}
+function normalizeJalaliInput(str) {
+  const p = toEn(str).trim().replace(/[-.]/g, "/").split("/").map(x => x.trim());
+  if (p.length !== 3) return null;
+  const y = Number(p[0]), m = Number(p[1]), d = Number(p[2]);
+  if (!Number.isFinite(y) || !Number.isFinite(m) || !Number.isFinite(d)) return null;
+  if (y < 1300 || y > 1500 || m < 1 || m > 12 || d < 1 || d > 31) return null;
+  return y + "/" + String(m).padStart(2, "0") + "/" + String(d).padStart(2, "0");
+}
+
+/* ---------- Storage (one key per item) ---------- */
+const ID_CHARS = "abcdefghijkmnpqrstuvwxyz23456789";
+function makeId(prefix) {
+  let out = prefix;
+  for (let i = 0; i < 5; i++) out += ID_CHARS[Math.floor(Math.random() * ID_CHARS.length)];
+  return out;
+}
+function readItems(prefix) {
+  const out = [];
+  let keys = [];
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith(prefix)) keys.push(k);
+    }
+  } catch (_) { return out; }
+  for (const k of keys) {
+    const raw = localStorage.getItem(k);
+    if (!raw) continue;
+    try {
+      const obj = JSON.parse(raw);
+      if (obj && typeof obj === "object") {
+        obj._key = k;
+        if (!obj.id) obj.id = k.slice(prefix.length);
+        out.push(obj);
+      }
+    } catch (_) {}
+  }
+  return out;
+}
+function saveItem(prefix, obj) {
+  try { localStorage.setItem(prefix + obj.id, JSON.stringify(obj)); } catch (_) {}
+}
+function removeItem(prefix, id) {
+  try { localStorage.removeItem(prefix + id); } catch (_) {}
+}
+function nextOrder(items) {
+  let max = 0;
+  for (const it of items) {
+    const o = Number(it.order);
+    if (Number.isFinite(o) && o > max) max = o;
+  }
+  return max + 1;
+}
+
+/* ---------- UI helpers ---------- */
+function toast(msg) {
+  let el = document.getElementById("toast");
+  if (!el) {
+    el = document.createElement("div");
+    el.id = "toast";
+    el.setAttribute("role", "status");
+    document.body.appendChild(el);
+  }
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => el.classList.remove("show"), 1900);
+}
+
+const sheetEl = document.getElementById("sheet");
+function openSheet(html) {
+  if (!sheetEl) return;
+  sheetEl.innerHTML = '<div class="sheet" role="dialog" aria-modal="true">' + html + "</div>";
+  sheetEl.hidden = false;
+  document.documentElement.style.overflow = "hidden";
+  const f = sheetEl.querySelector("[data-autofocus]") || sheetEl.querySelector("input:not([type=hidden]), textarea");
+  if (f) setTimeout(() => { try { f.focus({ preventScroll: true }); } catch (_) {} }, 70);
+}
+function closeSheet() {
+  if (!sheetEl) return;
+  sheetEl.hidden = true;
+  sheetEl.innerHTML = "";
+  document.documentElement.style.overflow = "";
+}
+if (sheetEl) {
+  sheetEl.addEventListener("click", e => {
+    if (e.target === sheetEl) closeSheet();
+    else if (e.target.closest("[data-close]")) closeSheet();
+  });
+}
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && sheetEl && !sheetEl.hidden) closeSheet();
+});
+
+/* Event delegation for list rows:
+   - click on [data-act] -> onAct(action, id, el, event)
+   - click on [data-row] -> onRow(id, el, event)
+   - Enter/Space on focused row/action also fires. */
+function bindRows(container, onRow, onAct) {
+  if (!container) return;
+  container.addEventListener("click", e => {
+    const act = e.target.closest("[data-act]");
+    if (act && container.contains(act)) {
+      e.stopPropagation();
+      if (onAct) onAct(act.dataset.act, act.dataset.id || "", act, e);
+      return;
+    }
+    const row = e.target.closest("[data-row]");
+    if (row && container.contains(row)) {
+      if (onRow) onRow(row.dataset.row || row.dataset.id || "", row, e);
+    }
+  });
+  container.addEventListener("keydown", e => {
+    if (e.key !== "Enter" && e.key !== " " && e.key !== "Spacebar") return;
+    const act = e.target.closest("[data-act]");
+    if (act && container.contains(act)) {
+      e.preventDefault();
+      if (onAct) onAct(act.dataset.act, act.dataset.id || "", act, e);
+      return;
+    }
+    const row = e.target.closest("[data-row]");
+    if (row && container.contains(row) && e.target === row) {
+      e.preventDefault();
+      if (onRow) onRow(row.dataset.row || row.dataset.id || "", row, e);
+    }
+  });
+}
+
+/* Build a 2-step armed delete button behavior inside a sheet. */
+function armDelete(btn, onConfirm) {
+  let armed = false;
+  let timer = null;
+  btn.addEventListener("click", () => {
+    if (!armed) {
+      armed = true;
+      btn.classList.add("armed");
+      btn.dataset.label = btn.textContent;
+      btn.textContent = t("confirmDelete");
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        armed = false;
+        btn.classList.remove("armed");
+        btn.textContent = btn.dataset.label || t("del");
+      }, 3200);
+      return;
+    }
+    clearTimeout(timer);
+    onConfirm();
+  });
+}
+
+(() => {
+  const REM_P = "rem:";
+  const LOG_P = "log:";
+  const ODO_P = "odo:";
+  const TYPES = {
+    fuel: { cls: "amber" },
+    service: { cls: "blue" },
+    other: { cls: "plain" }
+  };
+
+  const SERVICE_PRESETS = [
+    { name: "تعویض روغن موتور", km: 5000 },
+    { name: "فیلتر روغن", km: 5000 },
+    { name: "فیلتر هوا", km: 10000 },
+    { name: "فیلتر کابین", km: 15000 },
+    { name: "لنت ترمز", km: 30000 },
+    { name: "شمع موتور", km: 40000 },
+    { name: "تایرها", km: 20000 },
+    { name: "تعویض ضد یخ", km: 30000 },
+    { name: "بیمه شخص ثالث", date: true },
+    { name: "معاینه فنی", date: true }
+  ];
+
+  let tab = sessionStorage.getItem("car_tab") || "service";
+  if (!["service", "log"].includes(tab)) tab = "service";
+
+  const remList = document.getElementById("remList");
+  const logList = document.getElementById("logList");
+
+  function readOdo() {
+    const arr = readItems(ODO_P);
+    const it = arr.find(x => x.id === "main") || arr[0];
+    return it ? Math.max(0, Math.round(Number(it.km) || 0)) : 0;
+  }
+  function readRems() {
+    return readItems(REM_P).sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0));
+  }
+  function readLogs() {
+    return readItems(LOG_P).sort((a, b) => {
+      const d = String(b.date || "").localeCompare(String(a.date || ""));
+      if (d) return d;
+      return (Number(b.order) || 0) - (Number(a.order) || 0);
+    });
+  }
+
+  function remInfo(r, odo) {
+    const kind = r.kind === "date" ? "date" : "km";
+    if (kind === "km") {
+      const due = Math.max(0, Math.round(Number(r.dueKm) || 0));
+      const rem = due - odo;
+      let tone = "green";
+      if (rem < 0) tone = "red";
+      else if (rem <= 1000) tone = "amber";
+      const base = Number(r.baseKm);
+      const win = Number.isFinite(base) && due > base ? due - base : 5000;
+      const pct = clamp(rem / win * 100, 0, 100);
+      return {
+        kind, tone, pct,
+        text: rem >= 0 ? t("kmLeft", { n: faInt(rem) }) : t("kmPast", { n: faInt(-rem) }),
+        dueText: t("serviceAtKm", { n: faInt(due) })
+      };
+    }
+    const dueISO = String(r.dueDate || "");
+    let days = 0;
+    if (dueISO) {
+      const p = dueISO.split("-").map(Number);
+      const t = todayISO().split("-").map(Number);
+      const d1 = new Date(p[0], p[1] - 1, p[2]);
+      const d0 = new Date(t[0], t[1] - 1, t[2]);
+      days = Math.round((d1 - d0) / 86400000);
+    }
+    let tone = "green";
+    if (days < 0) tone = "red";
+    else if (days <= 30) tone = "amber";
+    const win = Math.max(1, Number(r.windowDays) || 90);
+    const pct = around(days / win * 100);
+    return {
+      kind, tone, pct,
+      text: days >= 0 ? t("daysLeft", { n: nd(days) }) : t("daysPast", { n: nd(-days) }),
+      dueText: dueISO ? t("dueOn", { d: faJalaliFull(dueISO) }) : t("noDate")
+    };
+  }
+  function around(n) { return clamp(n, 0, 100); }
+
+  function calcFuelStats(logs) {
+    const fuel = logs
+      .filter(l => l.type === "fuel" && Number(l.odometer) > 0 && Number(l.liters) > 0)
+      .slice()
+      .sort((a, b) => Number(a.odometer) - Number(b.odometer));
+    if (fuel.length < 2) return null;
+    const first = fuel[0], last = fuel[fuel.length - 1];
+    const dist = Number(last.odometer) - Number(first.odometer);
+    if (!(dist > 0)) return null;
+    let liters = 0, cost = 0;
+    for (let i = 1; i < fuel.length; i++) {
+      liters += Number(fuel[i].liters) || 0;
+      cost += Math.max(0, Number(fuel[i].amount) || 0);
+    }
+    return { l100: liters / dist * 100, dist, liters, costPerKm: cost / dist, cost };
+  }
+  function inThisJalaliMonth(iso) {
+    const a = isoToJalali(iso);
+    const b = isoToJalali(todayISO());
+    return Boolean(a && b && a[0] === b[0] && a[1] === b[1]);
+  }
+  function typeOf(l) { return TYPES[l.type] ? l.type : "other"; }
+
+  function jalaliMonthsBack(n) {
+    const j = isoToJalali(todayISO());
+    const out = [];
+    let y = j[0], m = j[1];
+    for (let i = 0; i < n; i++) {
+      out.unshift({ y, m });
+      m--;
+      if (m < 1) { m = 12; y--; }
+    }
+    return out;
+  }
+  function shortToman(v) {
+    if (v >= 1e9) return faDec(v / 1e9, 1) + t("unitB");
+    if (v >= 1e6) return faDec(v / 1e6, 1) + t("unitM");
+    if (v >= 1e3) return faInt(Math.round(v / 1000)) + t("unitK");
+    return faInt(v);
+  }
+
+  function renderChart(logs) {
+    const svg = document.getElementById("monthChart");
+    if (!svg) return;
+    const months = jalaliMonthsBack(6);
+    const sums = months.map(mm => {
+      let total = 0;
+      for (const l of logs) {
+        const j = isoToJalali(l.date);
+        if (j && j[0] === mm.y && j[1] === mm.m) total += Math.max(0, Number(l.amount) || 0);
+      }
+      return total;
+    });
+    const grand = sums.reduce((s, x) => s + x, 0);
+    document.getElementById("chartMore").textContent = grand ? t("tomanAmount", { n: faInt(grand) }) : "";
+    const W = 340, H = 132, baseY = 102, maxH = 66;
+    const maxV = Math.max(1, ...sums);
+    const slot = (W - 12) / 6;
+    const bw = Math.min(30, slot - 16);
+    let out = "";
+    months.forEach((mm, i) => {
+      const cx = W - 6 - slot * i - slot / 2; // oldest at the right
+      const v = sums[i];
+      const h = v > 0 ? Math.max(6, v / maxV * maxH) : 0;
+      const x = cx - bw / 2;
+      out += `<rect x="${x.toFixed(1)}" y="${baseY - maxH}" width="${bw.toFixed(1)}" height="${maxH}" rx="7" fill="var(--fill)"/>`;
+      if (h > 0) {
+        out += `<rect x="${x.toFixed(1)}" y="${(baseY - h).toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" rx="${Math.min(7, h / 2).toFixed(1)}" fill="var(--accent)"/>`;
+        out += `<text x="${cx.toFixed(1)}" y="${(baseY - h - 5).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="600" fill="var(--quiet)">${shortToman(v)}</text>`;
+      }
+      out += `<text x="${cx.toFixed(1)}" y="121" text-anchor="middle" font-size="10.5" font-weight="500" fill="var(--quiet)">${monthName(mm.m - 1)}</text>`;
+    });
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    svg.innerHTML = out;
+  }
+
+  function render() {
+    const odo = readOdo();
+    const rems = readRems();
+    const logs = readLogs();
+
+    document.getElementById("heroOdo").innerHTML = `${faInt(odo)} <span class="unit">${t("kmUnit")}</span>`;
+
+    const cons = calcFuelStats(logs);
+    const badgeL100 = document.getElementById("badgeL100");
+    const badgeTkm = document.getElementById("badgeTkm");
+    if (cons) {
+      badgeL100.innerHTML = `${faDec(cons.l100, 1)} <small>L/100km</small>`;
+      badgeTkm.innerHTML = `${faInt(Math.round(cons.costPerKm))} <small>${t("tomanPerKm")}</small>`;
+    } else {
+      badgeL100.innerHTML = `— <small>L/100km</small>`;
+      badgeTkm.innerHTML = `— <small>${t("tomanPerKm")}</small>`;
+    }
+
+    const monthLogs = logs.filter(l => inThisJalaliMonth(l.date));
+    const monthTotal = monthLogs.reduce((s, l) => s + Math.max(0, Number(l.amount) || 0), 0);
+    document.getElementById("stMonth").textContent = faInt(monthTotal);
+    document.getElementById("stMonthSub").textContent = monthLogs.length ? t("nItemsToman", { n: nd(monthLogs.length) }) : t("toman");
+    const allTotal = logs.reduce((s, l) => s + Math.max(0, Number(l.amount) || 0), 0);
+    document.getElementById("stTotal").textContent = faInt(allTotal);
+    document.getElementById("stTotalSub").textContent = logs.length ? t("nItemsToman", { n: nd(logs.length) }) : t("toman");
+
+    document.getElementById("remCnt").textContent = rems.length ? nd(rems.length) : "";
+    document.getElementById("logCnt").textContent = logs.length ? nd(logs.length) : "";
+    document.querySelectorAll("#tabSeg button").forEach(b => {
+      b.setAttribute("aria-pressed", b.dataset.tab === tab ? "true" : "false");
+    });
+    remList.hidden = tab !== "service";
+    document.getElementById("logView").hidden = tab !== "log";
+
+    // Reminders
+    if (!rems.length) {
+      remList.innerHTML = `<div class="empty">${t("remEmpty")}</div>`;
+    } else {
+      remList.innerHTML = rems.map(r => {
+        const info = remInfo(r, odo);
+        return `
+        <div class="item tap-row rem-item" data-row="${escapeHtml(r.id)}" role="button" tabindex="0">
+          <div class="item-top">
+            <div class="item-main">
+              <div class="item-title">${escapeHtml(r.name || t("typeService"))}</div>
+              <div class="meta">${info.dueText} · ${info.text}</div>
+            </div>
+            <span class="tag ${info.tone}">${toneLabel(info.tone)}</span>
+          </div>
+          <div class="progress-row">
+            <div class="progress ${info.tone}" style="flex:1"><span style="width:${info.pct}%"></span></div>
+            <span class="rem-pct">${nd(Math.round(info.pct))}${t("percentSign")}</span>
+          </div>
+        </div>`;
+      }).join("");
+    }
+
+    // Expense chart + log
+    renderChart(logs);
+    if (!logs.length) {
+      logList.innerHTML = `<div class="empty">${t("logEmpty")}</div>`;
+    } else {
+      logList.innerHTML = logs.map(l => {
+        const tp = typeOf(l);
+        const meta = TYPES[tp];
+        const parts = [faJalaliShortFromISO(l.date)];
+        if (tp === "fuel") {
+          parts.push(t("litersN", { n: faDec(Number(l.liters) || 0, 1) }));
+          parts.push(t("kmN", { n: faInt(Number(l.odometer) || 0) }));
+        }
+        return `
+        <div class="item tap-row" data-row="${escapeHtml(l.id)}" role="button" tabindex="0">
+          <div class="item-top">
+            <span class="dot ${meta.cls}"></span>
+            <div class="item-main">
+              <div class="item-title">${escapeHtml(l.title || typeLabel(tp))}</div>
+              <div class="meta">${typeLabel(tp)} · ${parts.join(" · ")}</div>
+            </div>
+            <div class="log-amt">${faInt(Math.max(0, Number(l.amount) || 0))}</div>
+          </div>
+        </div>`;
+      }).join("");
+    }
+  }
+
+  function openOdoSheet() {
+    const odo = readOdo();
+    openSheet(`
+      <div class="grab"></div>
+      <h3 class="sheet-title">${t("odoSheetTitle")}</h3>
+      <label class="field"><span class="lbl">${t("odoCurrent")}</span>
+        <input class="input" id="fOdo" data-autofocus inputmode="numeric" value="${odo ? faInt(odo) : ""}" placeholder="${t("odoPh")}">
+      </label>
+      <div class="actions">
+        <button class="btn" data-close>${t("cancel")}</button>
+        <button class="btn key" id="saveBtn">${t("save")}</button>
+      </div>`);
+    document.getElementById("saveBtn").addEventListener("click", () => {
+      const km = Math.round(parseNum(document.getElementById("fOdo").value));
+      if (!(km >= 0) || !Number.isFinite(km)) { toast(t("odoInvalid")); return; }
+      saveItem(ODO_P, { id: "main", km });
+      closeSheet();
+      render();
+      toast(t("odoSaved"));
+    });
+  }
+
+  function openRemSheet(id) {
+    const all = readRems();
+    const it = id ? all.find(x => x.id === id) : null;
+    const draft = { kind: it && it.kind === "date" ? "date" : "km" };
+    let dateJalali = "";
+    if (it && it.dueDate) {
+      const j = isoToJalali(it.dueDate);
+      if (j) dateJalali = nd(j[0] + "/" + String(j[1]).padStart(2, "0") + "/" + String(j[2]).padStart(2, "0"));
+    }
+
+    openSheet(`
+      <div class="grab"></div>
+      <h3 class="sheet-title">${it ? t("remEditTitle") : t("remNewTitle")}</h3>
+      ${it ? "" : `<div class="field"><span class="lbl">${t("quickPresets")}</span>
+        <div class="chips rem-presets" id="remPresets">
+          ${SERVICE_PRESETS.map((p, i) => `<button type="button" class="chip" data-rp="${i}">${escapeHtml(presetLabel(i))}</button>`).join("")}
+        </div>
+      </div>`}
+      <label class="field"><span class="lbl">${t("nameLbl")}</span>
+        <input class="input" id="fName" data-autofocus maxlength="50" value="${it ? escapeHtml(it.name || "") : ""}" placeholder="${t("remNamePh")}">
+      </label>
+      <div class="field"><span class="lbl">${t("remBasis")}</span>
+        <div class="seg" id="kindSeg">
+          <button type="button" data-kind="km" aria-pressed="${draft.kind === "km"}">${t("byKm")}</button>
+          <button type="button" data-kind="date" aria-pressed="${draft.kind === "date"}">${t("byDate")}</button>
+        </div>
+      </div>
+      <label class="field" id="kmField"${draft.kind === "km" ? "" : " hidden"}><span class="lbl">${t("dueKmLbl")}</span>
+        <input class="input" id="fDueKm" inputmode="numeric" value="${it && it.dueKm !== null && it.dueKm !== undefined ? faInt(it.dueKm) : ""}" placeholder="${t("dueKmPh")}">
+      </label>
+      <label class="field" id="dateField"${draft.kind === "date" ? "" : " hidden"}><span class="lbl">${t("dueDateLbl")}</span>
+        <input class="input" id="fDueDate" inputmode="numeric" value="${dateJalali}" placeholder="${t("datePh1")}">
+      </label>
+      <div class="actions">
+        ${it ? '<button class="btn danger" id="delBtn">' + t("del") + '</button>' : ""}
+        <button class="btn" data-close>${t("cancel")}</button>
+        <button class="btn key" id="saveBtn">${t("save")}</button>
+      </div>`);
+
+    const kmField = document.getElementById("kmField");
+    const dateField = document.getElementById("dateField");
+    function paintKind() {
+      document.querySelectorAll("#kindSeg button").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.kind === draft.kind)));
+      kmField.hidden = draft.kind !== "km";
+      dateField.hidden = draft.kind !== "date";
+    }
+    document.querySelectorAll("#kindSeg button").forEach(b => {
+      b.addEventListener("click", () => {
+        draft.kind = b.dataset.kind;
+        paintKind();
+      });
+    });
+
+    const presetBox = document.getElementById("remPresets");
+    if (presetBox) {
+      presetBox.addEventListener("click", e => {
+        const btn = e.target.closest("[data-rp]");
+        if (!btn) return;
+        const p = SERVICE_PRESETS[Number(btn.dataset.rp)];
+        if (!p) return;
+        document.getElementById("fName").value = p.name;
+        draft.kind = p.date ? "date" : "km";
+        paintKind();
+        if (p.date) {
+          const df = document.getElementById("fDueDate");
+          if (!df.value.trim()) { try { df.focus({ preventScroll: true }); } catch (_) {} }
+        } else {
+          const o = readOdo();
+          document.getElementById("fDueKm").value = faInt(o + p.km);
+        }
+        presetBox.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", String(x === btn)));
+      });
+    }
+
+    document.getElementById("saveBtn").addEventListener("click", () => {
+      const name = document.getElementById("fName").value.trim();
+      if (!name) { toast(t("enterRemName")); return; }
+      const obj = it ? Object.assign({}, it) : { id: makeId("r_"), order: nextOrder(all) };
+      delete obj._key;
+      obj.name = name;
+      obj.kind = draft.kind;
+      if (draft.kind === "km") {
+        const km = Math.round(parseNum(document.getElementById("fDueKm").value));
+        if (!(km > 0) || !Number.isFinite(km)) { toast(t("enterKm")); return; }
+        obj.dueKm = km;
+        obj.dueDate = null;
+        if (!it) {
+          const o = readOdo();
+          if (o > 0 && km > o) obj.baseKm = o;
+        }
+      } else {
+        const iso = jalaliDateToISO(document.getElementById("fDueDate").value);
+        if (!iso) { toast(t("enterDate1")); return; }
+        obj.dueDate = iso;
+        obj.dueKm = null;
+      }
+      saveItem(REM_P, obj);
+      closeSheet();
+      render();
+      toast(it ? t("edited") : t("remAdded"));
+    });
+
+    const del = document.getElementById("delBtn");
+    if (del) armDelete(del, () => {
+      removeItem(REM_P, it.id);
+      closeSheet();
+      render();
+      toast(t("deleted"));
+    });
+  }
+
+  function openLogSheet(id) {
+    const all = readLogs();
+    const it = id ? all.find(x => x.id === id) : null;
+    const draft = { type: it && TYPES[it.type] ? it.type : "fuel" };
+    const dateVal = it && it.date ? it.date : todayISO();
+    const j = isoToJalali(dateVal);
+    const dateJalali = j ? nd(j[0] + "/" + String(j[1]).padStart(2, "0") + "/" + String(j[2]).padStart(2, "0")) : "";
+
+    openSheet(`
+      <div class="grab"></div>
+      <h3 class="sheet-title">${it ? t("logEditTitle") : t("logNewTitle")}</h3>
+      <div class="field"><span class="lbl">${t("typeLbl")}</span>
+        <div class="seg" id="typeSeg">
+          <button type="button" data-type="fuel" aria-pressed="${draft.type === "fuel"}">${t("typeFuel")}</button>
+          <button type="button" data-type="service" aria-pressed="${draft.type === "service"}">${t("typeService")}</button>
+          <button type="button" data-type="other" aria-pressed="${draft.type === "other"}">${t("typeOther")}</button>
+        </div>
+      </div>
+      <label class="field"><span class="lbl">${t("titleLbl")}</span>
+        <input class="input" id="fTitle" data-autofocus maxlength="50" value="${it ? escapeHtml(it.title || "") : ""}" placeholder="${t("titlePh")}">
+      </label>
+      <div class="row2">
+        <label class="field"><span class="lbl">${t("amountLbl")}</span>
+          <input class="input" id="fAmount" inputmode="decimal" value="${it ? faInt(Math.max(0, Number(it.amount) || 0)) : ""}" placeholder="${t("amountPh")}">
+        </label>
+        <label class="field"><span class="lbl">${t("dateLbl")}</span>
+          <input class="input" id="fDate" inputmode="numeric" value="${dateJalali}" placeholder="${t("datePh2")}">
+        </label>
+      </div>
+      <div class="row2" id="fuelRow"${draft.type === "fuel" ? "" : " hidden"}>
+        <label class="field"><span class="lbl">${t("odoLbl")}</span>
+          <input class="input" id="fOdometer" inputmode="numeric" value="${it && it.odometer ? faInt(it.odometer) : ""}" placeholder="${t("odoPh2")}">
+        </label>
+        <label class="field"><span class="lbl">${t("litersLbl")}</span>
+          <input class="input" id="fLiters" inputmode="decimal" value="${it && it.liters ? faDec(Number(it.liters), 1) : ""}" placeholder="${t("litersPh")}">
+        </label>
+      </div>
+      <div class="actions">
+        ${it ? '<button class="btn danger" id="delBtn">' + t("del") + '</button>' : ""}
+        <button class="btn" data-close>${t("cancel")}</button>
+        <button class="btn key" id="saveBtn">${t("save")}</button>
+      </div>`);
+
+    const fuelRow = document.getElementById("fuelRow");
+    document.querySelectorAll("#typeSeg button").forEach(b => {
+      b.addEventListener("click", () => {
+        draft.type = b.dataset.type;
+        document.querySelectorAll("#typeSeg button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+        fuelRow.hidden = draft.type !== "fuel";
+      });
+    });
+
+    document.getElementById("saveBtn").addEventListener("click", () => {
+      const title = document.getElementById("fTitle").value.trim();
+      const amount = parseNum(document.getElementById("fAmount").value);
+      const dateISO = jalaliDateToISO(document.getElementById("fDate").value);
+      if (!title) { toast(t("enterTitle")); return; }
+      if (!(amount > 0)) { toast(t("enterAmount")); return; }
+      if (!dateISO) { toast(t("enterDate2")); return; }
+
+      let odometer = null, liters = null;
+      if (draft.type === "fuel") {
+        const od = Math.round(parseNum(document.getElementById("fOdometer").value));
+        const li = parseNum(document.getElementById("fLiters").value);
+        if (!(od > 0)) { toast(t("enterOdo")); return; }
+        if (!(li > 0)) { toast(t("enterLiters")); return; }
+        odometer = od;
+        liters = Math.round(li * 10) / 10;
+      }
+
+      const obj = it ? Object.assign({}, it) : { id: makeId("l_"), order: nextOrder(all) };
+      delete obj._key;
+      obj.type = draft.type;
+      obj.title = title;
+      obj.amount = amount;
+      obj.date = dateISO;
+      obj.odometer = odometer;
+      obj.liters = liters;
+      saveItem(LOG_P, obj);
+      closeSheet();
+      render();
+      toast(it ? t("edited") : t("saved"));
+    });
+
+    const del = document.getElementById("delBtn");
+    if (del) armDelete(del, () => {
+      removeItem(LOG_P, it.id);
+      closeSheet();
+      render();
+      toast(t("deleted"));
+    });
+  }
+
+  function jalaliDateToISO(str) {
+    const norm = normalizeJalaliInput(str);
+    if (!norm) return null;
+    const p = norm.split("/").map(Number);
+    const jy2 = p[0] - 979;
+    let days = 365 * jy2 + Math.floor(jy2 / 33) * 8 + Math.floor((jy2 % 33 + 3) / 4) + 78 + p[2] + (p[1] < 7 ? (p[1] - 1) * 31 : (p[1] - 7) * 30 + 186);
+    let gy = 400 * Math.floor(days / 146097); days %= 146097;
+    if (days > 36524) { gy += 100 * Math.floor(--days / 36524); days %= 36524; if (days >= 365) days++; }
+    gy += 4 * Math.floor(days / 1461); days %= 1461;
+    if (days > 365) { gy += Math.floor((days - 1) / 365); days = (days - 1) % 365; }
+    gy += 1600;
+    let gd = days + 1;
+    const leap = (gy % 4 === 0 && gy % 100 !== 0) || gy % 400 === 0;
+    const sal = [0, 31, leap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+    let gm;
+    for (gm = 1; gm <= 12; gm++) { if (gd <= sal[gm]) break; gd -= sal[gm]; }
+    const iso = gy + "-" + String(gm).padStart(2, "0") + "-" + String(gd).padStart(2, "0");
+    const back = isoToJalali(iso);
+    if (!back || back[0] !== p[0] || back[1] !== p[1] || back[2] !== p[2]) return null;
+    return iso;
+  }
+
+  document.querySelectorAll("#tabSeg button").forEach(b => {
+    b.addEventListener("click", () => {
+      tab = b.dataset.tab;
+      sessionStorage.setItem("car_tab", tab);
+      render();
+    });
+  });
+  document.getElementById("editOdoBtn").addEventListener("click", openOdoSheet);
+  document.getElementById("addBtn").addEventListener("click", () => {
+    if (tab === "log") openLogSheet(null);
+    else openRemSheet(null);
+  });
+  bindRows(remList, id => openRemSheet(id));
+  bindRows(logList, id => openLogSheet(id));
+
+  window.__i18nRefresh = render;
+  document.querySelectorAll("#langPill [data-lang]").forEach(b => {
+    b.addEventListener("click", () => applyLang(b.dataset.lang, true));
+  });
+  initTheme();
+  applyLang(LANG, false);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1466 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>تایمر تمرکز</title>
+<script id="ui-theme-boot">(function(){var t=null;try{t=localStorage.getItem("ui:theme")}catch(e){}if(t!=="light"&&t!=="dark"){var d=false;try{d=!!(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)}catch(e){}t=d?"dark":"light"}var r=document.documentElement;r.setAttribute("data-theme",t);r.style.colorScheme=t;})();</script>
+<style>
+@font-face{font-family:"Vazirmatn";src:url("fonts/Vazirmatn-Regular.ttf") format("truetype");font-weight:400 500;font-display:swap;}
+@font-face{font-family:"Vazirmatn";src:url("fonts/Vazirmatn-Bold.ttf") format("truetype");font-weight:600 800;font-display:swap;}
+:root {
+  --ground: #F6F7F9;
+  --card: #FFFFFF;
+  --fill: #F1F3F5;
+  --fill-strong: #E4E7EB;
+  --text: #111214;
+  --quiet: #5F6570;
+  --faint: #9298A3;
+  --key: #111214;
+  --on-key: #FFFFFF;
+  --green: #147D4B;
+  --green-bg: rgb(20 125 75 / .11);
+  --amber: #9A5B06;
+  --amber-bg: rgb(154 91 6 / .13);
+  --red: #C0322B;
+  --red-bg: rgb(192 50 43 / .11);
+  --blue: #2258AD;
+  --blue-bg: rgb(34 88 173 / .11);
+  --violet: #6842BC;
+  --violet-bg: rgb(104 66 188 / .12);
+  --teal: #0E6E6A;
+  --teal-bg: rgb(14 110 106 / .11);
+  --star: #B97606;
+  --shadow: 0 8px 28px rgb(0 0 0 / .14);
+  --r-card: 20px;
+  --r-part: 12px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #101114;
+    --card: #1B1D22;
+    --fill: rgb(255 255 255 / .07);
+    --fill-strong: rgb(255 255 255 / .14);
+    --text: #F4F5F7;
+    --quiet: #B4BAC6;
+    --faint: #7E8490;
+    --key: #F4F5F7;
+    --on-key: #111214;
+    --green: #4ADE80;
+    --green-bg: rgb(74 222 128 / .14);
+    --amber: #FBBF24;
+    --amber-bg: rgb(251 191 36 / .14);
+    --red: #F87171;
+    --red-bg: rgb(248 113 113 / .14);
+    --blue: #7FB3FF;
+    --blue-bg: rgb(127 179 255 / .14);
+    --violet: #B79CFF;
+    --violet-bg: rgb(183 156 255 / .15);
+    --teal: #5ED3C8;
+    --teal-bg: rgb(94 211 200 / .14);
+    --star: #FBBF24;
+    --shadow: 0 10px 32px rgb(0 0 0 / .45);
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--ground); -webkit-text-size-adjust: 100%; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--ground);
+  color: var(--text);
+  font-family: "Vazirmatn", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+  -webkit-tap-highlight-color: transparent;
+  overflow-x: hidden;
+  min-height: 100vh;
+  overflow-wrap: break-word;
+}
+button, input, textarea, select {
+  font: inherit;
+  font-family: "Vazirmatn", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  color: inherit;
+  appearance: none;
+  -webkit-appearance: none;
+  border: 0;
+  background: none;
+  padding: 0;
+  margin: 0;
+  border-radius: 0;
+}
+button { cursor: pointer; }
+button, .tap {
+  transition: transform 120ms ease-out, background-color 150ms ease-out, color 150ms ease-out, opacity 150ms ease-out;
+}
+button:active, .tap:active { transform: scale(.97); }
+button:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--key); outline-offset: 2px; }
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+a { color: inherit; }
+h1, h2, h3, p { margin: 0; }
+
+.glyph { width: 20px; height: 20px; flex-shrink: 0; display: inline-block; vertical-align: middle; }
+.sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+.wrap {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: calc(14px + env(safe-area-inset-top)) 16px calc(44px + env(safe-area-inset-bottom));
+  min-width: 0;
+}
+
+/* Header */
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.brand img { width: 38px; height: 38px; object-fit: contain; flex-shrink: 0; }
+.brand-text { min-width: 0; }
+.brand h1 { font-size: 20px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.25; text-wrap: balance; }
+.brand .sub { font-size: 12.5px; color: var(--quiet); line-height: 1.4; }
+.top-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+.icon-btn {
+  width: 44px; height: 44px; border-radius: 999px;
+  background: var(--fill); color: var(--text);
+  display: inline-flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.icon-btn.key { background: var(--key); color: var(--on-key); }
+.pill-btn {
+  height: 44px; padding: 0 16px; border-radius: 999px;
+  background: var(--fill); color: var(--text);
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  font-size: 13.5px; font-weight: 600; white-space: nowrap; flex-shrink: 0;
+}
+.pill-btn.key { background: var(--key); color: var(--on-key); }
+
+/* Hero card (one backdrop) */
+.hero {
+  position: relative;
+  border-radius: var(--r-card);
+  padding: 18px;
+  margin-bottom: 14px;
+  background: #14181F center / cover no-repeat;
+  color: #FFFFFF;
+  overflow: hidden;
+  min-width: 0;
+}
+.hero .h-quiet { color: rgb(255 255 255 / .74); font-size: 12.5px; }
+.hero .h-fill { background: rgb(255 255 255 / .12); border-radius: var(--r-part); }
+.hero input::placeholder, .hero textarea::placeholder { color: rgb(255 255 255 / .55); }
+.hero-input {
+  width: 100%; height: 48px; border-radius: var(--r-part);
+  background: rgb(255 255 255 / .14); color: #FFFFFF;
+  padding: 0 12px; font-size: 15px; font-weight: 600; outline: none;
+}
+.hero-input:focus { box-shadow: 0 0 0 2px #FFFFFF; }
+.hero .progress { background: rgb(255 255 255 / .2); }
+.hero .progress > span { background: #FFFFFF; }
+.hero-btn {
+  height: 50px; padding: 0 22px; border-radius: 14px;
+  background: #FFFFFF; color: #111214;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  font-size: 15px; font-weight: 700; white-space: nowrap;
+}
+.hero-btn.ghost { background: rgb(255 255 255 / .14); color: #FFFFFF; padding: 0 16px; }
+.hero-big { font-size: 30px; font-weight: 800; line-height: 1.12; letter-spacing: -0.02em; }
+.hero-big .unit { font-size: 14px; font-weight: 600; color: rgb(255 255 255 / .74); margin-inline-start: 4px; letter-spacing: 0; }
+.hero-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+.hero-row.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.hero-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.hero-mini {
+  height: 44px; padding: 0 14px; border-radius: 999px;
+  background: rgb(255 255 255 / .14); color: #FFFFFF;
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12.5px; font-weight: 600; white-space: nowrap; flex-shrink: 0;
+}
+.hero-mini .glyph { width: 16px; height: 16px; }
+.hero-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 8px; }
+
+/* Chips */
+.chips {
+  display: flex; gap: 8px; overflow-x: auto;
+  margin: 0 -16px; padding: 2px 16px 2px;
+  scrollbar-width: none; min-width: 0;
+}
+.chips::-webkit-scrollbar { display: none; }
+.chip {
+  height: 44px; padding: 0 14px; border-radius: 999px;
+  background: var(--fill); color: var(--text);
+  font-size: 13.5px; font-weight: 600; white-space: nowrap;
+  display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0;
+}
+.chip .cnt { font-size: 12px; color: var(--quiet); font-weight: 500; }
+.chip[aria-pressed="true"] { background: var(--key); color: var(--on-key); }
+.chip[aria-pressed="true"] .cnt { color: inherit; opacity: .72; }
+
+/* Segmented control */
+.seg {
+  display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px;
+  padding: 4px; background: var(--fill); border-radius: 14px; min-width: 0;
+}
+.seg button {
+  height: 44px; border-radius: 10px; padding: 0 6px;
+  font-size: 13.5px; font-weight: 600; color: var(--quiet);
+  display: flex; align-items: center; justify-content: center; gap: 5px;
+  white-space: nowrap; min-width: 0;
+}
+.seg button[aria-pressed="true"] { background: var(--key); color: var(--on-key); }
+.seg button .cnt { font-size: 11.5px; opacity: .72; }
+
+/* Sections and cards */
+.sec { margin-top: 18px; }
+.sec-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 2px 8px; }
+.sec-head h2 { font-size: 15px; font-weight: 700; }
+.sec-head .more { font-size: 12.5px; color: var(--quiet); }
+.card { background: var(--card); border-radius: var(--r-card); padding: 16px; min-width: 0; }
+.list { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.item { background: var(--card); border-radius: var(--r-card); padding: 10px 14px; min-width: 0; }
+.item.tap-row { cursor: pointer; }
+.item-top { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.item-main { flex: 1; min-width: 0; }
+.item-title { font-size: 15px; font-weight: 600; line-height: 1.45; overflow-wrap: anywhere; }
+.item-title.done { color: var(--quiet); text-decoration: line-through; text-decoration-thickness: 1.5px; }
+.title-line { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+.meta { font-size: 12.5px; color: var(--quiet); line-height: 1.55; display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.note { font-size: 13px; color: var(--quiet); margin-top: 4px; line-height: 1.65; overflow-wrap: anywhere; }
+
+.rating { display: inline-flex; align-items: center; gap: 3px; color: var(--quiet); font-size: 12.5px; font-weight: 600; flex-shrink: 0; }
+.rating.on { color: var(--star); }
+.rating .glyph { width: 16px; height: 16px; }
+.rating .max { color: var(--quiet); font-weight: 500; }
+
+/* Stats */
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+.stats.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.stat { background: var(--card); border-radius: 16px; padding: 10px 12px; min-width: 0; }
+.stat .lbl { font-size: 12px; color: var(--quiet); display: flex; align-items: center; gap: 4px; }
+.stat .val { font-size: 15px; font-weight: 700; line-height: 1.4; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.stat .val .unit { font-size: 11px; font-weight: 500; color: var(--quiet); margin-inline-start: 3px; }
+
+/* Tags and dots */
+.tag {
+  display: inline-flex; align-items: center; gap: 4px;
+  height: 22px; padding: 0 8px; border-radius: 999px;
+  font-size: 11.5px; font-weight: 600; white-space: nowrap; flex-shrink: 0;
+}
+.tag .glyph { width: 13px; height: 13px; }
+.tag.green { color: var(--green); background: var(--green-bg); }
+.tag.amber { color: var(--amber); background: var(--amber-bg); }
+.tag.red { color: var(--red); background: var(--red-bg); }
+.tag.blue { color: var(--blue); background: var(--blue-bg); }
+.tag.violet { color: var(--violet); background: var(--violet-bg); }
+.tag.teal { color: var(--teal); background: var(--teal-bg); }
+.tag.plain { color: var(--quiet); background: var(--fill); }
+.dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; background: var(--quiet); display: inline-block; }
+.dot.red { background: var(--red); }
+.dot.amber { background: var(--amber); }
+.dot.green { background: var(--green); }
+.dot.blue { background: var(--blue); }
+.dot.violet { background: var(--violet); }
+.dot.teal { background: var(--teal); }
+
+/* Progress */
+.progress { height: 8px; border-radius: 999px; background: var(--fill-strong); overflow: hidden; min-width: 0; }
+.progress > span { display: block; height: 100%; border-radius: 999px; background: var(--key); transition: width 180ms ease-out; }
+.progress.green > span { background: var(--green); }
+.progress.amber > span { background: var(--amber); }
+.progress.red > span { background: var(--red); }
+.progress.blue > span { background: var(--blue); }
+.progress.violet > span { background: var(--violet); }
+.progress.teal > span { background: var(--teal); }
+.progress-row { display: flex; align-items: center; gap: 10px; margin-top: 8px; min-width: 0; }
+
+/* Buttons */
+.btn {
+  height: 48px; border-radius: 14px; padding: 0 16px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  font-size: 15px; font-weight: 600; flex: 1; min-width: 0;
+  background: var(--fill); color: var(--text); white-space: nowrap;
+}
+.btn.key { background: var(--key); color: var(--on-key); }
+.btn.danger { background: var(--red-bg); color: var(--red); }
+.btn.danger.armed { background: var(--red); color: #FFFFFF; }
+.btn.auto { flex: 0 0 auto; }
+.mini-btn {
+  height: 44px; padding: 0 12px; border-radius: 12px;
+  background: var(--fill); color: var(--text);
+  font-size: 12.5px; font-weight: 600; white-space: nowrap; flex-shrink: 0;
+  display: inline-flex; align-items: center; gap: 5px;
+}
+.mini-btn .glyph { width: 15px; height: 15px; }
+
+/* Checkbox */
+.check-hit {
+  width: 44px; height: 44px; margin: -8px;
+  display: inline-flex; align-items: center; justify-content: center;
+  flex-shrink: 0; border-radius: 12px; color: inherit;
+}
+.check {
+  width: 24px; height: 24px; border-radius: 8px;
+  border: 1.5px solid var(--quiet);
+  display: flex; align-items: center; justify-content: center;
+  color: transparent; flex-shrink: 0;
+  transition: background-color 140ms ease-out, border-color 140ms ease-out;
+}
+.check .glyph { width: 14px; height: 14px; }
+.check.on { background: var(--key); border-color: var(--key); color: var(--on-key); }
+
+/* Forms */
+.field { display: block; margin-bottom: 12px; min-width: 0; }
+.field > .lbl { display: block; font-size: 12.5px; color: var(--quiet); margin: 0 2px 5px; }
+.input {
+  display: block; width: 100%; height: 46px; border-radius: var(--r-part);
+  background: var(--fill); padding: 0 12px; font-size: 15px; color: var(--text); outline: none;
+}
+textarea.input { height: auto; min-height: 82px; padding: 10px 12px; resize: vertical; line-height: 1.6; }
+.input:focus { box-shadow: 0 0 0 2px var(--key); }
+.input::placeholder { color: var(--faint); }
+.row2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.row3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.sel-wrap { position: relative; display: block; min-width: 0; }
+.sel-wrap select { padding-inline-end: 34px; }
+.sel-wrap .sel-chev {
+  position: absolute; inset-inline-end: 10px; top: 50%; transform: translateY(-50%);
+  width: 18px; height: 18px; pointer-events: none; opacity: .7;
+}
+.hero .sel-wrap .sel-chev { opacity: .85; }
+.pick-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.pick-grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pick {
+  height: 44px; padding: 0 10px; border-radius: 12px;
+  background: var(--fill); color: var(--text);
+  font-size: 13px; font-weight: 600;
+  display: flex; align-items: center; justify-content: center; gap: 5px; min-width: 0; white-space: nowrap;
+}
+.pick[aria-pressed="true"] { background: var(--key); color: var(--on-key); }
+.pick .dot { width: 7px; height: 7px; }
+
+/* Sheet */
+.sheet-backdrop {
+  position: fixed; inset: 0; background: rgb(0 0 0 / .45); z-index: 60;
+  display: flex; align-items: flex-end; justify-content: center;
+}
+.sheet-backdrop[hidden] { display: none; }
+.sheet {
+  width: 100%; max-width: 560px; max-height: 88vh; overflow-y: auto;
+  background: var(--card); border-radius: 22px 22px 0 0;
+  padding: 10px 16px calc(18px + env(safe-area-inset-bottom));
+  box-shadow: var(--shadow);
+  animation: sheet-in 180ms ease-out;
+}
+@keyframes sheet-in { from { transform: translateY(22px); opacity: .6; } to { transform: none; opacity: 1; } }
+.grab { width: 38px; height: 4px; border-radius: 999px; background: var(--fill-strong); margin: 2px auto 12px; }
+.sheet-title { font-size: 17px; font-weight: 700; margin: 0 0 12px; }
+.actions { display: flex; gap: 8px; margin-top: 16px; }
+.hint { font-size: 12px; color: var(--quiet); margin-top: 6px; line-height: 1.5; }
+
+.empty { padding: 28px 16px; text-align: center; color: var(--quiet); font-size: 13.5px; background: var(--card); border-radius: var(--r-card); }
+
+#toast {
+  position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom));
+  transform: translateX(-50%) translateY(12px);
+  background: var(--key); color: var(--on-key);
+  padding: 10px 18px; border-radius: 999px; font-size: 13.5px; font-weight: 600;
+  opacity: 0; pointer-events: none; transition: opacity 160ms ease-out, transform 160ms ease-out;
+  z-index: 120; max-width: 82vw; text-align: center;
+}
+#toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+.pos { color: var(--green); }
+.neg { color: var(--red); }
+.num-big { font-size: 26px; font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; }
+.nowrap { white-space: nowrap; }
+
+.hero-pomo { background-image: url(assets/backdrops/d3.jpg); }
+.mode-row {
+  display: flex; gap: 8px; overflow-x: auto;
+  margin: 0 -4px 2px; padding: 2px 4px; scrollbar-width: none; min-width: 0;
+}
+.mode-row::-webkit-scrollbar { display: none; }
+.mode-chip {
+  height: 44px; padding: 0 14px; border-radius: 999px;
+  background: rgb(255 255 255 / .14); color: #FFFFFF;
+  font-size: 12.5px; font-weight: 600; white-space: nowrap; flex-shrink: 0;
+  display: inline-flex; align-items: center; gap: 5px;
+}
+.mode-chip .glyph { width: 16px; height: 16px; }
+.mode-chip[aria-pressed="true"] { background: #FFFFFF; color: #111214; }
+
+/* Circular countdown ring */
+.ring-wrap { position: relative; width: 226px; height: 226px; margin: 14px auto 4px; }
+.ring { width: 100%; height: 100%; display: block; transform: rotate(-90deg); }
+.ring circle { fill: none; stroke-width: 13; stroke-linecap: round; }
+.ring-track { stroke: rgb(255 255 255 / .18); }
+.ring-val {
+  stroke: #FFFFFF;
+  stroke-dasharray: 653.45;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 300ms linear;
+}
+.ring-center {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 2px; color: #FFFFFF;
+}
+.timer {
+  font-size: 46px; font-weight: 800; line-height: 1.05;
+  letter-spacing: -0.01em; text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.ring-center .h-quiet { font-size: 13px; }
+@media (max-width: 380px) {
+  .ring-wrap { width: 200px; height: 200px; }
+  .timer { font-size: 40px; }
+}
+
+.timer-task-field { display: block; margin-top: 14px; }
+.timer-task-field > .h-quiet { display: block; margin: 0 2px 5px; }
+.timer-actions { display: flex; gap: 10px; margin-top: 14px; }
+.timer-actions .hero-btn { flex: 1; }
+.timer-actions .hero-btn.ghost { flex: 0 0 52px; padding: 0; }
+.log-item { padding-top: 12px; padding-bottom: 12px; }
+
+/* Weekly bar chart */
+.chart-card { padding: 12px 12px 10px; }
+.week-chart { display: block; width: 100%; height: auto; overflow: visible; }
+.week-chart text { font-family: inherit; }
+
+/* Duration sheet */
+.dur-presets { display: flex; gap: 8px; overflow-x: auto; margin: 0 -4px; padding: 2px 4px; scrollbar-width: none; }
+.dur-presets::-webkit-scrollbar { display: none; }
+.range-inputs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.range-inputs .input { text-align: center; }
+
+/* Language pill (FA · EN · AR · ZH) */
+.topbar { flex-wrap: wrap; row-gap: 8px; }
+.lang-pill {
+  display: inline-flex; align-items: center; gap: 2px; height: 44px; padding: 0 2px;
+  border-radius: 999px; background: var(--fill); flex-shrink: 0;
+}
+.lang-pill button {
+  height: 44px; min-width: 30px; padding: 0 5px; border-radius: 999px;
+  font-size: 11px; font-weight: 700; letter-spacing: .03em; color: var(--quiet);
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.lang-pill button[aria-pressed="true"] { background: var(--key); color: var(--on-key); }
+.made-by {
+  margin: 26px 0 0; padding-bottom: calc(2px + env(safe-area-inset-bottom));
+  text-align: center; font-size: 11px; letter-spacing: .01em;
+  color: var(--faint, var(--quiet)); opacity: .9;
+}
+@media (max-width: 430px) {
+  .brand h1 { font-size: 17px; }
+  .brand img { width: 32px; height: 32px; }
+  .brand { gap: 8px; }
+  .top-actions { gap: 6px; }
+  .lang-pill button { min-width: 28px; padding: 0 4px; font-size: 10.5px; }
+}
+</style>
+<style id="ui-polish">:root { color-scheme: light; --ground: #F5F6FA; --card: #FFFFFF; --fill: #EEF0F6; --fill-strong: #DDE1EC; --text: #15171C; --quiet: #555B6A; --faint: #858B99; --key: #E11D48; --on-key: #FFFFFF; --green: #147D4B; --green-bg: rgb(20 125 75 / .11); --amber: #9A5B06; --amber-bg: rgb(154 91 6 / .13); --red: #C0322B; --red-bg: rgb(192 50 43 / .11); --blue: #2258AD; --blue-bg: rgb(34 88 173 / .11); --violet: #6842BC; --violet-bg: rgb(104 66 188 / .12); --teal: #0E6E6A; --teal-bg: rgb(14 110 106 / .11); --star: #B97606; --shadow: 0 1px 2px rgb(16 24 40 / .05), 0 10px 24px rgb(30 27 75 / .08); --r-card: 20px; --r-part: 12px; --key-soft: rgb(225 29 72 / 0.12); --hair: rgb(15 23 42 / .08); --glass: rgb(245 246 250 / .72); --shadow-sm: 0 1px 2px rgb(16 24 40 / .05), 0 3px 10px rgb(30 27 75 / .06); --accent: #E11D48; --accent-strong: #E11D48; --accent-soft: rgb(225 29 72 / 0.12); --accent-ring: rgb(225 29 72 / 0.38); --acc1: #9E1432; --acc2: #E11D48 }
+@media (prefers-color-scheme: dark) { html:not([data-theme="light"]) { color-scheme: dark; --ground: #0C0E16; --card: #161A26; --fill: rgb(255 255 255 / .06); --fill-strong: rgb(255 255 255 / .12); --text: #F2F4FA; --quiet: #B3B9CB; --faint: #858CA0; --key: #E85676; --on-key: #0C0E16; --green: #4ADE80; --green-bg: rgb(74 222 128 / .14); --amber: #FBBF24; --amber-bg: rgb(251 191 36 / .14); --red: #F87171; --red-bg: rgb(248 113 113 / .14); --blue: #7FB3FF; --blue-bg: rgb(127 179 255 / .14); --violet: #B79CFF; --violet-bg: rgb(183 156 255 / .15); --teal: #5ED3C8; --teal-bg: rgb(94 211 200 / .14); --star: #FBBF24; --shadow: 0 1px 2px rgb(0 0 0 / .4), 0 12px 28px rgb(0 0 0 / .38); --key-soft: rgb(232 86 118 / 0.16); --hair: rgb(255 255 255 / .09); --glass: rgb(12 14 22 / .68); --shadow-sm: 0 1px 2px rgb(0 0 0 / .35), 0 4px 12px rgb(0 0 0 / .28); --accent: #E85676; --accent-strong: #E85676; --accent-soft: rgb(232 86 118 / 0.16); --accent-ring: rgb(232 86 118 / 0.34); --acc1: #9E1432; --acc2: #E11D48 } }
+html[data-theme="light"] { color-scheme: light; --ground: #F5F6FA; --card: #FFFFFF; --fill: #EEF0F6; --fill-strong: #DDE1EC; --text: #15171C; --quiet: #555B6A; --faint: #858B99; --key: #E11D48; --on-key: #FFFFFF; --green: #147D4B; --green-bg: rgb(20 125 75 / .11); --amber: #9A5B06; --amber-bg: rgb(154 91 6 / .13); --red: #C0322B; --red-bg: rgb(192 50 43 / .11); --blue: #2258AD; --blue-bg: rgb(34 88 173 / .11); --violet: #6842BC; --violet-bg: rgb(104 66 188 / .12); --teal: #0E6E6A; --teal-bg: rgb(14 110 106 / .11); --star: #B97606; --shadow: 0 1px 2px rgb(16 24 40 / .05), 0 10px 24px rgb(30 27 75 / .08); --r-card: 20px; --r-part: 12px; --key-soft: rgb(225 29 72 / 0.12); --hair: rgb(15 23 42 / .08); --glass: rgb(245 246 250 / .72); --shadow-sm: 0 1px 2px rgb(16 24 40 / .05), 0 3px 10px rgb(30 27 75 / .06); --accent: #E11D48; --accent-strong: #E11D48; --accent-soft: rgb(225 29 72 / 0.12); --accent-ring: rgb(225 29 72 / 0.38); --acc1: #9E1432; --acc2: #E11D48 }
+html[data-theme="dark"] { color-scheme: dark; --ground: #0C0E16; --card: #161A26; --fill: rgb(255 255 255 / .06); --fill-strong: rgb(255 255 255 / .12); --text: #F2F4FA; --quiet: #B3B9CB; --faint: #858CA0; --key: #E85676; --on-key: #0C0E16; --green: #4ADE80; --green-bg: rgb(74 222 128 / .14); --amber: #FBBF24; --amber-bg: rgb(251 191 36 / .14); --red: #F87171; --red-bg: rgb(248 113 113 / .14); --blue: #7FB3FF; --blue-bg: rgb(127 179 255 / .14); --violet: #B79CFF; --violet-bg: rgb(183 156 255 / .15); --teal: #5ED3C8; --teal-bg: rgb(94 211 200 / .14); --star: #FBBF24; --shadow: 0 1px 2px rgb(0 0 0 / .4), 0 12px 28px rgb(0 0 0 / .38); --key-soft: rgb(232 86 118 / 0.16); --hair: rgb(255 255 255 / .09); --glass: rgb(12 14 22 / .68); --shadow-sm: 0 1px 2px rgb(0 0 0 / .35), 0 4px 12px rgb(0 0 0 / .28); --accent: #E85676; --accent-strong: #E85676; --accent-soft: rgb(232 86 118 / 0.16); --accent-ring: rgb(232 86 118 / 0.34); --acc1: #9E1432; --acc2: #E11D48 }
+
+@keyframes uiFadeSlide { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+@keyframes uiToastPop {
+  0% { transform: translateX(-50%) translateY(14px) scale(.9); opacity: 0; }
+  60% { transform: translateX(-50%) translateY(-2px) scale(1.03); opacity: 1; }
+  100% { transform: translateX(-50%) translateY(0) scale(1); opacity: 1; }
+}
+.theme-btn {
+  width: 44px; height: 44px; border-radius: 13px; flex-shrink: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--fill); color: var(--text); font-size: 19px; line-height: 1;
+  box-shadow: var(--shadow-sm);
+  transition: transform 140ms ease-out, background-color 160ms ease-out, box-shadow 180ms ease-out;
+}
+.theme-btn:active { transform: scale(.92); }
+html { accent-color: var(--accent); }
+::selection { background: var(--accent-soft); }
+body { transition: background-color 200ms ease-out, color 200ms ease-out; }
+@supports (overflow-x: clip) { body { overflow-x: clip; } }
+#toast.show { animation: uiToastPop 240ms ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+/* ===== Flagship visual polish: glass header, accent system, light/dark, motion ===== */
+
+.wrap { padding-top: 0; }
+.topbar {
+  position: sticky; top: 0; z-index: 40;
+  margin: calc(-14px - env(safe-area-inset-top)) -16px 14px;
+  padding: calc(10px + env(safe-area-inset-top)) 16px 10px;
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(14px) saturate(1.6); backdrop-filter: blur(14px) saturate(1.6);
+  border-bottom: 1px solid var(--hair);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .topbar { background: var(--ground); }
+}
+
+
+.hero {
+  position: relative; overflow: hidden;
+  border-radius: 24px;
+  box-shadow: 0 1px 2px rgb(16 24 40 / .14), 0 14px 30px var(--accent-ring);
+  transition: box-shadow 250ms ease-out;
+}
+.hero::before {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background: linear-gradient(135deg, rgb(158 20 50 / 0.7), rgb(225 29 72 / 0.3));
+}
+.hero::after {
+  content: ""; position: absolute; inset: -45% -20% auto auto; width: 220px; height: 220px; border-radius: 50%;
+  z-index: 0; pointer-events: none;
+  background: radial-gradient(circle, rgb(255 255 255 / .18), transparent 68%);
+}
+.hero > * { position: relative; z-index: 1; }
+.hero .h-quiet { color: rgb(255 255 255 / .88); }
+.hero-btn { box-shadow: 0 6px 16px rgb(0 0 0 / .22); }
+.hero-mini, .hero-input { border: 1px solid rgb(255 255 255 / .16); }
+.hero-pomo { background-image: url(assets/backdrops/d3.jpg), linear-gradient(135deg, var(--acc1), var(--acc2)); }
+.hero-habits { background-image: url(assets/backdrops/c3.jpg), linear-gradient(135deg, var(--acc1), var(--acc2)); }
+.hero-books { background-image: url(assets/backdrops/c2.jpg), linear-gradient(135deg, var(--acc1), var(--acc2)); }
+
+.card, .item, .stat, .heat-card, .chart-card, .week-chart, .prog-chip, .search-input, .input {
+  box-shadow: var(--shadow-sm);
+}
+.icon-btn, .pill-btn.key, .hero-btn, .chip[aria-pressed="true"], .seg button[aria-pressed="true"] {
+  box-shadow: 0 6px 14px -8px var(--accent-ring);
+}
+.icon-btn:not(.theme-btn), .chip, .seg button, .mini-btn, .btn, .hero-btn, .stat, .item {
+  transition: transform 140ms ease-out, background-color 160ms ease-out, color 160ms ease-out,
+              box-shadow 180ms ease-out, border-color 160ms ease-out, opacity 160ms ease-out;
+}
+.seg button[aria-pressed="true"] { color: var(--on-key); }
+.progress > span { transition: width 240ms ease-out; }
+
+@media (hover: hover) and (pointer: fine) {
+  .card:hover, .item:hover, .stat:hover { transform: translateY(-1px); box-shadow: var(--shadow); }
+  .btn.key:hover, .pill-btn.key:hover, .chip[aria-pressed="true"]:hover, .seg button[aria-pressed="true"]:hover,
+  .hero-btn:hover, .icon-btn:hover:not(.theme-btn), .theme-btn:hover { filter: brightness(1.06); }
+}
+</style>
+<style id="lang-strip">
+/* ===== Flag + code language strip: single-line horizontal scroll (batch 2) ===== */
+#langPill {
+  --_lang-bg: var(--accent-strong, var(--accent, var(--key)));
+  --_lang-ink: var(--accent-ink, var(--on-key));
+  --_lang-ring: var(--accent-ring, var(--key-soft, rgb(79 70 229 / .3)));
+  --_lang-line: var(--hairline, var(--hair, rgb(15 23 42 / .08)));
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  flex: 0 0 100%;
+  order: 10;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  height: auto;
+  margin: 0;
+  padding: 2px 2px 4px;
+  background: transparent;
+  border-radius: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  overscroll-behavior-x: contain;
+  box-sizing: border-box;
+}
+#langPill::-webkit-scrollbar { display: none; width: 0; height: 0; }
+#langPill button {
+  flex: 0 0 auto;
+  flex-shrink: 0;
+  white-space: nowrap;
+  width: auto;
+  min-width: 0;
+  height: 38px;
+  min-height: 38px;
+  padding: 0 13px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: .04em;
+  color: var(--quiet, var(--text));
+  background: var(--fill);
+  box-shadow: inset 0 0 0 1px var(--_lang-line);
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 140ms ease, background-color .18s ease, color .18s ease, box-shadow .2s ease, opacity .18s ease;
+}
+#langPill button .lang-flag {
+  font-size: 16px;
+  line-height: 1;
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+}
+#langPill button .lang-code {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .05em;
+  line-height: 1;
+  transform: translateY(-.5px);
+}
+#langPill button:active { transform: scale(.96); }
+#langPill button[aria-pressed="true"] {
+  background: var(--_lang-bg);
+  color: var(--_lang-ink);
+  box-shadow: 0 1px 2px rgb(0 0 0 / .10), 0 8px 18px -10px var(--_lang-ring);
+  font-weight: 800;
+}
+@media (hover: hover) {
+  #langPill button[aria-pressed="false"]:hover {
+    color: var(--text);
+    box-shadow: inset 0 0 0 1px var(--_lang-ring);
+  }
+}
+/* ===== Batch 2: header title row stays on one line, strip takes its own full line ===== */
+header.topbar, header.top { flex-wrap: wrap; row-gap: 8px; }
+header.topbar .brand, header.top .brand { flex: 1 1 0; min-width: 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand">
+      <img src="assets/pictures/stopwatch.svg" alt="">
+      <div class="brand-text">
+        <h1 data-i18n="appTitle">تایمر تمرکز</h1>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button type="button" class="theme-btn" id="themeBtn" aria-label="تغییر حالت روشن/تاریک" title="تغییر حالت روشن/تاریک">🌙</button>
+      <button class="icon-btn" id="durBtn" aria-label="تنظیم مدت‌ها و صدا" data-i18n-aria="settingsAria">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-settings"></use></svg>
+      </button>
+    </div>
+    <div class="lang-pill" id="langPill" role="group" aria-label="Language">
+        <button type="button" data-lang="fa" aria-pressed="true" aria-label="فارسی"><span class="lang-flag" aria-hidden="true">🇮🇷</span> <span class="lang-code">FA</span></button>
+        <button type="button" data-lang="en" aria-pressed="false" aria-label="English"><span class="lang-flag" aria-hidden="true">🇬🇧</span> <span class="lang-code">EN</span></button>
+        <button type="button" data-lang="ar" aria-pressed="false" aria-label="العربية"><span class="lang-flag" aria-hidden="true">🇸🇦</span> <span class="lang-code">AR</span></button>
+        <button type="button" data-lang="zh" aria-pressed="false" aria-label="中文"><span class="lang-flag" aria-hidden="true">🇨🇳</span> <span class="lang-code">ZH</span></button>
+      </div>
+  </header>
+
+  <section class="hero hero-pomo">
+    <div class="mode-row" id="modeRow">
+      <button class="mode-chip" data-mode="focus" aria-pressed="true" data-i18n="focus">تمرکز</button>
+      <button class="mode-chip" data-mode="short" aria-pressed="false" data-i18n="short">استراحت</button>
+      <button class="mode-chip" data-mode="long" aria-pressed="false" data-i18n="long">استراحت بلند</button>
+    </div>
+
+    <div class="ring-wrap">
+      <svg class="ring" viewBox="0 0 240 240" aria-hidden="true">
+        <circle class="ring-track" cx="120" cy="120" r="104"></circle>
+        <circle class="ring-val" id="ringVal" cx="120" cy="120" r="104"></circle>
+      </svg>
+      <div class="ring-center">
+        <div class="timer" id="timer" role="timer">۲۵:۰۰</div>
+        <div class="h-quiet" id="timerMode">تمرکز</div>
+      </div>
+    </div>
+
+    <label class="timer-task-field">
+      <span class="h-quiet" data-i18n="sessionTopic">موضوع این جلسه</span>
+      <input id="taskInput" class="hero-input" maxlength="60" placeholder="مثلاً مرور گزارش هفتگی" data-i18n-ph="sessionPh" autocomplete="off">
+    </label>
+    <div class="timer-actions">
+      <button class="hero-btn" id="startBtn">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-play"></use></svg>
+        <span id="startLbl">شروع</span>
+      </button>
+      <button class="hero-btn ghost" id="resetBtn" aria-label="از نو" data-i18n-aria="resetAria">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-rotate-ccw"></use></svg>
+      </button>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head">
+      <h2 data-i18n="weekTitle">جلسه‌های این هفته</h2>
+      <span class="more" id="weekMore"></span>
+    </div>
+    <div class="card chart-card">
+      <svg id="weekChart" class="week-chart" viewBox="0 0 340 148" role="img" aria-label="نمودار جلسه‌های تمرکز در هفته" data-i18n-aria="weekChartAria"></svg>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head">
+      <h2 data-i18n="todayTitle">جلسه‌های امروز</h2>
+      <span class="more" id="logCount"></span>
+    </div>
+    <div class="list" id="logList"></div>
+  </section>
+
+  <footer class="made-by"><a href="https://mehdiaskari.ir" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;" data-i18n="madeBy">توسعه داده شده توسط مهدی عسکری · @m38d1</a></footer>
+</div>
+<div class="sheet-backdrop" id="sheet" hidden></div>
+<script>
+"use strict";
+
+/* ---------- i18n: FA · EN · AR · ZH ---------- */
+const LANG_LIST = ["fa", "en", "ar", "zh"];
+const I18N = {
+  appTitle: ["تایمر تمرکز", "Focus Timer", "مؤقّت التركيز", "专注计时器"],
+madeBy: ["توسعه داده شده توسط مهدی عسکری · @m38d1", "Developed by Mehdi Askari · @m38d1", "تم التطوير بواسطة مهدي عسكري · @m38d1", "由 Mehdi Askari 开发 · @m38d1"],
+  focus: ["تمرکز", "Focus", "تركيز", "专注"],
+  short: ["استراحت", "Break", "راحة", "休息"],
+  long: ["استراحت بلند", "Long Break", "راحة طويلة", "长休息"],
+  settingsAria: ["تنظیم مدت‌ها و صدا", "Timer durations & sound", "إعدادات المدد والصوت", "时长与声音设置"],
+  sessionTopic: ["موضوع این جلسه", "Session topic", "موضوع الجلسة", "本次主题"],
+  sessionPh: ["مثلاً مرور گزارش هفتگی", "e.g. Weekly report review", "مثال: مراجعة التقرير الأسبوعي", "例如：复习周报"],
+  start: ["شروع", "Start", "ابدأ", "开始"],
+  pause: ["توقف", "Pause", "إيقاف", "暂停"],
+  resume: ["ادامه", "Resume", "متابعة", "继续"],
+  resetAria: ["از نو", "Reset", "إعادة", "重置"],
+  weekTitle: ["جلسه‌های این هفته", "This week's sessions", "جلسات هذا الأسبوع", "本周专注记录"],
+  weekChartAria: ["نمودار جلسه‌های تمرکز در هفته", "Weekly focus sessions chart", "مخطط جلسات التركيز الأسبوعية", "本周专注时长图表"],
+  weekEmpty: ["هنوز جلسه‌ای این هفته نداری", "No sessions yet this week", "لا توجد جلسات هذا الأسبوع بعد", "本周还没有记录"],
+  sessionsMin: ["{n} جلسه · {m} دقیقه", "{n} sessions · {m} min", "{n} جلسة · {m} دقيقة", "{n} 次 · {m} 分钟"],
+  minShort: ["{n}د", "{n}m", "{n}د", "{n}分"],
+  todayTitle: ["جلسه‌های امروز", "Today's sessions", "جلسات اليوم", "今日记录"],
+  todayEmpty: ["هنوز جلسه‌ای ثبت نشده. با «شروع» اولین جلسه‌ی تمرکز را بزن.", "No sessions yet. Tap Start to begin your first focus session.", "لم تُسجَّل جلسات بعد. اضغط «ابدأ» لبدء أول جلسة تركيز.", "还没有记录，点击“开始”开始第一个专注时段。"],
+  focusMin: ["{m} دقیقه تمرکز", "{m} min focus", "تركيز {m} دقيقة", "专注 {m} 分钟"],
+  logged: ["ثبت شد", "Logged", "تم التسجيل", "已记录"],
+  sessionSaved: ["جلسه‌ی تمرکز ثبت شد", "Focus session saved", "تم حفظ جلسة التركيز", "专注时段已保存"],
+  breakOver: ["استراحت تمام شد؛ وقت تمرکز است", "Break's over — time to focus", "انتهت الراحة — حان وقت التركيز", "休息结束，开始专注吧"],
+  durTitle: ["مدت‌ها و صدا", "Durations & sound", "المدد والصوت", "时长与声音"],
+  quickPresets: ["پیش‌فرض سریع", "Quick presets", "إعدادات سريعة", "快速预设"],
+  presetClassic: ["کلاسیک ۲۵/۵/۱۵", "Classic 25/5/15", "كلاسيك 25/5/15", "经典 25/5/15"],
+  presetLong: ["بلند ۵۰/۱۰/۲۰", "Long 50/10/20", "طويل 50/10/20", "加长 50/10/20"],
+  presetShort: ["سریع ۱۵/۳/۱۰", "Sprint 15/3/10", "سريع 15/3/10", "速战 15/3/10"],
+  durationsMin: ["مدت‌ها (دقیقه)", "Durations (minutes)", "المدد (دقائق)", "时长（分钟）"],
+  longShort: ["بلند", "Long", "طويل", "长休"],
+  endSound: ["صدای پایان", "End sound", "صوت الانتهاء", "结束提示音"],
+  on: ["روشن", "On", "تشغيل", "开启"],
+  off: ["بی‌صدا", "Muted", "صامت", "静音"],
+  durHint: ["وقتی تایمر تمام شود یک بوق نرم می‌زند؛ اگر صدا را بی‌صدا کنی فقط پیام نشان داده می‌شود.", "A soft chime plays when the timer ends; when muted, only a message is shown.", "يُطلق صوت لطيف عند انتهاء المؤقّت؛ وعند كتمه تظهر رسالة فقط.", "计时结束时会响起轻柔提示音；静音后只显示提示。"],
+  cancel: ["انصراف", "Cancel", "إلغاء", "取消"],
+  save: ["ذخیره", "Save", "حفظ", "保存"],
+  durInvalid: ["مدت‌ها را بین ۱ تا ۱۸۰ دقیقه وارد کن", "Durations must be between 1 and 180 minutes", "أدخل المدد بين 1 و180 دقيقة", "时长需在 1 到 180 分钟之间"],
+  durSaved: ["مدت‌ها ذخیره شد", "Durations saved", "تم حفظ المدد", "时长已保存"],
+  durFocusAria: ["مدت تمرکز", "Focus duration", "مدة التركيز", "专注时长"],
+  durShortAria: ["مدت استراحت", "Break duration", "مدة الراحة", "休息时长"],
+  durLongAria: ["مدت استراحت بلند", "Long break duration", "مدة الراحة الطويلة", "长休息时长"],
+  confirmDelete: ["تأیید حذف", "Confirm delete", "تأكيد الحذف", "确认删除"],
+  del: ["حذف", "Delete", "حذف", "删除"],
+  days: [["ش", "ی", "د", "س", "چ", "پ", "ج"], ["Sa", "Su", "Mo", "Tu", "We", "Th", "Fr"], ["س", "أ", "ن", "ث", "ر", "خ", "ج"], ["六", "日", "一", "二", "三", "四", "五"]]
+};
+
+function detectLang() {
+  try {
+    const saved = localStorage.getItem("ui:lang");
+    if (LANG_LIST.includes(saved)) return saved;
+  } catch (_) {}
+  const nav = String((navigator.languages && navigator.languages[0]) || navigator.language || "").toLowerCase();
+  if (nav.startsWith("fa")) return "fa";
+  if (nav.startsWith("ar")) return "ar";
+  if (nav.startsWith("zh")) return "zh";
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (!k || k === "ui:lang") continue;
+      if (/[\u0600-\u06FF]/.test(localStorage.getItem(k) || "")) return "fa";
+    }
+  } catch (_) {}
+  return "en";
+}
+let LANG = detectLang();
+let LANG_IDX = Math.max(0, LANG_LIST.indexOf(LANG));
+function t(k, vars) {
+  const row = I18N[k];
+  let s = row ? (row[LANG_IDX] != null ? row[LANG_IDX] : row[0]) : k;
+  if (vars) s = s.replace(/\{(\w+)\}/g, (m, n) => (vars[n] == null ? "" : String(vars[n])));
+  return s;
+}
+function nd(v) { return LANG === "fa" ? toFa(v) : String(v == null ? "" : v); }
+function nInt(n) {
+  if (!Number.isFinite(n)) return "—";
+  const neg = n < 0;
+  const s = Math.round(Math.abs(n)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, LANG === "fa" ? "٬" : ",");
+  return (neg ? "−" : "") + nd(s);
+}
+function nDec(n, d) {
+  if (!Number.isFinite(n)) return "—";
+  const neg = n < 0;
+  const parts = Math.abs(n).toFixed(d).split(".");
+  const ip = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, LANG === "fa" ? "٬" : ",");
+  const out = parts.length > 1 ? ip + (LANG === "fa" ? "٫" : ".") + parts[1] : ip;
+  return (neg ? "−" : "") + nd(out);
+}
+function applyStaticTexts() {
+  document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
+  document.querySelectorAll("[data-i18n-ph]").forEach(el => { el.setAttribute("placeholder", t(el.dataset.i18nPh)); });
+  document.querySelectorAll("[data-i18n-aria]").forEach(el => { el.setAttribute("aria-label", t(el.dataset.i18nAria)); });
+}
+function applyLang(l, persist) {
+  if (!LANG_LIST.includes(l)) l = "fa";
+  LANG = l; LANG_IDX = LANG_LIST.indexOf(l);
+  if (persist) { try { localStorage.setItem("ui:lang", l); } catch (_) {} }
+  document.documentElement.lang = l;
+  document.documentElement.dir = (l === "fa" || l === "ar") ? "rtl" : "ltr";
+  document.title = t("appTitle");
+  document.querySelectorAll("#langPill [data-lang]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === l)));
+  applyStaticTexts();
+  if (typeof window.__i18nRefresh === "function") window.__i18nRefresh();
+}
+
+/* ---------- Numbers and text ---------- */
+const FA_DIGITS = "۰۱۲۳۴۵۶۷۸۹";
+const EN_DIGITS = "0123456789";
+
+function toFa(v) {
+  return String(v).replace(/\d/g, d => FA_DIGITS[+d]);
+}
+function toEn(v) {
+  return String(v == null ? "" : v)
+    .replace(/[۰-۹]/g, d => EN_DIGITS[FA_DIGITS.indexOf(d)])
+    .replace(/[٠-٩]/g, d => String("٠١٢٣٤٥٦٧٨٩".indexOf(d)));
+}
+function parseNum(v) {
+  const s = toEn(v).replace(/[,٬\s]/g, "").replace(/٫/g, ".");
+  if (s === "" || s === "-" || s === ".") return NaN;
+  const n = Number(s);
+  return Number.isFinite(n) ? n : NaN;
+}
+function faInt(n) {
+  if (!Number.isFinite(n)) return "—";
+  const neg = n < 0;
+  const s = Math.round(Math.abs(n)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, "٬");
+  return (neg ? "−" : "") + toFa(s);
+}
+function faDec(n, d) {
+  if (!Number.isFinite(n)) return "—";
+  const neg = n < 0;
+  const fixed = Math.abs(n).toFixed(d);
+  const parts = fixed.split(".");
+  const ip = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, "٬");
+  const out = parts.length > 1 ? ip + "٫" + parts[1] : ip;
+  return (neg ? "−" : "") + toFa(out);
+}
+function fmtAmount(n) {
+  if (!Number.isFinite(n)) return "—";
+  const a = Math.abs(n);
+  if (a >= 1000 || Math.round(a) === a) return faInt(n);
+  return faDec(n, 2);
+}
+function escapeHtml(s) {
+  return String(s == null ? "" : s)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+function clamp(n, lo, hi) { return Math.max(lo, Math.min(hi, n)); }
+
+/* ---------- Dates (Gregorian ISO <-> Jalali) ---------- */
+const FA_MONTHS = ["فروردین", "اردیبهشت", "خرداد", "تیر", "مرداد", "شهریور", "مهر", "آبان", "آذر", "دی", "بهمن", "اسفند"];
+
+function todayISO() {
+  const d = new Date();
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+}
+function isoAddDays(iso, delta) {
+  const p = iso.split("-").map(Number);
+  const d = new Date(p[0], p[1] - 1, p[2]);
+  d.setDate(d.getDate() + delta);
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+}
+function gregorianToJalali(gy, gm, gd) {
+  const g_d_m = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334];
+  let jy = (gy <= 1600) ? 0 : 979;
+  let y = (gy <= 1600) ? gy - 621 : gy - 1600;
+  const y2 = (gm > 2) ? (y + 1) : y;
+  let days = (365 * y) + Math.floor((y2 + 3) / 4) - Math.floor((y2 + 99) / 100) + Math.floor((y2 + 399) / 400) - 80 + gd + g_d_m[gm - 1];
+  jy += 33 * Math.floor(days / 12053);
+  days %= 12053;
+  jy += 4 * Math.floor(days / 1461);
+  days %= 1461;
+  if (days > 365) {
+    jy += Math.floor((days - 1) / 365);
+    days = (days - 1) % 365;
+  }
+  const jm = (days < 186) ? 1 + Math.floor(days / 31) : 7 + Math.floor((days - 186) / 30);
+  const jd = 1 + ((days < 186) ? (days % 31) : ((days - 186) % 30));
+  return [jy, jm, jd];
+}
+function isoToJalali(iso) {
+  const p = String(iso || "").split("-").map(Number);
+  if (p.length !== 3 || p.some(x => !Number.isFinite(x))) return null;
+  return gregorianToJalali(p[0], p[1], p[2]);
+}
+function todayJalali() {
+  const j = isoToJalali(todayISO());
+  return j[0] + "/" + String(j[1]).padStart(2, "0") + "/" + String(j[2]).padStart(2, "0");
+}
+function faJalaliFull(iso) {
+  const j = isoToJalali(iso);
+  if (!j) return "";
+  return toFa(j[2]) + " " + FA_MONTHS[j[1] - 1] + " " + toFa(j[0]);
+}
+function faJalaliShortFromISO(iso) {
+  const j = isoToJalali(iso);
+  if (!j) return "";
+  return toFa(j[2]) + " " + FA_MONTHS[j[1] - 1];
+}
+function faJalaliFromStored(str) {
+  // "1405/10/05" -> "۵ دی"
+  const p = String(str || "").split("/").map(x => Number(toEn(x)));
+  if (p.length !== 3 || p.some(x => !Number.isFinite(x)) || p[1] < 1 || p[1] > 12) return toFa(String(str || ""));
+  return toFa(p[2]) + " " + FA_MONTHS[p[1] - 1];
+}
+function normalizeJalaliInput(str) {
+  const p = toEn(str).trim().replace(/[-.]/g, "/").split("/").map(x => x.trim());
+  if (p.length !== 3) return null;
+  const y = Number(p[0]), m = Number(p[1]), d = Number(p[2]);
+  if (!Number.isFinite(y) || !Number.isFinite(m) || !Number.isFinite(d)) return null;
+  if (y < 1300 || y > 1500 || m < 1 || m > 12 || d < 1 || d > 31) return null;
+  return y + "/" + String(m).padStart(2, "0") + "/" + String(d).padStart(2, "0");
+}
+
+/* ---------- Storage (one key per item) ---------- */
+const ID_CHARS = "abcdefghijkmnpqrstuvwxyz23456789";
+function makeId(prefix) {
+  let out = prefix;
+  for (let i = 0; i < 5; i++) out += ID_CHARS[Math.floor(Math.random() * ID_CHARS.length)];
+  return out;
+}
+function readItems(prefix) {
+  const out = [];
+  let keys = [];
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith(prefix)) keys.push(k);
+    }
+  } catch (_) { return out; }
+  for (const k of keys) {
+    const raw = localStorage.getItem(k);
+    if (!raw) continue;
+    try {
+      const obj = JSON.parse(raw);
+      if (obj && typeof obj === "object") {
+        obj._key = k;
+        if (!obj.id) obj.id = k.slice(prefix.length);
+        out.push(obj);
+      }
+    } catch (_) {}
+  }
+  return out;
+}
+function saveItem(prefix, obj) {
+  try { localStorage.setItem(prefix + obj.id, JSON.stringify(obj)); } catch (_) {}
+}
+function removeItem(prefix, id) {
+  try { localStorage.removeItem(prefix + id); } catch (_) {}
+}
+function nextOrder(items) {
+  let max = 0;
+  for (const it of items) {
+    const o = Number(it.order);
+    if (Number.isFinite(o) && o > max) max = o;
+  }
+  return max + 1;
+}
+
+/* ---------- UI helpers ---------- */
+function toast(msg) {
+  let el = document.getElementById("toast");
+  if (!el) {
+    el = document.createElement("div");
+    el.id = "toast";
+    el.setAttribute("role", "status");
+    document.body.appendChild(el);
+  }
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => el.classList.remove("show"), 1900);
+}
+
+const sheetEl = document.getElementById("sheet");
+function openSheet(html) {
+  if (!sheetEl) return;
+  sheetEl.innerHTML = '<div class="sheet" role="dialog" aria-modal="true">' + html + "</div>";
+  sheetEl.hidden = false;
+  document.documentElement.style.overflow = "hidden";
+  const f = sheetEl.querySelector("[data-autofocus]") || sheetEl.querySelector("input:not([type=hidden]), textarea");
+  if (f) setTimeout(() => { try { f.focus({ preventScroll: true }); } catch (_) {} }, 70);
+}
+function closeSheet() {
+  if (!sheetEl) return;
+  sheetEl.hidden = true;
+  sheetEl.innerHTML = "";
+  document.documentElement.style.overflow = "";
+}
+if (sheetEl) {
+  sheetEl.addEventListener("click", e => {
+    if (e.target === sheetEl) closeSheet();
+    else if (e.target.closest("[data-close]")) closeSheet();
+  });
+}
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && sheetEl && !sheetEl.hidden) closeSheet();
+});
+
+/* Event delegation for list rows:
+   - click on [data-act] -> onAct(action, id, el, event)
+   - click on [data-row] -> onRow(id, el, event)
+   - Enter/Space on focused row/action also fires. */
+function bindRows(container, onRow, onAct) {
+  if (!container) return;
+  container.addEventListener("click", e => {
+    const act = e.target.closest("[data-act]");
+    if (act && container.contains(act)) {
+      e.stopPropagation();
+      if (onAct) onAct(act.dataset.act, act.dataset.id || "", act, e);
+      return;
+    }
+    const row = e.target.closest("[data-row]");
+    if (row && container.contains(row)) {
+      if (onRow) onRow(row.dataset.row || row.dataset.id || "", row, e);
+    }
+  });
+  container.addEventListener("keydown", e => {
+    if (e.key !== "Enter" && e.key !== " " && e.key !== "Spacebar") return;
+    const act = e.target.closest("[data-act]");
+    if (act && container.contains(act)) {
+      e.preventDefault();
+      if (onAct) onAct(act.dataset.act, act.dataset.id || "", act, e);
+      return;
+    }
+    const row = e.target.closest("[data-row]");
+    if (row && container.contains(row) && e.target === row) {
+      e.preventDefault();
+      if (onRow) onRow(row.dataset.row || row.dataset.id || "", row, e);
+    }
+  });
+}
+
+/* Build a 2-step armed delete button behavior inside a sheet. */
+function armDelete(btn, onConfirm) {
+  let armed = false;
+  let timer = null;
+  btn.addEventListener("click", () => {
+    if (!armed) {
+      armed = true;
+      btn.classList.add("armed");
+      btn.dataset.label = btn.textContent;
+      btn.textContent = t("confirmDelete");
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        armed = false;
+        btn.classList.remove("armed");
+        btn.textContent = btn.dataset.label || t("del");
+      }, 3200);
+      return;
+    }
+    clearTimeout(timer);
+    onConfirm();
+  });
+}
+
+(() => {
+  const LOG_P = "pomo:";
+  const LABEL_P = "label:";
+  const CFG_P = "cfg:";
+  const RING_C = 2 * Math.PI * 104;
+  const MODES = {
+    focus: { key: "focus" },
+    short: { key: "short" },
+    long: { key: "long" }
+  };
+
+  function readCfg() {
+    const it = readItems(CFG_P).find(x => x.id === "durations") || {};
+    const n = (v, d) => {
+      const k = Math.round(Number(v));
+      return Number.isFinite(k) && k >= 1 && k <= 180 ? k : d;
+    };
+    return {
+      focus: n(it.focus, 25),
+      short: n(it.short, 5),
+      long: n(it.long, 15),
+      beep: it.beep !== false
+    };
+  }
+  function saveCfg(c) {
+    saveItem(CFG_P, { id: "durations", focus: c.focus, short: c.short, long: c.long, beep: Boolean(c.beep) });
+  }
+
+  let cfg = readCfg();
+  let mode = sessionStorage.getItem("pomo_mode") || "focus";
+  if (!MODES[mode]) mode = "focus";
+  let remaining = cfg[mode] * 60;
+  let running = false;
+  let endAt = 0;
+  let timerId = null;
+  let labelTimer = null;
+
+  const timerEl = document.getElementById("timer");
+  const ringVal = document.getElementById("ringVal");
+  const timerModeEl = document.getElementById("timerMode");
+  const startBtn = document.getElementById("startBtn");
+  const startLbl = document.getElementById("startLbl");
+  const taskInput = document.getElementById("taskInput");
+  const logList = document.getElementById("logList");
+
+  function totalSec() { return cfg[mode] * 60; }
+  function fmtClock(sec) {
+    const s = Math.max(0, Math.ceil(sec));
+    const m = Math.floor(s / 60), r = s % 60;
+    return nd(String(m).padStart(2, "0") + ":" + String(r).padStart(2, "0"));
+  }
+  function updateChipLabels() {
+    document.querySelectorAll("#modeRow .mode-chip[data-mode]").forEach(b => {
+      const m = b.dataset.mode;
+      if (MODES[m]) b.textContent = `${t(MODES[m].key)} ${nd(cfg[m])}`;
+    });
+  }
+  function paint() {
+    timerEl.textContent = fmtClock(remaining);
+    const frac = clamp(remaining / totalSec(), 0, 1);
+    if (ringVal) ringVal.style.strokeDashoffset = String(RING_C * (1 - frac));
+    if (timerModeEl) timerModeEl.textContent = t(MODES[mode].key);
+    document.querySelectorAll("#modeRow .mode-chip[data-mode]").forEach(b => {
+      b.setAttribute("aria-pressed", String(b.dataset.mode === mode));
+    });
+    startLbl.textContent = running ? t("pause") : (remaining < totalSec() - 0.5 && remaining > 0 ? t("resume") : t("start"));
+    const useEl = startBtn.querySelector("use");
+    if (useEl) useEl.setAttribute("href", running ? "#glyph-pause" : "#glyph-play");
+  }
+  function beep() {
+    if (!cfg.beep) return;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      const ctx = new AC();
+      if (ctx.state === "suspended" && ctx.resume) { try { ctx.resume(); } catch (_) {} }
+      const t0 = ctx.currentTime;
+      [660, 880].forEach((freq, i) => {
+        const o = ctx.createOscillator();
+        const g = ctx.createGain();
+        o.type = "sine";
+        o.frequency.value = freq;
+        const start = t0 + i * 0.22;
+        g.gain.setValueAtTime(0.0001, start);
+        g.gain.exponentialRampToValueAtTime(0.14, start + 0.04);
+        g.gain.exponentialRampToValueAtTime(0.0001, start + 0.42);
+        o.connect(g);
+        g.connect(ctx.destination);
+        o.start(start);
+        o.stop(start + 0.45);
+      });
+      setTimeout(() => { try { ctx.close(); } catch (_) {} }, 1500);
+    } catch (_) {}
+  }
+
+  function readLog() { return readItems(LOG_P); }
+
+  function weekDates() {
+    const today = todayISO();
+    const dow = new Date().getDay();
+    const offset = (dow + 1) % 7; // Sat -> 0 ... Fri -> 6
+    const start = isoAddDays(today, -offset);
+    const arr = [];
+    for (let i = 0; i < 7; i++) {
+      arr.push({ iso: isoAddDays(start, i), letter: I18N.days[LANG_IDX][i], isToday: i === offset, future: i > offset });
+    }
+    return arr;
+  }
+
+  function renderWeek() {
+    const chart = document.getElementById("weekChart");
+    if (!chart) return;
+    const week = weekDates();
+    const logs = readLog().filter(x => (x.mode || "focus") === "focus");
+    const per = week.map(d => {
+      let min = 0, n = 0;
+      for (const x of logs) {
+        if (x.date === d.iso) { min += Number(x.minutes) || 0; n++; }
+      }
+      return { min, n };
+    });
+    const totalMin = per.reduce((s, p) => s + p.min, 0);
+    const totalN = per.reduce((s, p) => s + p.n, 0);
+    const more = document.getElementById("weekMore");
+    if (more) more.textContent = totalN
+      ? t("sessionsMin", { n: nd(totalN), m: nd(totalMin) })
+      : t("weekEmpty");
+
+    const W = 340, baseY = 114, maxH = 76;
+    const maxMin = Math.max(1, ...per.map(p => p.min));
+    const slot = (W - 12) / 7;
+    const bw = Math.min(24, slot - 14);
+    const rtl = document.documentElement.dir !== "ltr";
+    let out = "";
+    per.forEach((p, i) => {
+      const cx = rtl ? (W - 6 - slot * i - slot / 2) : (6 + slot * i + slot / 2); // شنبه first
+      const h = p.min > 0 ? Math.max(6, p.min / maxMin * maxH) : 0;
+      const x = cx - bw / 2;
+      out += `<rect x="${x.toFixed(1)}" y="${(baseY - maxH).toFixed(1)}" width="${bw.toFixed(1)}" height="${maxH}" rx="6" fill="var(--fill)"/>`;
+      if (h > 0) {
+        out += `<rect x="${x.toFixed(1)}" y="${(baseY - h).toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" rx="${Math.min(6, h / 2).toFixed(1)}" fill="var(--key)"/>`;
+        out += `<text x="${cx.toFixed(1)}" y="${(baseY - h - 5).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="600" fill="var(--quiet)">${t("minShort", { n: nd(p.min) })}</text>`;
+      }
+      out += `<text x="${cx.toFixed(1)}" y="134" text-anchor="middle" font-size="11" font-weight="${week[i].isToday ? 700 : 500}" fill="${week[i].isToday ? "var(--text)" : "var(--quiet)"}">${week[i].letter}</text>`;
+    });
+    chart.innerHTML = out;
+  }
+
+  function renderLog() {
+    const today = todayISO();
+    const items = readLog()
+      .filter(x => x.date === today)
+      .sort((a, b) => String(b.time || "").localeCompare(String(a.time || "")) || ((Number(b.order) || 0) - (Number(a.order) || 0)));
+    const totalMin = items.reduce((s, x) => s + (Number(x.minutes) || 0), 0);
+    document.getElementById("logCount").textContent = items.length
+      ? t("sessionsMin", { n: nd(items.length), m: nd(totalMin) })
+      : "";
+    if (!items.length) {
+      logList.innerHTML = `<div class="empty">${escapeHtml(t("todayEmpty"))}</div>`;
+      return;
+    }
+    logList.innerHTML = items.map(x => `
+      <div class="item log-item">
+        <div class="item-top">
+          <div class="item-main">
+            <div class="item-title">${escapeHtml(x.task || t("focus"))}</div>
+            <div class="meta">${nd(x.time || "")} · ${t("focusMin", { m: nd(Number(x.minutes) || 25) })}</div>
+          </div>
+          <span class="tag green"><svg class="glyph" aria-hidden="true"><use href="#glyph-check-circle"></use></svg>${escapeHtml(t("logged"))}</span>
+        </div>
+      </div>`).join("");
+  }
+
+  function tick() {
+    if (!running) return;
+    remaining = Math.max(0, (endAt - Date.now()) / 1000);
+    if (remaining <= 0.001) { complete(); return; }
+    paint();
+  }
+  function startTimer() {
+    if (running) return;
+    if (remaining <= 0.01) remaining = totalSec();
+    running = true;
+    endAt = Date.now() + remaining * 1000;
+    clearInterval(timerId);
+    timerId = setInterval(tick, 250);
+    paint();
+  }
+  function pauseTimer() {
+    if (!running) return;
+    remaining = Math.max(0, (endAt - Date.now()) / 1000);
+    running = false;
+    clearInterval(timerId);
+    timerId = null;
+    paint();
+  }
+  function resetTimer() {
+    running = false;
+    clearInterval(timerId);
+    timerId = null;
+    remaining = totalSec();
+    paint();
+  }
+  function setMode(m) {
+    if (!MODES[m]) return;
+    running = false;
+    clearInterval(timerId);
+    timerId = null;
+    mode = m;
+    sessionStorage.setItem("pomo_mode", mode);
+    remaining = totalSec();
+    paint();
+  }
+  function complete() {
+    const finished = mode;
+    running = false;
+    clearInterval(timerId);
+    timerId = null;
+    remaining = 0;
+    beep();
+    if (finished === "focus") {
+      const now = new Date();
+      const time = String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
+      const task = (taskInput.value || "").trim();
+      const all = readLog();
+      const item = {
+        id: makeId("p_"),
+        date: todayISO(),
+        time,
+        task,
+        minutes: cfg.focus,
+        mode: "focus",
+        order: nextOrder(all)
+      };
+      saveItem(LOG_P, item);
+      renderLog();
+      renderWeek();
+      toast(t("sessionSaved"));
+      const todayCount = readLog().filter(x => x.date === todayISO()).length;
+      setMode(todayCount % 4 === 0 ? "long" : "short");
+    } else {
+      toast(t("breakOver"));
+      setMode("focus");
+    }
+  }
+
+  function openDurSheet() {
+    const draft = { beep: cfg.beep !== false };
+    openSheet(`
+      <div class="grab"></div>
+      <h3 class="sheet-title">${escapeHtml(t("durTitle"))}</h3>
+      <div class="field"><span class="lbl">${escapeHtml(t("quickPresets"))}</span>
+        <div class="dur-presets" id="durPresets">
+          <button type="button" class="pick" data-preset="25,5,15" style="flex:0 0 auto;padding:0 14px">${escapeHtml(t("presetClassic"))}</button>
+          <button type="button" class="pick" data-preset="50,10,20" style="flex:0 0 auto;padding:0 14px">${escapeHtml(t("presetLong"))}</button>
+          <button type="button" class="pick" data-preset="15,3,10" style="flex:0 0 auto;padding:0 14px">${escapeHtml(t("presetShort"))}</button>
+        </div>
+      </div>
+      <div class="field"><span class="lbl">${escapeHtml(t("durationsMin"))}</span>
+        <div class="range-inputs">
+          <label><span class="lbl" style="display:block;font-size:12px;color:var(--quiet);margin:0 2px 4px">${escapeHtml(t("focus"))}</span>
+            <input class="input" id="dFocus" inputmode="numeric" value="${nd(cfg.focus)}" aria-label="${escapeHtml(t("durFocusAria"))}"></label>
+          <label><span class="lbl" style="display:block;font-size:12px;color:var(--quiet);margin:0 2px 4px">${escapeHtml(t("short"))}</span>
+            <input class="input" id="dShort" inputmode="numeric" value="${nd(cfg.short)}" aria-label="${escapeHtml(t("durShortAria"))}"></label>
+          <label><span class="lbl" style="display:block;font-size:12px;color:var(--quiet);margin:0 2px 4px">${escapeHtml(t("longShort"))}</span>
+            <input class="input" id="dLong" inputmode="numeric" value="${nd(cfg.long)}" aria-label="${escapeHtml(t("durLongAria"))}"></label>
+        </div>
+      </div>
+      <div class="field"><span class="lbl">${escapeHtml(t("endSound"))}</span>
+        <div class="seg" id="beepSeg">
+          <button type="button" data-beep="1" aria-pressed="${draft.beep}">${escapeHtml(t("on"))}</button>
+          <button type="button" data-beep="0" aria-pressed="${!draft.beep}">${escapeHtml(t("off"))}</button>
+        </div>
+      </div>
+      <div class="hint">${escapeHtml(t("durHint"))}</div>
+      <div class="actions">
+        <button class="btn" data-close>${escapeHtml(t("cancel"))}</button>
+        <button class="btn key" id="saveDur">${escapeHtml(t("save"))}</button>
+      </div>`);
+
+    document.querySelectorAll("#durPresets .pick").forEach(b => {
+      b.addEventListener("click", () => {
+        const [f, s, l] = b.dataset.preset.split(",").map(Number);
+        document.getElementById("dFocus").value = nd(f);
+        document.getElementById("dShort").value = nd(s);
+        document.getElementById("dLong").value = nd(l);
+        document.querySelectorAll("#durPresets .pick").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+      });
+    });
+    document.querySelectorAll("#beepSeg button").forEach(b => {
+      b.addEventListener("click", () => {
+        draft.beep = b.dataset.beep === "1";
+        document.querySelectorAll("#beepSeg button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+      });
+    });
+    document.getElementById("saveDur").addEventListener("click", () => {
+      const f = Math.round(parseNum(document.getElementById("dFocus").value));
+      const s = Math.round(parseNum(document.getElementById("dShort").value));
+      const l = Math.round(parseNum(document.getElementById("dLong").value));
+      const bad = [f, s, l].some(v => !Number.isFinite(v) || v < 1 || v > 180);
+      if (bad) { toast(t("durInvalid")); return; }
+      const wasFull = !running && Math.abs(remaining - totalSec()) < 0.5;
+      cfg = { focus: f, short: s, long: l, beep: draft.beep };
+      saveCfg(cfg);
+      if (wasFull) remaining = totalSec();
+      closeSheet();
+      updateChipLabels();
+      paint();
+      renderWeek();
+      toast(t("durSaved"));
+    });
+  }
+
+  function readLabel() {
+    const arr = readItems(LABEL_P);
+    const it = arr.find(x => x.id === "main") || arr[0];
+    return it && typeof it.text === "string" ? it.text : "";
+  }
+  taskInput.value = readLabel();
+  taskInput.addEventListener("input", () => {
+    clearTimeout(labelTimer);
+    labelTimer = setTimeout(() => {
+      saveItem(LABEL_P, { id: "main", text: taskInput.value.slice(0, 80) });
+    }, 450);
+  });
+
+  document.querySelectorAll("#modeRow .mode-chip[data-mode]").forEach(b => {
+    b.addEventListener("click", () => setMode(b.dataset.mode));
+  });
+  const durBtn = document.getElementById("durBtn");
+  if (durBtn) durBtn.addEventListener("click", openDurSheet);
+  startBtn.addEventListener("click", () => { if (running) pauseTimer(); else startTimer(); });
+  document.getElementById("resetBtn").addEventListener("click", resetTimer);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && running) tick(); });
+
+  function refreshUI() {
+    updateChipLabels();
+    paint();
+    renderWeek();
+    renderLog();
+  }
+  window.__i18nRefresh = refreshUI;
+  document.querySelectorAll("#langPill [data-lang]").forEach(b => {
+    b.addEventListener("click", () => applyLang(b.dataset.lang, true));
+  });
+
+  applyLang(LANG, false);
+  updateChipLabels();
+  paint();
+  renderWeek();
+  renderLog();
+})();
+</script>
+<script id="ui-theme">
+(function(){
+  var KEY="ui:theme", root=document.documentElement;
+  var btn=document.getElementById("themeBtn");
+  var LAB={
+    toLight:{fa:"تغییر به حالت روشن",en:"Switch to light mode",ar:"التبديل إلى الوضع الفاتح",zh:"切换到浅色模式"},
+    toDark:{fa:"تغییر به حالت تاریک",en:"Switch to dark mode",ar:"التبديل إلى الوضع الداكن",zh:"切换到深色模式"}
+  };
+  function lang(){var l=root.getAttribute("lang")||"fa";return LAB.toLight[l]?l:"fa";}
+  function paint(){
+    var dark=root.getAttribute("data-theme")==="dark";
+    if(btn){
+      btn.textContent=dark?"☀️":"🌙";
+      var lab=(dark?LAB.toLight:LAB.toDark)[lang()];
+      btn.setAttribute("aria-label",lab);btn.setAttribute("title",lab);
+      btn.setAttribute("aria-pressed",String(dark));
+    }
+  }
+  function set(t,persist){
+    t=t==="dark"?"dark":"light";
+    root.setAttribute("data-theme",t);
+    root.style.colorScheme=t;
+    if(persist){try{localStorage.setItem(KEY,t);}catch(e){}}
+    paint();
+  }
+  if(btn){btn.addEventListener("click",function(){set(root.getAttribute("data-theme")==="dark"?"light":"dark",true);});}
+  window.addEventListener("storage",function(e){if(e.key===KEY&&(e.newValue==="dark"||e.newValue==="light"))set(e.newValue,false);});
+  new MutationObserver(paint).observe(root,{attributes:true,attributeFilter:["lang"]});
+  paint();
+  var head=document.querySelector(".glasshead, header.top, .topbar");
+  if(head){
+    var setH=function(){root.style.setProperty("--head-h",head.offsetHeight+"px");};
+    if(window.ResizeObserver){new ResizeObserver(setH).observe(head);}
+    window.addEventListener("resize",setH);setH();
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1111 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>آموزش اکسل</title>
+<script id="ui-theme-boot">(function(){var t=null;try{t=localStorage.getItem("ui:theme")}catch(e){}if(t!=="light"&&t!=="dark"){var d=false;try{d=!!(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)}catch(e){}t=d?"dark":"light"}var r=document.documentElement;r.setAttribute("data-theme",t);r.style.colorScheme=t;})();</script>
+<style>
+:root { --acc1: #0B5D3B; --acc2: #159060; }
+
+@font-face{font-family:"Vazirmatn";src:url("fonts/Vazirmatn-Regular.ttf") format("truetype");font-weight:400 500;font-display:swap;}
+@font-face{font-family:"Vazirmatn";src:url("fonts/Vazirmatn-Bold.ttf") format("truetype");font-weight:600 800;font-display:swap;}
+:root {
+  --ground: #F6F7F9;
+  --card: #FFFFFF;
+  --fill: #F1F3F5;
+  --fill-strong: #E4E7EB;
+  --text: #111214;
+  --quiet: #5F6570;
+  --faint: #8A909B;
+  --key: #111214;
+  --on-key: #FFFFFF;
+  --green: #147D4B;
+  --green-bg: rgb(20 125 75 / .11);
+  --amber: #8E5305;
+  --amber-bg: rgb(154 91 6 / .13);
+  --red: #C0322B;
+  --red-bg: rgb(192 50 43 / .11);
+  --blue: #2258AD;
+  --blue-bg: rgb(34 88 173 / .11);
+  --code-bg: #12171F;
+  --code-fg: #E8EEF6;
+  --code-edge: transparent;
+  --shadow: 0 8px 26px rgb(0 0 0 / .16);
+  --r-card: 18px;
+  --font: "Vazirmatn", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "Vazirmatn", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #101114;
+    --card: #1B1D22;
+    --fill: rgb(255 255 255 / .07);
+    --fill-strong: rgb(255 255 255 / .14);
+    --text: #F4F5F7;
+    --quiet: #B4BAC6;
+    --faint: #8B919D;
+    --key: #F4F5F7;
+    --on-key: #111214;
+    --green: #4ADE80;
+    --green-bg: rgb(74 222 128 / .14);
+    --amber: #FBBF24;
+    --amber-bg: rgb(251 191 36 / .13);
+    --red: #F87171;
+    --red-bg: rgb(248 113 113 / .14);
+    --blue: #7FB3FF;
+    --blue-bg: rgb(127 179 255 / .14);
+    --code-bg: #0B0D11;
+    --code-fg: #E8EEF6;
+    --code-edge: rgb(255 255 255 / .08);
+    --shadow: 0 10px 30px rgb(0 0 0 / .45);
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--ground); -webkit-text-size-adjust: 100%; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--ground);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+  -webkit-tap-highlight-color: transparent;
+  overflow-x: hidden;
+  min-height: 100vh;
+  overflow-wrap: break-word;
+}
+button, input, textarea, select {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+  padding: 0;
+  margin: 0;
+}
+button { cursor: pointer; appearance: none; -webkit-appearance: none; }
+button, .tap { transition: transform 120ms ease-out, background-color 150ms ease-out, color 150ms ease-out, opacity 150ms ease-out; }
+button:active { transform: scale(.97); }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--key); outline-offset: 2px; }
+h1, h2, h3, p { margin: 0; }
+[hidden] { display: none !important; }
+
+.wrap {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: calc(14px + env(safe-area-inset-top)) 16px calc(44px + env(safe-area-inset-bottom));
+  min-width: 0;
+}
+
+/* Header */
+.topbar { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+.brand-text { min-width: 0; }
+.brand h1 { font-size: 22px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.3; }
+.brand .sub { font-size: 12.5px; color: var(--quiet); line-height: 1.5; margin-top: 2px; }
+
+.lang-pill {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px;
+  padding: 4px; background: var(--fill); border-radius: 14px; margin-bottom: 12px;
+}
+.lang-pill button {
+  height: 44px; border-radius: 10px; font-size: 13px; font-weight: 800; letter-spacing: .02em;
+  color: var(--quiet); display: flex; align-items: center; justify-content: center;
+}
+.lang-pill button[aria-pressed="true"] { background: var(--key); color: var(--on-key); }
+
+/* Hero */
+.hero {
+  background: linear-gradient(135deg, var(--acc1), var(--acc2));
+  color: #FFFFFF; border-radius: 22px; padding: 18px 18px 16px; margin-bottom: 12px;
+  box-shadow: var(--shadow); min-width: 0;
+}
+.hero-main { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.hero-text { min-width: 0; }
+.h-quiet { color: rgb(255 255 255 / .82); font-size: 12.5px; line-height: 1.5; }
+.hero-count { font-size: 34px; font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; }
+.hero-total { font-size: 16px; font-weight: 600; color: rgb(255 255 255 / .82); margin-inline-start: 2px; }
+.ring { position: relative; width: 72px; height: 72px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+.ring svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.ring circle { fill: none; stroke-width: 6; stroke-linecap: round; }
+.ring-bg { stroke: rgb(255 255 255 / .24); }
+.ring-fg { stroke: #FFFFFF; stroke-dasharray: 163.36; stroke-dashoffset: 163.36; transition: stroke-dashoffset 260ms ease-out; }
+#ringPct { font-size: 16px; font-weight: 800; letter-spacing: -0.02em; }
+.hero-progress { height: 8px; border-radius: 999px; background: rgb(255 255 255 / .24); overflow: hidden; margin-top: 14px; min-width: 0; }
+.hero-progress > span { display: block; height: 100%; border-radius: 999px; background: #FFFFFF; transition: width 220ms ease-out; }
+
+/* Tabs */
+.seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; padding: 4px; background: var(--fill); border-radius: 14px; min-width: 0; }
+.seg button {
+  height: 44px; border-radius: 10px; padding: 0 6px; font-size: 13.5px; font-weight: 700; color: var(--quiet);
+  display: flex; align-items: center; justify-content: center; white-space: nowrap; min-width: 0;
+}
+.seg button[aria-selected="true"] { background: var(--key); color: var(--on-key); }
+
+.panel { margin-top: 14px; min-width: 0; }
+
+/* Filter pills */
+.pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; min-width: 0; }
+.pill {
+  min-height: 44px; padding: 0 12px; border-radius: 999px; background: var(--fill);
+  font-size: 12.5px; font-weight: 700; color: var(--quiet);
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px; white-space: nowrap;
+}
+.pill[aria-pressed="true"] { background: var(--key); color: var(--on-key); }
+
+/* Chapters */
+.chapters { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.chapter { min-width: 0; }
+.chapter-head {
+  width: 100%; display: flex; align-items: center; gap: 10px; text-align: start;
+  background: var(--card); border-radius: var(--r-card); padding: 12px 14px; min-height: 64px;
+  min-width: 0;
+}
+.ch-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 7px; }
+.ch-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; min-width: 0; }
+.ch-title { font-size: 14.5px; font-weight: 800; line-height: 1.45; min-width: 0; overflow-wrap: anywhere; }
+.ch-count { font-size: 11.5px; font-weight: 600; color: var(--quiet); white-space: nowrap; flex-shrink: 0; }
+.ch-bar { display: block; height: 6px; border-radius: 999px; background: var(--fill-strong); overflow: hidden; }
+.ch-bar > span { display: block; height: 100%; border-radius: 999px; background: var(--key); transition: width 220ms ease-out; }
+.ch-chev { width: 20px; height: 20px; color: var(--faint); transition: transform 160ms ease-out; flex-shrink: 0; }
+.chapter.open .ch-chev { transform: rotate(180deg); }
+.chapter-body { padding-top: 10px; }
+
+/* Lessons */
+.lessons { display: grid; grid-template-columns: 1fr; gap: 10px; min-width: 0; }
+.lesson { background: var(--card); border-radius: var(--r-card); overflow: hidden; min-width: 0; }
+.lesson-head { display: flex; align-items: center; gap: 4px; padding: 6px 8px 6px 6px; }
+.lesson-toggle {
+  flex: 1; display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 6px 6px;
+  text-align: start; min-width: 0;
+}
+.num { font-size: 12.5px; font-weight: 700; color: var(--faint); min-width: 20px; flex-shrink: 0; }
+.lesson-title { flex: 1; font-size: 15px; font-weight: 700; line-height: 1.5; min-width: 0; }
+.lesson.done .lesson-title { color: var(--quiet); }
+.chev { width: 20px; height: 20px; color: var(--faint); transition: transform 160ms ease-out; flex-shrink: 0; }
+.lesson.open .chev { transform: rotate(180deg); }
+.tick {
+  width: 44px; height: 44px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center;
+  color: var(--quiet); border: 1.5px solid var(--fill-strong); flex-shrink: 0;
+}
+.tick svg { width: 20px; height: 20px; }
+.tick.on { background: var(--key); border-color: var(--key); color: var(--on-key); }
+.lesson-body { padding: 2px 14px 14px; display: flex; flex-direction: column; gap: 10px; }
+.lesson-desc { font-size: 14px; color: var(--quiet); line-height: 1.8; margin: 0; }
+
+.code-wrap { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.code {
+  margin: 0; background: var(--code-bg); color: var(--code-fg); border-radius: 12px; padding: 12px 14px;
+  font-family: var(--mono); font-size: 12.8px; line-height: 1.7; direction: ltr; text-align: left;
+  white-space: pre; overflow-x: auto; max-width: 100%; border: 1px solid var(--code-edge);
+  -webkit-overflow-scrolling: touch; scrollbar-width: thin;
+}
+.copy-btn, .got-btn {
+  height: 44px; padding: 0 14px; border-radius: 12px; background: var(--fill); color: var(--text);
+  font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  white-space: nowrap; flex-shrink: 0;
+}
+.code-wrap .copy-btn { align-self: flex-start; }
+.tip { display: flex; gap: 8px; align-items: flex-start; background: var(--amber-bg); border-radius: 12px; padding: 10px 12px; font-size: 13px; line-height: 1.7; }
+.tip-lbl { font-weight: 800; color: var(--amber); white-space: nowrap; }
+.tip-text { color: var(--text); min-width: 0; }
+.got-btn { width: 100%; }
+.got-btn svg { width: 18px; height: 18px; }
+.got-btn.on { background: var(--green-bg); color: var(--green); }
+
+/* Subnet calculator */
+.calc { background: var(--fill); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.calc-title { font-size: 13px; font-weight: 800; }
+.calc-row { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 8px; }
+.calc label { display: block; min-width: 0; }
+.calc .cl { display: block; font-size: 11.5px; color: var(--quiet); margin-bottom: 4px; }
+.calc .input { width: 100%; height: 46px; border-radius: 11px; background: var(--card); padding: 0 10px; font-size: 14.5px; font-weight: 600; color: var(--text); outline: none; }
+.calc .input:focus { box-shadow: 0 0 0 2px var(--key); }
+.calc select.input { appearance: auto; -webkit-appearance: auto; }
+.calc-err { font-size: 12.5px; font-weight: 700; color: var(--red); }
+.calc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.calc-cell { background: var(--card); border-radius: 10px; padding: 8px 10px; min-width: 0; }
+.calc-cell .cv { font-size: 13.5px; font-weight: 700; margin-top: 2px; overflow-wrap: anywhere; }
+
+/* Cheat sheet */
+.search-wrap { margin-bottom: 10px; }
+.search-input {
+  width: 100%; height: 48px; border-radius: 14px; background: var(--card); padding: 0 14px;
+  font-size: 15px; color: var(--text); outline: none; border: 1.5px solid transparent;
+}
+.search-input:focus { border-color: var(--key); }
+.search-input::placeholder { color: var(--faint); }
+.search-count { display: block; margin: 6px 4px 0; font-size: 12px; color: var(--quiet); }
+.cheat-list { display: grid; grid-template-columns: 1fr; gap: 10px; min-width: 0; }
+.card { background: var(--card); border-radius: var(--r-card); padding: 14px; min-width: 0; }
+.cheat-item { display: flex; flex-direction: column; gap: 8px; }
+.cheat-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.cheat-title { font-size: 14.5px; font-weight: 700; line-height: 1.5; min-width: 0; }
+.cheat-desc { font-size: 13px; color: var(--quiet); line-height: 1.7; margin: 0; }
+.empty { padding: 26px 14px; text-align: center; color: var(--quiet); font-size: 13.5px; background: var(--card); border-radius: var(--r-card); grid-column: 1 / -1; }
+
+/* Quiz */
+.quiz-card { display: flex; flex-direction: column; gap: 12px; padding: 16px; }
+.quiz-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12.5px; color: var(--quiet); }
+.q-best { font-weight: 600; text-align: end; }
+.q-prog { height: 6px; border-radius: 999px; background: var(--fill-strong); overflow: hidden; }
+.q-prog > span { display: block; height: 100%; border-radius: 999px; background: var(--key); transition: width 200ms ease-out; }
+.q-text { font-size: 16.5px; font-weight: 700; line-height: 1.65; margin: 0; }
+.opts { display: flex; flex-direction: column; gap: 8px; }
+.opt {
+  min-height: 50px; padding: 10px 12px; border-radius: 13px; background: var(--fill);
+  display: flex; align-items: center; gap: 10px; text-align: start; font-size: 14px; font-weight: 600; line-height: 1.55; width: 100%;
+}
+.opt:disabled { cursor: default; transform: none; }
+.opt-letter {
+  width: 26px; height: 26px; border-radius: 8px; background: var(--card); display: inline-flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 800; color: var(--quiet); flex-shrink: 0;
+}
+.opt-text { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.opt.correct { background: var(--green-bg); color: var(--green); }
+.opt.correct .opt-letter { background: var(--green); color: var(--card); }
+.opt.wrong { background: var(--red-bg); color: var(--red); }
+.opt.wrong .opt-letter { background: var(--red); color: var(--card); }
+.opt.dim { opacity: .5; }
+.explain { border-radius: 12px; padding: 10px 12px; font-size: 13.5px; line-height: 1.75; color: var(--text); }
+.explain.ok { background: var(--green-bg); }
+.explain.bad { background: var(--red-bg); }
+.explain b { display: block; font-size: 13px; margin-bottom: 2px; }
+.explain.ok b { color: var(--green); }
+.explain.bad b { color: var(--red); }
+.btn {
+  height: 48px; border-radius: 14px; padding: 0 16px; display: inline-flex; align-items: center; justify-content: center;
+  gap: 6px; font-size: 15px; font-weight: 700; background: var(--fill); color: var(--text); width: 100%;
+}
+.btn.key { background: var(--key); color: var(--on-key); }
+.quiz-end { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+.q-big { font-size: 38px; font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; }
+.q-big-total { font-size: 18px; font-weight: 600; color: var(--quiet); }
+.q-done { font-size: 15px; font-weight: 700; }
+.q-desc { font-size: 13.5px; color: var(--quiet); line-height: 1.7; }
+.tag { display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+.tag.green { color: var(--green); background: var(--green-bg); }
+
+#toast {
+  position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom));
+  transform: translateX(-50%) translateY(12px);
+  background: var(--key); color: var(--on-key);
+  padding: 10px 18px; border-radius: 999px; font-size: 13.5px; font-weight: 700;
+  opacity: 0; pointer-events: none; transition: opacity 160ms ease-out, transform 160ms ease-out;
+  z-index: 120; max-width: 84vw; text-align: center;
+}
+#toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+@media (min-width: 700px) {
+  .lessons, .cheat-list { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  .wrap { max-width: 920px; }
+}
+
+</style>
+<style id="ui-polish">:root { color-scheme: light; --acc1: #035C40; --acc2: #04845C; --ground: #F5F6FA; --card: #FFFFFF; --fill: #EEF0F6; --fill-strong: #DDE1EC; --text: #15171C; --quiet: #555B6A; --faint: #858B99; --key: #04845C; --on-key: #FFFFFF; --green: #147D4B; --green-bg: rgb(20 125 75 / .11); --amber: #8E5305; --amber-bg: rgb(154 91 6 / .13); --red: #C0322B; --red-bg: rgb(192 50 43 / .11); --blue: #2258AD; --blue-bg: rgb(34 88 173 / .11); --code-bg: #12171F; --code-fg: #E8EEF6; --code-edge: transparent; --shadow: 0 1px 2px rgb(16 24 40 / .05), 0 10px 24px rgb(30 27 75 / .08); --r-card: 18px; --font: "Vazirmatn", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif; --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "Vazirmatn", monospace; --key-soft: rgb(5 150 105 / 0.12); --hair: rgb(15 23 42 / .08); --glass: rgb(245 246 250 / .72); --shadow-sm: 0 1px 2px rgb(16 24 40 / .05), 0 3px 10px rgb(30 27 75 / .06); --accent: #059669; --accent-strong: #04845C; --accent-soft: rgb(5 150 105 / 0.12); --accent-ring: rgb(5 150 105 / 0.38) }
+@media (prefers-color-scheme: dark) { html:not([data-theme="light"]) { color-scheme: dark; --ground: #0C0E16; --card: #161A26; --fill: rgb(255 255 255 / .06); --fill-strong: rgb(255 255 255 / .12); --text: #F2F4FA; --quiet: #B3B9CB; --faint: #858CA0; --key: #149C72; --on-key: #0C0E16; --green: #4ADE80; --green-bg: rgb(74 222 128 / .14); --amber: #FBBF24; --amber-bg: rgb(251 191 36 / .13); --red: #F87171; --red-bg: rgb(248 113 113 / .14); --blue: #7FB3FF; --blue-bg: rgb(127 179 255 / .14); --code-bg: #0B0D11; --code-fg: #E8EEF6; --code-edge: rgb(255 255 255 / .08); --shadow: 0 1px 2px rgb(0 0 0 / .4), 0 12px 28px rgb(0 0 0 / .38); --key-soft: rgb(20 156 114 / 0.16); --hair: rgb(255 255 255 / .09); --glass: rgb(12 14 22 / .68); --shadow-sm: 0 1px 2px rgb(0 0 0 / .35), 0 4px 12px rgb(0 0 0 / .28); --accent: #149C72; --accent-strong: #149C72; --accent-soft: rgb(20 156 114 / 0.16); --accent-ring: rgb(20 156 114 / 0.34); --acc1: #035C40; --acc2: #04845C } }
+html[data-theme="light"] { color-scheme: light; --acc1: #035C40; --acc2: #04845C; --ground: #F5F6FA; --card: #FFFFFF; --fill: #EEF0F6; --fill-strong: #DDE1EC; --text: #15171C; --quiet: #555B6A; --faint: #858B99; --key: #04845C; --on-key: #FFFFFF; --green: #147D4B; --green-bg: rgb(20 125 75 / .11); --amber: #8E5305; --amber-bg: rgb(154 91 6 / .13); --red: #C0322B; --red-bg: rgb(192 50 43 / .11); --blue: #2258AD; --blue-bg: rgb(34 88 173 / .11); --code-bg: #12171F; --code-fg: #E8EEF6; --code-edge: transparent; --shadow: 0 1px 2px rgb(16 24 40 / .05), 0 10px 24px rgb(30 27 75 / .08); --r-card: 18px; --font: "Vazirmatn", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif; --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "Vazirmatn", monospace; --key-soft: rgb(5 150 105 / 0.12); --hair: rgb(15 23 42 / .08); --glass: rgb(245 246 250 / .72); --shadow-sm: 0 1px 2px rgb(16 24 40 / .05), 0 3px 10px rgb(30 27 75 / .06); --accent: #059669; --accent-strong: #04845C; --accent-soft: rgb(5 150 105 / 0.12); --accent-ring: rgb(5 150 105 / 0.38) }
+html[data-theme="dark"] { color-scheme: dark; --ground: #0C0E16; --card: #161A26; --fill: rgb(255 255 255 / .06); --fill-strong: rgb(255 255 255 / .12); --text: #F2F4FA; --quiet: #B3B9CB; --faint: #858CA0; --key: #149C72; --on-key: #0C0E16; --green: #4ADE80; --green-bg: rgb(74 222 128 / .14); --amber: #FBBF24; --amber-bg: rgb(251 191 36 / .13); --red: #F87171; --red-bg: rgb(248 113 113 / .14); --blue: #7FB3FF; --blue-bg: rgb(127 179 255 / .14); --code-bg: #0B0D11; --code-fg: #E8EEF6; --code-edge: rgb(255 255 255 / .08); --shadow: 0 1px 2px rgb(0 0 0 / .4), 0 12px 28px rgb(0 0 0 / .38); --key-soft: rgb(20 156 114 / 0.16); --hair: rgb(255 255 255 / .09); --glass: rgb(12 14 22 / .68); --shadow-sm: 0 1px 2px rgb(0 0 0 / .35), 0 4px 12px rgb(0 0 0 / .28); --accent: #149C72; --accent-strong: #149C72; --accent-soft: rgb(20 156 114 / 0.16); --accent-ring: rgb(20 156 114 / 0.34); --acc1: #035C40; --acc2: #04845C }
+
+@keyframes uiFadeSlide { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+@keyframes uiToastPop {
+  0% { transform: translateX(-50%) translateY(14px) scale(.9); opacity: 0; }
+  60% { transform: translateX(-50%) translateY(-2px) scale(1.03); opacity: 1; }
+  100% { transform: translateX(-50%) translateY(0) scale(1); opacity: 1; }
+}
+.theme-btn {
+  width: 44px; height: 44px; border-radius: 13px; flex-shrink: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--fill); color: var(--text); font-size: 19px; line-height: 1;
+  box-shadow: var(--shadow-sm);
+  transition: transform 140ms ease-out, background-color 160ms ease-out, box-shadow 180ms ease-out;
+}
+.theme-btn:active { transform: scale(.92); }
+html { accent-color: var(--accent); }
+::selection { background: var(--accent-soft); }
+body { transition: background-color 200ms ease-out, color 200ms ease-out; }
+@supports (overflow-x: clip) { body { overflow-x: clip; } }
+#toast.show { animation: uiToastPop 240ms ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+/* ===== Flagship visual polish: glass header, accent system, light/dark, motion ===== */
+.wrap { padding-top: 0; }
+.glasshead {
+  position: sticky; top: 0; z-index: 40;
+  margin: 0 -16px 12px; padding: calc(8px + env(safe-area-inset-top)) 16px 10px;
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(14px) saturate(1.6); backdrop-filter: blur(14px) saturate(1.6);
+  border-bottom: 1px solid var(--hair);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glasshead { background: var(--ground); }
+}
+.topbar { align-items: center; margin-bottom: 8px; gap: 10px; }
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.brand-text { min-width: 0; }
+.brand .sub { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lang-pill { margin-bottom: 0; }
+
+.hero {
+  position: relative; overflow: hidden;
+  background: linear-gradient(135deg, var(--acc1), var(--acc2));
+  padding: 20px 18px 16px; border-radius: 24px;
+  box-shadow: 0 1px 2px rgb(16 24 40 / .12), 0 14px 30px var(--accent-ring);
+  transition: box-shadow 250ms ease-out;
+}
+.hero::before {
+  content: ""; position: absolute; inset: -40% -20% auto auto; width: 220px; height: 220px; border-radius: 50%;
+  background: radial-gradient(circle, rgb(255 255 255 / .22), transparent 68%); pointer-events: none;
+}
+.hero::after {
+  content: ""; position: absolute; inset: auto auto -60% -15%; width: 200px; height: 200px; border-radius: 50%;
+  background: radial-gradient(circle, rgb(255 255 255 / .14), transparent 70%); pointer-events: none;
+}
+.hero > * { position: relative; z-index: 1; }
+.hero-progress > span { transition: width 260ms ease-out; }
+
+.ch-bar > span, .q-prog > span { background: linear-gradient(90deg, var(--acc1), var(--acc2)); }
+
+.chapter-head, .lesson, .card, .empty, .search-input, .calc-cell, .calc .input {
+  box-shadow: var(--shadow-sm);
+}
+.opt { box-shadow: inset 0 0 0 1px var(--hair); }
+.btn.key, .got-btn.on, .tick.on { box-shadow: 0 6px 16px -8px var(--accent-ring); }
+
+.chapter-head, .lesson, .card, .pill, .seg button, .btn, .tick {
+  transition: transform 140ms ease-out, background-color 160ms ease-out, color 160ms ease-out,
+              box-shadow 180ms ease-out, border-color 160ms ease-out, opacity 160ms ease-out;
+}
+.seg button[aria-selected="true"], .pill[aria-pressed="true"], .lang-pill button[aria-pressed="true"] {
+  box-shadow: 0 6px 14px -8px var(--accent-ring);
+}
+.panel:not([hidden]) { animation: uiFadeSlide 200ms ease-out; }
+.chapter-body:not([hidden]) > .lessons { animation: uiFadeSlide 200ms ease-out; }
+.lesson-body:not([hidden]) { animation: uiFadeSlide 200ms ease-out; }
+
+@media (hover: hover) and (pointer: fine) {
+  .chapter-head:hover, .lesson:hover, .card:hover { transform: translateY(-1px); box-shadow: var(--shadow); }
+  .btn.key:hover, .seg button[aria-selected="true"]:hover, .pill[aria-pressed="true"]:hover,
+  .lang-pill button[aria-pressed="true"]:hover, .theme-btn:hover, .copy-btn:hover, .got-btn:hover { filter: brightness(1.06); }
+}
+</style>
+<style id="lang-strip">
+/* ===== Flag + code language strip: single-line horizontal scroll (batch 2) ===== */
+#langPill {
+  --_lang-bg: var(--accent-strong, var(--accent, var(--key)));
+  --_lang-ink: var(--accent-ink, var(--on-key));
+  --_lang-ring: var(--accent-ring, var(--key-soft, rgb(79 70 229 / .3)));
+  --_lang-line: var(--hairline, var(--hair, rgb(15 23 42 / .08)));
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  flex: 0 0 100%;
+  order: 10;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  height: auto;
+  margin: 0;
+  padding: 2px 2px 4px;
+  background: transparent;
+  border-radius: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  overscroll-behavior-x: contain;
+  box-sizing: border-box;
+}
+#langPill::-webkit-scrollbar { display: none; width: 0; height: 0; }
+#langPill button {
+  flex: 0 0 auto;
+  flex-shrink: 0;
+  white-space: nowrap;
+  width: auto;
+  min-width: 0;
+  height: 38px;
+  min-height: 38px;
+  padding: 0 13px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: .04em;
+  color: var(--quiet, var(--text));
+  background: var(--fill);
+  box-shadow: inset 0 0 0 1px var(--_lang-line);
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 140ms ease, background-color .18s ease, color .18s ease, box-shadow .2s ease, opacity .18s ease;
+}
+#langPill button .lang-flag {
+  font-size: 16px;
+  line-height: 1;
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+}
+#langPill button .lang-code {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .05em;
+  line-height: 1;
+  transform: translateY(-.5px);
+}
+#langPill button:active { transform: scale(.96); }
+#langPill button[aria-pressed="true"] {
+  background: var(--_lang-bg);
+  color: var(--_lang-ink);
+  box-shadow: 0 1px 2px rgb(0 0 0 / .10), 0 8px 18px -10px var(--_lang-ring);
+  font-weight: 800;
+}
+@media (hover: hover) {
+  #langPill button[aria-pressed="false"]:hover {
+    color: var(--text);
+    box-shadow: inset 0 0 0 1px var(--_lang-ring);
+  }
+}
+/* ===== Batch 2: header title row stays on one line, strip takes its own full line ===== */
+header.topbar, header.top { flex-wrap: wrap; row-gap: 8px; }
+header.topbar .brand, header.top .brand { flex: 1 1 0; min-width: 0; }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="glasshead" id="glassHead">
+    <div class="topbar">
+      <div class="brand">
+        <div class="brand-text">
+          <h1 id="appTitle"></h1>
+          <div class="sub" id="appSub"></div>
+        </div>
+      </div>
+      <button type="button" class="theme-btn" id="themeBtn" aria-label="تغییر حالت روشن/تاریک" title="تغییر حالت روشن/تاریک">🌙</button>
+    </div>
+    <div class="lang-pill" id="langPill" role="group">
+        <button type="button" data-lang="fa" aria-pressed="false" aria-label="فارسی"><span class="lang-flag" aria-hidden="true">🇮🇷</span> <span class="lang-code">FA</span></button>
+        <button type="button" data-lang="en" aria-pressed="false" aria-label="English"><span class="lang-flag" aria-hidden="true">🇬🇧</span> <span class="lang-code">EN</span></button>
+        <button type="button" data-lang="ar" aria-pressed="false" aria-label="العربية"><span class="lang-flag" aria-hidden="true">🇸🇦</span> <span class="lang-code">AR</span></button>
+        <button type="button" data-lang="zh" aria-pressed="false" aria-label="中文"><span class="lang-flag" aria-hidden="true">🇨🇳</span> <span class="lang-code">ZH</span></button>
+      </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-main">
+      <div class="hero-text">
+        <div class="h-quiet" id="heroLabel" data-i18n="learned"></div>
+        <div class="hero-count"><span id="heroDone">0</span><span class="hero-total">/ <span id="heroTotal">24</span></span></div>
+        <div class="h-quiet" id="heroBest"></div>
+      </div>
+      <div class="ring" aria-hidden="true">
+        <svg viewBox="0 0 64 64"><circle class="ring-bg" cx="32" cy="32" r="26"></circle><circle class="ring-fg" id="ringFg" cx="32" cy="32" r="26"></circle></svg>
+        <span id="ringPct"></span>
+      </div>
+    </div>
+    <div class="hero-progress"><span id="heroBar" style="width:0%"></span></div>
+  </section>
+
+  <div class="seg" id="tabSeg" role="tablist">
+    <button type="button" role="tab" data-tab="lessons" aria-selected="true" data-i18n="tab_lessons"></button>
+    <button type="button" role="tab" data-tab="cheat" aria-selected="false" data-i18n="tab_cheat"></button>
+    <button type="button" role="tab" data-tab="quiz" aria-selected="false" data-i18n="tab_quiz"></button>
+  </div>
+
+  <main>
+    <section class="panel" id="panel-lessons" role="tabpanel">
+      <div class="pills" id="chFilter" role="group"></div>
+      <div class="chapters" id="chapterList"></div>
+    </section>
+
+    <section class="panel" id="panel-cheat" role="tabpanel" hidden>
+      <div class="search-wrap">
+        <input id="cheatSearch" class="search-input" type="search" autocomplete="off" inputmode="search" data-i18n-ph="search_ph" aria-label="Search">
+        <span class="search-count" id="cheatCount"></span>
+      </div>
+      <div class="cheat-list" id="cheatList"></div>
+    </section>
+
+    <section class="panel" id="panel-quiz" role="tabpanel" hidden>
+      <div class="pills" id="quizFilter" role="group"></div>
+      <div class="quiz-card card" id="quizCard"></div>
+    </section>
+  </main>
+</div>
+<div id="toast" role="status"></div>
+
+<script>
+var APP = {"slug": "learn-excel-fa", "icon": "📊", "icon_image": "skills/mini-app/assets/chart-clipboard.png", "acc1": "#0B5D3B", "acc2": "#159060", "title": {"fa": "آموزش اکسل", "en": "Learn Excel", "ar": "تعلّم Excel", "zh": "Excel 课程"}, "sub": {"fa": "۲۴ درس در ۴ فصل: از مبانی تا کنترل پروژه", "en": "24 lessons in 4 chapters: basics to project control", "ar": "٢٤ درسًا في ٤ فصول: من الأساسيات إلى ضبط المشاريع", "zh": "4 章 24 课：从基础到项目控制"}, "chapters": [{"n": 1, "t": {"fa": "مبانی و شروع سریع", "en": "Foundations & quick start", "ar": "الأساسيات والبدء السريع", "zh": "基础与快速入门"}}, {"n": 2, "t": {"fa": "توابع کاربردی و جدول‌ها", "en": "Everyday functions & tables", "ar": "الدوال العملية والجداول", "zh": "常用函数与表格"}}, {"n": 3, "t": {"fa": "تحلیل داده و گزارش", "en": "Data analysis & reporting", "ar": "تحليل البيانات والتقارير", "zh": "数据分析与报告"}}, {"n": 4, "t": {"fa": "پیشرفته و کنترل پروژه", "en": "Advanced & project control", "ar": "متقدم وضبط المشاريع", "zh": "高级与项目控制"}}], "lessons": [{"id": "ex1", "ch": 1, "t": {"fa": "ارجاع نسبی، مطلق و قفل با F4", "en": "Relative, absolute & F4 lock", "ar": "المرجع النسبي والمطلق وقفل F4", "zh": "相对/绝对引用与 F4 锁定"}, "d": {"fa": "با $ ستون یا سطر را هنگام کپی قفل کن. هنگام ویرایش فرمول، کلید F4 بین چهار حالت ارجاع (نسبی، مطلق، قفل ستون، قفل سطر) می‌چرخد.", "en": "Use $ to lock a column or row when copying. While editing a formula, F4 cycles through the four reference types.", "ar": "استخدم $ لقفل العمود أو الصف عند النسخ. أثناء تحرير الصيغة يتنقل F4 بين أنواع المرجع الأربعة.", "zh": "复制时用 $ 锁定列或行；编辑公式时按 F4 可在四种引用类型之间切换。"}, "code": "=$A$2*B$1", "tip": {"fa": "F4 فقط وقتی کار می‌کند که نشانگر روی ارجاع داخل فرمول باشد، نه کل سلول.", "en": "F4 only cycles when the cursor sits on the reference inside the formula, not on the whole cell.", "ar": "يعمل F4 فقط عندما يكون المؤشر داخل المرجع في الصيغة.", "zh": "F4 仅在光标位于公式中的引用上时生效。"}}, {"id": "ex11", "ch": 1, "t": {"fa": "ساختار فرمول و عملگرها", "en": "Formula anatomy & operators", "ar": "بنية الصيغة والمعاملات", "zh": "公式结构与运算符"}, "d": {"fa": "هر فرمول با = شروع می‌شود. عملگرها: + - * / ^ برای محاسبه، & برای چسباندن متن و = <> > < برای مقایسه. توان اول، بعد ضرب/تقسیم، بعد جمع/تفریق؛ پرانتز ترتیب را عوض می‌کند.", "en": "Every formula starts with =. Operators: + - * / ^ for math, & to join text, and = <> > < to compare. Power runs before * /, then + -, and brackets override the order.", "ar": "تبدأ كل صيغة بـ =. المعاملات: + - * / ^ للحساب، و& لدمج النص، و= <> > < للمقارنة. الأس قبل الضرب والقسمة ثم الجمع والطرح، والأقواس تغيّر الترتيب.", "zh": "每个公式以 = 开头。运算符：+ - * / ^ 用于计算，& 用于连接文本，= <> > < 用于比较；先乘方，再乘除，后加减，括号可改变顺序。"}, "code": "=(B2+C2)*D2/100\n=\"گزارش \" & A2 & \" — \" & TEXT(B2, \"#,##0\")", "tip": {"fa": "در اکسل =-1^2 برابر ۱ می‌شود چون منفی یکانی زودتر اعمال می‌شود؛ برای توان منفی از =(-1)^2 استفاده کن. اگر فرمول کپی‌شده از وب کار نکرد، جداکننده را به ; عوض کن.", "en": "In Excel =-1^2 returns 1 because unary minus is applied first; write =(-1)^2 for the square. If a formula copied from the web fails, switch the argument separator to ;.", "ar": "في Excel تعطي =-1^2 القيمة 1 لأن السالب الأحادي يُطبَّق أولًا؛ استخدم =(-1)^2. وإن فشلت صيغة منسوخة من الويب فبدّل الفاصل إلى ;.", "zh": "Excel 中 =-1^2 结果为 1（一元负号先算），要算平方请写 =(-1)^2；从网页复制的公式报错时，把参数分隔符换成 ;。"}}, {"id": "ex12", "ch": 1, "t": {"fa": "توابع آماری پایه: SUM تا COUNT", "en": "Basic stats: SUM to COUNT", "ar": "الدوال الإحصائية الأساسية: SUM إلى COUNT", "zh": "基础统计函数：SUM 到 COUNT"}, "d": {"fa": "SUM جمع، AVERAGE میانگین، MIN و MAX کمترین و بیشترین، COUNT تعداد سلول‌های عددی و COUNTA تعداد سلول‌های غیرخالی (متن و عدد) را می‌دهند. میانبر جمع خودکار Alt+= است.", "en": "SUM adds, AVERAGE averages, MIN and MAX return the smallest and largest, COUNT counts numeric cells and COUNTA counts every non-empty cell (text included). Alt+= is the AutoSum shortcut.", "ar": "يجمع SUM ويحسب AVERAGE المتوسط ويعيد MIN وMAX الأصغر والأكبر، ويعدّ COUNT الخلايا الرقمية وCOUNTA كل خلية غير فارغة. اختصار الجمع التلقائي هو Alt+=.", "zh": "SUM 求和，AVERAGE 求平均，MIN/MAX 取最小最大值，COUNT 只数数字单元格，COUNTA 数所有非空单元格（含文本）；Alt+= 自动求和。"}, "code": "=SUM(C2:C10)\n=AVERAGE(C2:C10)\n=COUNT(C2:C10)   /   =COUNTA(A2:A10)\n=MIN(C2:C10)   /   =MAX(C2:C10)", "tip": {"fa": "COUNT متنِ عدد را نمی‌شمارد (مثلاً عددی که از CSV به‌صورت متن آمده)؛ برای شمارش همه از COUNTA و برای تشخیص متن از ISTEXT استفاده کن.", "en": "COUNT ignores numbers stored as text (common in CSV imports); use COUNTA to count all values and ISTEXT to spot text numbers.", "ar": "لا يعدّ COUNT الأرقام المخزنة كنص؛ استخدم COUNTA للعد الكلي وISTEXT لكشف النص.", "zh": "COUNT 不统计存为文本的数字（CSV 导入常见）；要全部计数用 COUNTA，判断文本用 ISTEXT。"}}, {"id": "ex13", "ch": 1, "t": {"fa": "شرط‌ها با IF، AND/OR و IFS", "en": "Conditionals: IF, AND/OR & IFS", "ar": "الشروط مع IF وAND/OR وIFS", "zh": "用 IF、AND/OR 和 IFS 做条件判断"}, "d": {"fa": "IF یک شرط را می‌آزماید و یکی از دو مقدار را برمی‌گرداند. AND وقتی همه شرط‌ها درست باشند و OR وقتی یکی درست باشد TRUE می‌دهد. IFS چند شرط پشت‌سرهم را بدون تودرتوی زیاد مدیریت می‌کند.", "en": "IF tests one condition and returns either of two values. AND is TRUE when all conditions hold, OR when any does. IFS handles a chain of conditions without deep nesting.", "ar": "يختبر IF شرطًا ويعيد إحدى قيمتين. يعطي AND TRUE إذا تحققت كل الشروط، وOR إذا تحقق أحدها. يدير IFS سلسلة شروط دون تعشيق عميق.", "zh": "IF 判断一个条件并返回两个值之一；AND 全部成立为 TRUE，OR 任一成立为 TRUE；IFS 可顺序处理多个条件，无需深嵌套。"}, "code": "=IF(C2>=100, \"قبول\", \"نیاز به بررسی\")\n=IF(AND(B2=\"انجام‌شده\", C2>=1), \"OK\", \"—\")\n=IFS(B2>=90, \"A\", B2>=80, \"B\", TRUE, \"C\")", "tip": {"fa": "در IFS شرط آخر را TRUE بگذار تا حالت پیش‌فرض همیشه جواب داشته باشد و #N/A نگیری. در نسخه‌های قبل از ۲۰۱۹ به‌جای IFS از IF تودرتو استفاده کن.", "en": "In IFS make the last condition TRUE so there is always a default answer and no #N/A. On versions before 2019 use nested IF instead of IFS.", "ar": "في IFS اجعل الشرط الأخير TRUE ليوجد جواب افتراضي دائمًا. وفي الإصدارات قبل 2019 استخدم IF المتشعّب.", "zh": "IFS 中最后一个条件写 TRUE 作为兜底，避免 #N/A；2019 之前版本用嵌套 IF 代替 IFS。"}}, {"id": "ex14", "ch": 1, "t": {"fa": "فریز، فیلتر و مرتب‌سازی", "en": "Freeze, filter & sort", "ar": "التجميد والتصفية والترتيب", "zh": "冻结、筛选与排序"}, "d": {"fa": "Freeze Panes ردیف یا ستون را هنگام اسکرول ثابت نگه می‌دارد (روی سلول زیر ردیف عنوان کلیک کن). Filter با Ctrl+Shift+L ردیف‌های مطابق را نشان می‌دهد و Sort بر اساس یک یا چند ستون مرتب می‌کند.", "en": "Freeze Panes keeps rows or columns visible while scrolling (click the cell below the header row). Filter (Ctrl+Shift+L) shows matching rows, and Sort orders by one or more columns.", "ar": "يثبّت Freeze Panes الصفوف أو الأعمدة أثناء التمرير. ويعرض Filter (Ctrl+Shift+L) الصفوف المطابقة، ويرتّب Sort حسب عمود أو أكثر.", "zh": "Freeze Panes 滚动时固定表头行或列；Filter（Ctrl+Shift+L）只显示符合条件的行；Sort 按一列或多列排序。"}, "code": "View › Freeze Panes › Freeze Top Row\nData › Filter   (Ctrl+Shift+L)\nData › Sort › Custom Sort  (multi-level)", "tip": {"fa": "برای فیلتر مطمئن، ردیف عنوان باید یکتا و بدون سلول ادغامی باشد؛ ادغام سلول‌ها Sort، Filter و Spill را خراب می‌کند. به‌جای Merge از Center Across Selection استفاده کن.", "en": "For reliable filtering keep a single header row with no merged cells; merges break Sort, Filter and Spill. Use Center Across Selection instead of Merge.", "ar": "لتصفية موثوقة اجعل صف عنوان واحدًا بلا خلايا مدمجة؛ الدمج يفسد الترتيب والتصفية. استخدم Center Across Selection بدلًا من Merge.", "zh": "筛选要可靠，标题行要唯一且无合并单元格；合并会破坏排序、筛选和溢出。用 Center Across Selection 代替 Merge。"}}, {"id": "ex15", "ch": 1, "t": {"fa": "ورود سریع داده: AutoFill و Flash Fill", "en": "Fast data entry: AutoFill & Flash Fill", "ar": "إدخال البيانات السريع: AutoFill وFlash Fill", "zh": "快速录入：自动填充与 Flash Fill"}, "d": {"fa": "دستگیرهٔ گوشه سلول را بکش تا AutoFill اعداد، روزها و الگوها را ادامه دهد. Ctrl+Enter بعد از انتخاب یک محدوده، مقدار را در همه سلول‌های انتخابی می‌نویسد. Flash Fill با Ctrl+E الگوی یک ستون ناقص را از مثال تو یاد می‌گیرد.", "en": "Drag the fill handle to let AutoFill continue numbers, days and patterns. Ctrl+Enter fills the whole selected range at once. Flash Fill (Ctrl+E) learns the pattern from your example and completes the column.", "ar": "اسحب مقبض التعبئة ليكمل AutoFill الأرقام والأيام والأنماط. وCtrl+Enter يملأ النطاق المحدد كله. ويتعلّم Flash Fill (Ctrl+E) النمط من مثالك ويكمل العمود.", "zh": "拖动填充柄可让自动填充延续数字、日期和模式；Ctrl+Enter 一次填满所选区域；Flash Fill（Ctrl+E）从示例学习规律补全整列。"}, "code": "Drag fill handle   →  AutoFill\nCtrl+E            →  Flash Fill\nCtrl+Enter        →  fill whole selection\nCtrl+;  /  Ctrl+Shift+;   →  date / time", "tip": {"fa": "برای پر کردن یک محدوده بزرگ با سری عددی یا تاریخی از Home › Fill › Series استفاده کن؛ سریع‌تر و دقیق‌تر از کشیدن است.", "en": "For a long numeric or date series use Home › Fill › Series; it is faster and more precise than dragging.", "ar": "لسلسلة طويلة رقمية أو تاريخية استخدم Home › Fill › Series.", "zh": "要填充长数字或日期序列，用 Home › Fill › Series 比拖动更快更准。"}}, {"id": "ex2", "ch": 2, "t": {"fa": "جمع و میانگین شرطی با SUMIFS", "en": "Conditional totals with SUMIFS", "ar": "الجمع الشرطي مع SUMIFS", "zh": "用 SUMIFS 做条件求和"}, "d": {"fa": "SUMIFS عددها را بر اساس چند شرط جمع می‌زند؛ AVERAGEIFS میانگین همان شرط‌ها را می‌دهد. ترتیب: محدوده جمع، سپس محدوده شرط و شرط.", "en": "SUMIFS adds numbers that match several criteria; AVERAGEIFS averages the same matches. Order: sum range first, then each criteria range and criteria.", "ar": "يجمع SUMIFS الأرقام حسب عدة شروط، ويعطي AVERAGEIFS المتوسط بنفس الشروط. الترتيب: نطاق الجمع ثم نطاق الشرط والشرط.", "zh": "SUMIFS 按多个条件求和，AVERAGEIFS 按条件求平均；参数顺序为求和区域、条件区域、条件。"}, "code": "=SUMIFS(C2:C100, B2:B100, \"انجام‌شده\", D2:D100, \">1000\")\n=AVERAGEIFS(C2:C100, B2:B100, \"انجام‌شده\")", "tip": {"fa": "شرط متنی یا عددی را در گیومه بگذار؛ برای مقایسه با سلول از \"=\"&A2 استفاده کن.", "en": "Put text or numeric criteria in quotes; to compare with a cell use \"=\"&A2.", "ar": "ضع الشروط النصية أو الرقمية بين علامتي تنصيص؛ للمقارنة بخلية استخدم \"=\"&A2.", "zh": "文本或数字条件要加引号；与单元格比较时用 \"=\"&A2。"}}, {"id": "ex3", "ch": 2, "t": {"fa": "XLOOKUP؛ جستجوی مطمئن", "en": "XLOOKUP — the reliable lookup", "ar": "XLOOKUP — البحث الآمن", "zh": "XLOOKUP 安全查找"}, "d": {"fa": "XLOOKUP مقدار را در یک محدوده پیدا و از محدوده مقابل برمی‌گرداند؛ اگر پیدا نشد پیام دلخواه می‌دهد و به چیدمان ستون‌ها وابسته نیست.", "en": "XLOOKUP finds a value in one range and returns the matching item from another; it can show a custom not-found message and does not depend on column order.", "ar": "يبحث XLOOKUP عن قيمة في نطاق ويعيد ما يقابلها من نطاق آخر، مع رسالة مخصصة عند عدم وجودها ودون الاعتماد على ترتيب الأعمدة.", "zh": "XLOOKUP 在一个区域查找并返回另一区域的对应值，可自定义未找到提示，也不受列顺序限制。"}, "code": "=XLOOKUP(A2, Sheet2!A:A, Sheet2!C:C, \"یافت نشد\")", "tip": {"fa": "در نسخه‌های قدیمی‌تر از IFERROR(VLOOKUP(..., FALSE), ...) استفاده کن.", "en": "On older versions use IFERROR(VLOOKUP(..., FALSE), ...).", "ar": "في الإصدارات الأقدم استخدم IFERROR(VLOOKUP(..., FALSE), ...).", "zh": "旧版本可用 IFERROR(VLOOKUP(..., FALSE), ...)。"}}, {"id": "ex4", "ch": 2, "t": {"fa": "فیلتر پویا و جستجوی چندشرطی با FILTER", "en": "Dynamic filtering with FILTER", "ar": "التصفية الديناميكية مع FILTER", "zh": "用 FILTER 动态筛选"}, "d": {"fa": "FILTER ردیف‌هایی را که شرط را دارند برمی‌گرداند و خودکار در سلول‌های زیرین پخش (Spill) می‌شود. شرط‌ها را با ضرب * ترکیب کن (و) و با + جمع کن (یا).", "en": "FILTER returns the rows that meet a condition and spills them below automatically. Combine conditions with * (AND) and + (OR).", "ar": "يعيد FILTER الصفوف المطابقة وينثرها تلقائيًا في الخلايا التالية. اجمع الشروط بـ * (و) و + (أو).", "zh": "FILTER 返回符合条件的行并自动向下溢出；条件用 * 表示“且”，用 + 表示“或”。"}, "code": "=FILTER(A2:C100, (B2:B100=\"تهران\")*(C2:C100>0), \"موردی نیست\")", "tip": {"fa": "آرگومان سوم (if_empty) را همیشه بگذار تا در نبود نتیجه #CALC! نگیری.", "en": "Always pass the third argument (if_empty) so an empty result does not show #CALC!.", "ar": "مرّر الوسيط الثالث (if_empty) دائمًا لتجنب #CALC! عند عدم وجود نتائج.", "zh": "务必填写第三个参数 if_empty，避免无结果时出现 #CALC!。"}}, {"id": "ex5", "ch": 2, "t": {"fa": "لیست یکتا، مرتب‌سازی و شمارش شرطی", "en": "Unique list, sorting & COUNTIFS", "ar": "القائمة الفريدة والترتيب والعد الشرطي", "zh": "唯一列表、排序与 COUNTIFS"}, "d": {"fa": "ترکیب SORT و UNIQUE یک فهرست بدون تکرار و مرتب می‌سازد. COUNTIFS تعداد ردیف‌های مطابق چند شرط را می‌شمارد؛ ترکیب‌شان برای داشبوردهای کنترل پروژه عالی است.", "en": "SORT wrapped around UNIQUE gives a distinct, ordered list. COUNTIFS counts rows matching several criteria — great for project-control dashboards.", "ar": "يعطي SORT مع UNIQUE قائمة فريدة ومرتبة، و COUNTIFS يعد الصفوف المطابقة لعدة شروط — مثالي للوحات متابعة المشاريع.", "zh": "SORT 套 UNIQUE 可得到不重复且已排序的列表；COUNTIFS 统计多条件行数，适合项目控制看板。"}, "code": "=SORT(UNIQUE(A2:A100))\n=COUNTIFS(B2:B100, \"انجام‌شده\", C2:C100, \">=\"&DATE(2026,1,1))", "tip": {"fa": "اگر خروجی Spill خطای #SPILL! داد، سلول‌های مقصد را خالی کن.", "en": "If the spill shows #SPILL!, clear the cells where the result should land.", "ar": "إذا ظهر #SPILL! فامسح الخلايا التي يجب أن تمتد إليها النتيجة.", "zh": "若出现 #SPILL!，清空结果将要溢出的那些单元格。"}}, {"id": "ex6", "ch": 2, "t": {"fa": "جدول (Ctrl+T) و ارجاع ساخت‌یافته", "en": "Tables (Ctrl+T) & structured references", "ar": "الجداول (Ctrl+T) والمراجع المنظمة", "zh": "表格 (Ctrl+T) 与结构化引用"}, "d": {"fa": "محدوده را انتخاب و Ctrl+T بزن؛ جدول خودکار بزرگ می‌شود و فرمول‌ها با نام ستون نوشته می‌شوند: Table1[Revenue]. دیگر نیازی به قفل محدوده نیست.", "en": "Select a range and press Ctrl+T: the table grows automatically and formulas use column names like Table1[Revenue] — no need to lock ranges.", "ar": "حدد النطاق واضغط Ctrl+T: يكبر الجدول تلقائيًا وتستخدم الصيغ أسماء الأعمدة مثل Table1[Revenue] دون قفل النطاقات.", "zh": "选中区域按 Ctrl+T，表格会自动扩展，公式用列名（如 Table1[Revenue]）而无需锁定区域。"}, "code": "=SUM(Table1[Revenue])\n=SUMIFS(Table1[Amount], Table1[Status], \"انجام‌شده\")\n=[@Amount]-[@Cost]", "tip": {"fa": "ارجاع @ به ردیف جاری اشاره می‌کند: =[@Amount]-[@Cost]. فرمول‌های Spill (FILTER/SORT) داخل جدول پشتیبانی نمی‌شوند؛ آن‌ها را بیرون جدول بگذار.", "en": "The @ reference points to the current row: =[@Amount]-[@Cost]. Spill formulas (FILTER/SORT) are not supported inside a table — place them outside it.", "ar": "يشير المرجع @ إلى الصف الحالي. ولا تُدعم صيغ النشر (FILTER/SORT) داخل الجدول — ضعها خارجه.", "zh": "@ 引用当前行：=[@Amount]-[@Cost]；溢出公式（FILTER/SORT）不能放在表格内，请放到表格外。"}}, {"id": "ex16", "ch": 2, "t": {"fa": "توابع متنی: LEFT، MID، TEXTJOIN و TRIM", "en": "Text functions: LEFT, MID, TEXTJOIN & TRIM", "ar": "دوال النص: LEFT وMID وTEXTJOIN وTRIM", "zh": "文本函数：LEFT、MID、TEXTJOIN 与 TRIM"}, "d": {"fa": "LEFT و RIGHT چند حرف ابتدا و انتها، MID بخش میانی از موقعیت مشخص و LEN طول متن را می‌دهند. TEXTJOIN متن‌ها را با جداکننده به هم می‌چسباند و TRIM فاصله‌های اضافه را حذف می‌کند.", "en": "LEFT and RIGHT take characters from the start and end, MID takes a middle slice from a position, and LEN gives the length. TEXTJOIN joins texts with a separator and TRIM removes extra spaces.", "ar": "يأخذ LEFT وRIGHT أحرفًا من البداية والنهاية، وMID جزءًا من موضع محدد، ويعطي LEN الطول. ويجمع TEXTJOIN النصوص بفاصل، ويزيل TRIM المسافات الزائدة.", "zh": "LEFT/RIGHT 取首尾若干字符，MID 从指定位置截取中间部分，LEN 返回长度；TEXTJOIN 用分隔符连接文本，TRIM 删除多余空格。"}, "code": "=LEFT(A2, 4)\n=MID(A2, 5, 2)\n=TEXTJOIN(\"-\", TRUE, B2:D2)\n=TRIM(CLEAN(A2))", "tip": {"fa": "TRIM فقط فاصله معمولی را حذف می‌کند، نه نیم‌فاصله (ZWNJ) یا فاصله نشکن؛ برای پاک‌سازی عمیق‌تر از SUBSTITUTE(A2, UNICHAR(160), \" \") استفاده کن.", "en": "TRIM only strips ordinary spaces — not the Persian half-space (ZWNJ) or a non-breaking space; for a deeper clean use SUBSTITUTE(A2, UNICHAR(160), \" \").", "ar": "يزيل TRIM المسافات العادية فقط لا نصف المسافة (ZWNJ) أو المسافة غير المنكسرة؛ للتنظيف الأعمق استخدم SUBSTITUTE(A2, UNICHAR(160), \" \").", "zh": "TRIM 只删除普通空格，不处理波斯半空格（ZWNJ）或不断行空格；更彻底可用 SUBSTITUTE(A2, UNICHAR(160), \" \")。"}}, {"id": "ex8", "ch": 3, "t": {"fa": "قالب عدد و قالب‌بندی شرطی", "en": "Number formats & conditional formatting", "ar": "تنسيق الأرقام والتنسيق الشرطي", "zh": "数字格式与条件格式"}, "d": {"fa": "قالب سفارشی چهار بخش دارد: مثبت؛ منفی؛ صفر؛ متن. مثلاً #,##0;[Red](#,##0) منفی‌ها را قرمز و داخل پرانتز نشان می‌دهد. Home > Conditional Formatting رنگ سلول‌ها را بر اساس مقدار یا فرمول عوض می‌کند.", "en": "A custom format has four parts: positive; negative; zero; text. For example #,##0;[Red](#,##0) shows negatives in red parentheses. Conditional Formatting recolours cells by value or formula.", "ar": "للتنسيق المخصص أربعة أقسام: موجب؛ سالب؛ صفر؛ نص. مثال #,##0;[Red](#,##0) يعرض السالب بالأحمر بين قوسين. التنسيق الشرطي يلوّن الخلايا حسب القيمة أو صيغة.", "zh": "自定义格式分四段：正数；负数；零；文本。如 #,##0;[Red](#,##0) 把负数显示为红色括号。条件格式可按值或公式给单元格上色。"}, "code": "#,##0;[Red](#,##0)\n0.0%\nHome › Conditional Formatting › Data Bars", "tip": {"fa": "برای نوار پیشرفت در سلول از Conditional Formatting > Data Bars استفاده کن؛ برای رنگ‌آمیزی کل ردیف بر اساس یک ستون، از فرمول (مثلاً =$B2=\"انجام‌شده\") استفاده کن.", "en": "For in-cell progress bars use Conditional Formatting > Data Bars; to colour a whole row based on one column use a formula rule such as =$B2=\"انجام‌شده\".", "ar": "لأشرطة التقدم داخل الخلايا استخدم Data Bars، ولتلوين الصف كله حسب عمود استخدم قاعدة صيغة مثل =$B2=\"انجام‌شده\".", "zh": "单元格内进度条用条件格式 Data Bars；按某列整行上色用公式规则，如 =$B2=\"انجام‌شده\"。"}}, {"id": "ex7", "ch": 3, "t": {"fa": "PivotTable و GROUPBY در چند ثانیه", "en": "PivotTable & GROUPBY in seconds", "ar": "PivotTable و GROUPBY في ثوانٍ", "zh": "几秒搞定数据透视表与 GROUPBY"}, "d": {"fa": "جدول را انتخاب کن و Insert > PivotTable بزن؛ سپس فیلدها را بکش: دسته در Rows، مقدار در Values. در Excel 365 تابع GROUPBY همین کار را با فرمول انجام می‌دهد.", "en": "Select the data and use Insert > PivotTable, then drag fields: category in Rows, number in Values. In Excel 365, GROUPBY does the same with a formula.", "ar": "حدد البيانات ثم Insert > PivotTable واسحب الحقول: الفئة في Rows والقيمة في Values. وفي Excel 365 تفعل GROUPBY الشيء نفسه بصيغة.", "zh": "选中数据后 Insert > PivotTable，把分类拖到 Rows、数值拖到 Values；Excel 365 中 GROUPBY 用公式即可完成。"}, "code": "=GROUPBY(A2:A100, C2:C100, SUM)\nInsert › PivotTable\nPivotTable Analyze › Refresh  (Ctrl+Alt+F5)", "tip": {"fa": "بعد از افزودن داده جدید، روی PivotTable کلیک راست و Refresh بزن (Ctrl+Alt+F5). اگر منبع Pivot ستون متنی دارد، اول نوع ستون را به عدد/تاریخ درست کن تا گروه‌بندی درست شود.", "en": "After adding new rows, right-click the PivotTable and Refresh (Ctrl+Alt+F5). If the source has text dates or text numbers, fix the column type first so grouping works.", "ar": "بعد إضافة صفوف جديدة انقر بزر الفأرة الأيمن على PivotTable ثم Refresh. وإن كان المصدر يحتوي نصوصًا مكان الأرقام فصحّح النوع أولًا.", "zh": "新增数据后右键数据透视表选择刷新（Ctrl+Alt+F5）；源列若存成文本数字/日期，先改类型再分组。"}}, {"id": "ex17", "ch": 3, "t": {"fa": "نمودار، Sparkline و منحنی S", "en": "Charts, Sparkline & S-curve", "ar": "المخططات وSparkline ومنحنى S", "zh": "图表、Sparkline 与 S 曲线"}, "d": {"fa": "از Insert › Chart برای ستونی، خطی یا Combo استفاده کن؛ Sparkline نمودار کوچک درون سلول است و Waterfall تغییرات تجمعی را نشان می‌دهد. برای S-curve کنترل پروژه، دو ستون پیشرفت تجمعی برنامه‌ای و واقعی را روی نمودار خطی بیاور.", "en": "Use Insert › Chart for column, line or combo charts; Sparkline draws a tiny in-cell chart and Waterfall shows cumulative change. For a project-control S-curve, plot cumulative planned and actual progress on a line chart.", "ar": "استخدم Insert › Chart للأعمدة أو الخطوط أو Combo، وSparkline مخططًا صغيرًا داخل الخلية، وWaterfall التغيّر التراكمي. ولمنحنى S في ضبط المشاريع ارسم التقدم التراكمي المخطط والفعلي على مخطط خطي.", "zh": "Insert › Chart 可建柱形、折线或组合图；Sparkline 是单元格内迷你图；Waterfall 显示累计变化。项目控制的 S 曲线用折线图画计划与实际累计进度。"}, "code": "Insert › Charts › Combo / Line\nInsert › Sparklines › Line   (in-cell)\nCumulative: =SUM($D$2:D2)\nInsert › Chart › Waterfall", "tip": {"fa": "عنوان نمودار باید نتیجه را بگوید («پیشرفت واقعی ۸٪ عقب‌تر از برنامه») نه «نمودار ۱». محور دوم (Secondary Axis) را فقط وقتی به‌کار ببر که واحد دو سری فرق دارد.", "en": "Make the chart title state the takeaway (\"Actual progress 8% behind plan\"), not \"Chart 1\". Use a secondary axis only when the two series use different units.", "ar": "اجعل عنوان المخطط يقول النتيجة («التقدم الفعلي متأخر 8% عن الخطة») لا «مخطط 1»، واستخدم محورًا ثانويًا فقط لاختلاف الوحدات.", "zh": "图表标题要写结论（“实际进度落后计划 8%”）而不是“图表 1”；只有两系列单位不同时才用次坐标轴。"}}, {"id": "ex18", "ch": 3, "t": {"fa": "جستجوی دوطرفه با INDEX و MATCH", "en": "Two-way lookup with INDEX & MATCH", "ar": "البحث ثنائي الاتجاه بـ INDEX وMATCH", "zh": "用 INDEX 和 MATCH 双向查找"}, "d": {"fa": "MATCH جایگاه یک مقدار را در یک سطر یا ستون پیدا می‌کند و INDEX مقدار آن جایگاه را از محدوده برمی‌دارد. ترکیب این دو مستقل از چیدمان ستون‌هاست و در همه نسخه‌های اکسل کار می‌کند؛ XMATCH جای MATCH جدیدتر است.", "en": "MATCH finds the position of a value in a row or column, and INDEX fetches the value at that position. Together they are independent of column order and work in every Excel version; XMATCH is the newer MATCH.", "ar": "يجد MATCH موضع القيمة في صف أو عمود، ويعيد INDEX القيمة من ذلك الموضع. معًا لا يعتمدان على ترتيب الأعمدة ويعملان في كل الإصدارات؛ وXMATCH أحدث.", "zh": "MATCH 找值在行/列中的位置，INDEX 按位置取值；两者组合不受列顺序限制，适用于所有 Excel 版本；XMATCH 是更新版。"}, "code": "=INDEX(C2:C100, MATCH(A2, A2:A100, 0))\n=XMATCH(A2, A2:A100, 0, -1)\n=INDEX(Table1, MATCH(A2, Table1[Code], 0), 2)", "tip": {"fa": "آرگومان سوم MATCH را ۰ بگذار (تطابق دقیق) وگرنه تطابق تقریبی روی داده نامرتب نتیجه غلط می‌دهد.", "en": "Always pass 0 as MATCH's third argument (exact match); approximate match on unsorted data returns wrong results.", "ar": "مرّر 0 كوسيط ثالث لـ MATCH (تطابق تام)؛ التطابق التقريبي على بيانات غير مرتبة يعطي نتائج خاطئة.", "zh": "MATCH 第三参数用 0（精确匹配）；在未排序数据上做近似匹配会出错。"}}, {"id": "ex19", "ch": 3, "t": {"fa": "اعتبارسنجی داده و لیست کشویی", "en": "Data validation & drop-down lists", "ar": "التحقق من صحة البيانات والقوائم المنسدلة", "zh": "数据验证与下拉列表"}, "d": {"fa": "Data › Data Validation › List یک منوی کشویی در سلول می‌سازد. می‌توانی منبع را یک محدوده، نام یا جدول بگذاری و با Error Alert ورودی نامعتبر را رد کنی. لیست وابسته (استان ← شهر) با INDIRECT از نامِ هر استان ساخته می‌شود.", "en": "Data › Data Validation › List creates a drop-down in the cell. The source can be a range, a name or a table, and the Error Alert rejects invalid entries. A dependent list (province → city) uses INDIRECT on a named range per province.", "ar": "ينشئ Data › Data Validation › List قائمة منسدلة في الخلية، ويمكن أن يكون المصدر نطاقًا أو اسمًا أو جدولًا. والقائمة التابعة (محافظة ← مدينة) تُبنى بـ INDIRECT على اسم لكل محافظة.", "zh": "Data › Data Validation › List 在单元格里创建下拉菜单，来源可为区域、名称或表格；Error Alert 可拒绝无效输入；联动列表（省 → 市）用 INDIRECT 引用对应名称。"}, "code": "Data › Data Validation › List\nSource: =INDIRECT(\"tblRegions[Region]\")\nError Alert: Stop", "tip": {"fa": "اگر لیست کشویی از جدول باشد، با افزودن ردیف جدید خودکار بزرگ می‌شود؛ منبع را روی ستون جدول بگذار نه یک محدوده ثابت.", "en": "If the list source is a table column it grows automatically as rows are added; point to the table column rather than a fixed range.", "ar": "إن كان مصدر القائمة عمود جدول فسيكبر تلقائيًا مع الصفوف؛ أشر إلى عمود الجدول لا نطاق ثابت.", "zh": "列表来源用表格列，新增行时自动扩展，别指向固定区域。"}}, {"id": "ex20", "ch": 3, "t": {"fa": "نام‌گذاری محدوده و ارجاع سه‌بعدی", "en": "Named ranges & 3-D references", "ar": "تسمية النطاقات والمراجع ثلاثية الأبعاد", "zh": "命名区域与三维引用"}, "d": {"fa": "با Formulas › Name Manager (Ctrl+F3) به یک محدوده یا فرمول نام بده تا فرمول‌ها خواناتر شوند. ارجاع سه‌بعدی مثل SUM(Jan:Dec!B2) همان سلول را در همه شیت‌های بین دو شیت جمع می‌زند.", "en": "Use Formulas › Name Manager (Ctrl+F3) to name a range or formula so formulas read clearly. A 3-D reference like SUM(Jan:Dec!B2) sums the same cell across every sheet between Jan and Dec.", "ar": "استخدم Formulas › Name Manager (Ctrl+F3) لتسمية نطاق أو صيغة. والمرجع ثلاثي الأبعاد مثل SUM(Jan:Dec!B2) يجمع الخلية نفسها عبر كل الأوراق بين الشهرين.", "zh": "用 Formulas › Name Manager（Ctrl+F3）给区域或公式命名；三维引用如 SUM(Jan:Dec!B2) 可汇总首尾两张表之间所有工作表的同一单元格。"}, "code": "Formulas › Name Manager  (Ctrl+F3)\n=SUM(Jan:Dec!B2)\n=WORKDAY.INTL(Start, Days, 16, Holidays)\n=VLOOKUP(A2, Rates, 2, FALSE)", "tip": {"fa": "نام باید یکتا، بدون فاصله و شبیه ارجاع سلول (مثل A1) نباشد؛ نام خوب فرمول را خودتوضیح می‌کند: =SUM(Weights) بهتر از =SUM($B$2:$B$40) است.", "en": "A name must be unique, have no spaces and not look like a cell reference (e.g. A1); a good name makes formulas self-explanatory: =SUM(Weights) beats =SUM($B$2:$B$40).", "ar": "يجب أن يكون الاسم فريدًا بلا مسافات وألا يشبه مرجع خلية مثل A1؛ والاسم الجيد يشرح الصيغة: =SUM(Weights) أفضل من =SUM($B$2:$B$40).", "zh": "名称要唯一、无空格、不能像单元格引用（如 A1）；好名称让公式自解释：=SUM(Weights) 优于 =SUM($B$2:$B$40)。"}}, {"id": "ex9", "ch": 4, "t": {"fa": "تاریخ شمسی و روزهای کاری", "en": "Jalali dates & working days", "ar": "التواريخ الهجرية الشمسية وأيام العمل", "zh": "波斯历日期与工作日计算"}, "d": {"fa": "قالب [$ -fa-IR,16] فقط نمایش را شمسی می‌کند و مقدار همچنان سریال میلادی است. با WORKDAY.INTL تاریخ پایان را با تعطیلی جمعه (کد 16) و لیست تعطیلات حساب کن.", "en": "The [$ -fa-IR,16] format only changes the display to Jalali; the stored value stays a serial date. Use WORKDAY.INTL with weekend code 16 (Friday only) and a holidays list to get the finish date.", "ar": "تنسيق [$ -fa-IR,16] يغيّر العرض فقط إلى التاريخ الهجري الشمسي. استخدم WORKDAY.INTL مع رمز 16 (الجمعة فقط) وقائمة العطل لحساب تاريخ الانتهاء.", "zh": "自定义格式 [$ -fa-IR,16] 只改变显示为波斯历，底层仍是日期序列值；WORKDAY.INTL 用 16（仅周五休息）加节假日列表算完工日期。"}, "code": "=WORKDAY.INTL(A2, B2-1, 16, Holidays)\n=NETWORKDAYS.INTL(A2, B2, 16, Holidays)\n[$-fa-IR,16]yyyy/mm/dd;@", "tip": {"fa": "TODAY() با هر محاسبه عوض می‌شود؛ برای گزارش ثابت، تاریخ وضعیت را در یک سلول بنویس. YEAR و MONTH روی تاریخ با قالب شمسی هم مقدار میلادی برمی‌گردانند.", "en": "TODAY() recalculates on every edit; for a fixed report put the status date in a cell instead. YEAR and MONTH return Gregorian values even on a Jalali-formatted date.", "ar": "تتغير TODAY() مع كل تحرير؛ للتقارير الثابتة ضع تاريخ الحالة في خلية. وتعيد YEAR وMONTH قيمًا ميلادية حتى مع قالب شمسي.", "zh": "TODAY() 每次计算都会变化；固定报表请把状态日期写在单独单元格里。即使显示为波斯历，YEAR 和 MONTH 仍返回公历值。"}}, {"id": "ex10", "ch": 4, "t": {"fa": "درصد پیشرفت وزنی و LET", "en": "Weighted progress & LET", "ar": "نسبة التقدم الموزون و LET", "zh": "加权进度与 LET"}, "d": {"fa": "در کنترل پروژه، پیشرفت کل برابر مجموع (وزن × پیشرفت) تقسیم بر مجموع وزن‌هاست. LET متغیرها را یک‌بار تعریف می‌کند تا فرمول خواناتر و سریع‌تر شود.", "en": "In project control, overall progress is the sum of weight × progress divided by the sum of weights. LET names intermediate values once, making the formula readable and faster.", "ar": "في ضبط المشروع، التقدم الكلي هو مجموع (الوزن × التقدم) مقسومًا على مجموع الأوزان. يسمّي LET القيم الوسيطة مرة واحدة لتسهيل الصيغة.", "zh": "项目控制中，总进度 = Σ(权重 × 进度) ÷ Σ权重；LET 可给中间值命名，让公式更易读也更快。"}, "code": "=LET(w, Weights, p, Progress, SUMPRODUCT(w, p)/SUM(w))\n=SUMPRODUCT(Weights, Progress)/SUM(Weights)", "tip": {"fa": "پیشرفت را ۰ تا ۱ وارد کن و سلول را با قالب 0.0% نشان بده. اگر درصدها را ۰ تا ۱۰۰ وارد کرده‌ای، نتیجه را تقسیم بر ۱۰۰ کن.", "en": "Enter progress as 0 to 1 and show the cell with the 0.0% format. If you entered percentages as 0–100, divide the result by 100.", "ar": "أدخل التقدم من 0 إلى 1 واعرض الخلية بتنسيق 0.0%. وإن أدخلت النسب من 0 إلى 100 فاقسم الناتج على 100.", "zh": "进度按 0–1 输入，再用 0.0% 格式显示；若按 0–100 输入，结果要除以 100。"}}, {"id": "ex21", "ch": 4, "t": {"fa": "Power Query: دریافت و تبدیل داده", "en": "Power Query: get & transform", "ar": "Power Query: جلب البيانات وتحويلها", "zh": "Power Query：获取与转换数据"}, "d": {"fa": "Power Query داده را از فایل، وب یا پوشه می‌خواند و مراحل پاک‌سازی (تغییر نوع، حذف ستون، Unpivot، Group By) را ضبط می‌کند. با هر بار Refresh همان مراحل روی داده جدید اجرا می‌شوند.", "en": "Power Query reads data from files, the web or a folder and records each cleanup step (change type, remove column, unpivot, group by). Every Refresh replays those steps on new data.", "ar": "يقرأ Power Query البيانات من الملفات أو الويب أو مجلد ويسجّل خطوات التنظيف (تغيير النوع، حذف عمود، Unpivot، Group By)، ويعيد تشغيلها مع كل Refresh.", "zh": "Power Query 从文件、网页或文件夹读取数据，并记录每一步清洗（改类型、删列、逆透视、分组）；每次刷新自动重放这些步骤。"}, "code": "Data › Get Data › From Workbook / From Web\nTransform Data → Change Type → Unpivot Columns\nHome › Group By → Close & Load To… › Table", "tip": {"fa": "Power Query تاریخ را وقتی locale ناهماهنگ است متن می‌بیند؛ اول نوع ستون را Change Type کن و بعد Unpivot بزن. برای به‌روزرسانی خودکار: Data › Queries & Connections › Properties › Refresh every 60 minutes.", "en": "With a mismatched locale Power Query sees dates as text; change the column type first, then unpivot. For auto refresh: Data › Queries & Connections › Properties › Refresh every 60 minutes.", "ar": "مع اختلاف الإعدادات المحلية يرى Power Query التواريخ كنص؛ غيّر النوع أولًا ثم Unpivot. وللتحديث التلقائي: Queries & Connections › Properties › Refresh every 60 minutes.", "zh": "区域设置不一致时 Power Query 会把日期当文本；先改列类型再逆透视。自动刷新在 Data › Queries & Connections › Properties 设置。"}}, {"id": "ex22", "ch": 4, "t": {"fa": "ماکرو و VBA مقدماتی", "en": "Macros & intro VBA", "ar": "الماكرو وVBA للمبتدئين", "zh": "宏与 VBA 入门"}, "d": {"fa": "ماکرو مجموعه‌ای از دستورهاست که یک کار تکراری را خودکار می‌کند. با Developer › Record Macro ضبط کن یا در Alt+F11 کد VBA بنویس. فایل ماکرو باید با پسوند .xlsm ذخیره شود.", "en": "A macro is a set of commands that automates a repetitive task. Record one from Developer › Record Macro or write VBA in Alt+F11. Macro files must be saved as .xlsm.", "ar": "الماكرو مجموعة أوامر تؤتمت مهمة متكررة. سجّله من Developer › Record Macro أو اكتب VBA في Alt+F11. ويجب حفظ ملف الماكرو بصيغة .xlsm.", "zh": "宏是一组自动完成重复任务的指令；可用 Developer › Record Macro 录制，或在 Alt+F11 写 VBA。宏文件必须存为 .xlsm。"}, "code": "Alt+F11  →  VBA Editor\nSub FillStatus()\n    Range(\"B2:B10\").Value = \"OK\"\nEnd Sub\nFile › Save As: .xlsm", "tip": {"fa": "در Excel برای وب VBA اجرا نمی‌شود؛ جایگزین ابری آن Office Scripts است. فایل .xlsm را فقط از منبع مورداعتماد باز کن.", "en": "VBA does not run in Excel for the web; Office Scripts is the cloud alternative. Open .xlsm files only from sources you trust.", "ar": "لا يعمل VBA في Excel للويب؛ البديل السحابي هو Office Scripts. وافتح ملفات .xlsm من مصادر موثوقة فقط.", "zh": "VBA 在网页版 Excel 中不能运行，云端替代是 Office Scripts；只打开可信来源的 .xlsm 文件。"}}, {"id": "ex23", "ch": 4, "t": {"fa": "آرایه‌های پویا و LAMBDA: MAP، BYROW، REDUCE", "en": "Dynamic arrays & LAMBDA: MAP, BYROW, REDUCE", "ar": "المصفوفات الديناميكية وLAMBDA: MAP وBYROW وREDUCE", "zh": "动态数组与 LAMBDA：MAP、BYROW、REDUCE"}, "d": {"fa": "توابع LAMBDA اجازه می‌دهند یک محاسبه را به‌عنوان تابع تعریف کنی. BYROW و BYCOL همان محاسبه را روی هر ردیف یا ستون اجرا می‌کنند، MAP هر آیتم را تبدیل می‌کند و REDUCE آرایه را به یک مقدار می‌کاهد.", "en": "LAMBDA helpers let you define a calculation as a function. BYROW and BYCOL run it on each row or column, MAP transforms each item, and REDUCE folds an array into one value.", "ar": "تسمح دوال LAMBDA بتعريف حساب كدالة. ويشغّلها BYROW وBYCOL على كل صف أو عمود، ويحوّل MAP كل عنصر، و يختزل REDUCE المصفوفة إلى قيمة واحدة.", "zh": "LAMBDA 可把计算定义为函数；BYROW/BYCOL 对每行/列运行，MAP 变换每个元素，REDUCE 把数组归约为一个值。"}, "code": "=BYROW(C2:E100, LAMBDA(r, SUM(r)))\n=MAP(B2:B100, LAMBDA(x, x*0.1))\n=REDUCE(0, C2:C100, LAMBDA(a,b, a+b))", "tip": {"fa": "LAMBDA را در Name Manager نام‌گذاری کن تا در همه‌جا مثل یک تابع معمولی صدا بزنی؛ بدون نام، فقط در همان فرمول کار می‌کند.", "en": "Name your LAMBDA in Name Manager to call it anywhere like a normal function; unnamed, it only works inside that one formula.", "ar": "سمِّ LAMBDA في Name Manager لتستدعيها في أي مكان كدالة عادية؛ بدون اسم تعمل داخل الصيغة نفسها فقط.", "zh": "在 Name Manager 中给 LAMBDA 命名，就能像普通函数一样随处调用；不命名只能在当前公式里用。"}}, {"id": "ex24", "ch": 4, "t": {"fa": "داشبورد کنترل پروژه: EVM و S-Curve", "en": "Project-control dashboard: EVM & S-curve", "ar": "لوحة ضبط المشروع: EVM ومنحنى S", "zh": "项目控制看板：EVM 与 S 曲线"}, "d": {"fa": "ارزش کسب‌شده (EVM) سه عدد را مقایسه می‌کند: PV (ارزش برنامه‌ای)، EV (ارزش کسب‌شده) و AC (هزینه واقعی). از آن‌ها شاخص هزینه CPI=EV/AC و شاخص زمان SPI=EV/PV به دست می‌آید؛ کمتر از ۱ یعنی عقب‌ماندگی.", "en": "Earned value management compares three numbers: PV (planned value), EV (earned value) and AC (actual cost). From them come CPI=EV/AC (cost index) and SPI=EV/PV (schedule index); below 1 means behind.", "ar": "تقارن إدارة القيمة المكتسبة ثلاثة أرقام: PV (القيمة المخططة) وEV (المكتسبة) وAC (التكلفة الفعلية). ومنها CPI=EV/AC وSPI=EV/PV؛ وأقل من 1 يعني تأخرًا.", "zh": "挣值管理比较三个数：PV（计划值）、EV（挣值）、AC（实际成本），得出 CPI=EV/AC 与 SPI=EV/PV；小于 1 表示落后。"}, "code": "CPI = SUM(EV) / SUM(AC)\nSPI = SUM(EV) / SUM(PV)\n=SUMPRODUCT(Weights, Progress)/SUM(Weights)\n=WORKDAY.INTL(Start, Duration-1, 16, Holidays)", "tip": {"fa": "در گزارش مدیریتی، تاریخ وضعیت را ثابت در یک سلول بنویس و به آن ارجاع بده تا اعداد با هر بار باز شدن عوض نشوند؛ و تاریخ‌های شمسی فقط نمایش‌اند، محاسبه با سریال میلادی است.", "en": "In a management report keep the status date fixed in one cell and reference it so numbers do not move on each open; Jalali dates are display-only — calculations use the Gregorian serial.", "ar": "في التقرير الإداري ضع تاريخ الحالة ثابتًا في خلية وارجع إليها؛ والتواريخ الشمسية للعرض فقط والحساب بالسريال الميلادي.", "zh": "管理报表中把状态日期固定在一个单元格并引用它，避免每次打开数字变化；波斯历仅用于显示，计算仍用公历序列值。"}}], "cheat": [{"t": {"fa": "قفل ارجاع", "en": "Lock a reference", "ar": "قفل المرجع", "zh": "锁定引用"}, "code": "=$A$1", "d": {"fa": "F4 هنگام ویرایش فرمول بین نسبی/مطلق می‌چرخد.", "en": "F4 cycles relative/absolute while editing.", "ar": "يتنقل F4 بين النسبي والمطلق أثناء التحرير.", "zh": "编辑时按 F4 在相对与绝对引用间切换。"}}, {"t": {"fa": "جمع شرطی", "en": "Conditional sum", "ar": "جمع شرطي", "zh": "条件求和"}, "code": "=SUMIFS(C:C, B:B, \"انجام‌شده\")", "d": {"fa": "محدوده جمع را اول بنویس.", "en": "Sum range comes first.", "ar": "نطاق الجمع أولًا.", "zh": "求和区域写在最前。"}}, {"t": {"fa": "میانگین شرطی", "en": "Conditional average", "ar": "متوسط شرطي", "zh": "条件平均"}, "code": "=AVERAGEIFS(C:C, B:B, \"انجام‌شده\")", "d": {"fa": "میانگین ردیف‌های مطابق شرط.", "en": "Average of matching rows.", "ar": "متوسط الصفوف المطابقة.", "zh": "按条件求平均。"}}, {"t": {"fa": "جستجوی مطمئن", "en": "Safe lookup", "ar": "بحث آمن", "zh": "安全查找"}, "code": "=XLOOKUP(A2, A:A, C:C, \"یافت نشد\")", "d": {"fa": "آرگومان چهارم پیام «پیدا نشد» است.", "en": "The 4th argument is the not-found message.", "ar": "الوسيط الرابع رسالة عدم العثور.", "zh": "第四参数是未找到时的提示。"}}, {"t": {"fa": "فیلتر پویا", "en": "Dynamic filter", "ar": "تصفية ديناميكية", "zh": "动态筛选"}, "code": "=FILTER(A2:C100, B2:B100=\"انجام‌شده\", \"موردی نیست\")", "d": {"fa": "نتیجه خودکار پخش می‌شود؛ مقصد را خالی نگه دار.", "en": "Result spills itself — keep the target area clear.", "ar": "تنتشر النتيجة تلقائيًا — أبقِ المنطقة الهدف فارغة.", "zh": "结果会自动溢出，目标区域要留空。"}}, {"t": {"fa": "یکتا و مرتب", "en": "Unique & sorted", "ar": "فريد ومرتب", "zh": "唯一并排序"}, "code": "=SORT(UNIQUE(A2:A100))", "d": {"fa": "فهرست بدون تکرار.", "en": "Distinct list.", "ar": "قائمة بلا تكرار.", "zh": "得到不重复列表。"}}, {"t": {"fa": "شمارش شرطی", "en": "Conditional count", "ar": "عد شرطي", "zh": "条件计数"}, "code": "=COUNTIFS(B2:B100, \"انجام‌شده\", C2:C100, \">=1000\")", "d": {"fa": "چند شرط را می‌شمارد.", "en": "Counts rows matching several criteria.", "ar": "يعد الصفوف المطابقة لعدة شروط.", "zh": "统计满足多个条件的行数。"}}, {"t": {"fa": "جمع خودکار", "en": "AutoSum", "ar": "الجمع التلقائي", "zh": "自动求和"}, "code": "Alt+=", "d": {"fa": "جمع ستون/سطر انتخاب‌شده.", "en": "Sums the selected column/row.", "ar": "يجمع العمود أو الصف المحدد.", "zh": "对所选列/行求和。"}}, {"t": {"fa": "فقط مقدار", "en": "Paste values only", "ar": "لصق القيم فقط", "zh": "仅粘贴数值"}, "code": "Ctrl+Alt+V → V → Enter", "d": {"fa": "فرمول حذف و مقدار ثابت می‌شود.", "en": "Drops formulas, keeps the value.", "ar": "يحذف الصيغ ويبقي القيمة.", "zh": "去掉公式，只保留数值。"}}, {"t": {"fa": "ساخت جدول", "en": "Make a table", "ar": "إنشاء جدول", "zh": "创建表格"}, "code": "Ctrl+T", "d": {"fa": "ارجاع ساخت‌یافته: Table1[Revenue]", "en": "Structured refs: Table1[Revenue]", "ar": "مراجع منظمة: Table1[Revenue]", "zh": "结构化引用：Table1[Revenue]"}}, {"t": {"fa": "قالب عدد و منفی", "en": "Number & negative format", "ar": "تنسيق الأرقام والسالب", "zh": "数字与负数格式"}, "code": "#,##0;[Red](#,##0)", "d": {"fa": "منفی‌ها قرمز و در پرانتز.", "en": "Negatives in red parentheses.", "ar": "السالب بالأحمر بين قوسين.", "zh": "负数显示为红色括号。"}}, {"t": {"fa": "روز کاری با جمعه تعطیل", "en": "Working days, Friday off", "ar": "أيام العمل والجمعة عطلة", "zh": "工作日（周五休息）"}, "code": "=WORKDAY.INTL(A2, B2-1, 16, Holidays)", "d": {"fa": "کد 16 یعنی فقط جمعه تعطیل.", "en": "Code 16 means Friday-only weekend.", "ar": "الرمز 16 يعني عطلة الجمعة فقط.", "zh": "代码 16 表示仅周五为周末。"}}, {"t": {"fa": "تاریخ شمسی (نمایش)", "en": "Jalali date display", "ar": "عرض التاريخ الهجري الشمسي", "zh": "波斯历日期显示"}, "code": "[$-fa-IR,16]yyyy/mm/dd;@", "d": {"fa": "فقط نمایش عوض می‌شود.", "en": "Display only; the value is unchanged.", "ar": "العرض فقط؛ القيمة لا تتغير.", "zh": "仅改变显示，数值不变。"}}, {"t": {"fa": "کنترل خطا", "en": "Error guard", "ar": "حماية من الأخطاء", "zh": "错误保护"}, "code": "=IFERROR(A2/B2, 0)", "d": {"fa": "به‌جای خطا، مقدار جایگزین بده.", "en": "Return a fallback instead of an error.", "ar": "أعد قيمة بديلة بدل الخطأ.", "zh": "出错时返回替代值。"}}, {"t": {"fa": "درصد پیشرفت وزنی", "en": "Weighted progress", "ar": "نسبة التقدم الموزون", "zh": "加权进度"}, "code": "=SUMPRODUCT(Weights, Progress)/SUM(Weights)", "d": {"fa": "وزن × پیشرفت تقسیم بر مجموع وزن.", "en": "Weight × progress over total weight.", "ar": "الوزن × التقدم على مجموع الأوزان.", "zh": "权重 × 进度之和 ÷ 权重之和。"}}, {"t": {"fa": "شرط ساده", "en": "Simple condition", "ar": "شرط بسيط", "zh": "简单条件"}, "code": "=IF(C2>=100, \"قبول\", \"رد\")", "d": {"fa": "انتخاب بین دو نتیجه.", "en": "Choose between two results.", "ar": "الاختيار بين نتيجتين.", "zh": "在两个结果中选择。"}}, {"t": {"fa": "چسباندن متن‌ها", "en": "Join text", "ar": "دمج النصوص", "zh": "连接文本"}, "code": "=TEXTJOIN(\"-\", TRUE, A2:C2)", "d": {"fa": "با جداکننده و حذف خالی‌ها.", "en": "With separator, skipping blanks.", "ar": "بفاصل مع تجاهل الفراغات.", "zh": "带分隔符并忽略空值。"}}, {"t": {"fa": "تاریخ امروز", "en": "Today's date", "ar": "تاريخ اليوم", "zh": "今天的日期"}, "code": "=TODAY()", "d": {"fa": "فرار است؛ برای گزارش ثابت، تاریخ وضعیت را در سلول بنویس.", "en": "Volatile; use a fixed status-date cell for reports.", "ar": "متغيّر؛ استخدم خلية تاريخ حالة ثابتة للتقارير.", "zh": "易变；固定报表请用状态日期单元格。"}}, {"t": {"fa": "پاک‌سازی متن", "en": "Clean text", "ar": "تنظيف النص", "zh": "清理文本"}, "code": "=TRIM(CLEAN(A2))", "d": {"fa": "حذف فاصله‌ها و کاراکترهای کنترلی.", "en": "Removes extra spaces and control chars.", "ar": "يزيل المسافات الزائدة ومحارف التحكم.", "zh": "删除多余空格和控制字符。"}}, {"t": {"fa": "مدیر نام‌ها", "en": "Name Manager", "ar": "مدير الأسماء", "zh": "名称管理器"}, "code": "Ctrl+F3", "d": {"fa": "نام‌گذاری محدوده تا فرمول‌ها خواناتر شوند.", "en": "Name ranges to make formulas readable.", "ar": "سمِّ النطاقات لتوضيح الصيغ.", "zh": "给区域命名让公式更易读。"}}, {"t": {"fa": "لیست کشویی", "en": "Drop-down list", "ar": "قائمة منسدلة", "zh": "下拉列表"}, "code": "Data › Data Validation › List", "d": {"fa": "منبع را از ستون جدول انتخاب کن.", "en": "Pick the source from a table column.", "ar": "اختر المصدر من عمود جدول.", "zh": "从表格列选择来源。"}}, {"t": {"fa": "ذخیره ماکرو", "en": "Save a macro", "ar": "حفظ الماكرو", "zh": "保存宏"}, "code": ".xlsm  (File › Save As)", "d": {"fa": "فایل ماکرو با پسوند macro-enabled ذخیره می‌شود.", "en": "Macro files use the macro-enabled extension.", "ar": "ملفات الماكرو تُحفظ بامتداد macro-enabled.", "zh": "宏文件使用启用宏的扩展名。"}}], "quiz": [{"ch": 1, "q": {"fa": "کدام ارجاع را هنگام کپی کاملاً قفل می‌کند؟", "en": "Which reference is fully locked when copied?", "ar": "أي مرجع يُقفل تمامًا عند النسخ؟", "zh": "复制时哪一个引用被完全锁定？"}, "o": ["$A$1", "A1", "$A1", "A$1"], "a": 0, "e": {"fa": "$A$1 هم ستون و هم سطر را قفل می‌کند.", "en": "$A$1 locks both the column and the row.", "ar": "$A$1 يقفل العمود والصف معًا.", "zh": "$A$1 同时锁定列和行。"}}, {"ch": 1, "q": {"fa": "عملگر & در اکسل چه کاری انجام می‌دهد؟", "en": "What does the & operator do in Excel?", "ar": "ماذا يفعل المعامل & في Excel؟", "zh": "Excel 中 & 运算符的作用是？"}, "o": [{"fa": "چسباندن متن‌ها به هم", "en": "Joins text strings together", "ar": "دمج النصوص معًا", "zh": "连接文本字符串"}, {"fa": "توان‌رسانی", "en": "Raises to a power", "ar": "الرفع إلى قوة", "zh": "乘方"}, {"fa": "جمع اعداد", "en": "Adds numbers", "ar": "جمع الأرقام", "zh": "数字相加"}, {"fa": "تقسیم", "en": "Division", "ar": "القسمة", "zh": "除法"}], "a": 0, "e": {"fa": "& دو رشته را به هم می‌چسباند: A2 & \" - \" & B2.", "en": "& joins two strings: A2 & \" - \" & B2.", "ar": "يدمج & نصين: A2 & \" - \" & B2.", "zh": "& 把两个字符串连接起来：A2 & \" - \" & B2。"}}, {"ch": 1, "q": {"fa": "تفاوت COUNT و COUNTA چیست؟", "en": "What is the difference between COUNT and COUNTA?", "ar": "ما الفرق بين COUNT وCOUNTA؟", "zh": "COUNT 和 COUNTA 有什么区别？"}, "o": [{"fa": "COUNT فقط عدد می‌شمارد، COUNTA هر سلول غیرخالی را", "en": "COUNT counts only numbers; COUNTA counts any non-empty cell", "ar": "COUNT يعدّ الأرقام فقط وCOUNTA كل خلية غير فارغة", "zh": "COUNT 只数数字，COUNTA 数所有非空单元格"}, {"fa": "COUNT متن را هم می‌شمارد", "en": "COUNT also counts text", "ar": "COUNT يعدّ النص أيضًا", "zh": "COUNT 也统计文本"}, {"fa": "COUNTA فقط متن می‌شمارد", "en": "COUNTA counts text only", "ar": "COUNTA يعدّ النص فقط", "zh": "COUNTA 只统计文本"}, {"fa": "هیچ تفاوتی ندارند", "en": "There is no difference", "ar": "لا فرق بينهما", "zh": "两者没有区别"}], "a": 0, "e": {"fa": "COUNTA متن و عدد را می‌شمارد ولی COUNT فقط عدد را.", "en": "COUNTA includes text; COUNT only numbers.", "ar": "COUNTA يشمل النص وCOUNT الأرقام فقط.", "zh": "COUNTA 包含文本，COUNT 只数数字。"}}, {"ch": 2, "q": {"fa": "اگر مقدار در XLOOKUP پیدا نشود و آرگومان چهارم داده شده باشد، چه برمی‌گردد؟", "en": "If XLOOKUP finds nothing and the 4th argument is supplied, what is returned?", "ar": "إذا لم يجد XLOOKUP القيمة مع وجود الوسيط الرابع، فماذا يعيد؟", "zh": "XLOOKUP 找不到值且提供了第四参数时返回什么？"}, "o": [{"fa": "همان آرگومان چهارم (if_not_found)", "en": "That 4th argument (if_not_found)", "ar": "الوسيط الرابع نفسه (if_not_found)", "zh": "该第四参数 (if_not_found)"}, "#N/A", {"fa": "عدد صفر", "en": "Zero", "ar": "الصفر", "zh": "数字 0"}, {"fa": "سلول خالی", "en": "An empty cell", "ar": "خلية فارغة", "zh": "空单元格"}], "a": 0, "e": {"fa": "آرگومان چهارم پیام دلخواه «پیدا نشد» است.", "en": "The 4th argument is your custom not-found value.", "ar": "الوسيط الرابع هو القيمة المخصصة عند عدم العثور.", "zh": "第四参数就是自定义的未找到提示值。"}}, {"ch": 2, "q": {"fa": "لیست یکتای مرتب‌شده را با کدام فرمول می‌سازیم؟", "en": "Which formula builds a sorted unique list?", "ar": "أي صيغة تعطي قائمة فريدة ومرتبة؟", "zh": "哪个公式能生成排序后的唯一列表？"}, "o": ["=SORT(UNIQUE(A2:A100))", "=REMOVE.DUP(A2:A100)", "=FILTER(A2:A100)", "=COUNTIF(A2:A100)"], "a": 0, "e": {"fa": "UNIQUE تکراری‌ها را حذف و SORT مرتب می‌کند.", "en": "UNIQUE removes duplicates and SORT orders them.", "ar": "UNIQUE تحذف التكرار و SORT ترتب.", "zh": "UNIQUE 去重，SORT 排序。"}}, {"ch": 2, "q": {"fa": "میانبر ساخت جدول در اکسل کدام است؟", "en": "Which shortcut turns a range into a table?", "ar": "ما اختصار إنشاء جدول في Excel؟", "zh": "在 Excel 中把区域变成表格的快捷键是？"}, "o": ["Ctrl+T", "Ctrl+E", "Ctrl+Shift+L", "Alt+="], "a": 0, "e": {"fa": "Ctrl+T جدول با ارجاع ساخت‌یافته می‌سازد.", "en": "Ctrl+T creates a table with structured references.", "ar": "Ctrl+T ينشئ جدولًا بمراجع منظمة.", "zh": "Ctrl+T 创建带结构化引用的表格。"}}, {"ch": 3, "q": {"fa": "خطای #SPILL! چه معنایی دارد؟", "en": "What does #SPILL! mean?", "ar": "ماذا يعني الخطأ #SPILL!؟", "zh": "#SPILL! 错误是什么意思？"}, "o": [{"fa": "فضای مقصد آرایه پویا اشغال یا خارج از محدوده است", "en": "The spill target is blocked or out of bounds", "ar": "المساحة الهدف للمصفوفة الديناميكية مشغولة أو خارج النطاق", "zh": "动态数组的目标区域被占用或越界"}, {"fa": "تقسیم بر صفر", "en": "Division by zero", "ar": "القسمة على صفر", "zh": "除以零"}, {"fa": "تابع در این نسخه نیست", "en": "Function missing in this version", "ar": "الدالة غير موجودة في هذا الإصدار", "zh": "此版本没有该函数"}, {"fa": "ارجاع سلول حذف شده", "en": "A cell reference was deleted", "ar": "تم حذف مرجع خلية", "zh": "单元格引用被删除"}], "a": 0, "e": {"fa": "سلول‌های مقصد خروجی Spill را خالی کن.", "en": "Clear the cells where the result needs to spill.", "ar": "أفرغ الخلايا التي يجب أن تمتد إليها النتيجة.", "zh": "清空结果需要溢出到的单元格即可。"}}, {"ch": 3, "q": {"fa": "برای شمردن ردیف‌هایی که هم‌زمان چند شرط را دارند از کدام تابع استفاده می‌کنیم؟", "en": "Which function counts rows matching several criteria at once?", "ar": "أي دالة تعدّ الصفوف المطابقة لعدة شروط معًا؟", "zh": "要同时按多个条件统计行数，用哪个函数？"}, "o": ["COUNTIFS", "COUNTIF", "SUMIF", "COUNTA"], "a": 0, "e": {"fa": "COUNTIFS چند محدوده شرط و شرط می‌گیرد و تعداد ردیف‌های مطابق می‌شود.", "en": "COUNTIFS takes several criteria ranges and pairs and counts matches.", "ar": "يأخذ COUNTIFS عدة نطاقات وشروط ويعدّ المطابقات.", "zh": "COUNTIFS 接受多组条件区域和条件并统计匹配行数。"}}, {"ch": 3, "q": {"fa": "برای جستجویی که به نسخه‌های قدیمی هم نیاز دارد و کلید در ستون اول نیست، کدام ترکیب بهتر است؟", "en": "For a lookup that must work on older versions when the key is not in the first column, which combination fits?", "ar": "للبحث الذي يجب أن يعمل على الإصدارات القديمة ومفتاحه ليس في العمود الأول، أي تركيب يناسب؟", "zh": "要兼容旧版本且键不在第一列，哪种组合合适？"}, "o": ["INDEX + MATCH", "VLOOKUP", "HLOOKUP", "SUMIF"], "a": 0, "e": {"fa": "MATCH جایگاه را پیدا و INDEX مقدار آن جایگاه را برمی‌گرداند.", "en": "MATCH finds the position and INDEX fetches the value there.", "ar": "يجد MATCH الموضع ويعيد INDEX القيمة منه.", "zh": "MATCH 找位置，INDEX 按位置取值。"}}, {"ch": 4, "q": {"fa": "فرمول درصد پیشرفت وزنی درست کدام است؟", "en": "Which formula gives weighted progress?", "ar": "أي صيغة تعطي التقدم الموزون؟", "zh": "哪个公式计算加权进度？"}, "o": ["=SUMPRODUCT(Weights, Progress)/SUM(Weights)", "=SUM(Progress)/SUM(Weights)", "=AVERAGE(Progress)", "=SUMPRODUCT(Weights, Progress)"], "a": 0, "e": {"fa": "مجموع وزن×پیشرفت تقسیم بر مجموع وزن‌ها.", "en": "Sum of weight × progress divided by total weight.", "ar": "مجموع الوزن × التقدم مقسومًا على مجموع الأوزان.", "zh": "权重×进度之和 ÷ 权重之和。"}}, {"ch": 4, "q": {"fa": "کد 16 در تابع WORKDAY.INTL چه معنایی دارد؟", "en": "What does weekend code 16 mean in WORKDAY.INTL?", "ar": "ماذا يعني رمز 16 في WORKDAY.INTL؟", "zh": "WORKDAY.INTL 中的代码 16 表示？"}, "o": [{"fa": "فقط جمعه تعطیل است", "en": "Only Friday is a weekend day", "ar": "الجمعة فقط هي العطلة", "zh": "只有周五休息"}, {"fa": "شنبه و یکشنبه تعطیل است", "en": "Saturday and Sunday are off", "ar": "السبت والأحد عطلة", "zh": "周六和周日休息"}, {"fa": "پنجشنبه و جمعه تعطیل است", "en": "Thursday and Friday are off", "ar": "الخميس والجمعة عطلة", "zh": "周四和周五休息"}, {"fa": "بدون تعطیلی هفتگی", "en": "No weekend days", "ar": "بلا عطلة أسبوعية", "zh": "没有周末休息日"}], "a": 0, "e": {"fa": "کد 16 در WEEKEND فقط جمعه را تعطیل می‌گیرد؛ تقویم کاری ایران.", "en": "Code 16 marks only Friday as weekend — the Iranian working week.", "ar": "الرمز 16 يجعل الجمعة وحدها عطلة — أسبوع العمل الإيراني.", "zh": "代码 16 仅把周五列为周末，符合伊朗工作周。"}}, {"ch": 4, "q": {"fa": "فایلی که ماکرو VBA دارد با چه پسوندی ذخیره می‌شود؟", "en": "Which extension stores VBA macros?", "ar": "بأي امتداد يُحفظ ملف يحتوي ماكرو VBA؟", "zh": "含 VBA 宏的文件应保存为何种扩展名？"}, "o": [".xlsm", ".xlsx", ".csv", ".xlsb"], "a": 0, "e": {"fa": "پسوند .xlsm فایل macro-enabled است؛ .xlsx ماکرو را نگه نمی‌دارد.", "en": ".xlsm is macro-enabled; .xlsx cannot store macros.", "ar": ".xlsm هو ملف macro-enabled و.xlsx لا يحفظ الماكرو.", "zh": ".xlsm 是启用宏的格式；.xlsx 不能保存宏。"}}]};
+var I18N = {"lang": {"fa": "زبان", "en": "Language", "ar": "اللغة", "zh": "语言"}, "tab_lessons": {"fa": "درس‌ها", "en": "Lessons", "ar": "الدروس", "zh": "课程"}, "tab_cheat": {"fa": "خلاصه", "en": "Cheat sheet", "ar": "ورقة الغش", "zh": "速查表"}, "tab_quiz": {"fa": "آزمونک", "en": "Quiz", "ar": "اختبار", "zh": "小测验"}, "learned": {"fa": "درس آموخته‌شده", "en": "lessons learned", "ar": "دروس متعلَّمة", "zh": "已学课程"}, "best": {"fa": "بهترین آزمونک: {s} از {t}", "en": "Best quiz: {s} of {t}", "ar": "أفضل اختبار: {s} من {t}", "zh": "最佳测验：{s} / {t}"}, "best_none": {"fa": "هنوز آزمون نداده‌ای", "en": "No quiz taken yet", "ar": "لم تجرِ الاختبار بعد", "zh": "尚未测验"}, "got": {"fa": "یاد گرفتم", "en": "Got it", "ar": "فهمت", "zh": "学会了"}, "got_toast": {"fa": "آموخته شد ✓", "en": "Marked as learned ✓", "ar": "تم وضع علامة التعلّم ✓", "zh": "已标记为学会 ✓"}, "undone_toast": {"fa": "از آموخته‌ها برداشته شد", "en": "Removed from learned", "ar": "أُزيل من المتعلَّم", "zh": "已取消标记"}, "copy": {"fa": "کپی", "en": "Copy", "ar": "نسخ", "zh": "复制"}, "copied": {"fa": "کپی شد ✓", "en": "Copied ✓", "ar": "تم النسخ ✓", "zh": "已复制 ✓"}, "copy_failed": {"fa": "کپی نشد", "en": "Copy failed", "ar": "فشل النسخ", "zh": "复制失败"}, "tip": {"fa": "نکته", "en": "Tip", "ar": "نصيحة", "zh": "提示"}, "search_ph": {"fa": "جستجو در خلاصه…", "en": "Search the cheat sheet…", "ar": "ابحث في ورقة الغش…", "zh": "搜索速查表…"}, "cheat_count": {"fa": "{n} مورد", "en": "{n} items", "ar": "{n} عنصرًا", "zh": "{n} 项"}, "cheat_empty": {"fa": "چیزی پیدا نشد", "en": "Nothing found", "ar": "لا توجد نتائج", "zh": "没有找到结果"}, "q_of": {"fa": "سؤال {a} از {b}", "en": "Question {a} of {b}", "ar": "السؤال {a} من {b}", "zh": "第 {a} 题，共 {b} 题"}, "correct": {"fa": "درست است!", "en": "Correct!", "ar": "إجابة صحيحة!", "zh": "答对了！"}, "wrong": {"fa": "اشتباه بود", "en": "Not quite", "ar": "إجابة خاطئة", "zh": "答错了"}, "next_q": {"fa": "سؤال بعدی", "en": "Next question", "ar": "السؤال التالي", "zh": "下一题"}, "see_result": {"fa": "دیدن نتیجه", "en": "See result", "ar": "عرض النتيجة", "zh": "查看结果"}, "quiz_done": {"fa": "آزمونک تمام شد", "en": "Quiz complete", "ar": "انتهى الاختبار", "zh": "测验完成"}, "score_line": {"fa": "{s} از {t} درست", "en": "{s} of {t} correct", "ar": "{s} من {t} صحيحة", "zh": "答对 {s} / {t}"}, "new_best": {"fa": "رکورد جدید!", "en": "New best!", "ar": "رقم قياسي جديد!", "zh": "新纪录！"}, "retry": {"fa": "تلاش دوباره", "en": "Try again", "ar": "إعادة المحاولة", "zh": "再试一次"}, "calc_ip": {"fa": "آدرس IPv4", "en": "IPv4 address", "ar": "عنوان IPv4", "zh": "IPv4 地址"}, "calc_prefix": {"fa": "پیشوند CIDR", "en": "CIDR prefix", "ar": "بادئة CIDR", "zh": "CIDR 前缀"}, "calc_net": {"fa": "آدرس شبکه", "en": "Network address", "ar": "عنوان الشبكة", "zh": "网络地址"}, "calc_bcast": {"fa": "آدرس Broadcast", "en": "Broadcast address", "ar": "عنوان البث", "zh": "广播地址"}, "calc_first": {"fa": "اولین میزبان", "en": "First host", "ar": "أول مضيف", "zh": "首个主机"}, "calc_last": {"fa": "آخرین میزبان", "en": "Last host", "ar": "آخر مضيف", "zh": "最后主机"}, "calc_mask": {"fa": "ماسک زیرشبکه", "en": "Subnet mask", "ar": "قناع الشبكة", "zh": "子网掩码"}, "calc_wild": {"fa": "ماسک Wildcard", "en": "Wildcard mask", "ar": "قناع Wildcard", "zh": "通配符掩码"}, "calc_hosts": {"fa": "میزبان‌های قابل استفاده", "en": "Usable hosts", "ar": "المضيفات القابلة للاستخدام", "zh": "可用主机数"}, "calc_total": {"fa": "کل آدرس‌ها", "en": "Total addresses", "ar": "إجمالي العناوين", "zh": "地址总数"}, "calc_class": {"fa": "کلاس", "en": "Class", "ar": "الفئة", "zh": "类别"}, "calc_bad": {"fa": "آدرس IPv4 معتبر نیست", "en": "Invalid IPv4 address", "ar": "عنوان IPv4 غير صالح", "zh": "IPv4 地址无效"}, "calc_title": {"fa": "ماشین‌حساب زیرشبکه IPv4", "en": "IPv4 subnet calculator", "ar": "حاسبة الشبكة الفرعية IPv4", "zh": "IPv4 子网计算器"}, "all_chapters": {"fa": "همه فصل‌ها", "en": "All chapters", "ar": "كل الفصول", "zh": "全部章节"}, "chapter_short": {"fa": "فصل {n}", "en": "Ch. {n}", "ar": "فصل {n}", "zh": "第 {n} 章"}, "chapter_prefix": {"fa": "فصل {n}", "en": "Chapter {n}", "ar": "الفصل {n}", "zh": "第 {n} 章"}, "ch_progress": {"fa": "{d} از {t} درس", "en": "{d} of {t} lessons", "ar": "{d} من {t} دروس", "zh": "{d} / {t} 课"}, "quiz_all": {"fa": "همه {n} سؤال", "en": "All {n} questions", "ar": "كل {n} سؤالًا", "zh": "全部 {n} 题"}, "quiz_chapter": {"fa": "فصل {n} · {k} سؤال", "en": "Ch. {n} · {k} Q", "ar": "فصل {n} · {k} أسئلة", "zh": "第 {n} 章 · {k} 题"}};
+
+"use strict";
+
+var LANGS = ["fa", "en", "ar", "zh"];
+var lng = "fa";
+var activeTab = "lessons";
+var doneSet = new Set();
+var openSet = new Set();
+var closedChapters = new Set([2, 3, 4]);
+var chFilter = 0;
+var quizFilter = 0;
+var cheatQuery = "";
+var quiz = { i: 0, picked: [], finished: false, score: 0, newBest: false };
+var calcState = { ip: "192.168.1.10", prefix: 24 };
+var lessonIdx = {};
+
+var chapterList = document.getElementById("chapterList");
+var chFilterEl = document.getElementById("chFilter");
+var cheatList = document.getElementById("cheatList");
+var cheatSearch = document.getElementById("cheatSearch");
+var cheatCount = document.getElementById("cheatCount");
+var quizCard = document.getElementById("quizCard");
+var quizFilterEl = document.getElementById("quizFilter");
+var tabSeg = document.getElementById("tabSeg");
+var langPill = document.getElementById("langPill");
+var toastEl = document.getElementById("toast");
+
+function S(o) {
+  if (o == null) return "";
+  if (typeof o === "string") return o;
+  return o[lng] != null ? o[lng] : (o.en != null ? o.en : "");
+}
+function T(key, vars) {
+  var d = I18N[key] || {};
+  var s = d[lng] != null ? d[lng] : (d.en != null ? d.en : key);
+  if (vars) {
+    s = s.replace(/\{(\w+)\}/g, function (m, k) { return (k in vars) ? String(vars[k]) : m; });
+  }
+  return s;
+}
+function esc(s) {
+  return String(s == null ? "" : s)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+var NF = {};
+function loc() { return lng === "fa" ? "fa-IR" : lng === "ar" ? "ar-EG" : "en-US"; }
+function fmt(n) {
+  try {
+    if (!NF[loc()]) NF[loc()] = new Intl.NumberFormat(loc());
+    return NF[loc()].format(n);
+  } catch (e) { return String(n); }
+}
+function pctFmt(frac) {
+  try { return new Intl.NumberFormat(loc(), { style: "percent", maximumFractionDigits: 0 }).format(frac); }
+  catch (e) { return Math.round(frac * 100) + "%"; }
+}
+function getBest(key) {
+  var k = key || "quiz:best";
+  var v = 0;
+  try { v = Number(localStorage.getItem(k) || 0) || 0; } catch (e) {}
+  return v;
+}
+function curBestKey() { return quizFilter ? "quiz:best:ch" + quizFilter : "quiz:best"; }
+function toast(msg) {
+  if (!toastEl) return;
+  toastEl.textContent = msg;
+  toastEl.classList.add("show");
+  clearTimeout(toast._t);
+  toast._t = setTimeout(function () { toastEl.classList.remove("show"); }, 1900);
+}
+function copyText(text) {
+  function fallback() {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      toast(ok ? T("copied") : T("copy_failed"));
+    } catch (e) { toast(T("copy_failed")); }
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function () { toast(T("copied")); }, fallback);
+  } else fallback();
+}
+
+/* ---------- Language & chrome ---------- */
+function applyLangAttrs() {
+  document.documentElement.lang = lng;
+  document.documentElement.dir = (lng === "fa" || lng === "ar") ? "rtl" : "ltr";
+  document.title = S(APP.title);
+}
+function applyChrome() {
+  var els = document.querySelectorAll("[data-i18n]");
+  for (var i = 0; i < els.length; i++) els[i].textContent = T(els[i].getAttribute("data-i18n"));
+  var phs = document.querySelectorAll("[data-i18n-ph]");
+  for (var j = 0; j < phs.length; j++) phs[j].placeholder = T(phs[j].getAttribute("data-i18n-ph"));
+  document.getElementById("appTitle").textContent = S(APP.title);
+  document.getElementById("appSub").textContent = S(APP.sub);
+  langPill.setAttribute("aria-label", T("lang"));
+  var btns = langPill.querySelectorAll("button[data-lang]");
+  for (var k = 0; k < btns.length; k++) {
+    btns[k].setAttribute("aria-pressed", btns[k].getAttribute("data-lang") === lng ? "true" : "false");
+  }
+  cheatSearch.setAttribute("aria-label", T("search_ph"));
+}
+function setLang(l) {
+  if (LANGS.indexOf(l) === -1) return;
+  lng = l;
+  try { localStorage.setItem("lang", l); } catch (e) {}
+  applyLangAttrs();
+  applyChrome();
+  renderLessons();
+  renderCheat();
+  renderQuizFilter();
+  renderQuiz();
+  updateHero();
+}
+function updateHero() {
+  var total = APP.lessons.length;
+  var done = doneSet.size;
+  var pct = total ? done / total : 0;
+  document.getElementById("heroDone").textContent = fmt(done);
+  document.getElementById("heroTotal").textContent = fmt(total);
+  document.getElementById("heroLabel").textContent = T("learned");
+  document.getElementById("ringPct").textContent = pctFmt(pct);
+  var C = 2 * Math.PI * 26;
+  var fg = document.getElementById("ringFg");
+  fg.style.strokeDasharray = C + " " + C;
+  fg.style.strokeDashoffset = String(C * (1 - pct));
+  document.getElementById("heroBar").style.width = (pct * 100) + "%";
+  var best = getBest("quiz:best");
+  document.getElementById("heroBest").textContent = best ? T("best", { s: fmt(best), t: fmt(APP.quiz.length) }) : T("best_none");
+}
+
+/* ---------- Subnet calculator ---------- */
+function parseIp(s) {
+  var p = String(s || "").trim().split(".");
+  if (p.length !== 4) return null;
+  var out = [];
+  for (var i = 0; i < 4; i++) {
+    var part = p[i];
+    if (!/^\d{1,3}$/.test(part)) return null;
+    if (part.length > 1 && part.charAt(0) === "0") return null;
+    var v = Number(part);
+    if (v < 0 || v > 255) return null;
+    out.push(v);
+  }
+  return out;
+}
+function intToIp(n) {
+  n = n >>> 0;
+  return [(n >>> 24) & 255, (n >>> 16) & 255, (n >>> 8) & 255, n & 255].join(".");
+}
+function calcHtml() {
+  var opts = [];
+  for (var p = 0; p <= 32; p++) {
+    opts.push('<option value="' + p + '"' + (p === calcState.prefix ? " selected" : "") + ">/" + p + "</option>");
+  }
+  return '<div class="calc" id="calc">' +
+    '<div class="calc-title">' + esc(T("calc_title")) + "</div>" +
+    '<div class="calc-row">' +
+      '<label><span class="cl">' + esc(T("calc_ip")) + '</span><input class="input" id="calcIp" type="text" dir="ltr" inputmode="decimal" autocomplete="off" spellcheck="false" value="' + esc(calcState.ip) + '"></label>' +
+      '<label><span class="cl">' + esc(T("calc_prefix")) + '</span><select class="input" id="calcPrefix">' + opts.join("") + "</select></label>" +
+    "</div>" +
+    '<div class="calc-err" id="calcErr" hidden>' + esc(T("calc_bad")) + "</div>" +
+    '<div class="calc-grid" id="calcOut"></div>' +
+    "</div>";
+}
+function updateCalc() {
+  var ipEl = document.getElementById("calcIp");
+  var preEl = document.getElementById("calcPrefix");
+  var outEl = document.getElementById("calcOut");
+  var errEl = document.getElementById("calcErr");
+  if (!ipEl || !preEl || !outEl || !errEl) return;
+  calcState.ip = ipEl.value;
+  calcState.prefix = Number(preEl.value);
+  var parsed = parseIp(ipEl.value);
+  if (!parsed) {
+    errEl.hidden = false;
+    outEl.innerHTML = "";
+    return;
+  }
+  errEl.hidden = true;
+  var p = calcState.prefix;
+  var ipNum = ((parsed[0] << 24) | (parsed[1] << 16) | (parsed[2] << 8) | parsed[3]) >>> 0;
+  var mask = p === 0 ? 0 : (0xFFFFFFFF << (32 - p)) >>> 0;
+  var net = (ipNum & mask) >>> 0;
+  var wild = (~mask) >>> 0;
+  var bcast = (net | wild) >>> 0;
+  var total = Math.pow(2, 32 - p);
+  var usable = p >= 31 ? (p === 32 ? 1 : 2) : total - 2;
+  var first = p >= 31 ? net : (net + 1) >>> 0;
+  var last = p >= 31 ? bcast : (bcast - 1) >>> 0;
+  var cls = "—";
+  var o1 = parsed[0];
+  if (o1 < 128) cls = "A (1–126)";
+  else if (o1 < 192) cls = "B (128–191)";
+  else if (o1 < 224) cls = "C (192–223)";
+  else if (o1 < 240) cls = "D (multicast)";
+  else cls = "E (reserved)";
+  var rows = [
+    [T("calc_net"), intToIp(net)],
+    [T("calc_bcast"), intToIp(bcast)],
+    [T("calc_first"), intToIp(first)],
+    [T("calc_last"), intToIp(last)],
+    [T("calc_mask"), intToIp(mask)],
+    [T("calc_wild"), intToIp(wild)],
+    [T("calc_hosts"), fmt(usable)],
+    [T("calc_total"), fmt(total)],
+    [T("calc_class"), cls]
+  ];
+  outEl.innerHTML = rows.map(function (r) {
+    return '<div class="calc-cell"><div class="cl">' + esc(r[0]) + '</div><div class="cv"><span dir="ltr">' + esc(r[1]) + "</span></div></div>";
+  }).join("");
+}
+
+/* ---------- Lessons & chapters ---------- */
+function renderChFilter() {
+  var html = '<button type="button" class="pill" data-ch="0" aria-pressed="' + (chFilter === 0 ? "true" : "false") + '">' + esc(T("all_chapters")) + "</button>";
+  APP.chapters.forEach(function (ch) {
+    html += '<button type="button" class="pill" data-ch="' + ch.n + '" aria-pressed="' + (chFilter === ch.n ? "true" : "false") + '" title="' + esc(S(ch.t)) + '">' + esc(T("chapter_short", { n: fmt(ch.n) })) + "</button>";
+  });
+  chFilterEl.innerHTML = html;
+}
+function lessonHtml(ls) {
+  var open = openSet.has(ls.id);
+  var done = doneSet.has(ls.id);
+  var body = '<p class="lesson-desc">' + esc(S(ls.d)) + "</p>";
+  if (ls.code) {
+    body += '<div class="code-wrap"><pre class="code" dir="ltr"><code>' + esc(ls.code) + '</code></pre><button class="copy-btn" type="button" data-copy>' + esc(T("copy")) + "</button></div>";
+  }
+  if (ls.calc) body += calcHtml();
+  if (ls.tip) body += '<div class="tip"><span class="tip-lbl">' + esc(T("tip")) + '</span><span class="tip-text">' + esc(S(ls.tip)) + "</span></div>";
+  body += '<button class="got-btn' + (done ? " on" : "") + '" type="button" data-tick="' + ls.id + '" aria-pressed="' + (done ? "true" : "false") + '">' +
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>' +
+    "<span>" + esc(T("got")) + "</span></button>";
+  return '<article class="lesson' + (open ? " open" : "") + (done ? " done" : "") + '" data-id="' + ls.id + '">' +
+    '<div class="lesson-head">' +
+      '<button class="lesson-toggle" type="button" data-toggle="' + ls.id + '" aria-expanded="' + (open ? "true" : "false") + '">' +
+        '<span class="num">' + esc(fmt(lessonIdx[ls.id] || 0)) + "</span>" +
+        '<span class="lesson-title">' + esc(S(ls.t)) + "</span>" +
+        '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>' +
+      "</button>" +
+      '<button class="tick' + (done ? " on" : "") + '" type="button" data-tick="' + ls.id + '" aria-pressed="' + (done ? "true" : "false") + '" aria-label="' + esc(T("got")) + '">' +
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>' +
+      "</button>" +
+    "</div>" +
+    '<div class="lesson-body"' + (open ? "" : " hidden") + ">" + body + "</div>" +
+    "</article>";
+}
+function chapterHtml(ch) {
+  var n = ch.n;
+  var ls = APP.lessons.filter(function (l) { return l.ch === n; });
+  var done = ls.filter(function (l) { return doneSet.has(l.id); }).length;
+  var pct = ls.length ? done / ls.length : 0;
+  var open = !closedChapters.has(n);
+  return '<section class="chapter' + (open ? " open" : "") + '" data-chapter="' + n + '">' +
+    '<button class="chapter-head" type="button" data-chtoggle="' + n + '" aria-expanded="' + (open ? "true" : "false") + '">' +
+      '<span class="ch-info">' +
+        '<span class="ch-top">' +
+          '<span class="ch-title">' + esc(T("chapter_prefix", { n: fmt(n) }) + " · " + S(ch.t)) + "</span>" +
+          '<span class="ch-count">' + esc(T("ch_progress", { d: fmt(done), t: fmt(ls.length) })) + "</span>" +
+        "</span>" +
+        '<span class="ch-bar" aria-hidden="true"><span style="width:' + (pct * 100) + '%"></span></span>' +
+      "</span>" +
+      '<svg class="ch-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>' +
+    "</button>" +
+    '<div class="chapter-body"' + (open ? "" : " hidden") + ">" +
+      '<div class="lessons">' + ls.map(lessonHtml).join("") + "</div>" +
+    "</div>" +
+    "</section>";
+}
+function renderLessons() {
+  renderChFilter();
+  var chs = APP.chapters.filter(function (ch) { return chFilter === 0 || ch.n === chFilter; });
+  chapterList.innerHTML = chs.map(chapterHtml).join("");
+  if (APP.lessons.some(function (l) { return l.calc; })) updateCalc();
+}
+function toggleDone(id) {
+  if (doneSet.has(id)) {
+    doneSet.delete(id);
+    try { localStorage.removeItem("done:" + id); } catch (e) {}
+    toast(T("undone_toast"));
+  } else {
+    doneSet.add(id);
+    try { localStorage.setItem("done:" + id, "1"); } catch (e) {}
+    toast(T("got_toast"));
+  }
+  renderLessons();
+  updateHero();
+}
+
+/* ---------- Cheat sheet ---------- */
+function renderCheat() {
+  var q = cheatQuery.trim().toLowerCase();
+  var items = APP.cheat.filter(function (it) {
+    if (!q) return true;
+    return JSON.stringify(it).toLowerCase().indexOf(q) !== -1;
+  });
+  cheatCount.textContent = T("cheat_count", { n: fmt(items.length) });
+  if (!items.length) {
+    cheatList.innerHTML = '<div class="empty">' + esc(T("cheat_empty")) + "</div>";
+    return;
+  }
+  cheatList.innerHTML = items.map(function (it) {
+    return '<article class="cheat-item card">' +
+      '<div class="cheat-top"><h3 class="cheat-title">' + esc(S(it.t)) + '</h3><button class="copy-btn" type="button" data-copy>' + esc(T("copy")) + "</button></div>" +
+      '<pre class="code" dir="ltr"><code>' + esc(it.code) + "</code></pre>" +
+      '<p class="cheat-desc">' + esc(S(it.d)) + "</p>" +
+      "</article>";
+  }).join("");
+}
+
+/* ---------- Quiz ---------- */
+function quizQuestions() {
+  if (!quizFilter) return APP.quiz;
+  return APP.quiz.filter(function (q) { return q.ch === quizFilter; });
+}
+function renderQuizFilter() {
+  var total = APP.quiz.length;
+  var html = '<button type="button" class="pill" data-qch="0" aria-pressed="' + (quizFilter === 0 ? "true" : "false") + '">' + esc(T("quiz_all", { n: fmt(total) })) + "</button>";
+  APP.chapters.forEach(function (ch) {
+    var k = APP.quiz.filter(function (q) { return q.ch === ch.n; }).length;
+    html += '<button type="button" class="pill" data-qch="' + ch.n + '" aria-pressed="' + (quizFilter === ch.n ? "true" : "false") + '" title="' + esc(S(ch.t)) + '">' + esc(T("quiz_chapter", { n: fmt(ch.n), k: fmt(k) })) + "</button>";
+  });
+  quizFilterEl.innerHTML = html;
+}
+function renderQuiz() {
+  var Q = quizQuestions();
+  if (quiz.finished) {
+    var bestNow = getBest(curBestKey());
+    quizCard.innerHTML = '<div class="quiz-end">' +
+      '<div class="q-big">' + esc(fmt(quiz.score)) + '<span class="q-big-total"> / ' + esc(fmt(Q.length)) + "</span></div>" +
+      '<div class="q-done">' + esc(T("quiz_done")) + "</div>" +
+      '<div class="q-desc">' + esc(T("score_line", { s: fmt(quiz.score), t: fmt(Q.length) })) + "</div>" +
+      (quiz.newBest ? '<span class="tag green">' + esc(T("new_best")) + "</span>" : "") +
+      '<div class="q-desc">' + esc(bestNow ? T("best", { s: fmt(bestNow), t: fmt(Q.length) }) : T("best_none")) + "</div>" +
+      '<button class="btn key" type="button" data-quiz="retry">' + esc(T("retry")) + "</button>" +
+      "</div>";
+    return;
+  }
+  var q = Q[quiz.i];
+  var picked = quiz.picked[quiz.i];
+  var answered = picked != null;
+  var best = getBest(curBestKey());
+  var pct = ((quiz.i + (answered ? 1 : 0)) / Q.length) * 100;
+  var optsHtml = q.o.map(function (op, idx) {
+    var cls = "opt";
+    if (answered) {
+      if (idx === q.a) cls += " correct";
+      else if (idx === picked) cls += " wrong";
+      else cls += " dim";
+    }
+    return '<button class="' + cls + '" type="button" data-opt="' + idx + '"' + (answered ? " disabled" : "") + ">" +
+      '<span class="opt-letter">' + "ABCD".charAt(idx) + "</span>" +
+      '<span class="opt-text">' + esc(S(op)) + "</span></button>";
+  }).join("");
+  quizCard.innerHTML =
+    '<div class="quiz-top"><span class="q-num">' + esc(T("q_of", { a: fmt(quiz.i + 1), b: fmt(Q.length) })) + "</span>" +
+      '<span class="q-best">' + esc(best ? T("best", { s: fmt(best), t: fmt(Q.length) }) : "") + "</span></div>" +
+    '<div class="q-prog"><span style="width:' + pct + '%"></span></div>' +
+    '<h2 class="q-text">' + esc(S(q.q)) + "</h2>" +
+    '<div class="opts">' + optsHtml + "</div>" +
+    (answered
+      ? '<div class="explain ' + (picked === q.a ? "ok" : "bad") + '"><b>' + esc(picked === q.a ? T("correct") : T("wrong")) + "</b>" + esc(S(q.e)) + "</div>" +
+        '<button class="btn key" type="button" data-quiz="next">' + esc(quiz.i === Q.length - 1 ? T("see_result") : T("next_q")) + "</button>"
+      : "");
+}
+
+/* ---------- Tabs ---------- */
+function setTab(name) {
+  activeTab = name;
+  try { sessionStorage.setItem("tab", name); } catch (e) {}
+  var btns = tabSeg.querySelectorAll("[data-tab]");
+  for (var i = 0; i < btns.length; i++) {
+    btns[i].setAttribute("aria-selected", btns[i].getAttribute("data-tab") === name ? "true" : "false");
+  }
+  ["lessons", "cheat", "quiz"].forEach(function (t) {
+    document.getElementById("panel-" + t).hidden = (t !== name);
+  });
+  if (name === "quiz") renderQuiz();
+}
+
+/* ---------- Events ---------- */
+tabSeg.addEventListener("click", function (e) {
+  var b = e.target.closest("[data-tab]");
+  if (b) setTab(b.getAttribute("data-tab"));
+});
+langPill.addEventListener("click", function (e) {
+  var b = e.target.closest("[data-lang]");
+  if (b) setLang(b.getAttribute("data-lang"));
+});
+chFilterEl.addEventListener("click", function (e) {
+  var b = e.target.closest("[data-ch]");
+  if (!b) return;
+  chFilter = Number(b.getAttribute("data-ch"));
+  if (chFilter) closedChapters.delete(chFilter);
+  renderLessons();
+});
+quizFilterEl.addEventListener("click", function (e) {
+  var b = e.target.closest("[data-qch]");
+  if (!b) return;
+  quizFilter = Number(b.getAttribute("data-qch"));
+  quiz = { i: 0, picked: [], finished: false, score: 0, newBest: false };
+  renderQuizFilter();
+  renderQuiz();
+});
+chapterList.addEventListener("click", function (e) {
+  var cp = e.target.closest("[data-copy]");
+  if (cp) {
+    var wrap = cp.closest(".code-wrap");
+    var code = wrap ? wrap.querySelector("code") : null;
+    if (code) copyText(code.textContent);
+    return;
+  }
+  var tk = e.target.closest("[data-tick]");
+  if (tk) { toggleDone(tk.getAttribute("data-tick")); return; }
+  var tg = e.target.closest("[data-toggle]");
+  if (tg) {
+    var id = tg.getAttribute("data-toggle");
+    if (openSet.has(id)) openSet.delete(id); else openSet.add(id);
+    renderLessons();
+    return;
+  }
+  var ct = e.target.closest("[data-chtoggle]");
+  if (ct) {
+    var n = Number(ct.getAttribute("data-chtoggle"));
+    if (closedChapters.has(n)) closedChapters.delete(n); else closedChapters.add(n);
+    renderLessons();
+  }
+});
+chapterList.addEventListener("input", function (e) {
+  if (e.target && (e.target.id === "calcIp" || e.target.id === "calcPrefix")) updateCalc();
+});
+chapterList.addEventListener("change", function (e) {
+  if (e.target && (e.target.id === "calcIp" || e.target.id === "calcPrefix")) updateCalc();
+});
+cheatList.addEventListener("click", function (e) {
+  var cp = e.target.closest("[data-copy]");
+  if (!cp) return;
+  var item = cp.closest(".cheat-item");
+  var code = item ? item.querySelector("code") : null;
+  if (code) copyText(code.textContent);
+});
+cheatSearch.addEventListener("input", function () {
+  cheatQuery = cheatSearch.value;
+  renderCheat();
+});
+quizCard.addEventListener("click", function (e) {
+  var opt = e.target.closest("[data-opt]");
+  if (opt) {
+    if (opt.disabled) return;
+    if (quiz.picked[quiz.i] == null) {
+      quiz.picked[quiz.i] = Number(opt.getAttribute("data-opt"));
+      renderQuiz();
+    }
+    return;
+  }
+  var act = e.target.closest("[data-quiz]");
+  if (!act) return;
+  var action = act.getAttribute("data-quiz");
+  var Q = quizQuestions();
+  if (action === "next") {
+    if (quiz.i < Q.length - 1) {
+      quiz.i++;
+      renderQuiz();
+    } else {
+      var score = Q.reduce(function (s, q, i) { return s + (quiz.picked[i] === q.a ? 1 : 0); }, 0);
+      quiz.score = score;
+      var key = curBestKey();
+      var prev = getBest(key);
+      quiz.newBest = score > prev;
+      if (score > prev) { try { localStorage.setItem(key, String(score)); } catch (e) {} }
+      quiz.finished = true;
+      renderQuiz();
+      updateHero();
+    }
+  } else if (action === "retry") {
+    quiz = { i: 0, picked: [], finished: false, score: 0, newBest: false };
+    renderQuiz();
+  }
+});
+
+/* ---------- Init ---------- */
+function init() {
+  var saved = null;
+  try { saved = localStorage.getItem("lang"); } catch (e) {}
+  if (saved && LANGS.indexOf(saved) !== -1) {
+    lng = saved;
+  } else {
+    var nl = (navigator.language || "en").toLowerCase();
+    if (nl.indexOf("fa") === 0) lng = "fa";
+    else if (nl.indexOf("ar") === 0) lng = "ar";
+    else if (nl.indexOf("zh") === 0) lng = "zh";
+    else lng = "en";
+  }
+  APP.lessons.forEach(function (ls, i) {
+    lessonIdx[ls.id] = i + 1;
+    var v = null;
+    try { v = localStorage.getItem("done:" + ls.id); } catch (e) {}
+    if (v) doneSet.add(ls.id);
+  });
+  try {
+    var t = sessionStorage.getItem("tab");
+    if (t === "lessons" || t === "cheat" || t === "quiz") activeTab = t;
+  } catch (e) {}
+  applyLangAttrs();
+  applyChrome();
+  renderLessons();
+  renderCheat();
+  renderQuizFilter();
+  renderQuiz();
+  updateHero();
+  setTab(activeTab);
+}
+init();
+
+</script>
+<div style="text-align:center;padding:18px 0 calc(20px + env(safe-area-inset-bottom));font-size:11.5px;color:#8E95A2;letter-spacing:0.2px;"><a id="dev-sig" href="https://mehdiaskari.ir" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;">توسعه داده شده توسط مهدی عسکری · @m38d1</a></div><script>(function(){var m={fa:"توسعه داده شده توسط مهدی عسکری · @m38d1",en:"Developed by Mehdi Askari · @m38d1",ar:"تم التطوير بواسطة مهدي عسكري · @m38d1",zh:"由 Mehdi Askari 开发 · @m38d1"};function u(){var e=document.getElementById("dev-sig");if(e)e.textContent=m[document.documentElement.lang]||m.fa;}u();new MutationObserver(u).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});})();</script>
+<script id="ui-theme">
+(function(){
+  var KEY="ui:theme", root=document.documentElement;
+  var btn=document.getElementById("themeBtn");
+  var LAB={
+    toLight:{fa:"تغییر به حالت روشن",en:"Switch to light mode",ar:"التبديل إلى الوضع الفاتح",zh:"切换到浅色模式"},
+    toDark:{fa:"تغییر به حالت تاریک",en:"Switch to dark mode",ar:"التبديل إلى الوضع الداكن",zh:"切换到深色模式"}
+  };
+  function lang(){var l=root.getAttribute("lang")||"fa";return LAB.toLight[l]?l:"fa";}
+  function paint(){
+    var dark=root.getAttribute("data-theme")==="dark";
+    if(btn){
+      btn.textContent=dark?"☀️":"🌙";
+      var lab=(dark?LAB.toLight:LAB.toDark)[lang()];
+      btn.setAttribute("aria-label",lab);btn.setAttribute("title",lab);
+      btn.setAttribute("aria-pressed",String(dark));
+    }
+  }
+  function set(t,persist){
+    t=t==="dark"?"dark":"light";
+    root.setAttribute("data-theme",t);
+    root.style.colorScheme=t;
+    if(persist){try{localStorage.setItem(KEY,t);}catch(e){}}
+    paint();
+  }
+  if(btn){btn.addEventListener("click",function(){set(root.getAttribute("data-theme")==="dark"?"light":"dark",true);});}
+  window.addEventListener("storage",function(e){if(e.key===KEY&&(e.newValue==="dark"||e.newValue==="light"))set(e.newValue,false);});
+  new MutationObserver(paint).observe(root,{attributes:true,attributeFilter:["lang"]});
+  paint();
+  var head=document.querySelector(".glasshead, header.top, .topbar");
+  if(head){
+    var setH=function(){root.style.setProperty("--head-h",head.offsetHeight+"px");};
+    if(window.ResizeObserver){new ResizeObserver(setH).observe(head);}
+    window.addEventListener("resize",setH);setH();
+  }
+})();
+</script>
+</body>
+</html>

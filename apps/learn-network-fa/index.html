@@ -1,0 +1,1111 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>آموزش شبکه</title>
+<script id="ui-theme-boot">(function(){var t=null;try{t=localStorage.getItem("ui:theme")}catch(e){}if(t!=="light"&&t!=="dark"){var d=false;try{d=!!(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)}catch(e){}t=d?"dark":"light"}var r=document.documentElement;r.setAttribute("data-theme",t);r.style.colorScheme=t;})();</script>
+<style>
+:root { --acc1: #0B5B57; --acc2: #15918A; }
+
+@font-face{font-family:"Vazirmatn";src:url("fonts/Vazirmatn-Regular.ttf") format("truetype");font-weight:400 500;font-display:swap;}
+@font-face{font-family:"Vazirmatn";src:url("fonts/Vazirmatn-Bold.ttf") format("truetype");font-weight:600 800;font-display:swap;}
+:root {
+  --ground: #F6F7F9;
+  --card: #FFFFFF;
+  --fill: #F1F3F5;
+  --fill-strong: #E4E7EB;
+  --text: #111214;
+  --quiet: #5F6570;
+  --faint: #8A909B;
+  --key: #111214;
+  --on-key: #FFFFFF;
+  --green: #147D4B;
+  --green-bg: rgb(20 125 75 / .11);
+  --amber: #8E5305;
+  --amber-bg: rgb(154 91 6 / .13);
+  --red: #C0322B;
+  --red-bg: rgb(192 50 43 / .11);
+  --blue: #2258AD;
+  --blue-bg: rgb(34 88 173 / .11);
+  --code-bg: #12171F;
+  --code-fg: #E8EEF6;
+  --code-edge: transparent;
+  --shadow: 0 8px 26px rgb(0 0 0 / .16);
+  --r-card: 18px;
+  --font: "Vazirmatn", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "Vazirmatn", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #101114;
+    --card: #1B1D22;
+    --fill: rgb(255 255 255 / .07);
+    --fill-strong: rgb(255 255 255 / .14);
+    --text: #F4F5F7;
+    --quiet: #B4BAC6;
+    --faint: #8B919D;
+    --key: #F4F5F7;
+    --on-key: #111214;
+    --green: #4ADE80;
+    --green-bg: rgb(74 222 128 / .14);
+    --amber: #FBBF24;
+    --amber-bg: rgb(251 191 36 / .13);
+    --red: #F87171;
+    --red-bg: rgb(248 113 113 / .14);
+    --blue: #7FB3FF;
+    --blue-bg: rgb(127 179 255 / .14);
+    --code-bg: #0B0D11;
+    --code-fg: #E8EEF6;
+    --code-edge: rgb(255 255 255 / .08);
+    --shadow: 0 10px 30px rgb(0 0 0 / .45);
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--ground); -webkit-text-size-adjust: 100%; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--ground);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+  -webkit-tap-highlight-color: transparent;
+  overflow-x: hidden;
+  min-height: 100vh;
+  overflow-wrap: break-word;
+}
+button, input, textarea, select {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+  padding: 0;
+  margin: 0;
+}
+button { cursor: pointer; appearance: none; -webkit-appearance: none; }
+button, .tap { transition: transform 120ms ease-out, background-color 150ms ease-out, color 150ms ease-out, opacity 150ms ease-out; }
+button:active { transform: scale(.97); }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--key); outline-offset: 2px; }
+h1, h2, h3, p { margin: 0; }
+[hidden] { display: none !important; }
+
+.wrap {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: calc(14px + env(safe-area-inset-top)) 16px calc(44px + env(safe-area-inset-bottom));
+  min-width: 0;
+}
+
+/* Header */
+.topbar { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+.brand-text { min-width: 0; }
+.brand h1 { font-size: 22px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.3; }
+.brand .sub { font-size: 12.5px; color: var(--quiet); line-height: 1.5; margin-top: 2px; }
+
+.lang-pill {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px;
+  padding: 4px; background: var(--fill); border-radius: 14px; margin-bottom: 12px;
+}
+.lang-pill button {
+  height: 44px; border-radius: 10px; font-size: 13px; font-weight: 800; letter-spacing: .02em;
+  color: var(--quiet); display: flex; align-items: center; justify-content: center;
+}
+.lang-pill button[aria-pressed="true"] { background: var(--key); color: var(--on-key); }
+
+/* Hero */
+.hero {
+  background: linear-gradient(135deg, var(--acc1), var(--acc2));
+  color: #FFFFFF; border-radius: 22px; padding: 18px 18px 16px; margin-bottom: 12px;
+  box-shadow: var(--shadow); min-width: 0;
+}
+.hero-main { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.hero-text { min-width: 0; }
+.h-quiet { color: rgb(255 255 255 / .82); font-size: 12.5px; line-height: 1.5; }
+.hero-count { font-size: 34px; font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; }
+.hero-total { font-size: 16px; font-weight: 600; color: rgb(255 255 255 / .82); margin-inline-start: 2px; }
+.ring { position: relative; width: 72px; height: 72px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+.ring svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.ring circle { fill: none; stroke-width: 6; stroke-linecap: round; }
+.ring-bg { stroke: rgb(255 255 255 / .24); }
+.ring-fg { stroke: #FFFFFF; stroke-dasharray: 163.36; stroke-dashoffset: 163.36; transition: stroke-dashoffset 260ms ease-out; }
+#ringPct { font-size: 16px; font-weight: 800; letter-spacing: -0.02em; }
+.hero-progress { height: 8px; border-radius: 999px; background: rgb(255 255 255 / .24); overflow: hidden; margin-top: 14px; min-width: 0; }
+.hero-progress > span { display: block; height: 100%; border-radius: 999px; background: #FFFFFF; transition: width 220ms ease-out; }
+
+/* Tabs */
+.seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; padding: 4px; background: var(--fill); border-radius: 14px; min-width: 0; }
+.seg button {
+  height: 44px; border-radius: 10px; padding: 0 6px; font-size: 13.5px; font-weight: 700; color: var(--quiet);
+  display: flex; align-items: center; justify-content: center; white-space: nowrap; min-width: 0;
+}
+.seg button[aria-selected="true"] { background: var(--key); color: var(--on-key); }
+
+.panel { margin-top: 14px; min-width: 0; }
+
+/* Filter pills */
+.pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; min-width: 0; }
+.pill {
+  min-height: 44px; padding: 0 12px; border-radius: 999px; background: var(--fill);
+  font-size: 12.5px; font-weight: 700; color: var(--quiet);
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px; white-space: nowrap;
+}
+.pill[aria-pressed="true"] { background: var(--key); color: var(--on-key); }
+
+/* Chapters */
+.chapters { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.chapter { min-width: 0; }
+.chapter-head {
+  width: 100%; display: flex; align-items: center; gap: 10px; text-align: start;
+  background: var(--card); border-radius: var(--r-card); padding: 12px 14px; min-height: 64px;
+  min-width: 0;
+}
+.ch-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 7px; }
+.ch-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; min-width: 0; }
+.ch-title { font-size: 14.5px; font-weight: 800; line-height: 1.45; min-width: 0; overflow-wrap: anywhere; }
+.ch-count { font-size: 11.5px; font-weight: 600; color: var(--quiet); white-space: nowrap; flex-shrink: 0; }
+.ch-bar { display: block; height: 6px; border-radius: 999px; background: var(--fill-strong); overflow: hidden; }
+.ch-bar > span { display: block; height: 100%; border-radius: 999px; background: var(--key); transition: width 220ms ease-out; }
+.ch-chev { width: 20px; height: 20px; color: var(--faint); transition: transform 160ms ease-out; flex-shrink: 0; }
+.chapter.open .ch-chev { transform: rotate(180deg); }
+.chapter-body { padding-top: 10px; }
+
+/* Lessons */
+.lessons { display: grid; grid-template-columns: 1fr; gap: 10px; min-width: 0; }
+.lesson { background: var(--card); border-radius: var(--r-card); overflow: hidden; min-width: 0; }
+.lesson-head { display: flex; align-items: center; gap: 4px; padding: 6px 8px 6px 6px; }
+.lesson-toggle {
+  flex: 1; display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 6px 6px;
+  text-align: start; min-width: 0;
+}
+.num { font-size: 12.5px; font-weight: 700; color: var(--faint); min-width: 20px; flex-shrink: 0; }
+.lesson-title { flex: 1; font-size: 15px; font-weight: 700; line-height: 1.5; min-width: 0; }
+.lesson.done .lesson-title { color: var(--quiet); }
+.chev { width: 20px; height: 20px; color: var(--faint); transition: transform 160ms ease-out; flex-shrink: 0; }
+.lesson.open .chev { transform: rotate(180deg); }
+.tick {
+  width: 44px; height: 44px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center;
+  color: var(--quiet); border: 1.5px solid var(--fill-strong); flex-shrink: 0;
+}
+.tick svg { width: 20px; height: 20px; }
+.tick.on { background: var(--key); border-color: var(--key); color: var(--on-key); }
+.lesson-body { padding: 2px 14px 14px; display: flex; flex-direction: column; gap: 10px; }
+.lesson-desc { font-size: 14px; color: var(--quiet); line-height: 1.8; margin: 0; }
+
+.code-wrap { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.code {
+  margin: 0; background: var(--code-bg); color: var(--code-fg); border-radius: 12px; padding: 12px 14px;
+  font-family: var(--mono); font-size: 12.8px; line-height: 1.7; direction: ltr; text-align: left;
+  white-space: pre; overflow-x: auto; max-width: 100%; border: 1px solid var(--code-edge);
+  -webkit-overflow-scrolling: touch; scrollbar-width: thin;
+}
+.copy-btn, .got-btn {
+  height: 44px; padding: 0 14px; border-radius: 12px; background: var(--fill); color: var(--text);
+  font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  white-space: nowrap; flex-shrink: 0;
+}
+.code-wrap .copy-btn { align-self: flex-start; }
+.tip { display: flex; gap: 8px; align-items: flex-start; background: var(--amber-bg); border-radius: 12px; padding: 10px 12px; font-size: 13px; line-height: 1.7; }
+.tip-lbl { font-weight: 800; color: var(--amber); white-space: nowrap; }
+.tip-text { color: var(--text); min-width: 0; }
+.got-btn { width: 100%; }
+.got-btn svg { width: 18px; height: 18px; }
+.got-btn.on { background: var(--green-bg); color: var(--green); }
+
+/* Subnet calculator */
+.calc { background: var(--fill); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.calc-title { font-size: 13px; font-weight: 800; }
+.calc-row { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 8px; }
+.calc label { display: block; min-width: 0; }
+.calc .cl { display: block; font-size: 11.5px; color: var(--quiet); margin-bottom: 4px; }
+.calc .input { width: 100%; height: 46px; border-radius: 11px; background: var(--card); padding: 0 10px; font-size: 14.5px; font-weight: 600; color: var(--text); outline: none; }
+.calc .input:focus { box-shadow: 0 0 0 2px var(--key); }
+.calc select.input { appearance: auto; -webkit-appearance: auto; }
+.calc-err { font-size: 12.5px; font-weight: 700; color: var(--red); }
+.calc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.calc-cell { background: var(--card); border-radius: 10px; padding: 8px 10px; min-width: 0; }
+.calc-cell .cv { font-size: 13.5px; font-weight: 700; margin-top: 2px; overflow-wrap: anywhere; }
+
+/* Cheat sheet */
+.search-wrap { margin-bottom: 10px; }
+.search-input {
+  width: 100%; height: 48px; border-radius: 14px; background: var(--card); padding: 0 14px;
+  font-size: 15px; color: var(--text); outline: none; border: 1.5px solid transparent;
+}
+.search-input:focus { border-color: var(--key); }
+.search-input::placeholder { color: var(--faint); }
+.search-count { display: block; margin: 6px 4px 0; font-size: 12px; color: var(--quiet); }
+.cheat-list { display: grid; grid-template-columns: 1fr; gap: 10px; min-width: 0; }
+.card { background: var(--card); border-radius: var(--r-card); padding: 14px; min-width: 0; }
+.cheat-item { display: flex; flex-direction: column; gap: 8px; }
+.cheat-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.cheat-title { font-size: 14.5px; font-weight: 700; line-height: 1.5; min-width: 0; }
+.cheat-desc { font-size: 13px; color: var(--quiet); line-height: 1.7; margin: 0; }
+.empty { padding: 26px 14px; text-align: center; color: var(--quiet); font-size: 13.5px; background: var(--card); border-radius: var(--r-card); grid-column: 1 / -1; }
+
+/* Quiz */
+.quiz-card { display: flex; flex-direction: column; gap: 12px; padding: 16px; }
+.quiz-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12.5px; color: var(--quiet); }
+.q-best { font-weight: 600; text-align: end; }
+.q-prog { height: 6px; border-radius: 999px; background: var(--fill-strong); overflow: hidden; }
+.q-prog > span { display: block; height: 100%; border-radius: 999px; background: var(--key); transition: width 200ms ease-out; }
+.q-text { font-size: 16.5px; font-weight: 700; line-height: 1.65; margin: 0; }
+.opts { display: flex; flex-direction: column; gap: 8px; }
+.opt {
+  min-height: 50px; padding: 10px 12px; border-radius: 13px; background: var(--fill);
+  display: flex; align-items: center; gap: 10px; text-align: start; font-size: 14px; font-weight: 600; line-height: 1.55; width: 100%;
+}
+.opt:disabled { cursor: default; transform: none; }
+.opt-letter {
+  width: 26px; height: 26px; border-radius: 8px; background: var(--card); display: inline-flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 800; color: var(--quiet); flex-shrink: 0;
+}
+.opt-text { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.opt.correct { background: var(--green-bg); color: var(--green); }
+.opt.correct .opt-letter { background: var(--green); color: var(--card); }
+.opt.wrong { background: var(--red-bg); color: var(--red); }
+.opt.wrong .opt-letter { background: var(--red); color: var(--card); }
+.opt.dim { opacity: .5; }
+.explain { border-radius: 12px; padding: 10px 12px; font-size: 13.5px; line-height: 1.75; color: var(--text); }
+.explain.ok { background: var(--green-bg); }
+.explain.bad { background: var(--red-bg); }
+.explain b { display: block; font-size: 13px; margin-bottom: 2px; }
+.explain.ok b { color: var(--green); }
+.explain.bad b { color: var(--red); }
+.btn {
+  height: 48px; border-radius: 14px; padding: 0 16px; display: inline-flex; align-items: center; justify-content: center;
+  gap: 6px; font-size: 15px; font-weight: 700; background: var(--fill); color: var(--text); width: 100%;
+}
+.btn.key { background: var(--key); color: var(--on-key); }
+.quiz-end { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+.q-big { font-size: 38px; font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; }
+.q-big-total { font-size: 18px; font-weight: 600; color: var(--quiet); }
+.q-done { font-size: 15px; font-weight: 700; }
+.q-desc { font-size: 13.5px; color: var(--quiet); line-height: 1.7; }
+.tag { display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+.tag.green { color: var(--green); background: var(--green-bg); }
+
+#toast {
+  position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom));
+  transform: translateX(-50%) translateY(12px);
+  background: var(--key); color: var(--on-key);
+  padding: 10px 18px; border-radius: 999px; font-size: 13.5px; font-weight: 700;
+  opacity: 0; pointer-events: none; transition: opacity 160ms ease-out, transform 160ms ease-out;
+  z-index: 120; max-width: 84vw; text-align: center;
+}
+#toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+@media (min-width: 700px) {
+  .lessons, .cheat-list { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  .wrap { max-width: 920px; }
+}
+
+</style>
+<style id="ui-polish">:root { color-scheme: light; --acc1: #05586C; --acc2: #077E9B; --ground: #F5F6FA; --card: #FFFFFF; --fill: #EEF0F6; --fill-strong: #DDE1EC; --text: #15171C; --quiet: #555B6A; --faint: #858B99; --key: #077E9B; --on-key: #FFFFFF; --green: #147D4B; --green-bg: rgb(20 125 75 / .11); --amber: #8E5305; --amber-bg: rgb(154 91 6 / .13); --red: #C0322B; --red-bg: rgb(192 50 43 / .11); --blue: #2258AD; --blue-bg: rgb(34 88 173 / .11); --code-bg: #12171F; --code-fg: #E8EEF6; --code-edge: transparent; --shadow: 0 1px 2px rgb(16 24 40 / .05), 0 10px 24px rgb(30 27 75 / .08); --r-card: 18px; --font: "Vazirmatn", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif; --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "Vazirmatn", monospace; --key-soft: rgb(8 145 178 / 0.12); --hair: rgb(15 23 42 / .08); --glass: rgb(245 246 250 / .72); --shadow-sm: 0 1px 2px rgb(16 24 40 / .05), 0 3px 10px rgb(30 27 75 / .06); --accent: #0891B2; --accent-strong: #077E9B; --accent-soft: rgb(8 145 178 / 0.12); --accent-ring: rgb(8 145 178 / 0.38) }
+@media (prefers-color-scheme: dark) { html:not([data-theme="light"]) { color-scheme: dark; --ground: #0C0E16; --card: #161A26; --fill: rgb(255 255 255 / .06); --fill-strong: rgb(255 255 255 / .12); --text: #F2F4FA; --quiet: #B3B9CB; --faint: #858CA0; --key: #1496B6; --on-key: #0C0E16; --green: #4ADE80; --green-bg: rgb(74 222 128 / .14); --amber: #FBBF24; --amber-bg: rgb(251 191 36 / .13); --red: #F87171; --red-bg: rgb(248 113 113 / .14); --blue: #7FB3FF; --blue-bg: rgb(127 179 255 / .14); --code-bg: #0B0D11; --code-fg: #E8EEF6; --code-edge: rgb(255 255 255 / .08); --shadow: 0 1px 2px rgb(0 0 0 / .4), 0 12px 28px rgb(0 0 0 / .38); --key-soft: rgb(20 150 182 / 0.16); --hair: rgb(255 255 255 / .09); --glass: rgb(12 14 22 / .68); --shadow-sm: 0 1px 2px rgb(0 0 0 / .35), 0 4px 12px rgb(0 0 0 / .28); --accent: #1496B6; --accent-strong: #1496B6; --accent-soft: rgb(20 150 182 / 0.16); --accent-ring: rgb(20 150 182 / 0.34); --acc1: #05586C; --acc2: #077E9B } }
+html[data-theme="light"] { color-scheme: light; --acc1: #05586C; --acc2: #077E9B; --ground: #F5F6FA; --card: #FFFFFF; --fill: #EEF0F6; --fill-strong: #DDE1EC; --text: #15171C; --quiet: #555B6A; --faint: #858B99; --key: #077E9B; --on-key: #FFFFFF; --green: #147D4B; --green-bg: rgb(20 125 75 / .11); --amber: #8E5305; --amber-bg: rgb(154 91 6 / .13); --red: #C0322B; --red-bg: rgb(192 50 43 / .11); --blue: #2258AD; --blue-bg: rgb(34 88 173 / .11); --code-bg: #12171F; --code-fg: #E8EEF6; --code-edge: transparent; --shadow: 0 1px 2px rgb(16 24 40 / .05), 0 10px 24px rgb(30 27 75 / .08); --r-card: 18px; --font: "Vazirmatn", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif; --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "Vazirmatn", monospace; --key-soft: rgb(8 145 178 / 0.12); --hair: rgb(15 23 42 / .08); --glass: rgb(245 246 250 / .72); --shadow-sm: 0 1px 2px rgb(16 24 40 / .05), 0 3px 10px rgb(30 27 75 / .06); --accent: #0891B2; --accent-strong: #077E9B; --accent-soft: rgb(8 145 178 / 0.12); --accent-ring: rgb(8 145 178 / 0.38) }
+html[data-theme="dark"] { color-scheme: dark; --ground: #0C0E16; --card: #161A26; --fill: rgb(255 255 255 / .06); --fill-strong: rgb(255 255 255 / .12); --text: #F2F4FA; --quiet: #B3B9CB; --faint: #858CA0; --key: #1496B6; --on-key: #0C0E16; --green: #4ADE80; --green-bg: rgb(74 222 128 / .14); --amber: #FBBF24; --amber-bg: rgb(251 191 36 / .13); --red: #F87171; --red-bg: rgb(248 113 113 / .14); --blue: #7FB3FF; --blue-bg: rgb(127 179 255 / .14); --code-bg: #0B0D11; --code-fg: #E8EEF6; --code-edge: rgb(255 255 255 / .08); --shadow: 0 1px 2px rgb(0 0 0 / .4), 0 12px 28px rgb(0 0 0 / .38); --key-soft: rgb(20 150 182 / 0.16); --hair: rgb(255 255 255 / .09); --glass: rgb(12 14 22 / .68); --shadow-sm: 0 1px 2px rgb(0 0 0 / .35), 0 4px 12px rgb(0 0 0 / .28); --accent: #1496B6; --accent-strong: #1496B6; --accent-soft: rgb(20 150 182 / 0.16); --accent-ring: rgb(20 150 182 / 0.34); --acc1: #05586C; --acc2: #077E9B }
+
+@keyframes uiFadeSlide { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+@keyframes uiToastPop {
+  0% { transform: translateX(-50%) translateY(14px) scale(.9); opacity: 0; }
+  60% { transform: translateX(-50%) translateY(-2px) scale(1.03); opacity: 1; }
+  100% { transform: translateX(-50%) translateY(0) scale(1); opacity: 1; }
+}
+.theme-btn {
+  width: 44px; height: 44px; border-radius: 13px; flex-shrink: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--fill); color: var(--text); font-size: 19px; line-height: 1;
+  box-shadow: var(--shadow-sm);
+  transition: transform 140ms ease-out, background-color 160ms ease-out, box-shadow 180ms ease-out;
+}
+.theme-btn:active { transform: scale(.92); }
+html { accent-color: var(--accent); }
+::selection { background: var(--accent-soft); }
+body { transition: background-color 200ms ease-out, color 200ms ease-out; }
+@supports (overflow-x: clip) { body { overflow-x: clip; } }
+#toast.show { animation: uiToastPop 240ms ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+/* ===== Flagship visual polish: glass header, accent system, light/dark, motion ===== */
+.wrap { padding-top: 0; }
+.glasshead {
+  position: sticky; top: 0; z-index: 40;
+  margin: 0 -16px 12px; padding: calc(8px + env(safe-area-inset-top)) 16px 10px;
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(14px) saturate(1.6); backdrop-filter: blur(14px) saturate(1.6);
+  border-bottom: 1px solid var(--hair);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glasshead { background: var(--ground); }
+}
+.topbar { align-items: center; margin-bottom: 8px; gap: 10px; }
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.brand-text { min-width: 0; }
+.brand .sub { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lang-pill { margin-bottom: 0; }
+
+.hero {
+  position: relative; overflow: hidden;
+  background: linear-gradient(135deg, var(--acc1), var(--acc2));
+  padding: 20px 18px 16px; border-radius: 24px;
+  box-shadow: 0 1px 2px rgb(16 24 40 / .12), 0 14px 30px var(--accent-ring);
+  transition: box-shadow 250ms ease-out;
+}
+.hero::before {
+  content: ""; position: absolute; inset: -40% -20% auto auto; width: 220px; height: 220px; border-radius: 50%;
+  background: radial-gradient(circle, rgb(255 255 255 / .22), transparent 68%); pointer-events: none;
+}
+.hero::after {
+  content: ""; position: absolute; inset: auto auto -60% -15%; width: 200px; height: 200px; border-radius: 50%;
+  background: radial-gradient(circle, rgb(255 255 255 / .14), transparent 70%); pointer-events: none;
+}
+.hero > * { position: relative; z-index: 1; }
+.hero-progress > span { transition: width 260ms ease-out; }
+
+.ch-bar > span, .q-prog > span { background: linear-gradient(90deg, var(--acc1), var(--acc2)); }
+
+.chapter-head, .lesson, .card, .empty, .search-input, .calc-cell, .calc .input {
+  box-shadow: var(--shadow-sm);
+}
+.opt { box-shadow: inset 0 0 0 1px var(--hair); }
+.btn.key, .got-btn.on, .tick.on { box-shadow: 0 6px 16px -8px var(--accent-ring); }
+
+.chapter-head, .lesson, .card, .pill, .seg button, .btn, .tick {
+  transition: transform 140ms ease-out, background-color 160ms ease-out, color 160ms ease-out,
+              box-shadow 180ms ease-out, border-color 160ms ease-out, opacity 160ms ease-out;
+}
+.seg button[aria-selected="true"], .pill[aria-pressed="true"], .lang-pill button[aria-pressed="true"] {
+  box-shadow: 0 6px 14px -8px var(--accent-ring);
+}
+.panel:not([hidden]) { animation: uiFadeSlide 200ms ease-out; }
+.chapter-body:not([hidden]) > .lessons { animation: uiFadeSlide 200ms ease-out; }
+.lesson-body:not([hidden]) { animation: uiFadeSlide 200ms ease-out; }
+
+@media (hover: hover) and (pointer: fine) {
+  .chapter-head:hover, .lesson:hover, .card:hover { transform: translateY(-1px); box-shadow: var(--shadow); }
+  .btn.key:hover, .seg button[aria-selected="true"]:hover, .pill[aria-pressed="true"]:hover,
+  .lang-pill button[aria-pressed="true"]:hover, .theme-btn:hover, .copy-btn:hover, .got-btn:hover { filter: brightness(1.06); }
+}
+</style>
+<style id="lang-strip">
+/* ===== Flag + code language strip: single-line horizontal scroll (batch 2) ===== */
+#langPill {
+  --_lang-bg: var(--accent-strong, var(--accent, var(--key)));
+  --_lang-ink: var(--accent-ink, var(--on-key));
+  --_lang-ring: var(--accent-ring, var(--key-soft, rgb(79 70 229 / .3)));
+  --_lang-line: var(--hairline, var(--hair, rgb(15 23 42 / .08)));
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  flex: 0 0 100%;
+  order: 10;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  height: auto;
+  margin: 0;
+  padding: 2px 2px 4px;
+  background: transparent;
+  border-radius: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  overscroll-behavior-x: contain;
+  box-sizing: border-box;
+}
+#langPill::-webkit-scrollbar { display: none; width: 0; height: 0; }
+#langPill button {
+  flex: 0 0 auto;
+  flex-shrink: 0;
+  white-space: nowrap;
+  width: auto;
+  min-width: 0;
+  height: 38px;
+  min-height: 38px;
+  padding: 0 13px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: .04em;
+  color: var(--quiet, var(--text));
+  background: var(--fill);
+  box-shadow: inset 0 0 0 1px var(--_lang-line);
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 140ms ease, background-color .18s ease, color .18s ease, box-shadow .2s ease, opacity .18s ease;
+}
+#langPill button .lang-flag {
+  font-size: 16px;
+  line-height: 1;
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+}
+#langPill button .lang-code {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .05em;
+  line-height: 1;
+  transform: translateY(-.5px);
+}
+#langPill button:active { transform: scale(.96); }
+#langPill button[aria-pressed="true"] {
+  background: var(--_lang-bg);
+  color: var(--_lang-ink);
+  box-shadow: 0 1px 2px rgb(0 0 0 / .10), 0 8px 18px -10px var(--_lang-ring);
+  font-weight: 800;
+}
+@media (hover: hover) {
+  #langPill button[aria-pressed="false"]:hover {
+    color: var(--text);
+    box-shadow: inset 0 0 0 1px var(--_lang-ring);
+  }
+}
+/* ===== Batch 2: header title row stays on one line, strip takes its own full line ===== */
+header.topbar, header.top { flex-wrap: wrap; row-gap: 8px; }
+header.topbar .brand, header.top .brand { flex: 1 1 0; min-width: 0; }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="glasshead" id="glassHead">
+    <div class="topbar">
+      <div class="brand">
+        <div class="brand-text">
+          <h1 id="appTitle"></h1>
+          <div class="sub" id="appSub"></div>
+        </div>
+      </div>
+      <button type="button" class="theme-btn" id="themeBtn" aria-label="تغییر حالت روشن/تاریک" title="تغییر حالت روشن/تاریک">🌙</button>
+    </div>
+    <div class="lang-pill" id="langPill" role="group">
+        <button type="button" data-lang="fa" aria-pressed="false" aria-label="فارسی"><span class="lang-flag" aria-hidden="true">🇮🇷</span> <span class="lang-code">FA</span></button>
+        <button type="button" data-lang="en" aria-pressed="false" aria-label="English"><span class="lang-flag" aria-hidden="true">🇬🇧</span> <span class="lang-code">EN</span></button>
+        <button type="button" data-lang="ar" aria-pressed="false" aria-label="العربية"><span class="lang-flag" aria-hidden="true">🇸🇦</span> <span class="lang-code">AR</span></button>
+        <button type="button" data-lang="zh" aria-pressed="false" aria-label="中文"><span class="lang-flag" aria-hidden="true">🇨🇳</span> <span class="lang-code">ZH</span></button>
+      </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-main">
+      <div class="hero-text">
+        <div class="h-quiet" id="heroLabel" data-i18n="learned"></div>
+        <div class="hero-count"><span id="heroDone">0</span><span class="hero-total">/ <span id="heroTotal">24</span></span></div>
+        <div class="h-quiet" id="heroBest"></div>
+      </div>
+      <div class="ring" aria-hidden="true">
+        <svg viewBox="0 0 64 64"><circle class="ring-bg" cx="32" cy="32" r="26"></circle><circle class="ring-fg" id="ringFg" cx="32" cy="32" r="26"></circle></svg>
+        <span id="ringPct"></span>
+      </div>
+    </div>
+    <div class="hero-progress"><span id="heroBar" style="width:0%"></span></div>
+  </section>
+
+  <div class="seg" id="tabSeg" role="tablist">
+    <button type="button" role="tab" data-tab="lessons" aria-selected="true" data-i18n="tab_lessons"></button>
+    <button type="button" role="tab" data-tab="cheat" aria-selected="false" data-i18n="tab_cheat"></button>
+    <button type="button" role="tab" data-tab="quiz" aria-selected="false" data-i18n="tab_quiz"></button>
+  </div>
+
+  <main>
+    <section class="panel" id="panel-lessons" role="tabpanel">
+      <div class="pills" id="chFilter" role="group"></div>
+      <div class="chapters" id="chapterList"></div>
+    </section>
+
+    <section class="panel" id="panel-cheat" role="tabpanel" hidden>
+      <div class="search-wrap">
+        <input id="cheatSearch" class="search-input" type="search" autocomplete="off" inputmode="search" data-i18n-ph="search_ph" aria-label="Search">
+        <span class="search-count" id="cheatCount"></span>
+      </div>
+      <div class="cheat-list" id="cheatList"></div>
+    </section>
+
+    <section class="panel" id="panel-quiz" role="tabpanel" hidden>
+      <div class="pills" id="quizFilter" role="group"></div>
+      <div class="quiz-card card" id="quizCard"></div>
+    </section>
+  </main>
+</div>
+<div id="toast" role="status"></div>
+
+<script>
+var APP = {"slug": "learn-network-fa", "icon": "🌐", "icon_image": "skills/mini-app/assets/wifi-router.png", "acc1": "#0B5B57", "acc2": "#15918A", "title": {"fa": "آموزش شبکه", "en": "Learn Networking", "ar": "تعلّم الشبكات", "zh": "网络课程"}, "sub": {"fa": "۲۴ درس در ۴ فصل: از IP تا عیب‌یابی حرفه‌ای", "en": "24 lessons in 4 chapters: IP to pro troubleshooting", "ar": "٢٤ درسًا في ٤ فصول: من IP إلى استكشاف الأخطاء", "zh": "4 章 24 课：从 IP 到专业排障"}, "chapters": [{"n": 1, "t": {"fa": "مفاهیم پایه شبکه", "en": "Networking basics", "ar": "أساسيات الشبكات", "zh": "网络基础概念"}}, {"n": 2, "t": {"fa": "دستگاه‌ها و سرویس‌ها", "en": "Devices & services", "ar": "الأجهزة والخدمات", "zh": "设备与服务"}}, {"n": 3, "t": {"fa": "امنیت و مسیریابی", "en": "Routing & security", "ar": "التوجيه والأمان", "zh": "路由与安全"}}, {"n": 4, "t": {"fa": "پیشرفته و عیب‌یابی", "en": "Advanced & troubleshooting", "ar": "متقدم واستكشاف الأخطاء", "zh": "高级与排障"}}], "lessons": [{"id": "nw1", "ch": 1, "t": {"fa": "مدل OSI و TCP/IP", "en": "The OSI & TCP/IP models", "ar": "نموذج OSI وTCP/IP", "zh": "OSI 与 TCP/IP 模型"}, "d": {"fa": "OSI هفت لایه دارد (از فیزیکی تا کاربرد)؛ در TCP/IP عملاً چهار لایه‌اند: دسترسی به شبکه، اینترنت، انتقال و کاربرد. هر مشکل شبکه را از لایه پایین به بالا بررسی کن.", "en": "OSI has seven layers (physical to application); in practice TCP/IP uses four: Network Access, Internet, Transport and Application. Troubleshoot from the lowest layer upward.", "ar": "لنموذج OSI سبع طبقات (من الفيزيائية إلى التطبيق)؛ وعمليًا يستخدم TCP/IP أربعًا: الوصول للشبكة، الإنترنت، النقل، التطبيق. افحص المشكلة من الطبقة الدنيا صعودًا.", "zh": "OSI 有七层（物理层到应用层）；TCP/IP 实际分四层：网络接入、网际、传输、应用。排查问题要从底层往上查。"}, "code": "L7 Application   HTTP, DNS, SSH, SMTP\nL4 Transport     TCP, UDP\nL3 Internet      IP, ICMP, routing\nL2 Data Link     Ethernet, VLAN, MAC, ARP\nL1 Physical      cable, Wi-Fi, radio", "tip": {"fa": "اگر پینگ به 8.8.8.8 کار می‌کند ولی سایت باز نمی‌شود، مشکل لایه ۷ (DNS/HTTP) است نه لایه ۱.", "en": "If pinging 8.8.8.8 works but websites fail, it is a layer 7 (DNS/HTTP) issue, not layer 1.", "ar": "إذا نجح ping 8.8.8.8 وعجزت المواقع فالمشكلة في الطبقة 7 (DNS/HTTP) لا الطبقة 1.", "zh": "能 ping 通 8.8.8.8 但打不开网站，问题在第 7 层（DNS/HTTP），不是第 1 层。"}}, {"id": "nw2", "ch": 1, "t": {"fa": "IPv4 و آدرس‌های خصوصی", "en": "IPv4 & private ranges", "ar": "IPv4 والنطاقات الخاصة", "zh": "IPv4 与私有地址"}, "d": {"fa": "هر IPv4 چهار اکتت ۰ تا ۲۵۵ است. آدرس‌های خصوصی فقط در شبکه داخلی مسیر دارند و از اینترنت دیده نمی‌شوند: 10.0.0.0/8، 172.16.0.0/12 و 192.168.0.0/16. آدرس 127.0.0.1 هم Loopback (خود دستگاه) است.", "en": "Every IPv4 has four octets from 0 to 255. Private addresses route only inside a LAN: 10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16. 127.0.0.1 is loopback (this device).", "ar": "لكل IPv4 أربعة حقول من 0 إلى 255. العناوين الخاصة تعمل داخل الشبكة المحلية فقط: 10.0.0.0/8 و172.16.0.0/12 و192.168.0.0/16، و127.0.0.1 للـ loopback.", "zh": "IPv4 由四段 0–255 组成；私有地址只在局域网内路由：10.0.0.0/8、172.16.0.0/12、192.168.0.0/16；127.0.0.1 为本机回环。"}, "code": "Private IPv4 ranges\n10.0.0.0/8       (10.0.0.0   - 10.255.255.255)\n172.16.0.0/12    (172.16.0.0 - 172.31.255.255)\n192.168.0.0/16   (192.168.0.0- 192.168.255.255)\nLoopback: 127.0.0.1", "tip": {"fa": "آدرس 169.254.x.x یعنی DHCP جواب نداده (APIPA)؛ کابل/روتر/سرور DHCP را چک کن.", "en": "An address like 169.254.x.x means DHCP failed (APIPA) — check the cable/router/DHCP server.", "ar": "العنوان 169.254.x.x يعني فشل DHCP (APIPA) — افحص الكابل أو الموجّه أو خادم DHCP.", "zh": "出现 169.254.x.x 说明 DHCP 没响应（APIPA），检查网线、路由器或 DHCP 服务。"}}, {"id": "nw3", "ch": 1, "t": {"fa": "CIDR و ماسک زیرشبکه + ماشین‌حساب", "en": "CIDR, subnet masks & calculator", "ar": "CIDR وأقنعة الشبكة + الحاسبة", "zh": "CIDR、子网掩码与计算器"}, "d": {"fa": "/24 همان 255.255.255.0 با ۲۵۶ آدرس (۲۵۴ میزبان) است؛ /26 یعنی ۶۴ آدرس و ۶۲ میزبان. فرمول: تعداد کل = ۲^(32−prefix) و میزبان قابل استفاده = کل − ۲ (آدرس شبکه و Broadcast). همین‌جا حساب کن:", "en": "/24 is 255.255.255.0 with 256 addresses (254 hosts); /26 gives 64 addresses and 62 hosts. Total = 2^(32−prefix), usable hosts = total − 2 (network and broadcast). Try it right here:", "ar": "/24 هو 255.255.255.0 بـ 256 عنوانًا (254 مضيفًا)، و/26 يعني 64 عنوانًا و62 مضيفًا. المجموع = 2^(32−prefix) والمضيفات القابلة = المجموع − 2. جرّب هنا:", "zh": "/24 即 255.255.255.0，共 256 个地址（254 台主机）；/26 共 64 个地址（62 台主机）。总数 = 2^(32−prefix)，可用主机 = 总数 − 2。在这里直接算："}, "code": "/24 → 255.255.255.0    → 254 hosts\n/25 → 255.255.255.128  → 126 hosts\n/26 → 255.255.255.192  →  62 hosts\n/27 → 255.255.255.224  →  30 hosts\n/30 → 255.255.255.252  →   2 hosts (point-to-point)", "tip": {"fa": "بررسی سریع: ۲۵۶ را مکرر تقسیم بر ۲ کن تا به اندازه بلوک برسی؛ /26 بلوک ۶۴ تایی است، پس آدرس‌ها از مضرب ۶۴ شروع می‌شوند (0، 64، 128، 192).", "en": "Quick check: halve 256 until you reach the block size; /26 is a block of 64, so subnets start on multiples of 64 (0, 64, 128, 192).", "ar": "فحص سريع: اقسم 256 على 2 حتى تحصل على حجم الكتلة؛ /26 كتلة من 64 فتبدأ الشبكات عند مضاعفات 64.", "zh": "速算：把 256 不断除以 2 得到块大小；/26 每块 64 个地址，网段从 64 的倍数开始（0、64、128、192）。"}, "calc": true}, {"id": "nw11", "ch": 1, "t": {"fa": "انواع شبکه: LAN، WAN و توپولوژی", "en": "Network types: LAN, WAN & topologies", "ar": "أنواع الشبكات: LAN وWAN والطوبولوجيا", "zh": "网络类型：LAN、WAN 与拓扑"}, "d": {"fa": "LAN شبکه یک مکان است (دفتر/خانه)؛ WAN دو یا چند سایت را با لینک ISP، MPLS یا VPN وصل می‌کند و MAN شهر را پوشش می‌دهد. توپولوژی ستاره‌ای (همه به سوئیچ مرکزی) رایج‌ترین است و خرابی یک کابل بقیه را قطع نمی‌کند.", "en": "A LAN is one site (office/home); a WAN links two or more sites over ISP, MPLS or VPN links, and a MAN covers a city. The star topology (everything to a central switch) is most common — one broken cable does not take the rest down.", "ar": "شبكة LAN لموقع واحد، وWAN تربط موقعين أو أكثر عبر ISP أو MPLS أو VPN، وMAN تغطي مدينة. والطوبولوجيا النجمية (الكل إلى محوّل مركزي) هي الأكثر شيوعًا.", "zh": "LAN 是一个地点（办公室/家）；WAN 用 ISP、MPLS 或 VPN 连接多个站点；MAN 覆盖城市。星型拓扑（全部连到中心交换机）最常用，一根线断不影响其他。"}, "code": "LAN  — one site (office / home)\nMAN  — city-wide\nWAN  — links between sites (ISP, MPLS, VPN)\nStar topology: each host → central switch", "tip": {"fa": "در طراحی سایت، توپولوژی ستاره‌ای با سوئیچ مرکزی و لینک‌های اضافی (redundant) برای اتاق سرور/کنترل پروژه امن‌تر است.", "en": "For a site, a star topology with a central switch and redundant uplinks is safer for the server/control room.", "ar": "في الموقع، الطوبولوجيا النجمية بمحوّل مركزي ووصلات احتياطية أكثر أمانًا لغرفة الخوادم.", "zh": "站点设计用星型拓扑加中心交换机和冗余上联，对机房/控制室更安全。"}}, {"id": "nw12", "ch": 1, "t": {"fa": "رسانه‌ها: کابل، فیبر و Wi-Fi", "en": "Media: cable, fibre & Wi-Fi", "ar": "الوسائط: الكابل والألياف وWi-Fi", "zh": "传输介质：网线、光纤与 Wi-Fi"}, "d": {"fa": "کابل Cat5e تا ۱ گیگابیت و ۱۰۰ متر و Cat6 تا ۱۰ گیگابیت (در فواصل کوتاه) می‌دهد. فیبر برای مسیرهای بلند و محیط دارای نویز الکتریکی است و Wi-Fi راحتی بی‌سیم را با محدودیت برد و تداخل فراهم می‌کند.", "en": "Cat5e reaches 1 Gbps up to 100 m and Cat6 up to 10 Gbps on short runs. Fibre suits long runs and electrically noisy sites, while Wi-Fi trades range and interference for convenience.", "ar": "يبلغ Cat5e سرعة 1 Gbps حتى 100 م وCat6 حتى 10 Gbps للمسافات القصيرة. والألياف للمسافات الطويلة والبيئات المكهربة، وWi-Fi للراحة مقابل المدى والتداخل.", "zh": "Cat5e 可跑 1 Gbps 到 100 米，Cat6 短距离可达 10 Gbps；光纤适合长距离和强电磁干扰环境；Wi-Fi 方便但有覆盖和干扰限制。"}, "code": "Cat5e → 1 Gbps / 100 m\nCat6  → 1–10 Gbps / 55–100 m\nFiber SM/MM → long distance, immune to EMI\nT568B pins: white-orange, orange, white-green, blue,\n            white-blue, green, white-brown, brown", "tip": {"fa": "برای مسیرهای بلندتر از ۱۰۰ متر یا محیط دارای نویز الکتریکی (اتاق ترانس/موتورخانه) از فیبر استفاده کن.", "en": "Use fibre for runs over 100 m or electrically noisy areas (transformer/engine rooms).", "ar": "استخدم الألياف للمسافات فوق 100 م أو المناطق المكهربة (غرف المحوّلات).", "zh": "超过 100 米或强电干扰区域（变压器/电机房）请用光纤。"}}, {"id": "nw13", "ch": 1, "t": {"fa": "آدرس دستگاه و تست اتصال پایه", "en": "Device address & basic connectivity test", "ar": "عنوان الجهاز واختبار الاتصال الأساسي", "zh": "查看地址与基础连通性测试"}, "d": {"fa": "با ipconfig /all (ویندوز) یا ip a (لینوکس) آدرس IP، ماسک، Gateway، DNS و MAC را ببین. سپس مرحله‌به‌مرحله پینگ کن: 127.0.0.1 (خود دستگاه)، Gateway، 8.8.8.8 (اینترنت) و بعد نام دامنه.", "en": "ipconfig /all (Windows) or ip a (Linux) shows IP, mask, gateway, DNS and MAC. Then ping step by step: 127.0.0.1 (local stack), the gateway, 8.8.8.8 (internet) and finally a domain name.", "ar": "يعرض ipconfig /all (Windows) أو ip a (Linux) العنوان والقناع والبوابة وDNS وMAC. ثم ping خطوة بخطوة: 127.0.0.1 ثم البوابة ثم 8.8.8.8 ثم اسم نطاق.", "zh": "ipconfig /all（Windows）或 ip a（Linux）查看 IP、掩码、网关、DNS 和 MAC；然后逐步 ping：127.0.0.1（本机协议栈）→ 网关 → 8.8.8.8（互联网）→ 域名。"}, "code": "ipconfig /all        # Windows: IP, mask, gateway, DNS, MAC\nip a                 # Linux\nping 192.168.1.1     # gateway reachable?\nping -n 4 8.8.8.8    # Windows (Linux/mac: ping -c 4)\nping example.com", "tip": {"fa": "اول Gateway را پینگ کن، بعد 8.8.8.8 و بعد نام دامنه؛ هر مرحله لایهٔ مشکل را مشخص می‌کند.", "en": "Ping the gateway first, then 8.8.8.8, then a domain name; each step narrows the layer of the fault.", "ar": "ping البوابة أولًا ثم 8.8.8.8 ثم اسم النطاق؛ كل خطوة تحدد طبقة الخلل.", "zh": "先 ping 网关，再 8.8.8.8，最后域名；每一步都能缩小故障层范围。"}}, {"id": "nw4", "ch": 2, "t": {"fa": "TCP در برابر UDP و پورت‌ها", "en": "TCP vs UDP & ports", "ar": "TCP مقابل UDP والمنافذ", "zh": "TCP 与 UDP 及端口"}, "d": {"fa": "TCP اتصال‌گرا و مطمئن است (دست‌دهی سه‌مرحله‌ای، تأیید دریافت و ترتیب بسته‌ها) و برای وب/فایل/SSH مناسب است. UDP سبک و بدون اتصال است و برای صدا، ویدیو، DNS و بازی استفاده می‌شود. شماره پورت سرویس مقصد را مشخص می‌کند.", "en": "TCP is connection-oriented and reliable (three-way handshake, acknowledgements, ordering) — good for web, files and SSH. UDP is lightweight and connectionless — used for voice, video, DNS and games. The port number identifies the service.", "ar": "TCP موجه نحو الاتصال وموثوق (مصافحة ثلاثية وإقرار وترتيب) للويب والملفات وSSH. وUDP خفيف وبلا اتصال للصوت والفيديو وDNS والألعاب. رقم المنفذ يحدد الخدمة.", "zh": "TCP 面向连接、可靠（三次握手、确认、保序），适合网页、文件、SSH；UDP 轻量无连接，用于语音、视频、DNS 和游戏；端口号标识目标服务。"}, "code": "TCP: 22 SSH · 25 SMTP · 80 HTTP · 443 HTTPS · 3389 RDP\nUDP: 53 DNS · 67/68 DHCP · 123 NTP · 161 SNMP\nTCP handshake: SYN → SYN-ACK → ACK", "tip": {"fa": "اگر صدا در تماس ویدیویی قطع‌ووصل می‌شود ولی دانلود خوب است، احتمالاً افت بسته UDP است نه TCP.", "en": "If call audio stutters while downloads are fine, suspect UDP packet loss rather than TCP.", "ar": "إذا تقطّع صوت المكالمة والتنزيل جيد فالمشكلة غالبًا فقدان حزم UDP.", "zh": "通话声音卡顿但下载正常，多为 UDP 丢包而非 TCP 问题。"}}, {"id": "nw5", "ch": 2, "t": {"fa": "DNS، DHCP و Gateway", "en": "DNS, DHCP & the gateway", "ar": "DNS وDHCP والبوابة", "zh": "DNS、DHCP 与网关"}, "d": {"fa": "DNS نام دامنه را به IP تبدیل می‌کند (رکورد A برای IPv4، AAAA برای IPv6، CNAME نام مستعار). DHCP به دستگاه IP، ماسک، Gateway و DNS را می‌دهد (DORA). Gateway دروازه خروج به شبکه‌های دیگر است.", "en": "DNS maps a domain name to an IP (A for IPv4, AAAA for IPv6, CNAME for aliases). DHCP hands a device its IP, mask, gateway and DNS (DORA). The gateway is the door to other networks.", "ar": "يحوّل DNS اسم النطاق إلى IP (سجل A لـ IPv4 وAAAA لـ IPv6 وCNAME للاسم المستعار). ويمنح DHCP الجهاز عنوانه وقناعه وبوابته وDNS (DORA). والبوابة هي منفذ الخروج لشبكات أخرى.", "zh": "DNS 把域名解析成 IP（A 记录对应 IPv4、AAAA 对应 IPv6、CNAME 为别名）；DHCP 为设备分配 IP、掩码、网关和 DNS（DORA 四步）；网关是通往其他网络的门户。"}, "code": "DHCP: Discover → Offer → Request → ACK\nGateway: 192.168.1.1\nDNS: 8.8.8.8 or 1.1.1.1\ndig example.com +short", "tip": {"fa": "اگر سایت با IP باز می‌شود ولی با نام نه، DNS را عوض کن یا کش DNS را پاک کن (ipconfig /flushdns).", "en": "If a site opens by IP but not by name, change DNS or flush the cache (ipconfig /flushdns).", "ar": "إذا فتح الموقع بالـ IP لا بالاسم فغيّر DNS أو امسح الذاكرة (ipconfig /flushdns).", "zh": "网站用 IP 能开、用域名不能开，改 DNS 或刷新缓存（ipconfig /flushdns）。"}}, {"id": "nw14", "ch": 2, "t": {"fa": "سوئیچ، MAC table و ARP", "en": "Switches, MAC tables & ARP", "ar": "المحوّل وجدول MAC وARP", "zh": "交换机、MAC 表与 ARP"}, "d": {"fa": "سوئیچ آدرس MAC مقصد هر فریم را در MAC Address Table یاد می‌گیرد و فریم را فقط به همان پورت می‌فرستد (برخلاف هاب که به همه پورت‌ها پخش می‌کند). ARP آدرس IP را در همان شبکه به MAC ترجمه و موقتاً کش می‌کند.", "en": "A switch learns the destination MAC of each frame in its MAC address table and forwards only to that port (unlike a hub, which floods every port). ARP maps an IP to a MAC inside the same subnet and caches the result briefly.", "ar": "يتعلّم المحوّل عنوان MAC الهدف لكل إطار في جدول عناوين MAC ويوجّهه إلى ذلك المنفذ فقط (بخلاف الـ hub الذي يبثّ للكل). ويحوّل ARP الـ IP إلى MAC داخل الشبكة نفسها ويخزّنه مؤقتًا.", "zh": "交换机把每个帧的目的 MAC 学进 MAC 地址表，只从对应端口转发（集线器则向所有端口泛洪）；ARP 在同一网段内把 IP 解析成 MAC 并短暂缓存。"}, "code": "ipconfig /all  →  Physical Address (MAC)\narp -a         →  IP ↔ MAC cache\nshow mac address-table   # on Cisco switches", "tip": {"fa": "اگر دو دستگاه IP یکسان در شبکه باشند (IP conflict)، ARP اشتباه می‌شود و اتصال قطع‌ووصل می‌شود؛ با arp -a بعد از پینگ MAC را چک کن.", "en": "Two devices with the same IP (an IP conflict) poison ARP and make connections flap; check the MAC with arp -a after a ping.", "ar": "عند وجود عنوان IP مكرر يختلّ ARP ويتقطع الاتصال؛ افحص MAC بـ arp -a بعد ping.", "zh": "两台设备 IP 冲突会让 ARP 错乱、连接时断时续；ping 后用 arp -a 查 MAC。"}}, {"id": "nw7", "ch": 2, "t": {"fa": "سوئیچ، VLAN و Trunk", "en": "Switches, VLANs & trunks", "ar": "المحوّل وVLAN وTrunk", "zh": "交换机、VLAN 与 Trunk"}, "d": {"fa": "سوئیچ در لایه ۲ با آدرس MAC فریم‌ها را می‌فرستد. VLAN یک سوئیچ را به چند شبکه مجزا تقسیم می‌کند (امنیت و کاهش ازدحام) و لینک بین دو سوئیچ به‌صورت Trunk با تگ 802.1Q چند VLAN را حمل می‌کند.", "en": "A switch forwards frames at layer 2 using MAC addresses. A VLAN splits one switch into separate networks (security and less broadcast noise); a trunk link between switches carries several VLANs tagged with 802.1Q.", "ar": "يوجّه المحوّل الإطارات في الطبقة 2 بعناوين MAC. ويقسم VLAN المحوّل إلى شبكات منفصلة (أمان وأقل ضجيج بث)، وينقل رابط Trunk عدة VLAN بوسم 802.1Q.", "zh": "交换机在二层按 MAC 转发帧；VLAN 把一台交换机划分为多个隔离网络（安全、减少广播）；交换机之间的 Trunk 用 802.1Q 标签承载多个 VLAN。"}, "code": "Access port → one VLAN (untagged)\nTrunk port  → many VLANs (802.1Q tagged)\nCommon VLANs: 1 default · 10 data · 20 voice · 99 mgmt", "tip": {"fa": "اگر DHCP آدرس داد ولی پینگ به Gateway نشد، تگ VLAN را چک کن؛ پورت دسترسی باید در همان VLAN دروازه باشد.", "en": "If DHCP gives an address but the gateway does not answer, check the VLAN tag; the access port must sit in the gateway's VLAN.", "ar": "إذا منح DHCP عنوانًا ولم تستجب البوابة فافحص وسم VLAN؛ يجب أن يكون منفذ الوصول في VLAN البوابة نفسها.", "zh": "DHCP 拿到地址却 ping 不通网关，检查 VLAN 标签；接入口必须和网关在同一 VLAN。"}}, {"id": "nw15", "ch": 2, "t": {"fa": "Wi-Fi: کانال‌ها، استانداردها و امنیت", "en": "Wi-Fi: channels, standards & security", "ar": "Wi-Fi: القنوات والمعايير والأمان", "zh": "Wi-Fi：信道、标准与安全"}, "d": {"fa": "Wi-Fi روی باند ۲٫۴ گیگاهرتز کانال‌های ۱، ۶ و ۱۱ بدون هم‌پوشانی‌اند و در ۵ گیگاهرتز کانال بیشتر و تداخل کمتر است. رمز حداقل WPA2-AES و بهتر WPA3 باشد؛ WPS را خاموش و شبکه مهمان را از LAN جدا کن.", "en": "On 2.4 GHz the non-overlapping channels are 1, 6 and 11; 5 GHz has more channels and less interference. Use WPA2-AES at minimum and WPA3 ideally; turn WPS off and isolate the guest network from the LAN.", "ar": "على 2.4 GHz القنوات غير المتداخلة 1 و6 و11؛ و5 GHz أكثر قنوات وأقل تداخلًا. استخدم WPA2-AES كحد أدنى وWPA3 أفضل؛ وأوقف WPS واعزل شبكة الضيوف عن LAN.", "zh": "2.4 GHz 互不重叠的信道是 1、6、11；5 GHz 信道更多、干扰更少；加密至少 WPA2-AES、最好 WPA3；关闭 WPS，访客网络与内网隔离。"}, "code": "2.4 GHz: ch 1, 6, 11 (non-overlapping)\n5 GHz:   ch 36–165 (more channels, less range)\nWPA2-PSK (AES) / WPA3-Personal\nDisable WPS · isolate guest SSID from LAN", "tip": {"fa": "در محیط اداری کانال 2.4 را روی 1/6/11 و عرض کانال را 20 MHz بگذار؛ شبکه‌های همسایه روی کانال هم‌پوشان تداخل می‌سازند.", "en": "In an office pin 2.4 GHz to 1/6/11 and 20 MHz width; neighbouring networks on overlapping channels cause interference.", "ar": "في المكتب ثبّت 2.4 على 1/6/11 وعرض 20 MHz؛ فالشبكات المجاورة على قنوات متداخلة تسبب التداخل.", "zh": "办公室内把 2.4 GHz 固定在 1/6/11 且带宽 20 MHz；邻居网络用重叠信道会互相干扰。"}}, {"id": "nw10", "ch": 2, "t": {"fa": "دستورهای خط فرمان ضروری", "en": "Essential command-line tools", "ar": "أوامر سطر الأوامر الأساسية", "zh": "必备命令行工具"}, "d": {"fa": "ping برای دسترسی، tracert/traceroute برای مسیر، ipconfig/ip a برای آدرس‌ها، dig/nslookup برای DNS و curl برای HTTP. در ویندوز از PowerShell/CMD و در لینوکس/مک از Terminal استفاده کن.", "en": "ping checks reachability, tracert/traceroute shows the path, ipconfig/ip a lists addresses, dig/nslookup queries DNS and curl inspects HTTP. Use PowerShell/CMD on Windows, Terminal on Linux/macOS.", "ar": "ping يفحص الوصول، وtracert/traceroute يعرض المسار، وipconfig/ip a العناوين، وdig/nslookup استعلام DNS، وcurl لفحص HTTP. استخدم PowerShell/CMD في Windows وTerminal في Linux/macOS.", "zh": "ping 测连通性，tracert/traceroute 看路径，ipconfig/ip a 看地址，dig/nslookup 查 DNS，curl 看 HTTP；Windows 用 PowerShell/CMD，Linux/macOS 用终端。"}, "code": "tracert example.com          # Windows (Linux/mac: traceroute)\nnslookup example.com        # Windows DNS (Linux/mac: dig)\ncurl -I https://example.com # HTTP headers\nnetstat -ano                # open connections (Linux: ss -tulpn)\nss -tulpn                   # listening ports", "tip": {"fa": "قبل تست، DNS را با پینگ به IP بسنج تا بفهمی مشکل شبکه است یا نام‌گذاری.", "en": "Ping an IP first to separate a network problem from a DNS problem.", "ar": "ابدأ بـ ping لعنوان IP لتفصل مشكلة الشبكة عن مشكلة DNS.", "zh": "先 ping IP，区分是网络问题还是 DNS 问题。"}}, {"id": "nw6", "ch": 3, "t": {"fa": "HTTP، HTTPS و TLS", "en": "HTTP, HTTPS & TLS", "ar": "HTTP وHTTPS وTLS", "zh": "HTTP、HTTPS 与 TLS"}, "d": {"fa": "HTTP با متدهای GET/POST/PUT/DELETE کار می‌کند و هر پاسخ یک کد وضعیت دارد: 2xx موفق، 3xx تغییر مسیر، 4xx خطای کلاینت، 5xx خطای سرور. HTTPS همان HTTP است که داخل کانال رمز TLS رد و بدل می‌شود.", "en": "HTTP uses methods GET/POST/PUT/DELETE and every response carries a status code: 2xx success, 3xx redirect, 4xx client error, 5xx server error. HTTPS is HTTP inside an encrypted TLS tunnel.", "ar": "يستخدم HTTP الطرق GET/POST/PUT/DELETE ولكل استجابة رمز حالة: 2xx نجاح، 3xx إعادة توجيه، 4xx خطأ العميل، 5xx خطأ الخادم. وHTTPS هو HTTP عبر نفق TLS مشفّر.", "zh": "HTTP 用 GET/POST/PUT/DELETE 等方法，响应带状态码：2xx 成功、3xx 重定向、4xx 客户端错误、5xx 服务器错误；HTTPS 就是跑在 TLS 加密通道里的 HTTP。"}, "code": "200 OK · 301 Moved Permanently · 401 Unauthorized\n403 Forbidden · 404 Not Found · 429 Too Many Requests\n500 Internal Server Error · 504 Gateway Timeout\nTLS handshake: ClientHello → ServerHello → cert → keys", "tip": {"fa": "خطای 502/504 یعنی مشکل بین پراکسی و سرور پشتی است، نه مرورگر تو.", "en": "A 502/504 points to the proxy–backend link, not your browser.", "ar": "الخطأ 502/504 يعني مشكلة بين الوسيط والخادم الخلفي لا في متصفحك.", "zh": "502/504 说明是反向代理与后端之间的问题，不是你的浏览器。"}}, {"id": "nw8", "ch": 3, "t": {"fa": "مسیریابی و NAT", "en": "Routing & NAT", "ar": "التوجيه وNAT", "zh": "路由与 NAT"}, "d": {"fa": "هر دستگاه با ماسک تصمیم می‌گیرد مقصد در شبکه خودش است یا نه؛ اگر نبود بسته را به Gateway می‌فرستد. روتر جدول مسیر دارد و طولانی‌ترین تطابق prefix را انتخاب می‌کند. NAT آدرس خصوصی را به IP عمومی ترجمه می‌کند تا خروج به اینترنت ممکن شود.", "en": "With its mask a device decides whether the destination is local; if not, it sends the packet to the gateway. A router keeps a routing table and picks the longest matching prefix. NAT translates private addresses to one public IP for internet access.", "ar": "يقرر الجهاز بقناعه إن كان الهدف محليًا وإلا يرسل الحزمة إلى البوابة. يحتفظ الموجّه بجدول توجيه ويختار أطول بادئة مطابقة. ويحوّل NAT العناوين الخاصة إلى عنوان عام للخروج للإنترنت.", "zh": "设备用掩码判断目标是否在本网段，否则发给网关；路由器维护路由表并选最长前缀匹配；NAT 把私有地址转换成公网 IP 以便上网。"}, "code": "In my subnet?  → ARP + direct delivery\nOtherwise      → send to default gateway\nNAT example: 192.168.1.10:51514 ⇄ 203.0.113.5:41022\nRouting check: ip route  /  route print", "tip": {"fa": "دو رایانه در دو VLAN بدون روتر/فایروال نمی‌توانند با هم حرف بزنند؛ مسیر بین‌VLAN باید در Gateway تعریف شود.", "en": "Two hosts in different VLANs cannot talk without a router/firewall rule; inter-VLAN routing lives on the gateway.", "ar": "لا يتواصل مضيفان في VLANين مختلفين دون توجيه بين الـ VLAN على البوابة.", "zh": "不同 VLAN 的主机没有三层路由/防火墙规则就无法互通，需在网关上配置。"}}, {"id": "nw9", "ch": 3, "t": {"fa": "فایروال و امنیت پایه", "en": "Firewalls & basic security", "ar": "الجدار الناري والأمان الأساسي", "zh": "防火墙与基础安全"}, "d": {"fa": "فایروال ترافیک را بر اساس IP مبدأ/مقصد، پورت و پروتکل فیلتر می‌کند. قاعده امن: به‌طور پیش‌فرض ورودی از WAN را ببند و فقط پورت‌های لازم را باز کن. تغییر رمز پیش‌فرض و به‌روزرسانی فریمور از پایه‌های امنیت‌اند.", "en": "A firewall filters traffic by source/destination IP, port and protocol. Safe default: deny inbound from WAN and open only required ports. Changing default passwords and updating firmware are the basics.", "ar": "يفلتر الجدار الناري حركة المرور حسب IP المصدر/الهدف والمنفذ والبروتوكول. القاعدة الآمنة: ارفض الوارد من WAN وافتح المنافذ اللازمة فقط. وتغيير كلمات المرور الافتراضية وتحديث البرنامج الثابت أساسيان.", "zh": "防火墙按源/目的 IP、端口和协议过滤流量；安全默认是拒绝 WAN 入站、只开放必要端口；修改默认密码、更新固件是基本功。"}, "code": "Allow TCP 443 from WAN to 192.168.1.10\nAllow UDP 51820 from WAN to 192.168.1.10\nDeny  any from WAN (default)", "tip": {"fa": "پورت مدیریت روتر (۸۰/۴۴۳/۲۲) را روی اینترنت باز نکن؛ فقط از شبکه داخلی یا VPN دسترسی بده.", "en": "Never expose router admin ports (80/443/22) to the internet; reach them from the LAN or VPN only.", "ar": "لا تعرض منافذ إدارة الموجّه (80/443/22) للإنترنت؛ ادخل من الشبكة المحلية أو VPN.", "zh": "不要把路由器管理端口（80/443/22）暴露到公网，只从内网或 VPN 访问。"}}, {"id": "nw16", "ch": 3, "t": {"fa": "قواعد فایروال، Port Forwarding و DMZ", "en": "Firewall rules, port forwarding & DMZ", "ar": "قواعد الجدار الناري وPort Forwarding وDMZ", "zh": "防火墙规则、端口转发与 DMZ"}, "d": {"fa": "Port Forwarding (DNAT) ترافیک ورودی یک پورت WAN را به سرور داخلی می‌فرستد و فقط برای سرویس‌های ضروری با رمز قوی استفاده می‌شود. DMZ میزبانی را در زیرشبکه جدا می‌گذارد تا در صورت نفوذ، شبکه داخلی امن بماند.", "en": "Port forwarding (DNAT) sends inbound WAN traffic on a port to an internal server — use it only for needed services with strong passwords. A DMZ puts a host on a separate subnet so a breach does not reach the LAN.", "ar": "يحوّل Port Forwarding (DNAT) حركة WAN الواردة على منفذ إلى خادم داخلي — استخدمه للضروري فقط. ويضع DMZ الخادم في شبكة فرعية منفصلة كي لا يصل الاختراق إلى LAN.", "zh": "端口转发（DNAT）把 WAN 某端口的入站流量送到内网服务器，只给必要服务用并设强密码；DMZ 把主机放到独立网段，被攻破也不波及内网。"}, "code": "DNAT: WAN:443 → 192.168.1.10:443\nAllow TCP 443 from any to 192.168.1.10\nDeny any from WAN to LAN (default)\nSource NAT (masquerade): LAN → WAN", "tip": {"fa": "هر پورتی که واقعاً لازم نیست را ببند؛ به‌جای Port Forwarding برای دسترسی شخصی از VPN استفاده کن.", "en": "Close every port you do not really need; for personal access use a VPN instead of port forwarding.", "ar": "أغلق كل منفذ غير ضروري؛ وللوصول الشخصي استخدم VPN بدل Port Forwarding.", "zh": "不需要的端口一律关闭；个人远程访问优先用 VPN 而不是端口转发。"}}, {"id": "nw17", "ch": 3, "t": {"fa": "IPv6: آدرس‌دهی و تفاوت‌ها", "en": "IPv6: addressing & differences", "ar": "IPv6: العنونة والفروق", "zh": "IPv6：地址结构与区别"}, "d": {"fa": "IPv6 آدرس ۱۲۸ بیتی با نمایش هگزادسیمال است؛ /64 استاندارد شبکه LAN است و fe80::/10 آدرس link-local. بدون NAT کار می‌کند و SLAAC آدرس را خودکار می‌سازد. ::1 هم loopback است.", "en": "IPv6 is a 128-bit address shown in hex; /64 is the standard LAN size and fe80::/10 is link-local. It runs without NAT and SLAAC builds addresses automatically; ::1 is loopback.", "ar": "IPv6 عنوان 128 بتًا بتمثيل سداسي عشري؛ /64 هو المعيار للـ LAN وfe80::/10 للـ link-local. يعمل دون NAT ويبني SLAAC العناوين تلقائيًا، و::1 هو loopback.", "zh": "IPv6 是 128 位地址、十六进制表示；/64 是 LAN 标准大小，fe80::/10 为链路本地地址；无需 NAT，SLAAC 自动生成地址，::1 是回环。"}, "code": "2001:db8::1/64     # example prefix\nfe80::/10          # link-local\n::1                # loopback\nip -6 addr         # Linux\nping -6 2001:4860:4860::8888", "tip": {"fa": "در فایروال سخت‌گیرانه، فیلتر IPv6 را هم روشن کن؛ بستن IPv4 کافی نیست و ترافیک IPv6 می‌تواند از قواعد عبور کند.", "en": "In a strict firewall enable IPv6 filtering too; blocking IPv4 is not enough because IPv6 traffic can slip through.", "ar": "في جدار ناري صارم فعّل تصفية IPv6 أيضًا؛ حجب IPv4 وحده لا يكفي.", "zh": "严格防火墙要同时启用 IPv6 过滤；只封 IPv4 不够，IPv6 流量可能绕过规则。"}}, {"id": "nw18", "ch": 3, "t": {"fa": "VPN، پروکسی و تونل", "en": "VPN, proxy & tunnels", "ar": "VPN والوكيل والأنفاق", "zh": "VPN、代理与隧道"}, "d": {"fa": "VPN یک تونل رمزشده بین کلاینت و شبکه می‌سازد (WireGuard سریع و ساده است و روی UDP 51820 کار می‌کند). پروکسی فقط ترافیک برنامه‌های مشخص را از سرِ خود عبور می‌دهد و تونل SSH برای دسترسی موقت به یک پورت داخلی کاربردی است.", "en": "A VPN makes an encrypted tunnel between client and network (WireGuard is fast and simple, on UDP 51820). A proxy relays traffic for chosen apps only, and an SSH tunnel gives temporary access to one internal port.", "ar": "ينشئ VPN نفقًا مشفّرًا بين العميل والشبكة (WireGuard سريع وبسيط على UDP 51820). والوكيل يمرّر ترافيك تطبيقات محددة فقط، ونفق SSH يمنح وصولًا مؤقتًا لمنفذ داخلي.", "zh": "VPN 在客户端与网络间建立加密隧道（WireGuard 快速简单，走 UDP 51820）；代理只转发指定应用的流量；SSH 隧道可临时访问某个内部端口。"}, "code": "VPN: encrypted tunnel — WireGuard UDP 51820, IPsec 500/4500, OpenVPN 1194\nProxy: HTTP/SOCKS5 — application-level only\nSSH tunnel: ssh -L 8080:localhost:80 user@host", "tip": {"fa": "برای دسترسی از راه دور به تجهیزات، VPN به‌جای باز گذاشتن پورت‌های مدیریت؛ و کلیدهای WireGuard را در دو طرف امن نگه دار.", "en": "For remote access to equipment use a VPN instead of exposing admin ports; keep WireGuard keys safe on both ends.", "ar": "للوصول البعيد استخدم VPN بدل فتح منافذ الإدارة؛ واحفظ مفاتيح WireGuard بآمان.", "zh": "远程访问设备用 VPN 而不是开放管理端口；两端的 WireGuard 密钥都要妥善保存。"}}, {"id": "nw19", "ch": 4, "t": {"fa": "VLSM و تقسیم زیرشبکه‌ها", "en": "VLSM & subnet planning", "ar": "VLSM وتقسيم الشبكات الفرعية", "zh": "VLSM 与子网划分"}, "d": {"fa": "VLSM یعنی به هر بخش فقط به اندازه نیازش آدرس بدهی: ابتدا بزرگ‌ترین زیرشبکه را ببر، سپس بعدی را از آدرس بعدی شروع کن. هر /30 برای لینک نقطه‌به‌نقطه ۲ میزبان مفید دارد و /31 هم دو میزبان نقطه‌به‌نقطه می‌دهد.", "en": "VLSM means sizing each subnet to its need: carve the largest first, then start the next at the following address. A /30 gives two usable hosts on a point-to-point link, and /31 does the same.", "ar": "يعني VLSM منح كل شبكة فرعية بحجم حاجتها: ابدأ بالأكبر ثم التالية من العنوان التالي. ويعطي /30 مضيفين لنقطة-إلى-نقطة، وكذلك /31.", "zh": "VLSM 就是按需分配：先切最大的子网，再从下一个地址开始切下一个；/30 给点对点链路 2 个可用地址，/31 也可以。"}, "code": "10.10.0.0/16 split:\n 10.10.0.0/24   → 254 hosts  (users)\n 10.10.1.0/25   → 126 hosts  (servers)\n 10.10.1.128/26 →  62 hosts  (voice)\n 10.10.1.192/30 →   2 hosts  (WAN link)", "tip": {"fa": "نقشه آدرس‌دهی را در یک شیت مستند کن: نام VLAN، subnet، gateway و محدوده DHCP؛ نبود این مستند بعداً به تداخل آدرس تبدیل می‌شود.", "en": "Document the addressing plan in a sheet: VLAN name, subnet, gateway and DHCP range; without it, overlaps appear later.", "ar": "وثّق خطة العنونة في جدول: اسم VLAN والشبكة والبوابة ونطاق DHCP؛ وإلا ظهرت التعارضات لاحقًا.", "zh": "把地址规划写进表格：VLAN 名称、子网、网关和 DHCP 范围；没有文档以后容易冲突。"}}, {"id": "nw20", "ch": 4, "t": {"fa": "مسیریابی بین VLANها و DHCP Relay", "en": "Inter-VLAN routing & DHCP relay", "ar": "التوجيه بين VLAN وDHCP Relay", "zh": "VLAN 间路由与 DHCP 中继"}, "d": {"fa": "برای ارتباط بین VLANها باید در روتر/فایروال (SVI یا Router-on-a-stick) به هر VLAN یک دروازه بدهی. اگر سرور DHCP مرکزی است، DHCP Relay (ip helper-address) درخواست Discover را به آن می‌رساند.", "en": "To let VLANs talk, give each one a gateway on the router/firewall (SVI or router-on-a-stick). With a central DHCP server, DHCP relay (ip helper-address) forwards Discover requests to it.", "ar": "لتواصل VLANين امنح كلًا منهما بوابة على الموجّه (SVI أو router-on-a-stick). وإن كان خادم DHCP مركزيًا فيرسل DHCP Relay (ip helper-address) طلبات Discover إليه.", "zh": "VLAN 之间要互通，需在路由器/防火墙上为每个 VLAN 建网关（SVI 或单臂路由）；DHCP 服务器集中时，用 DHCP Relay（ip helper-address）把 Discover 转发过去。"}, "code": "interface Vlan10\n  ip address 10.10.10.1 255.255.255.0\ninterface Vlan20\n  ip address 10.10.20.1 255.255.255.0\nip helper-address 10.10.1.10      # DHCP relay\nip routing                        # enable L3 on the switch", "tip": {"fa": "بعد از ساخت SVI، مسیر یا rule فایروال را هم اضافه کن وگرنه دو VLAN با هم پینگ نمی‌شوند.", "en": "After creating the SVIs add the route or firewall rule too, or the two VLANs will not ping each other.", "ar": "بعد إنشاء SVI أضف المسار أو قاعدة الجدار الناري وإلا لا يتواصل الـ VLANان.", "zh": "建好 SVI 后还要加路由或防火墙规则，否则两个 VLAN 互相 ping 不通。"}}, {"id": "nw21", "ch": 4, "t": {"fa": "راه‌اندازی WireGuard روی سرور و کلاینت", "en": "Set up WireGuard on server & client", "ar": "إعداد WireGuard على الخادم والعميل", "zh": "在服务端与客户端配置 WireGuard"}, "d": {"fa": "WireGuard سرور و کلاینت را با جفت‌کلید وصل می‌کند: هر Peer یک کلید عمومی و AllowedIPs دارد. پیکربندی سرور در /etc/wireguard/wg0.conf است و با wg-quick up wg0 بالا می‌آید؛ کلاینت هم همان ساختار را با Endpoint سرور دارد.", "en": "WireGuard pairs server and client with keys: each peer has a public key and AllowedIPs. The server config lives in /etc/wireguard/wg0.conf and starts with wg-quick up wg0; the client mirrors it with the server Endpoint.", "ar": "يربط WireGuard الخادم والعميل بالمفاتيح: لكل Peer مفتاح عام وAllowedIPs. إعداد الخادم في /etc/wireguard/wg0.conf ويبدأ بـ wg-quick up wg0؛ والعميل مماثل مع Endpoint الخاص بالخادم.", "zh": "WireGuard 用密钥对把服务端和客户端连起来：每个 Peer 有公钥和 AllowedIPs；服务端配置在 /etc/wireguard/wg0.conf，用 wg-quick up wg0 启动；客户端加上服务端 Endpoint。"}, "code": "# server: /etc/wireguard/wg0.conf\n[Interface]\nAddress = 10.8.0.1/24\nListenPort = 51820\nPrivateKey = <server-private-key>\n\n[Peer]\nPublicKey = <client-public-key>\nAllowedIPs = 10.8.0.2/32\n\n# client wg0.conf: Address 10.8.0.2/24\n# [Peer] PublicKey=<server-public-key>\n# Endpoint = server.example.com:51820\n# AllowedIPs = 0.0.0.0/0\nwg-quick up wg0   →   wg show", "tip": {"fa": "AllowedIPs = 0.0.0.0/0 کل ترافیک کلاینت را از تونل می‌فرستد؛ برای دسترسی فقط به شبکه داخلی، 192.168.1.0/24 بگذار.", "en": "AllowedIPs = 0.0.0.0/0 sends all client traffic through the tunnel; to reach only the LAN use 192.168.1.0/24 instead.", "ar": "AllowedIPs = 0.0.0.0/0 يمرّر كل ترافيك العميل عبر النفق؛ وللوصول للشبكة المحلية فقط ضع 192.168.1.0/24.", "zh": "AllowedIPs = 0.0.0.0/0 会把客户端全部流量走隧道；只访问内网就改 192.168.1.0/24。"}}, {"id": "nw22", "ch": 4, "t": {"fa": "تحلیل بسته با tcpdump و Wireshark", "en": "Packet analysis with tcpdump & Wireshark", "ar": "تحليل الحزم بـ tcpdump وWireshark", "zh": "用 tcpdump 与 Wireshark 抓包分析"}, "d": {"fa": "tcpdump روی خط فرمان بسته‌ها را می‌گیرد و Wireshark همان را گرافیکی تحلیل می‌کند. فیلتر نمایشی مثل tcp.port == 443 فقط بسته‌های یک سرویس را نشان می‌دهد؛ با دیدن SYN و SYN-ACK اتصال درست را تشخیص می‌دهی.", "en": "tcpdump captures packets on the command line and Wireshark analyses the same capture graphically. A display filter like tcp.port == 443 shows one service's packets; seeing SYN and SYN-ACK proves the handshake worked.", "ar": "يلتقط tcpdump الحزم في سطر الأوامر ويحللها Wireshark بصريًا. ويعرض الفلتر tcp.port == 443 حزم خدمة واحدة؛ ورؤية SYN وSYN-ACK تثبت نجاح المصافحة.", "zh": "tcpdump 在命令行抓包，Wireshark 图形化分析同一份抓包；显示过滤器 tcp.port == 443 只看某服务的包；看到 SYN 与 SYN-ACK 说明握手成功。"}, "code": "tcpdump -i eth0 -n port 53\ntcpdump -i any -nn -c 20 'tcp port 443'\ntcpdump -w cap.pcap        # save for Wireshark\n\n# Wireshark display filters:\nip.addr == 192.168.1.10\ntcp.port == 443 && tcp.flags.syn == 1", "tip": {"fa": "برای مشکل DNS، با فیلتر port 53 ببین پاسخ می‌آید یا نه؛ اگر جواب SERVFAIL دیدی مشکل سرور DNS است نه شبکه.", "en": "For a DNS problem, filter on port 53 and check whether an answer comes back; SERVFAIL points at the DNS server rather than the network.", "ar": "لمشكلة DNS رشّح على port 53 وانظر هل يصل رد؛ SERVFAIL يشير لخادم DNS لا للشبكة.", "zh": "DNS 问题用 port 53 过滤看是否回包；出现 SERVFAIL 说明是 DNS 服务器问题而非网络。"}}, {"id": "nw23", "ch": 4, "t": {"fa": "عیب‌یابی گام‌به‌گام شبکه", "en": "Step-by-step network troubleshooting", "ar": "استكشاف أخطاء الشبكة خطوة بخطوة", "zh": "网络分步排障"}, "d": {"fa": "از پایین به بالا عیب‌یابی کن: لایه محلی (127.0.0.1)، آدرس و ماسک، Gateway، اینترنت (8.8.8.8)، DNS و در آخر HTTP/S. هر گام موفق معلوم می‌کند مشکل از گام بعدی است.", "en": "Troubleshoot bottom-up: local stack (127.0.0.1), address and mask, gateway, internet (8.8.8.8), DNS and finally HTTP/S. Each passing step shows the fault lies in the next one.", "ar": "استكشف من الأسفل للأعلى: المحلي (127.0.0.1) ثم العنوان والقناع ثم البوابة ثم الإنترنت (8.8.8.8) ثم DNS وأخيرًا HTTP/S. كل خطوة ناجحة تعني أن الخلل في التالية.", "zh": "从下往上排查：本机协议栈（127.0.0.1）→ 地址与掩码 → 网关 → 互联网（8.8.8.8）→ DNS → HTTP/S；每步成功说明问题在下一步。"}, "code": "1) ping 127.0.0.1          # local stack\n2) ipconfig /all           # IP, mask, gateway\n3) ping <gateway>\n4) ping 8.8.8.8             # internet IP\n5) nslookup example.com     # DNS\n6) curl -I https://example.com   # HTTP/S", "tip": {"fa": "اگر پینگ Gateway جواب نداد، کابل/وای‌فای و IP را چک کن؛ اگر جواب داد ولی 8.8.8.8 نه، مشکل در Gateway/مسیر است.", "en": "If the gateway does not answer, check cable/Wi-Fi and the IP; if it answers but 8.8.8.8 does not, the fault is the gateway/route.", "ar": "إن لم تستجب البوابة فافحص الكابل/الواي فاي والـ IP؛ وإن استجابت ولم يستجب 8.8.8.8 فالخلل في البوابة/المسار.", "zh": "网关 ping 不通查网线/Wi-Fi 和 IP；网关通但 8.8.8.8 不通，问题在网关或路由。"}}, {"id": "nw24", "ch": 4, "t": {"fa": "شبکه روی OpenWrt: روتر، VLAN و وای‌فای", "en": "Networking on OpenWrt: router, VLAN & Wi-Fi", "ar": "الشبكة على OpenWrt: الموجّه وVLAN وواي فاي", "zh": "OpenWrt 网络：路由、VLAN 与 Wi-Fi"}, "d": {"fa": "در OpenWrt پیکربندی شبکه با uci (یا LuCI) مدیریت می‌شود: network برای پورت‌ها و VLANها، wireless برای رادیو و SSID، firewall برای Zoneها و NAT. تغییرات را commit و سرویس را restart کن.", "en": "On OpenWrt the network is configured with uci (or LuCI): network for ports and VLANs, wireless for radios and SSIDs, firewall for zones and NAT. Commit changes and restart the service.", "ar": "في OpenWrt تُدار الشبكة بـ uci (أو LuCI): network للمنافذ وVLAN وwireless للراديو وSSID وfirewall للمناطق وNAT. نفّذ commit ثم أعد تشغيل الخدمة.", "zh": "OpenWrt 用 uci（或 LuCI）管理网络：network 管端口和 VLAN，wireless 管射频与 SSID，firewall 管区域和 NAT；改完 commit 再重启服务。"}, "code": "uci show network\nuci set network.lan.ipaddr='192.168.1.1'\nuci commit network\n/etc/init.d/network restart\nuci export > backup.txt   # backup before big changes", "tip": {"fa": "قبل از تغییر VLAN روی پورت LAN، پیکربندی را بکاپ بگیر (uci export) تا از قفل شدن خودت جلوگیری کنی؛ اگر دسترسی قطع شد با reset به حالت اولیه برمی‌گردی.", "en": "Before changing the VLAN on the LAN port, back up the config (uci export) so you do not lock yourself out; a reset restores defaults if access is lost.", "ar": "قبل تغيير VLAN على منفذ LAN خذ نسخة احتياطية (uci export) كي لا تُقفل نفسك؛ وإن فقدت الوصول فـ reset يعيد الافتراضي.", "zh": "改动 LAN 口 VLAN 前先用 uci export 备份，避免把自己锁在外面；失联时可恢复出厂设置。"}}], "cheat": [{"t": {"fa": "آدرس‌های دستگاه", "en": "Interface addresses", "ar": "عناوين الواجهات", "zh": "接口地址"}, "code": "ipconfig", "d": {"fa": "لینوکس/مک: ip a", "en": "Linux/mac: ip a", "ar": "Linux/mac: ip a", "zh": "Linux/mac: ip a"}}, {"t": {"fa": "تست اتصال", "en": "Ping test", "ar": "اختبار ping", "zh": "连通性测试"}, "code": "ping -n 4 8.8.8.8", "d": {"fa": "لینوکس/مک: ping -c 4 8.8.8.8", "en": "Linux/mac: ping -c 4 8.8.8.8", "ar": "Linux/mac: ping -c 4 8.8.8.8", "zh": "Linux/mac: ping -c 4 8.8.8.8"}}, {"t": {"fa": "مسیر تا مقصد", "en": "Trace the route", "ar": "تتبّع المسار", "zh": "路由追踪"}, "code": "tracert example.com", "d": {"fa": "لینوکس/مک: traceroute", "en": "Linux/mac: traceroute", "ar": "Linux/mac: traceroute", "zh": "Linux/mac: traceroute"}}, {"t": {"fa": "پرسش DNS", "en": "DNS query", "ar": "استعلام DNS", "zh": "DNS 查询"}, "code": "dig example.com +short", "d": {"fa": "ویندوز: nslookup example.com", "en": "Windows: nslookup example.com", "ar": "Windows: nslookup example.com", "zh": "Windows: nslookup example.com"}}, {"t": {"fa": "هدرهای HTTP", "en": "HTTP headers", "ar": "ترويسات HTTP", "zh": "HTTP 响应头"}, "code": "curl -I https://example.com", "d": {"fa": "کد وضعیت و سرور را ببین.", "en": "See status code and server.", "ar": "اعرض رمز الحالة والخادم.", "zh": "查看状态码与服务器。"}}, {"t": {"fa": "جدول CIDR", "en": "CIDR table", "ar": "جدول CIDR", "zh": "CIDR 速查"}, "code": "/24→254 · /25→126 · /26→62 · /27→30 · /30→2", "d": {"fa": "تعداد میزبان قابل استفاده.", "en": "Usable host counts.", "ar": "عدد المضيفات القابلة للاستخدام.", "zh": "可用主机数。"}}, {"t": {"fa": "محدوده‌های خصوصی", "en": "Private ranges", "ar": "النطاقات الخاصة", "zh": "私有地址范围"}, "code": "10.0.0.0/8 · 172.16.0.0/12 · 192.168.0.0/16", "d": {"fa": "فقط داخل شبکه محلی.", "en": "LAN-only addresses.", "ar": "للاستخدام المحلي فقط.", "zh": "仅在局域网内使用。"}}, {"t": {"fa": "پورت‌های رایج", "en": "Common ports", "ar": "المنافذ الشائعة", "zh": "常用端口"}, "code": "22 SSH · 53 DNS · 80 HTTP · 443 HTTPS · 3389 RDP", "d": {"fa": "UDP: 67/68 DHCP · 123 NTP", "en": "UDP: 67/68 DHCP · 123 NTP", "ar": "UDP: 67/68 DHCP · 123 NTP", "zh": "UDP：67/68 DHCP · 123 NTP"}}, {"t": {"fa": "TCP یا UDP", "en": "TCP or UDP", "ar": "TCP أم UDP", "zh": "TCP 还是 UDP"}, "code": "TCP: reliable, ordered · UDP: fast, connectionless", "d": {"fa": "وب/فایل TCP؛ صدا/بازی UDP.", "en": "Web/files TCP; voice/games UDP.", "ar": "الويب/الملفات TCP والصوت/الألعاب UDP.", "zh": "网页/文件用 TCP，语音/游戏用 UDP。"}}, {"t": {"fa": "ماسک /26", "en": "Mask /26", "ar": "قناع /26", "zh": "/26 掩码"}, "code": "255.255.255.192 · wildcard 0.0.0.63", "d": {"fa": "۶۴ آدرس، ۶۲ میزبان.", "en": "64 addresses, 62 hosts.", "ar": "64 عنوانًا، 62 مضيفًا.", "zh": "64 个地址，62 台主机。"}}, {"t": {"fa": "اتصال‌های باز", "en": "Open connections", "ar": "الاتصالات المفتوحة", "zh": "当前连接"}, "code": "netstat -ano", "d": {"fa": "لینوکس/مک: ss -tulpn", "en": "Linux/mac: ss -tulpn", "ar": "Linux/mac: ss -tulpn", "zh": "Linux/mac: ss -tulpn"}}, {"t": {"fa": "دروازه پیش‌فرض", "en": "Default gateway", "ar": "البوابة الافتراضية", "zh": "默认网关"}, "code": "route print", "d": {"fa": "لینوکس/مک: ip route", "en": "Linux/mac: ip route", "ar": "Linux/mac: ip route", "zh": "Linux/mac: ip route"}}, {"t": {"fa": "پورت دسترسی VLAN", "en": "VLAN access port", "ar": "منفذ وصول VLAN", "zh": "VLAN 接入口"}, "code": "switchport mode access\nswitchport access vlan 10", "d": {"fa": "پورت را به یک VLAN می‌چسباند.", "en": "Binds a port to one VLAN.", "ar": "يربط المنفذ بـ VLAN واحدة.", "zh": "把端口归入一个 VLAN。"}}, {"t": {"fa": "جدول ARP", "en": "ARP table", "ar": "جدول ARP", "zh": "ARP 表"}, "code": "arp -a", "d": {"fa": "نقشه IP ↔ MAC در شبکه محلی.", "en": "IP ↔ MAC map on the LAN.", "ar": "خريطة IP ↔ MAC في الشبكة.", "zh": "局域网内 IP 与 MAC 的对应。"}}, {"t": {"fa": "MAC دستگاه", "en": "Device MAC", "ar": "MAC الجهاز", "zh": "设备 MAC"}, "code": "ipconfig /all  →  Physical Address", "d": {"fa": "آدرس فیزیکی کارت شبکه.", "en": "The network adapter's physical address.", "ar": "العنوان الفيزيائي لكرت الشبكة.", "zh": "网卡的物理地址。"}}, {"t": {"fa": "IPv6 محلی", "en": "IPv6 local", "ar": "IPv6 المحلي", "zh": "IPv6 本地地址"}, "code": "::1 (loopback) · fe80::/10 (link-local)", "d": {"fa": "بدون NAT کار می‌کند.", "en": "Runs without NAT.", "ar": "يعمل دون NAT.", "zh": "无需 NAT。"}}, {"t": {"fa": "امنیت Wi-Fi", "en": "Wi-Fi security", "ar": "أمان Wi-Fi", "zh": "Wi-Fi 安全"}, "code": "WPA3-Personal · disable WPS", "d": {"fa": "بهترین رمزگذاری؛ WPS را خاموش کن.", "en": "Strongest encryption; turn WPS off.", "ar": "أقوى تشفير؛ أوقف WPS.", "zh": "最强加密，关闭 WPS。"}}, {"t": {"fa": "ترکیب ping و مسیر", "en": "ping + route", "ar": "ping والمسار", "zh": "ping 与路径"}, "code": "pathping example.com", "d": {"fa": "ویندوز؛ افت بسته در هر پرش را نشان می‌دهد.", "en": "Windows; shows loss per hop.", "ar": "في Windows؛ يعرض الفقد لكل قفزة.", "zh": "Windows 专用；显示每一跳丢包。"}}, {"t": {"fa": "ذخیره بسته", "en": "Save capture", "ar": "حفظ اللقطات", "zh": "保存抓包"}, "code": "tcpdump -w cap.pcap", "d": {"fa": "برای باز کردن در Wireshark.", "en": "Open it later in Wireshark.", "ar": "لافتتاحه في Wireshark لاحقًا.", "zh": "之后用 Wireshark 打开。"}}, {"t": {"fa": "پورت WireGuard", "en": "WireGuard port", "ar": "منفذ WireGuard", "zh": "WireGuard 端口"}, "code": "UDP 51820  (wg-quick up wg0)", "d": {"fa": "پورت پیش‌فرض تونل WireGuard.", "en": "Default WireGuard tunnel port.", "ar": "المنفذ الافتراضي لنفق WireGuard.", "zh": "WireGuard 隧道默认端口。"}}, {"t": {"fa": "DHCP Relay", "en": "DHCP relay", "ar": "DHCP Relay", "zh": "DHCP 中继"}, "code": "ip helper-address 10.10.1.10", "d": {"fa": "ارسال درخواست DHCP به سرور مرکزی.", "en": "Forward DHCP requests to a central server.", "ar": "تمرير طلبات DHCP إلى خادم مركزي.", "zh": "把 DHCP 请求转发给集中服务器。"}}, {"t": {"fa": "فیلتر Wireshark", "en": "Wireshark filter", "ar": "فلتر Wireshark", "zh": "Wireshark 过滤"}, "code": "tcp.port == 443 && tcp.flags.syn == 1", "d": {"fa": "فقط بسته‌های شروع اتصال HTTPS.", "en": "Only HTTPS handshake packets.", "ar": "حزم بداية الاتصال HTTPS فقط.", "zh": "只看 HTTPS 握手包。"}}], "quiz": [{"ch": 1, "q": {"fa": "در شبکه /24 چند آدرس میزبان قابل استفاده است؟", "en": "How many usable host addresses are in a /24?", "ar": "كم عدد المضيفات القابلة للاستخدام في /24؟", "zh": "/24 网络有多少个可用主机地址？"}, "o": ["254", "256", "255", "128"], "a": 0, "e": {"fa": "۲۵۶ آدرس منهای آدرس شبکه و Broadcast = ۲۵۴.", "en": "256 addresses minus network and broadcast = 254.", "ar": "256 عنوانًا ناقص عنوان الشبكة والبث = 254.", "zh": "256 个地址减去网络地址和广播地址 = 254。"}}, {"ch": 1, "q": {"fa": "ماسک زیرشبکه /26 کدام است؟", "en": "What is the subnet mask of /26?", "ar": "ما قناع الشبكة لـ /26؟", "zh": "/26 的子网掩码是？"}, "o": ["255.255.255.192", "255.255.255.224", "255.255.255.240", "255.255.255.128"], "a": 0, "e": {"fa": "۲۶ بیت ۱ = ۲۴ بیت کامل + ۲ بیت → 192.", "en": "26 bits = 24 + 2 → last octet 192.", "ar": "26 بتًا = 24 + 2 → الحقل الأخير 192.", "zh": "26 位 = 24 + 2，最后一段为 192。"}}, {"ch": 1, "q": {"fa": "کدام آدرس در محدوده خصوصی IPv4 است؟", "en": "Which address is in a private IPv4 range?", "ar": "أي عنوان يقع في نطاق IPv4 الخاص؟", "zh": "哪个地址属于 IPv4 私有地址范围？"}, "o": ["192.168.1.1", "8.8.8.8", "1.1.1.1", "203.0.113.5"], "a": 0, "e": {"fa": "192.168.0.0/16 خصوصی است؛ 8.8.8.8 و 1.1.1.1 عمومی‌اند.", "en": "192.168.0.0/16 is private; 8.8.8.8 and 1.1.1.1 are public.", "ar": "192.168.0.0/16 خاص، و8.8.8.8 و1.1.1.1 عامّان.", "zh": "192.168.0.0/16 为私有；8.8.8.8 与 1.1.1.1 是公网地址。"}}, {"ch": 2, "q": {"fa": "کدام پروتکل بدون اتصال و سبک است؟", "en": "Which protocol is connectionless and lightweight?", "ar": "أي بروتوكول بلا اتصال وخفيف؟", "zh": "哪个协议无连接且轻量？"}, "o": ["UDP", "TCP", "HTTP", "TLS"], "a": 0, "e": {"fa": "UDP دست‌دهی ندارد و برای صدا/ویدیو و DNS است.", "en": "UDP has no handshake; used for voice/video and DNS.", "ar": "UDP بلا مصافحة للصوت والفيديو وDNS.", "zh": "UDP 没有握手，用于语音、视频和 DNS。"}}, {"ch": 2, "q": {"fa": "DNS معمولاً از کدام پورت استفاده می‌کند؟", "en": "Which port does DNS usually use?", "ar": "أي منفذ يستخدمه DNS عادة؟", "zh": "DNS 通常使用哪个端口？"}, "o": ["53", "80", "443", "22"], "a": 0, "e": {"fa": "پورت ۵۳ روی UDP (و برای پاسخ‌های بزرگ TCP).", "en": "Port 53 on UDP (TCP for large answers).", "ar": "المنفذ 53 على UDP (وTCP للردود الكبيرة).", "zh": "端口 53，走 UDP（大响应时用 TCP）。"}}, {"ch": 2, "q": {"fa": "در ویندوز برای دیدن مسیر بسته‌ها تا مقصد از چه دستوری استفاده می‌کنیم؟", "en": "On Windows, which command shows the packet path to a destination?", "ar": "في Windows أي أمر يعرض مسار الحزم إلى الهدف؟", "zh": "Windows 上查看数据包到目标路径的命令是？"}, "o": ["tracert", "ping", "ipconfig", "curl"], "a": 0, "e": {"fa": "tracert مسیر هر پرش را نشان می‌دهد؛ در لینوکس/مک traceroute.", "en": "tracert lists each hop; on Linux/mac use traceroute.", "ar": "tracert يعرض كل قفزة؛ وفي Linux/mac استخدم traceroute.", "zh": "tracert 显示每一跳；Linux/mac 用 traceroute。"}}, {"ch": 3, "q": {"fa": "کدام کد وضعیت HTTP یعنی «پیدا نشد»؟", "en": "Which HTTP status code means Not Found?", "ar": "أي رمز حالة HTTP يعني «غير موجود»؟", "zh": "哪个 HTTP 状态码表示“未找到”？"}, "o": ["404", "200", "301", "500"], "a": 0, "e": {"fa": "4xx خطای کلاینت است و 404 یعنی منبع وجود ندارد.", "en": "4xx is a client error and 404 means the resource does not exist.", "ar": "4xx خطأ عميل و404 يعني عدم وجود المورد.", "zh": "4xx 是客户端错误，404 表示资源不存在。"}}, {"ch": 3, "q": {"fa": "امن‌ترین گزینه برای شبکه بی‌سیم اداری کدام است؟", "en": "Which is the most secure option for an office Wi-Fi?", "ar": "أي خيار هو الأكثر أمانًا لشبكة Wi-Fi للمكتب؟", "zh": "办公室 Wi-Fi 最安全的选项是？"}, "o": [{"fa": "WPA3 با خاموش بودن WPS", "en": "WPA3 with WPS disabled", "ar": "WPA3 مع إيقاف WPS", "zh": "WPA3 且关闭 WPS"}, {"fa": "WEP با رمز بلند", "en": "WEP with a long key", "ar": "WEP بمفتاح طويل", "zh": "长密码的 WEP"}, {"fa": "شبکه باز بدون رمز", "en": "An open network", "ar": "شبكة مفتوحة", "zh": "开放无密码网络"}, {"fa": "WPA با WPS روشن", "en": "WPA with WPS on", "ar": "WPA مع تشغيل WPS", "zh": "WPA 且开启 WPS"}], "a": 0, "e": {"fa": "WPA3 قوی‌ترین است و WPS باید خاموش باشد.", "en": "WPA3 is the strongest and WPS must be off.", "ar": "WPA3 الأقوى ويجب إيقاف WPS.", "zh": "WPA3 最强，且应关闭 WPS。"}}, {"ch": 3, "q": {"fa": "NAT چه کاری انجام می‌دهد؟", "en": "What does NAT do?", "ar": "ماذا يفعل NAT؟", "zh": "NAT 的作用是什么？"}, "o": [{"fa": "ترجمه آدرس خصوصی به IP عمومی", "en": "Translates private addresses to a public IP", "ar": "يحوّل العناوين الخاصة إلى عنوان عام", "zh": "把私有地址转换成公网 IP"}, {"fa": "رمزگذاری ترافیک وب", "en": "Encrypts web traffic", "ar": "يشفّر ترافيك الويب", "zh": "加密网页流量"}, {"fa": "توزیع آدرس با DHCP", "en": "Hands out addresses via DHCP", "ar": "يوزّع العناوين بـ DHCP", "zh": "用 DHCP 分配地址"}, {"fa": "ترجمه نام دامنه به IP", "en": "Resolves domain names to IP", "ar": "يحوّل أسماء النطاق إلى IP", "zh": "把域名解析成 IP"}], "a": 0, "e": {"fa": "NAT آدرس‌های خصوصی را به یک IP عمومی ترجمه می‌کند تا خروج به اینترنت ممکن شود.", "en": "NAT maps private addresses to one public IP for internet access.", "ar": "يحوّل NAT العناوين الخاصة إلى عنوان عام للخروج للإنترنت.", "zh": "NAT 把私有地址映射为一个公网 IP 以便上网。"}}, {"ch": 4, "q": {"fa": "کدام اندازه زیرشبکه برای یک لینک نقطه‌به‌نقطه مناسب‌ترین است؟", "en": "Which subnet size best fits a point-to-point link?", "ar": "أي حجم شبكة فرعية يناسب وصلة نقطة-إلى-نقطة؟", "zh": "点对点链路最合适的子网大小是？"}, "o": ["/30", "/24", "/28", "/16"], "a": 0, "e": {"fa": "/30 دو میزبان قابل استفاده دارد، دقیقاً برای دو سر لینک.", "en": "/30 has two usable hosts — exactly the two ends of the link.", "ar": "/30 فيها مضيفان قابلان للاستخدام طرفا الوصلة.", "zh": "/30 有两个可用主机地址，恰好给链路两端。"}}, {"ch": 4, "q": {"fa": "کدام دستور تونل WireGuard را در لینوکس بالا می‌آورد؟", "en": "Which command brings up a WireGuard tunnel on Linux?", "ar": "أي أمر يشغّل نفق WireGuard في Linux؟", "zh": "在 Linux 上启动 WireGuard 隧道的命令是？"}, "o": ["wg-quick up wg0", "wg show", "ifconfig wg0", "systemctl enable wg0"], "a": 0, "e": {"fa": "wg-quick پیکربندی /etc/wireguard/wg0.conf را می‌خواند و رابط را بالا می‌آورد.", "en": "wg-quick reads /etc/wireguard/wg0.conf and brings the interface up.", "ar": "يقرأ wg-quick ملف /etc/wireguard/wg0.conf ويشغّل الواجهة.", "zh": "wg-quick 读取 /etc/wireguard/wg0.conf 并启用接口。"}}, {"ch": 4, "q": {"fa": "کدام فیلتر Wireshark فقط ترافیک HTTPS را نشان می‌دهد؟", "en": "Which Wireshark filter shows only HTTPS traffic?", "ar": "أي فلتر Wireshark يعرض ترافيك HTTPS فقط؟", "zh": "哪个 Wireshark 过滤器只看 HTTPS 流量？"}, "o": ["tcp.port == 443", "udp.port == 53", "ip.addr == 80", "http.port == 443"], "a": 0, "e": {"fa": "HTTPS روی TCP پورت ۴۴۳ است: tcp.port == 443.", "en": "HTTPS runs on TCP port 443: tcp.port == 443.", "ar": "يعمل HTTPS على TCP المنفذ 443: tcp.port == 443.", "zh": "HTTPS 走 TCP 443 端口：tcp.port == 443。"}}]};
+var I18N = {"lang": {"fa": "زبان", "en": "Language", "ar": "اللغة", "zh": "语言"}, "tab_lessons": {"fa": "درس‌ها", "en": "Lessons", "ar": "الدروس", "zh": "课程"}, "tab_cheat": {"fa": "خلاصه", "en": "Cheat sheet", "ar": "ورقة الغش", "zh": "速查表"}, "tab_quiz": {"fa": "آزمونک", "en": "Quiz", "ar": "اختبار", "zh": "小测验"}, "learned": {"fa": "درس آموخته‌شده", "en": "lessons learned", "ar": "دروس متعلَّمة", "zh": "已学课程"}, "best": {"fa": "بهترین آزمونک: {s} از {t}", "en": "Best quiz: {s} of {t}", "ar": "أفضل اختبار: {s} من {t}", "zh": "最佳测验：{s} / {t}"}, "best_none": {"fa": "هنوز آزمون نداده‌ای", "en": "No quiz taken yet", "ar": "لم تجرِ الاختبار بعد", "zh": "尚未测验"}, "got": {"fa": "یاد گرفتم", "en": "Got it", "ar": "فهمت", "zh": "学会了"}, "got_toast": {"fa": "آموخته شد ✓", "en": "Marked as learned ✓", "ar": "تم وضع علامة التعلّم ✓", "zh": "已标记为学会 ✓"}, "undone_toast": {"fa": "از آموخته‌ها برداشته شد", "en": "Removed from learned", "ar": "أُزيل من المتعلَّم", "zh": "已取消标记"}, "copy": {"fa": "کپی", "en": "Copy", "ar": "نسخ", "zh": "复制"}, "copied": {"fa": "کپی شد ✓", "en": "Copied ✓", "ar": "تم النسخ ✓", "zh": "已复制 ✓"}, "copy_failed": {"fa": "کپی نشد", "en": "Copy failed", "ar": "فشل النسخ", "zh": "复制失败"}, "tip": {"fa": "نکته", "en": "Tip", "ar": "نصيحة", "zh": "提示"}, "search_ph": {"fa": "جستجو در خلاصه…", "en": "Search the cheat sheet…", "ar": "ابحث في ورقة الغش…", "zh": "搜索速查表…"}, "cheat_count": {"fa": "{n} مورد", "en": "{n} items", "ar": "{n} عنصرًا", "zh": "{n} 项"}, "cheat_empty": {"fa": "چیزی پیدا نشد", "en": "Nothing found", "ar": "لا توجد نتائج", "zh": "没有找到结果"}, "q_of": {"fa": "سؤال {a} از {b}", "en": "Question {a} of {b}", "ar": "السؤال {a} من {b}", "zh": "第 {a} 题，共 {b} 题"}, "correct": {"fa": "درست است!", "en": "Correct!", "ar": "إجابة صحيحة!", "zh": "答对了！"}, "wrong": {"fa": "اشتباه بود", "en": "Not quite", "ar": "إجابة خاطئة", "zh": "答错了"}, "next_q": {"fa": "سؤال بعدی", "en": "Next question", "ar": "السؤال التالي", "zh": "下一题"}, "see_result": {"fa": "دیدن نتیجه", "en": "See result", "ar": "عرض النتيجة", "zh": "查看结果"}, "quiz_done": {"fa": "آزمونک تمام شد", "en": "Quiz complete", "ar": "انتهى الاختبار", "zh": "测验完成"}, "score_line": {"fa": "{s} از {t} درست", "en": "{s} of {t} correct", "ar": "{s} من {t} صحيحة", "zh": "答对 {s} / {t}"}, "new_best": {"fa": "رکورد جدید!", "en": "New best!", "ar": "رقم قياسي جديد!", "zh": "新纪录！"}, "retry": {"fa": "تلاش دوباره", "en": "Try again", "ar": "إعادة المحاولة", "zh": "再试一次"}, "calc_ip": {"fa": "آدرس IPv4", "en": "IPv4 address", "ar": "عنوان IPv4", "zh": "IPv4 地址"}, "calc_prefix": {"fa": "پیشوند CIDR", "en": "CIDR prefix", "ar": "بادئة CIDR", "zh": "CIDR 前缀"}, "calc_net": {"fa": "آدرس شبکه", "en": "Network address", "ar": "عنوان الشبكة", "zh": "网络地址"}, "calc_bcast": {"fa": "آدرس Broadcast", "en": "Broadcast address", "ar": "عنوان البث", "zh": "广播地址"}, "calc_first": {"fa": "اولین میزبان", "en": "First host", "ar": "أول مضيف", "zh": "首个主机"}, "calc_last": {"fa": "آخرین میزبان", "en": "Last host", "ar": "آخر مضيف", "zh": "最后主机"}, "calc_mask": {"fa": "ماسک زیرشبکه", "en": "Subnet mask", "ar": "قناع الشبكة", "zh": "子网掩码"}, "calc_wild": {"fa": "ماسک Wildcard", "en": "Wildcard mask", "ar": "قناع Wildcard", "zh": "通配符掩码"}, "calc_hosts": {"fa": "میزبان‌های قابل استفاده", "en": "Usable hosts", "ar": "المضيفات القابلة للاستخدام", "zh": "可用主机数"}, "calc_total": {"fa": "کل آدرس‌ها", "en": "Total addresses", "ar": "إجمالي العناوين", "zh": "地址总数"}, "calc_class": {"fa": "کلاس", "en": "Class", "ar": "الفئة", "zh": "类别"}, "calc_bad": {"fa": "آدرس IPv4 معتبر نیست", "en": "Invalid IPv4 address", "ar": "عنوان IPv4 غير صالح", "zh": "IPv4 地址无效"}, "calc_title": {"fa": "ماشین‌حساب زیرشبکه IPv4", "en": "IPv4 subnet calculator", "ar": "حاسبة الشبكة الفرعية IPv4", "zh": "IPv4 子网计算器"}, "all_chapters": {"fa": "همه فصل‌ها", "en": "All chapters", "ar": "كل الفصول", "zh": "全部章节"}, "chapter_short": {"fa": "فصل {n}", "en": "Ch. {n}", "ar": "فصل {n}", "zh": "第 {n} 章"}, "chapter_prefix": {"fa": "فصل {n}", "en": "Chapter {n}", "ar": "الفصل {n}", "zh": "第 {n} 章"}, "ch_progress": {"fa": "{d} از {t} درس", "en": "{d} of {t} lessons", "ar": "{d} من {t} دروس", "zh": "{d} / {t} 课"}, "quiz_all": {"fa": "همه {n} سؤال", "en": "All {n} questions", "ar": "كل {n} سؤالًا", "zh": "全部 {n} 题"}, "quiz_chapter": {"fa": "فصل {n} · {k} سؤال", "en": "Ch. {n} · {k} Q", "ar": "فصل {n} · {k} أسئلة", "zh": "第 {n} 章 · {k} 题"}};
+
+"use strict";
+
+var LANGS = ["fa", "en", "ar", "zh"];
+var lng = "fa";
+var activeTab = "lessons";
+var doneSet = new Set();
+var openSet = new Set();
+var closedChapters = new Set([2, 3, 4]);
+var chFilter = 0;
+var quizFilter = 0;
+var cheatQuery = "";
+var quiz = { i: 0, picked: [], finished: false, score: 0, newBest: false };
+var calcState = { ip: "192.168.1.10", prefix: 24 };
+var lessonIdx = {};
+
+var chapterList = document.getElementById("chapterList");
+var chFilterEl = document.getElementById("chFilter");
+var cheatList = document.getElementById("cheatList");
+var cheatSearch = document.getElementById("cheatSearch");
+var cheatCount = document.getElementById("cheatCount");
+var quizCard = document.getElementById("quizCard");
+var quizFilterEl = document.getElementById("quizFilter");
+var tabSeg = document.getElementById("tabSeg");
+var langPill = document.getElementById("langPill");
+var toastEl = document.getElementById("toast");
+
+function S(o) {
+  if (o == null) return "";
+  if (typeof o === "string") return o;
+  return o[lng] != null ? o[lng] : (o.en != null ? o.en : "");
+}
+function T(key, vars) {
+  var d = I18N[key] || {};
+  var s = d[lng] != null ? d[lng] : (d.en != null ? d.en : key);
+  if (vars) {
+    s = s.replace(/\{(\w+)\}/g, function (m, k) { return (k in vars) ? String(vars[k]) : m; });
+  }
+  return s;
+}
+function esc(s) {
+  return String(s == null ? "" : s)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+var NF = {};
+function loc() { return lng === "fa" ? "fa-IR" : lng === "ar" ? "ar-EG" : "en-US"; }
+function fmt(n) {
+  try {
+    if (!NF[loc()]) NF[loc()] = new Intl.NumberFormat(loc());
+    return NF[loc()].format(n);
+  } catch (e) { return String(n); }
+}
+function pctFmt(frac) {
+  try { return new Intl.NumberFormat(loc(), { style: "percent", maximumFractionDigits: 0 }).format(frac); }
+  catch (e) { return Math.round(frac * 100) + "%"; }
+}
+function getBest(key) {
+  var k = key || "quiz:best";
+  var v = 0;
+  try { v = Number(localStorage.getItem(k) || 0) || 0; } catch (e) {}
+  return v;
+}
+function curBestKey() { return quizFilter ? "quiz:best:ch" + quizFilter : "quiz:best"; }
+function toast(msg) {
+  if (!toastEl) return;
+  toastEl.textContent = msg;
+  toastEl.classList.add("show");
+  clearTimeout(toast._t);
+  toast._t = setTimeout(function () { toastEl.classList.remove("show"); }, 1900);
+}
+function copyText(text) {
+  function fallback() {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      toast(ok ? T("copied") : T("copy_failed"));
+    } catch (e) { toast(T("copy_failed")); }
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function () { toast(T("copied")); }, fallback);
+  } else fallback();
+}
+
+/* ---------- Language & chrome ---------- */
+function applyLangAttrs() {
+  document.documentElement.lang = lng;
+  document.documentElement.dir = (lng === "fa" || lng === "ar") ? "rtl" : "ltr";
+  document.title = S(APP.title);
+}
+function applyChrome() {
+  var els = document.querySelectorAll("[data-i18n]");
+  for (var i = 0; i < els.length; i++) els[i].textContent = T(els[i].getAttribute("data-i18n"));
+  var phs = document.querySelectorAll("[data-i18n-ph]");
+  for (var j = 0; j < phs.length; j++) phs[j].placeholder = T(phs[j].getAttribute("data-i18n-ph"));
+  document.getElementById("appTitle").textContent = S(APP.title);
+  document.getElementById("appSub").textContent = S(APP.sub);
+  langPill.setAttribute("aria-label", T("lang"));
+  var btns = langPill.querySelectorAll("button[data-lang]");
+  for (var k = 0; k < btns.length; k++) {
+    btns[k].setAttribute("aria-pressed", btns[k].getAttribute("data-lang") === lng ? "true" : "false");
+  }
+  cheatSearch.setAttribute("aria-label", T("search_ph"));
+}
+function setLang(l) {
+  if (LANGS.indexOf(l) === -1) return;
+  lng = l;
+  try { localStorage.setItem("lang", l); } catch (e) {}
+  applyLangAttrs();
+  applyChrome();
+  renderLessons();
+  renderCheat();
+  renderQuizFilter();
+  renderQuiz();
+  updateHero();
+}
+function updateHero() {
+  var total = APP.lessons.length;
+  var done = doneSet.size;
+  var pct = total ? done / total : 0;
+  document.getElementById("heroDone").textContent = fmt(done);
+  document.getElementById("heroTotal").textContent = fmt(total);
+  document.getElementById("heroLabel").textContent = T("learned");
+  document.getElementById("ringPct").textContent = pctFmt(pct);
+  var C = 2 * Math.PI * 26;
+  var fg = document.getElementById("ringFg");
+  fg.style.strokeDasharray = C + " " + C;
+  fg.style.strokeDashoffset = String(C * (1 - pct));
+  document.getElementById("heroBar").style.width = (pct * 100) + "%";
+  var best = getBest("quiz:best");
+  document.getElementById("heroBest").textContent = best ? T("best", { s: fmt(best), t: fmt(APP.quiz.length) }) : T("best_none");
+}
+
+/* ---------- Subnet calculator ---------- */
+function parseIp(s) {
+  var p = String(s || "").trim().split(".");
+  if (p.length !== 4) return null;
+  var out = [];
+  for (var i = 0; i < 4; i++) {
+    var part = p[i];
+    if (!/^\d{1,3}$/.test(part)) return null;
+    if (part.length > 1 && part.charAt(0) === "0") return null;
+    var v = Number(part);
+    if (v < 0 || v > 255) return null;
+    out.push(v);
+  }
+  return out;
+}
+function intToIp(n) {
+  n = n >>> 0;
+  return [(n >>> 24) & 255, (n >>> 16) & 255, (n >>> 8) & 255, n & 255].join(".");
+}
+function calcHtml() {
+  var opts = [];
+  for (var p = 0; p <= 32; p++) {
+    opts.push('<option value="' + p + '"' + (p === calcState.prefix ? " selected" : "") + ">/" + p + "</option>");
+  }
+  return '<div class="calc" id="calc">' +
+    '<div class="calc-title">' + esc(T("calc_title")) + "</div>" +
+    '<div class="calc-row">' +
+      '<label><span class="cl">' + esc(T("calc_ip")) + '</span><input class="input" id="calcIp" type="text" dir="ltr" inputmode="decimal" autocomplete="off" spellcheck="false" value="' + esc(calcState.ip) + '"></label>' +
+      '<label><span class="cl">' + esc(T("calc_prefix")) + '</span><select class="input" id="calcPrefix">' + opts.join("") + "</select></label>" +
+    "</div>" +
+    '<div class="calc-err" id="calcErr" hidden>' + esc(T("calc_bad")) + "</div>" +
+    '<div class="calc-grid" id="calcOut"></div>' +
+    "</div>";
+}
+function updateCalc() {
+  var ipEl = document.getElementById("calcIp");
+  var preEl = document.getElementById("calcPrefix");
+  var outEl = document.getElementById("calcOut");
+  var errEl = document.getElementById("calcErr");
+  if (!ipEl || !preEl || !outEl || !errEl) return;
+  calcState.ip = ipEl.value;
+  calcState.prefix = Number(preEl.value);
+  var parsed = parseIp(ipEl.value);
+  if (!parsed) {
+    errEl.hidden = false;
+    outEl.innerHTML = "";
+    return;
+  }
+  errEl.hidden = true;
+  var p = calcState.prefix;
+  var ipNum = ((parsed[0] << 24) | (parsed[1] << 16) | (parsed[2] << 8) | parsed[3]) >>> 0;
+  var mask = p === 0 ? 0 : (0xFFFFFFFF << (32 - p)) >>> 0;
+  var net = (ipNum & mask) >>> 0;
+  var wild = (~mask) >>> 0;
+  var bcast = (net | wild) >>> 0;
+  var total = Math.pow(2, 32 - p);
+  var usable = p >= 31 ? (p === 32 ? 1 : 2) : total - 2;
+  var first = p >= 31 ? net : (net + 1) >>> 0;
+  var last = p >= 31 ? bcast : (bcast - 1) >>> 0;
+  var cls = "—";
+  var o1 = parsed[0];
+  if (o1 < 128) cls = "A (1–126)";
+  else if (o1 < 192) cls = "B (128–191)";
+  else if (o1 < 224) cls = "C (192–223)";
+  else if (o1 < 240) cls = "D (multicast)";
+  else cls = "E (reserved)";
+  var rows = [
+    [T("calc_net"), intToIp(net)],
+    [T("calc_bcast"), intToIp(bcast)],
+    [T("calc_first"), intToIp(first)],
+    [T("calc_last"), intToIp(last)],
+    [T("calc_mask"), intToIp(mask)],
+    [T("calc_wild"), intToIp(wild)],
+    [T("calc_hosts"), fmt(usable)],
+    [T("calc_total"), fmt(total)],
+    [T("calc_class"), cls]
+  ];
+  outEl.innerHTML = rows.map(function (r) {
+    return '<div class="calc-cell"><div class="cl">' + esc(r[0]) + '</div><div class="cv"><span dir="ltr">' + esc(r[1]) + "</span></div></div>";
+  }).join("");
+}
+
+/* ---------- Lessons & chapters ---------- */
+function renderChFilter() {
+  var html = '<button type="button" class="pill" data-ch="0" aria-pressed="' + (chFilter === 0 ? "true" : "false") + '">' + esc(T("all_chapters")) + "</button>";
+  APP.chapters.forEach(function (ch) {
+    html += '<button type="button" class="pill" data-ch="' + ch.n + '" aria-pressed="' + (chFilter === ch.n ? "true" : "false") + '" title="' + esc(S(ch.t)) + '">' + esc(T("chapter_short", { n: fmt(ch.n) })) + "</button>";
+  });
+  chFilterEl.innerHTML = html;
+}
+function lessonHtml(ls) {
+  var open = openSet.has(ls.id);
+  var done = doneSet.has(ls.id);
+  var body = '<p class="lesson-desc">' + esc(S(ls.d)) + "</p>";
+  if (ls.code) {
+    body += '<div class="code-wrap"><pre class="code" dir="ltr"><code>' + esc(ls.code) + '</code></pre><button class="copy-btn" type="button" data-copy>' + esc(T("copy")) + "</button></div>";
+  }
+  if (ls.calc) body += calcHtml();
+  if (ls.tip) body += '<div class="tip"><span class="tip-lbl">' + esc(T("tip")) + '</span><span class="tip-text">' + esc(S(ls.tip)) + "</span></div>";
+  body += '<button class="got-btn' + (done ? " on" : "") + '" type="button" data-tick="' + ls.id + '" aria-pressed="' + (done ? "true" : "false") + '">' +
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>' +
+    "<span>" + esc(T("got")) + "</span></button>";
+  return '<article class="lesson' + (open ? " open" : "") + (done ? " done" : "") + '" data-id="' + ls.id + '">' +
+    '<div class="lesson-head">' +
+      '<button class="lesson-toggle" type="button" data-toggle="' + ls.id + '" aria-expanded="' + (open ? "true" : "false") + '">' +
+        '<span class="num">' + esc(fmt(lessonIdx[ls.id] || 0)) + "</span>" +
+        '<span class="lesson-title">' + esc(S(ls.t)) + "</span>" +
+        '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>' +
+      "</button>" +
+      '<button class="tick' + (done ? " on" : "") + '" type="button" data-tick="' + ls.id + '" aria-pressed="' + (done ? "true" : "false") + '" aria-label="' + esc(T("got")) + '">' +
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>' +
+      "</button>" +
+    "</div>" +
+    '<div class="lesson-body"' + (open ? "" : " hidden") + ">" + body + "</div>" +
+    "</article>";
+}
+function chapterHtml(ch) {
+  var n = ch.n;
+  var ls = APP.lessons.filter(function (l) { return l.ch === n; });
+  var done = ls.filter(function (l) { return doneSet.has(l.id); }).length;
+  var pct = ls.length ? done / ls.length : 0;
+  var open = !closedChapters.has(n);
+  return '<section class="chapter' + (open ? " open" : "") + '" data-chapter="' + n + '">' +
+    '<button class="chapter-head" type="button" data-chtoggle="' + n + '" aria-expanded="' + (open ? "true" : "false") + '">' +
+      '<span class="ch-info">' +
+        '<span class="ch-top">' +
+          '<span class="ch-title">' + esc(T("chapter_prefix", { n: fmt(n) }) + " · " + S(ch.t)) + "</span>" +
+          '<span class="ch-count">' + esc(T("ch_progress", { d: fmt(done), t: fmt(ls.length) })) + "</span>" +
+        "</span>" +
+        '<span class="ch-bar" aria-hidden="true"><span style="width:' + (pct * 100) + '%"></span></span>' +
+      "</span>" +
+      '<svg class="ch-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>' +
+    "</button>" +
+    '<div class="chapter-body"' + (open ? "" : " hidden") + ">" +
+      '<div class="lessons">' + ls.map(lessonHtml).join("") + "</div>" +
+    "</div>" +
+    "</section>";
+}
+function renderLessons() {
+  renderChFilter();
+  var chs = APP.chapters.filter(function (ch) { return chFilter === 0 || ch.n === chFilter; });
+  chapterList.innerHTML = chs.map(chapterHtml).join("");
+  if (APP.lessons.some(function (l) { return l.calc; })) updateCalc();
+}
+function toggleDone(id) {
+  if (doneSet.has(id)) {
+    doneSet.delete(id);
+    try { localStorage.removeItem("done:" + id); } catch (e) {}
+    toast(T("undone_toast"));
+  } else {
+    doneSet.add(id);
+    try { localStorage.setItem("done:" + id, "1"); } catch (e) {}
+    toast(T("got_toast"));
+  }
+  renderLessons();
+  updateHero();
+}
+
+/* ---------- Cheat sheet ---------- */
+function renderCheat() {
+  var q = cheatQuery.trim().toLowerCase();
+  var items = APP.cheat.filter(function (it) {
+    if (!q) return true;
+    return JSON.stringify(it).toLowerCase().indexOf(q) !== -1;
+  });
+  cheatCount.textContent = T("cheat_count", { n: fmt(items.length) });
+  if (!items.length) {
+    cheatList.innerHTML = '<div class="empty">' + esc(T("cheat_empty")) + "</div>";
+    return;
+  }
+  cheatList.innerHTML = items.map(function (it) {
+    return '<article class="cheat-item card">' +
+      '<div class="cheat-top"><h3 class="cheat-title">' + esc(S(it.t)) + '</h3><button class="copy-btn" type="button" data-copy>' + esc(T("copy")) + "</button></div>" +
+      '<pre class="code" dir="ltr"><code>' + esc(it.code) + "</code></pre>" +
+      '<p class="cheat-desc">' + esc(S(it.d)) + "</p>" +
+      "</article>";
+  }).join("");
+}
+
+/* ---------- Quiz ---------- */
+function quizQuestions() {
+  if (!quizFilter) return APP.quiz;
+  return APP.quiz.filter(function (q) { return q.ch === quizFilter; });
+}
+function renderQuizFilter() {
+  var total = APP.quiz.length;
+  var html = '<button type="button" class="pill" data-qch="0" aria-pressed="' + (quizFilter === 0 ? "true" : "false") + '">' + esc(T("quiz_all", { n: fmt(total) })) + "</button>";
+  APP.chapters.forEach(function (ch) {
+    var k = APP.quiz.filter(function (q) { return q.ch === ch.n; }).length;
+    html += '<button type="button" class="pill" data-qch="' + ch.n + '" aria-pressed="' + (quizFilter === ch.n ? "true" : "false") + '" title="' + esc(S(ch.t)) + '">' + esc(T("quiz_chapter", { n: fmt(ch.n), k: fmt(k) })) + "</button>";
+  });
+  quizFilterEl.innerHTML = html;
+}
+function renderQuiz() {
+  var Q = quizQuestions();
+  if (quiz.finished) {
+    var bestNow = getBest(curBestKey());
+    quizCard.innerHTML = '<div class="quiz-end">' +
+      '<div class="q-big">' + esc(fmt(quiz.score)) + '<span class="q-big-total"> / ' + esc(fmt(Q.length)) + "</span></div>" +
+      '<div class="q-done">' + esc(T("quiz_done")) + "</div>" +
+      '<div class="q-desc">' + esc(T("score_line", { s: fmt(quiz.score), t: fmt(Q.length) })) + "</div>" +
+      (quiz.newBest ? '<span class="tag green">' + esc(T("new_best")) + "</span>" : "") +
+      '<div class="q-desc">' + esc(bestNow ? T("best", { s: fmt(bestNow), t: fmt(Q.length) }) : T("best_none")) + "</div>" +
+      '<button class="btn key" type="button" data-quiz="retry">' + esc(T("retry")) + "</button>" +
+      "</div>";
+    return;
+  }
+  var q = Q[quiz.i];
+  var picked = quiz.picked[quiz.i];
+  var answered = picked != null;
+  var best = getBest(curBestKey());
+  var pct = ((quiz.i + (answered ? 1 : 0)) / Q.length) * 100;
+  var optsHtml = q.o.map(function (op, idx) {
+    var cls = "opt";
+    if (answered) {
+      if (idx === q.a) cls += " correct";
+      else if (idx === picked) cls += " wrong";
+      else cls += " dim";
+    }
+    return '<button class="' + cls + '" type="button" data-opt="' + idx + '"' + (answered ? " disabled" : "") + ">" +
+      '<span class="opt-letter">' + "ABCD".charAt(idx) + "</span>" +
+      '<span class="opt-text">' + esc(S(op)) + "</span></button>";
+  }).join("");
+  quizCard.innerHTML =
+    '<div class="quiz-top"><span class="q-num">' + esc(T("q_of", { a: fmt(quiz.i + 1), b: fmt(Q.length) })) + "</span>" +
+      '<span class="q-best">' + esc(best ? T("best", { s: fmt(best), t: fmt(Q.length) }) : "") + "</span></div>" +
+    '<div class="q-prog"><span style="width:' + pct + '%"></span></div>' +
+    '<h2 class="q-text">' + esc(S(q.q)) + "</h2>" +
+    '<div class="opts">' + optsHtml + "</div>" +
+    (answered
+      ? '<div class="explain ' + (picked === q.a ? "ok" : "bad") + '"><b>' + esc(picked === q.a ? T("correct") : T("wrong")) + "</b>" + esc(S(q.e)) + "</div>" +
+        '<button class="btn key" type="button" data-quiz="next">' + esc(quiz.i === Q.length - 1 ? T("see_result") : T("next_q")) + "</button>"
+      : "");
+}
+
+/* ---------- Tabs ---------- */
+function setTab(name) {
+  activeTab = name;
+  try { sessionStorage.setItem("tab", name); } catch (e) {}
+  var btns = tabSeg.querySelectorAll("[data-tab]");
+  for (var i = 0; i < btns.length; i++) {
+    btns[i].setAttribute("aria-selected", btns[i].getAttribute("data-tab") === name ? "true" : "false");
+  }
+  ["lessons", "cheat", "quiz"].forEach(function (t) {
+    document.getElementById("panel-" + t).hidden = (t !== name);
+  });
+  if (name === "quiz") renderQuiz();
+}
+
+/* ---------- Events ---------- */
+tabSeg.addEventListener("click", function (e) {
+  var b = e.target.closest("[data-tab]");
+  if (b) setTab(b.getAttribute("data-tab"));
+});
+langPill.addEventListener("click", function (e) {
+  var b = e.target.closest("[data-lang]");
+  if (b) setLang(b.getAttribute("data-lang"));
+});
+chFilterEl.addEventListener("click", function (e) {
+  var b = e.target.closest("[data-ch]");
+  if (!b) return;
+  chFilter = Number(b.getAttribute("data-ch"));
+  if (chFilter) closedChapters.delete(chFilter);
+  renderLessons();
+});
+quizFilterEl.addEventListener("click", function (e) {
+  var b = e.target.closest("[data-qch]");
+  if (!b) return;
+  quizFilter = Number(b.getAttribute("data-qch"));
+  quiz = { i: 0, picked: [], finished: false, score: 0, newBest: false };
+  renderQuizFilter();
+  renderQuiz();
+});
+chapterList.addEventListener("click", function (e) {
+  var cp = e.target.closest("[data-copy]");
+  if (cp) {
+    var wrap = cp.closest(".code-wrap");
+    var code = wrap ? wrap.querySelector("code") : null;
+    if (code) copyText(code.textContent);
+    return;
+  }
+  var tk = e.target.closest("[data-tick]");
+  if (tk) { toggleDone(tk.getAttribute("data-tick")); return; }
+  var tg = e.target.closest("[data-toggle]");
+  if (tg) {
+    var id = tg.getAttribute("data-toggle");
+    if (openSet.has(id)) openSet.delete(id); else openSet.add(id);
+    renderLessons();
+    return;
+  }
+  var ct = e.target.closest("[data-chtoggle]");
+  if (ct) {
+    var n = Number(ct.getAttribute("data-chtoggle"));
+    if (closedChapters.has(n)) closedChapters.delete(n); else closedChapters.add(n);
+    renderLessons();
+  }
+});
+chapterList.addEventListener("input", function (e) {
+  if (e.target && (e.target.id === "calcIp" || e.target.id === "calcPrefix")) updateCalc();
+});
+chapterList.addEventListener("change", function (e) {
+  if (e.target && (e.target.id === "calcIp" || e.target.id === "calcPrefix")) updateCalc();
+});
+cheatList.addEventListener("click", function (e) {
+  var cp = e.target.closest("[data-copy]");
+  if (!cp) return;
+  var item = cp.closest(".cheat-item");
+  var code = item ? item.querySelector("code") : null;
+  if (code) copyText(code.textContent);
+});
+cheatSearch.addEventListener("input", function () {
+  cheatQuery = cheatSearch.value;
+  renderCheat();
+});
+quizCard.addEventListener("click", function (e) {
+  var opt = e.target.closest("[data-opt]");
+  if (opt) {
+    if (opt.disabled) return;
+    if (quiz.picked[quiz.i] == null) {
+      quiz.picked[quiz.i] = Number(opt.getAttribute("data-opt"));
+      renderQuiz();
+    }
+    return;
+  }
+  var act = e.target.closest("[data-quiz]");
+  if (!act) return;
+  var action = act.getAttribute("data-quiz");
+  var Q = quizQuestions();
+  if (action === "next") {
+    if (quiz.i < Q.length - 1) {
+      quiz.i++;
+      renderQuiz();
+    } else {
+      var score = Q.reduce(function (s, q, i) { return s + (quiz.picked[i] === q.a ? 1 : 0); }, 0);
+      quiz.score = score;
+      var key = curBestKey();
+      var prev = getBest(key);
+      quiz.newBest = score > prev;
+      if (score > prev) { try { localStorage.setItem(key, String(score)); } catch (e) {} }
+      quiz.finished = true;
+      renderQuiz();
+      updateHero();
+    }
+  } else if (action === "retry") {
+    quiz = { i: 0, picked: [], finished: false, score: 0, newBest: false };
+    renderQuiz();
+  }
+});
+
+/* ---------- Init ---------- */
+function init() {
+  var saved = null;
+  try { saved = localStorage.getItem("lang"); } catch (e) {}
+  if (saved && LANGS.indexOf(saved) !== -1) {
+    lng = saved;
+  } else {
+    var nl = (navigator.language || "en").toLowerCase();
+    if (nl.indexOf("fa") === 0) lng = "fa";
+    else if (nl.indexOf("ar") === 0) lng = "ar";
+    else if (nl.indexOf("zh") === 0) lng = "zh";
+    else lng = "en";
+  }
+  APP.lessons.forEach(function (ls, i) {
+    lessonIdx[ls.id] = i + 1;
+    var v = null;
+    try { v = localStorage.getItem("done:" + ls.id); } catch (e) {}
+    if (v) doneSet.add(ls.id);
+  });
+  try {
+    var t = sessionStorage.getItem("tab");
+    if (t === "lessons" || t === "cheat" || t === "quiz") activeTab = t;
+  } catch (e) {}
+  applyLangAttrs();
+  applyChrome();
+  renderLessons();
+  renderCheat();
+  renderQuizFilter();
+  renderQuiz();
+  updateHero();
+  setTab(activeTab);
+}
+init();
+
+</script>
+<div style="text-align:center;padding:18px 0 calc(20px + env(safe-area-inset-bottom));font-size:11.5px;color:#8E95A2;letter-spacing:0.2px;"><a id="dev-sig" href="https://mehdiaskari.ir" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;">توسعه داده شده توسط مهدی عسکری · @m38d1</a></div><script>(function(){var m={fa:"توسعه داده شده توسط مهدی عسکری · @m38d1",en:"Developed by Mehdi Askari · @m38d1",ar:"تم التطوير بواسطة مهدي عسكري · @m38d1",zh:"由 Mehdi Askari 开发 · @m38d1"};function u(){var e=document.getElementById("dev-sig");if(e)e.textContent=m[document.documentElement.lang]||m.fa;}u();new MutationObserver(u).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});})();</script>
+<script id="ui-theme">
+(function(){
+  var KEY="ui:theme", root=document.documentElement;
+  var btn=document.getElementById("themeBtn");
+  var LAB={
+    toLight:{fa:"تغییر به حالت روشن",en:"Switch to light mode",ar:"التبديل إلى الوضع الفاتح",zh:"切换到浅色模式"},
+    toDark:{fa:"تغییر به حالت تاریک",en:"Switch to dark mode",ar:"التبديل إلى الوضع الداكن",zh:"切换到深色模式"}
+  };
+  function lang(){var l=root.getAttribute("lang")||"fa";return LAB.toLight[l]?l:"fa";}
+  function paint(){
+    var dark=root.getAttribute("data-theme")==="dark";
+    if(btn){
+      btn.textContent=dark?"☀️":"🌙";
+      var lab=(dark?LAB.toLight:LAB.toDark)[lang()];
+      btn.setAttribute("aria-label",lab);btn.setAttribute("title",lab);
+      btn.setAttribute("aria-pressed",String(dark));
+    }
+  }
+  function set(t,persist){
+    t=t==="dark"?"dark":"light";
+    root.setAttribute("data-theme",t);
+    root.style.colorScheme=t;
+    if(persist){try{localStorage.setItem(KEY,t);}catch(e){}}
+    paint();
+  }
+  if(btn){btn.addEventListener("click",function(){set(root.getAttribute("data-theme")==="dark"?"light":"dark",true);});}
+  window.addEventListener("storage",function(e){if(e.key===KEY&&(e.newValue==="dark"||e.newValue==="light"))set(e.newValue,false);});
+  new MutationObserver(paint).observe(root,{attributes:true,attributeFilter:["lang"]});
+  paint();
+  var head=document.querySelector(".glasshead, header.top, .topbar");
+  if(head){
+    var setH=function(){root.style.setProperty("--head-h",head.offsetHeight+"px");};
+    if(window.ResizeObserver){new ResizeObserver(setH).observe(head);}
+    window.addEventListener("resize",setH);setH();
+  }
+})();
+</script>
+</body>
+</html>

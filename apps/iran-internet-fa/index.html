@@ -1,0 +1,1366 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>(function(){try{var t=localStorage.getItem("ui:theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<title>مقایسه بسته‌های اینترنت</title>
+<style>
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("fonts/Vazirmatn-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("fonts/Vazirmatn-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --ground: #F6F7F9;
+  --card: #FFFFFF;
+  --fill: #F1F3F5;
+  --fill-strong: #E4E7EB;
+  --text: #111214;
+  --quiet: #5F6570;
+  --faint: #9298A3;
+  --key: #111214;
+  --on-key: #FFFFFF;
+  --green: #147D4B;
+  --green-bg: rgb(20 125 75 / .11);
+  --amber: #9A5B06;
+  --amber-bg: rgb(154 91 6 / .13);
+  --red: #C0322B;
+  --red-bg: rgb(192 50 43 / .11);
+  --mci-dot: #3B82F6;
+  --irancell-dot: #D99A1E;
+  --rightel-dot: #8B6CE8;
+  --r-card: 20px;
+  --r-part: 12px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ground: #101114;
+    --card: #1B1D22;
+    --fill: rgb(255 255 255 / .07);
+    --fill-strong: rgb(255 255 255 / .14);
+    --text: #F4F5F7;
+    --quiet: #B6BAC4;
+    --faint: #7E8490;
+    --key: #F4F5F7;
+    --on-key: #111214;
+    --green: #4ADE80;
+    --green-bg: rgb(74 222 128 / .14);
+    --amber: #FBBF24;
+    --amber-bg: rgb(251 191 36 / .14);
+    --red: #F87171;
+    --red-bg: rgb(248 113 113 / .14);
+    --mci-dot: #6FA8FF;
+    --irancell-dot: #F5C04A;
+    --rightel-dot: #B79CFF;
+  }
+}
+/* forced dark via manual toggle */
+:root[data-theme="dark"] {
+    --ground: #101114;
+    --card: #1B1D22;
+    --fill: rgb(255 255 255 / .07);
+    --fill-strong: rgb(255 255 255 / .14);
+    --text: #F4F5F7;
+    --quiet: #B6BAC4;
+    --faint: #7E8490;
+    --key: #F4F5F7;
+    --on-key: #111214;
+    --green: #4ADE80;
+    --green-bg: rgb(74 222 128 / .14);
+    --amber: #FBBF24;
+    --amber-bg: rgb(251 191 36 / .14);
+    --red: #F87171;
+    --red-bg: rgb(248 113 113 / .14);
+    --mci-dot: #6FA8FF;
+    --irancell-dot: #F5C04A;
+    --rightel-dot: #B79CFF;
+  }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--ground); -webkit-text-size-adjust: 100%; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--ground);
+  color: var(--text);
+  font-family: "Vazirmatn", Tahoma, system-ui, -apple-system, sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+  -webkit-tap-highlight-color: transparent;
+  overflow-x: hidden;
+  min-height: 100vh;
+  overflow-wrap: break-word;
+}
+button, input, select {
+  font: inherit;
+  color: inherit;
+  appearance: none;
+  -webkit-appearance: none;
+  border: 0;
+  background: none;
+  padding: 0;
+  margin: 0;
+  border-radius: 0;
+}
+button { cursor: pointer; }
+button { transition: transform 120ms ease-out, background-color 150ms ease-out, color 150ms ease-out, opacity 150ms ease-out; }
+button:active { transform: scale(.97); }
+button:focus-visible { outline: 2px solid var(--key); outline-offset: 2px; }
+h1, h2, h3, p { margin: 0; }
+.glyph { width: 20px; height: 20px; flex-shrink: 0; display: inline-block; vertical-align: middle; }
+.sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+.wrap {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: calc(14px + env(safe-area-inset-top)) 16px calc(44px + env(safe-area-inset-bottom));
+  min-width: 0;
+}
+
+/* Header */
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.brand img { width: 38px; height: 38px; object-fit: contain; flex-shrink: 0; }
+.brand-text { min-width: 0; }
+.brand h1 { font-size: 20px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.25; text-wrap: balance; }
+.brand .sub { font-size: 12.5px; color: var(--quiet); line-height: 1.4; margin-top: 1px; }
+
+/* Source chip */
+.src-line { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; margin: 0 2px 12px; font-size: 12px; color: var(--quiet); }
+.src-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 26px; padding: 2px 9px; border-radius: 999px;
+  background: var(--green-bg); color: var(--green);
+  font-size: 11.5px; font-weight: 700; line-height: 1.5;
+}
+.src-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); flex-shrink: 0; }
+.src-note { font-size: 11.5px; line-height: 1.6; color: var(--quiet); }
+
+/* Hero recommender (the page's one backdrop) */
+.hero {
+  border-radius: var(--r-card);
+  padding: 16px;
+  margin-bottom: 14px;
+  color: #FFFFFF;
+  overflow: hidden;
+  min-width: 0;
+  background:
+    linear-gradient(180deg, rgb(20 24 31 / .26), rgb(20 24 31 / .56)),
+    #14181F url(assets/backdrops/a2.jpg) center / cover no-repeat;
+}
+.hero .h-quiet { color: rgb(255 255 255 / .76); font-size: 12.5px; line-height: 1.5; }
+.hero-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.hero-big { font-size: 32px; font-weight: 700; line-height: 1.12; letter-spacing: -0.02em; margin-top: 2px; }
+.hero-big .unit { font-size: 14px; font-weight: 600; color: rgb(255 255 255 / .76); margin-inline-start: 4px; letter-spacing: 0; }
+.h-badge {
+  display: inline-flex; align-items: center; height: 28px; padding: 0 10px;
+  border-radius: 999px; background: rgb(255 255 255 / .14);
+  color: #FFFFFF; font-size: 11.5px; font-weight: 600; white-space: nowrap; flex-shrink: 0;
+}
+
+/* Range slider */
+.range {
+  -webkit-appearance: none; appearance: none;
+  display: block; width: 100%; height: 44px;
+  margin: 6px 0 0; padding: 0;
+  background: transparent; direction: ltr; cursor: pointer;
+  --pct: 50%;
+}
+.range::-webkit-slider-runnable-track {
+  height: 6px; border-radius: 999px;
+  background: linear-gradient(to right, #FFFFFF 0 var(--pct), rgb(255 255 255 / .24) var(--pct) 100%);
+}
+.range::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none;
+  width: 26px; height: 26px; margin-top: -10px;
+  border-radius: 50%; background: #FFFFFF; border: 0;
+  box-shadow: 0 2px 8px rgb(0 0 0 / .35);
+}
+.range::-moz-range-track { height: 6px; border-radius: 999px; background: rgb(255 255 255 / .24); }
+.range::-moz-range-progress { height: 6px; border-radius: 999px; background: #FFFFFF; }
+.range::-moz-range-thumb { width: 26px; height: 26px; border-radius: 50%; background: #FFFFFF; border: 0; box-shadow: 0 2px 8px rgb(0 0 0 / .35); }
+.range:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 2px; border-radius: 12px; }
+
+.usage-chips { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin-top: 2px; }
+.u-chip {
+  height: 44px; border-radius: 999px; min-width: 0;
+  background: rgb(255 255 255 / .12); color: #FFFFFF;
+  font-size: 12.5px; font-weight: 600; white-space: nowrap;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.u-chip[aria-pressed="true"] { background: #FFFFFF; color: #111214; }
+
+.rec {
+  width: 100%; min-height: 84px; margin-top: 10px;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px;
+  padding: 12px 14px; border-radius: 14px;
+  background: rgb(255 255 255 / .13); color: #FFFFFF;
+  text-align: start;
+}
+.rec:active { transform: scale(.985); }
+.rec:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 2px; }
+.rec-main { min-width: 0; }
+.rec-op { display: flex; align-items: center; gap: 6px; font-size: 12px; color: rgb(255 255 255 / .78); line-height: 1.5; }
+.rec-name { font-size: 15px; font-weight: 700; line-height: 1.45; margin-top: 1px; }
+.rec-meta { font-size: 11.5px; color: rgb(255 255 255 / .72); line-height: 1.5; margin-top: 2px; }
+.rec-side { text-align: end; flex-shrink: 0; }
+.rec-price { font-size: 19px; font-weight: 700; line-height: 1.35; white-space: nowrap; }
+.rec-price .unit { font-size: 11px; font-weight: 600; color: rgb(255 255 255 / .74); margin-inline-start: 3px; }
+.rec-cta { display: inline-flex; align-items: center; gap: 2px; font-size: 11px; font-weight: 600; color: rgb(255 255 255 / .9); margin-top: 3px; white-space: nowrap; }
+.rec-cta .glyph { width: 14px; height: 14px; }
+
+/* Filters */
+.filters { margin-bottom: 4px; min-width: 0; }
+.f-row { margin-bottom: 10px; min-width: 0; }
+.f-label { font-size: 12px; color: var(--quiet); margin: 0 2px 5px; line-height: 1.4; }
+.f-hint { font-size: 10.5px; color: var(--quiet); margin: 3px 2px 0; line-height: 1.5; }
+.chips {
+  display: flex; gap: 6px; overflow-x: auto;
+  margin: 0 -16px; padding: 2px 16px 2px;
+  scrollbar-width: none; min-width: 0;
+}
+.chips::-webkit-scrollbar { display: none; }
+.chip {
+  height: 44px; padding: 0 11px; border-radius: 999px;
+  background: var(--fill); color: var(--text);
+  font-size: 13px; font-weight: 600; white-space: nowrap;
+  display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0;
+}
+.chip .cnt { font-size: 11.5px; color: var(--quiet); font-weight: 500; }
+.chip[aria-pressed="true"] { background: var(--key); color: var(--on-key); }
+.chip[aria-pressed="true"] .cnt { color: inherit; opacity: .72; }
+#techChips .chip { padding: 0 9px; font-size: 12px; gap: 4px; }
+#techChips .chip .cnt { font-size: 10.5px; }
+.op-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; display: inline-block; background: var(--dot, var(--quiet)); }
+
+.seg {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px;
+  padding: 4px; background: var(--fill); border-radius: 14px; min-width: 0;
+}
+.seg button {
+  min-height: 48px; border-radius: 10px; padding: 3px 4px;
+  color: var(--quiet); display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 1px;
+  line-height: 1.35; min-width: 0;
+}
+.seg button span { font-size: 12.5px; font-weight: 600; white-space: nowrap; }
+.seg button small { font-size: 10.5px; font-weight: 400; opacity: .82; white-space: nowrap; }
+.seg button[aria-pressed="true"] { background: var(--key); color: var(--on-key); }
+
+/* List */
+.sec { margin-top: 14px; min-width: 0; }
+.sec-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 2px 8px; }
+.sec-head h2 { font-size: 15px; font-weight: 700; }
+.sec-head .more { font-size: 12.5px; color: var(--quiet); }
+.list { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.pkg {
+  background: var(--card); border-radius: var(--r-card);
+  padding: 14px; min-width: 0;
+}
+.pkg-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; min-width: 0; }
+.op-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--quiet); min-width: 0; white-space: nowrap; }
+.pkg-tags { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.dur-tag, .tech-tag {
+  display: inline-flex; align-items: center; height: 24px; padding: 0 9px;
+  border-radius: 999px; background: var(--fill); color: var(--quiet);
+  font-size: 11.5px; font-weight: 600; white-space: nowrap;
+}
+.tech-tag { font-weight: 700; padding: 0 9px; }
+.rec-tag {
+  display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 9px;
+  border-radius: 999px; background: var(--green-bg); color: var(--green);
+  font-size: 11.5px; font-weight: 700; white-space: nowrap;
+}
+.rec-tag::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--green); }
+
+.pkg-speed { font-size: 11.5px; color: var(--quiet); line-height: 1.5; margin: -3px 0 7px; min-width: 0; }
+.pkg-mid { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; margin-bottom: 10px; min-width: 0; }
+.pkg-left { min-width: 0; }
+.vol { font-size: 22px; font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; }
+.vol .unit { font-size: 12.5px; font-weight: 600; color: var(--quiet); letter-spacing: 0; margin-inline-start: 3px; }
+.per-badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  min-height: 24px; padding: 1px 8px; border-radius: 999px;
+  background: var(--fill); color: var(--quiet);
+  font-size: 11.5px; font-weight: 600; line-height: 1.5; margin-top: 4px;
+}
+.per-badge.best { background: var(--green-bg); color: var(--green); font-weight: 700; }
+.pkg-price { text-align: end; flex-shrink: 0; }
+.pkg-price .num { font-size: 18px; font-weight: 700; line-height: 1.3; white-space: nowrap; }
+.pkg-price .unit { font-size: 11.5px; color: var(--quiet); line-height: 1.4; }
+
+.pkg-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
+.ussd-box {
+  min-height: 44px; padding: 0 2px 0 10px; border-radius: 12px;
+  background: var(--fill); color: var(--text);
+  display: inline-flex; align-items: center; gap: 4px;
+  white-space: nowrap; flex-shrink: 0; min-width: 0;
+}
+.ussd-box .code {
+  direction: ltr; unicode-bidi: isolate; cursor: pointer;
+  font-size: 13px; font-weight: 700; letter-spacing: 0.01em;
+  padding: 10px 2px; min-height: 44px; display: inline-flex; align-items: center;
+  user-select: text; -webkit-user-select: text; -webkit-touch-callout: default;
+  border-radius: 8px;
+}
+.ussd-box .code:focus-visible { outline: 2px solid var(--key); outline-offset: 2px; }
+.ussd-box .copy-btn {
+  min-height: 44px; padding: 0 9px; border-radius: 10px;
+  color: var(--quiet); font-size: 11px; font-weight: 600; white-space: nowrap;
+}
+.ussd-box .copy-btn:active { background: var(--fill-strong); }
+.online-tag {
+  display: inline-flex; align-items: center; min-height: 32px; padding: 0 11px;
+  border-radius: 12px; background: var(--fill); color: var(--quiet);
+  font-size: 11.5px; font-weight: 600; white-space: nowrap;
+}
+.vat { font-size: 11px; color: var(--quiet); text-align: end; line-height: 1.5; }
+.pkg-note { font-size: 11px; color: var(--quiet); line-height: 1.65; margin-top: 6px; }
+
+.empty { background: var(--card); border-radius: var(--r-card); padding: 22px 16px; text-align: center; color: var(--quiet); font-size: 13.5px; }
+
+#toast {
+  position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom));
+  transform: translateX(-50%) translateY(12px);
+  background: var(--key); color: var(--on-key);
+  padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 600;
+  opacity: 0; pointer-events: none; transition: opacity 160ms ease-out, transform 160ms ease-out;
+  z-index: 120; max-width: 86vw; text-align: center;
+}
+#toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+@keyframes flash-card {
+  0% { box-shadow: 0 0 0 3px var(--green); }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+.pkg.flash { animation: flash-card 1.1s ease-out; }
+
+@media (min-width: 560px) {
+  .list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+}
+
+/* Language pill (FA · EN · AR · ZH) */
+.topbar { flex-wrap: wrap; row-gap: 8px; }
+.top-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.lang-pill {
+  display: inline-flex; align-items: center; gap: 2px; height: 44px; padding: 0 2px;
+  border-radius: 999px; background: var(--fill); flex-shrink: 0;
+}
+.lang-pill button {
+  height: 44px; min-width: 30px; padding: 0 5px; border-radius: 999px;
+  font-size: 11px; font-weight: 700; letter-spacing: .03em; color: var(--quiet);
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.lang-pill button[aria-pressed="true"] { background: var(--key); color: var(--on-key); }
+@media (max-width: 430px) {
+  .brand h1 { font-size: 17px; }
+  .brand img { width: 32px; height: 32px; }
+  .brand { gap: 8px; }
+  .top-actions { gap: 6px; }
+  .lang-pill button { min-width: 28px; padding: 0 4px; font-size: 10.5px; }
+}
+.sig { text-align: center; font-size: 11px; color: var(--faint); letter-spacing: .02em; margin-top: 20px; opacity: .85; }
+.sig a { color: inherit; text-decoration: none; }
+</style>
+
+<style id="ui-polish">
+/* ===== Flagship polish: glass header · accent · theme toggle · micro-motion ===== */
+:root {
+  --wrap-top: 14px;
+  --wrap-x: 16px;
+  --wrap-mb: 8px;
+  --accent: #0369A1;
+  --accent-strong: #0369A1;
+  --accent-ink: #FFFFFF;
+  --accent-soft: rgb(3 105 161 / .11);
+  --accent-ring: rgb(3 105 161 / .3);
+  --glass: rgb(255 255 255 / .74);
+  --hairline: rgb(17 24 39 / .07);
+  --sh-1: 0 1px 2px rgb(17 24 39 / .04), 0 2px 8px -2px rgb(17 24 39 / .05);
+  --sh-2: 0 1px 2px rgb(17 24 39 / .05), 0 10px 24px -10px rgb(17 24 39 / .16);
+  --sh-3: 0 2px 4px rgb(17 24 39 / .06), 0 20px 46px -14px rgb(17 24 39 / .3);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --accent: #38BDF8;
+    --accent-strong: #0EA5E9;
+    --accent-ink: #03202E;
+    --accent-soft: rgb(56 189 248 / .15);
+    --accent-ring: rgb(56 189 248 / .3);
+    --glass: rgb(16 17 20 / .66);
+    --hairline: rgb(255 255 255 / .08);
+    --sh-1: 0 1px 2px rgb(0 0 0 / .4), 0 2px 8px -2px rgb(0 0 0 / .35);
+    --sh-2: 0 1px 2px rgb(0 0 0 / .45), 0 10px 26px -10px rgb(0 0 0 / .55);
+    --sh-3: 0 2px 6px rgb(0 0 0 / .5), 0 20px 48px -14px rgb(0 0 0 / .65);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --accent: #38BDF8;
+  --accent-strong: #0EA5E9;
+  --accent-ink: #03202E;
+  --accent-soft: rgb(56 189 248 / .15);
+  --accent-ring: rgb(56 189 248 / .3);
+  --glass: rgb(16 17 20 / .66);
+  --hairline: rgb(255 255 255 / .08);
+  --sh-1: 0 1px 2px rgb(0 0 0 / .4), 0 2px 8px -2px rgb(0 0 0 / .35);
+  --sh-2: 0 1px 2px rgb(0 0 0 / .45), 0 10px 26px -10px rgb(0 0 0 / .55);
+  --sh-3: 0 2px 6px rgb(0 0 0 / .5), 0 20px 48px -14px rgb(0 0 0 / .65);
+}
+
+/* 1 · Sticky translucent glass header */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  margin: calc(-1 * var(--wrap-top) - env(safe-area-inset-top)) calc(-1 * var(--wrap-x)) var(--wrap-mb);
+  padding: calc(8px + env(safe-area-inset-top)) var(--wrap-x) 8px;
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(14px) saturate(1.5);
+  backdrop-filter: blur(14px) saturate(1.5);
+  border-bottom: 1px solid var(--hairline);
+  box-shadow: 0 10px 30px -22px rgb(0 0 0 / .5);
+  border-radius: 0;
+  transition: background-color .25s ease, box-shadow .25s ease;
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .topbar { background: var(--ground); }
+}
+
+/* Theme toggle */
+.theme-btn {
+  width: 44px; height: 44px; border-radius: 999px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--fill); color: var(--text);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  flex-shrink: 0;
+}
+.theme-btn .theme-ico { display: block; font-size: 18px; line-height: 1; transform: translateY(-1px); }
+.theme-btn:active { transform: scale(.94); }
+
+/* 2 · Accent tokens on primaries, active tabs/pills, bars, focus */
+::selection { background: var(--accent-ring); }
+.btn.key, .icon-btn.key, .pill-btn.key, .btn.primary, .act-btn.key, .hero-btn:not(.ghost) {
+  background: var(--accent-strong); color: var(--accent-ink);
+  box-shadow: 0 1px 2px rgb(0 0 0 / .12), 0 10px 22px -12px var(--accent-ring);
+}
+.chip[aria-pressed="true"], .seg button[aria-pressed="true"], .seg button[aria-selected="true"],
+.pick[aria-pressed="true"], .pl-pick[aria-pressed="true"], .rating-grid button[aria-pressed="true"],
+.poll-opt[aria-pressed="true"], .poll-option[aria-pressed="true"] {
+  background: var(--accent-strong); color: var(--accent-ink);
+  box-shadow: 0 1px 2px rgb(0 0 0 / .08), 0 6px 16px -10px var(--accent-ring);
+}
+.check.on { background: var(--accent-strong); border-color: var(--accent-strong); color: var(--accent-ink); }
+.progress > span { background: var(--accent); }
+.sec-head .pill-btn { background: var(--accent-soft); color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent-ring); }
+button:focus-visible, [tabindex]:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.input:focus { box-shadow: 0 0 0 2px var(--accent), 0 0 0 6px var(--accent-ring); }
+.hero-input:focus { box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 6px rgb(255 255 255 / .22); }
+
+/* Cards: crisp soft borders + layered shadows */
+.card, .item, .stat, .empty {
+  box-shadow: var(--sh-1);
+  border: 1px solid var(--hairline);
+}
+.card, .item, .stat, .empty, .sheet, .chip, .seg button, .pick, .btn, .icon-btn, .pill-btn, .mini-btn, .lang-pill button, .theme-btn {
+  transition: transform 140ms ease, background-color .18s ease, color .18s ease, box-shadow .2s ease, border-color .2s ease, opacity .18s ease;
+}
+@media (hover: hover) {
+  .item:hover, .card:hover, .stat:hover { box-shadow: var(--sh-2); }
+  .item.tap-row:hover, .rate-row:hover { border-color: var(--accent-ring); }
+}
+
+@media (max-width: 430px) {
+  .topbar { gap: 6px; }
+  .top-actions { gap: 4px; }
+}
+
+/* 4 · Hero polish */
+.hero {
+  border-radius: calc(var(--r-card) + 2px);
+  box-shadow: var(--sh-3), inset 0 0 0 1px rgb(255 255 255 / .14), inset 0 -70px 90px -70px rgb(0 0 0 / .38);
+  scroll-margin-top: 92px;
+}
+.hero .h-fill, .hero-mini, .hero-input, .hero-btn.ghost { box-shadow: inset 0 0 0 1px rgb(255 255 255 / .16); }
+.hero-big { letter-spacing: -0.025em; text-shadow: 0 2px 16px rgb(0 0 0 / .28); }
+
+/* 3 · Micro-animations */
+@keyframes rise-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.wrap > *:not(.topbar):not([hidden]) { animation: rise-in .34s cubic-bezier(.2, .7, .3, 1) both; }
+.list > * { animation: rise-in .24s cubic-bezier(.2, .7, .3, 1) both; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+</style>
+<style id="lang-strip">
+/* ===== Flag + code language strip: single-line horizontal scroll (batch 1) ===== */
+#langPill {
+  --_lang-bg: var(--accent-strong, var(--accent, var(--key)));
+  --_lang-ink: var(--accent-ink, var(--on-key));
+  --_lang-ring: var(--accent-ring, var(--key-soft, rgb(79 70 229 / .3)));
+  --_lang-line: var(--hairline, var(--hair, rgb(15 23 42 / .08)));
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  flex: 0 0 100%;
+  order: 10;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  height: auto;
+  margin: 0;
+  padding: 2px 2px 4px;
+  background: transparent;
+  border-radius: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  overscroll-behavior-x: contain;
+  box-sizing: border-box;
+}
+#langPill::-webkit-scrollbar { display: none; width: 0; height: 0; }
+#langPill button {
+  flex: 0 0 auto;
+  flex-shrink: 0;
+  white-space: nowrap;
+  width: auto;
+  min-width: 0;
+  height: 38px;
+  min-height: 38px;
+  padding: 0 13px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: .04em;
+  color: var(--quiet, var(--text));
+  background: var(--fill);
+  box-shadow: inset 0 0 0 1px var(--_lang-line);
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 140ms ease, background-color .18s ease, color .18s ease, box-shadow .2s ease, opacity .18s ease;
+}
+#langPill button .lang-flag {
+  font-size: 16px;
+  line-height: 1;
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+}
+#langPill button .lang-code {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .05em;
+  line-height: 1;
+  transform: translateY(-.5px);
+}
+#langPill button:active { transform: scale(.96); }
+#langPill button[aria-pressed="true"] {
+  background: var(--_lang-bg);
+  color: var(--_lang-ink);
+  box-shadow: 0 1px 2px rgb(0 0 0 / .10), 0 8px 18px -10px var(--_lang-ring);
+  font-weight: 800;
+}
+@media (hover: hover) {
+  #langPill button[aria-pressed="false"]:hover {
+    color: var(--text);
+    box-shadow: inset 0 0 0 1px var(--_lang-ring);
+  }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand">
+      <img src="assets/pictures/sim-card.svg" alt="">
+      <div class="brand-text">
+        <h1 data-i18n="appTitle">مقایسه بسته‌های اینترنت</h1>
+        <div class="sub" data-i18n="subtitle">۱۲ اپراتور · موبایل (4G/5G)، TD-LTE، ADSL</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button type="button" class="icon-btn theme-btn" id="themeBtn" aria-label="تغییر حالت روشن/تیره" data-i18n-aria="themeAria"><span class="theme-ico" aria-hidden="true">🌙</span></button>
+    </div>
+    <div class="lang-pill" id="langPill" role="group" aria-label="Language" data-i18n-aria="langAria">
+        <button type="button" data-lang="fa" aria-pressed="true" aria-label="فارسی"><span class="lang-flag" aria-hidden="true">🇮🇷</span> <span class="lang-code">FA</span></button>
+        <button type="button" data-lang="en" aria-pressed="false" aria-label="English"><span class="lang-flag" aria-hidden="true">🇬🇧</span> <span class="lang-code">EN</span></button>
+        <button type="button" data-lang="ar" aria-pressed="false" aria-label="العربية"><span class="lang-flag" aria-hidden="true">🇸🇦</span> <span class="lang-code">AR</span></button>
+        <button type="button" data-lang="zh" aria-pressed="false" aria-label="中文"><span class="lang-flag" aria-hidden="true">🇨🇳</span> <span class="lang-code">ZH</span></button>
+      </div>
+  </header>
+
+  <div class="src-line" id="pkgSource">
+    <span class="src-chip"><span class="src-dot"></span><span id="srcLabel">به‌روزرسانی: ۱۰ دی ۱۴۰۵</span></span>
+    <span class="src-note" id="srcNote"></span>
+  </div>
+
+  <section class="hero" aria-labelledby="usageTitle">
+    <div class="hero-top">
+      <div>
+        <div class="h-quiet" id="usageTitle" data-i18n="usageTitle">مصرف تقریبی ماهانه من</div>
+        <div class="hero-big"><span id="usageVal">۱۰</span> <span class="unit" data-i18n="gb">گیگابایت</span></div>
+      </div>
+      <span class="h-badge" data-i18n="smartBadge">پیشنهاد هوشمند</span>
+    </div>
+    <input class="range" id="usageRange" type="range" min="0" max="4" step="1" value="2" aria-label="مصرف تقریبی ماهانه به گیگابایت" data-i18n-aria="usageRangeAria">
+    <div class="usage-chips" id="usageChips" role="group" aria-label="انتخاب سریع مصرف ماهانه" data-i18n-aria="usageChipsAria"></div>
+    <button class="rec" id="showRecBtn" type="button" aria-label="نمایش بسته پیشنهادی در فهرست" data-i18n-aria="showRecAria">
+      <span class="rec-main">
+        <span class="rec-op" id="recOp"><span class="op-dot" id="recDot"></span><span id="recOpName">—</span></span>
+        <span class="rec-name" id="recName">—</span>
+        <span class="rec-meta" id="recMeta">—</span>
+      </span>
+      <span class="rec-side">
+        <span class="rec-price" id="recPrice">—</span>
+        <span class="rec-cta"><span data-i18n="recCta">دیدن بسته</span><svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-left"></use></svg></span>
+      </span>
+    </button>
+  </section>
+
+  <section class="filters" aria-label="فیلتر و ترتیب بسته‌ها" data-i18n-aria="filtersAria">
+    <div class="f-row">
+      <div class="f-label" data-i18n="lblOp">اپراتور</div>
+      <div class="chips" id="opChips" role="group" aria-label="فیلتر اپراتور" data-i18n-aria="opChipsAria"></div>
+    </div>
+    <div class="f-row">
+      <div class="f-label" data-i18n="lblTech">فناوری</div>
+      <div class="chips" id="techChips" role="group" aria-label="فیلتر فناوری" data-i18n-aria="techChipsAria"></div>
+      <div class="f-hint" data-i18n="techHint">ADSL شامل ADSL، VDSL و فیبر نوری است.</div>
+    </div>
+    <div class="f-row">
+      <div class="f-label" data-i18n="lblDur">مدت اعتبار</div>
+      <div class="chips" id="durChips" role="group" aria-label="فیلتر مدت اعتبار" data-i18n-aria="durChipsAria"></div>
+    </div>
+    <div class="f-row sort-row">
+      <div class="f-label" data-i18n="lblSort">ترتیب نمایش</div>
+      <div class="seg" id="sortSeg" role="group" aria-label="ترتیب نمایش" data-i18n-aria="lblSort">
+        <button type="button" data-sort="value" aria-pressed="true"><span data-i18n="sortValue">به‌صرفه‌ترین</span><small data-i18n="sortValueSub">تومان/گیگ</small></button>
+        <button type="button" data-sort="price" aria-pressed="false"><span data-i18n="sortPrice">ارزان‌ترین</span><small data-i18n="sortPriceSub">قیمت</small></button>
+        <button type="button" data-sort="volume" aria-pressed="false"><span data-i18n="sortVolume">بیشترین</span><small data-i18n="sortVolumeSub">حجم</small></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="listTitle">
+    <div class="sec-head">
+      <h2 id="listTitle" data-i18n="pkgTitle">بسته‌ها</h2>
+      <span class="more" id="resultCount"></span>
+    </div>
+    <div class="list" id="pkgList"></div>
+  </section>
+  <footer class="sig"><a href="https://mehdiaskari.ir" target="_blank" rel="noopener" data-i18n="footerSig">توسعه داده شده توسط مهدی عسکری · @m38d1</a></footer>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/json" id="fallbackData">{"meta":{"id":"packages","src":"سایت‌های رسمی اپراتورها و پایش netsaver.ir (همراه اول، ایرانسل، رایتل، آپتل، سامانتل، شاتل موبایل، مبین‌نت، زی‌تل، مخابرات، آسیاتک، پارس‌آنلاین، شاتل)","label":"قیمت‌ها: ۱۰ دی ۱۴۰۵، ۱۲:۴۰ تا ۱۳:۴۱ به وقت تهران","ts":"2026-12-31T12:40:00+03:30","vat":"قیمت‌ها نهایی و شامل ۱۰٪ مالیات بر ارزش افزوده‌اند؛ قیمت پایه‌ی سایت اپراتورها بدون مالیات است.","url":"https://netsaver.ir/","note":"قیمت‌های ۱۰ دی ۱۴۰۵؛ سامانتل مستقیماً از samantel.ir (صفحه TD-LTE، کدهای USSD و صفحه اصلی) و فهرست جاری بازبینی شد. بقیه اپراتورها از سایت رسمی/پایش نت‌سیور ۱۰ دی ۱۴۰۵. بسته‌های شبانه/ساعتی، ترکیبی، پیشنهادهای شخصی و ترافیک اضافه‌ی نیازمند سرویس فعال در مقایسه نیامده‌اند.","count":254,"short_src":"سایت رسمی اپراتورها و پایش نت‌سیور","date_label":"۱۰ دی ۱۴۰۵","technologies":["موبایل (4G/5G)","TD-LTE","ADSL"],"verification":{"direct_official_pages":["mci","irancell","samantel"],"via_verified_tracked_tables":["rightel","aptel","shatelmobile","mobinnet","zitel","tci","asiatech","parsonline","shatel"],"note":"قیمت‌های رایتل و اپراتورهای جدید از جدول‌های پایش‌شده نت‌سیور (خوانده‌شده از سایت رسمی اپراتورها، ۱۰ دی ۱۴۰۵) آمده و تخمینی نیستند. صفحه رسمی رایتل هنگام بررسی خطای ۵۰۴ داد."}},"operators":{"mci":{"name":"همراه اول","color":"#3B82F6"},"irancell":{"name":"ایرانسل","color":"#D99A1E"},"rightel":{"name":"رایتل","color":"#8B6CE8"},"aptel":{"name":"آپتل","color":"#14B8A6"},"samantel":{"name":"سامانتل","color":"#F97316"},"shatelmobile":{"name":"شاتل موبایل","color":"#E0559A"},"mobinnet":{"name":"مبین‌نت","color":"#38BDF8"},"zitel":{"name":"زیتل","color":"#84CC16"},"tci":{"name":"مخابرات","color":"#8293AA"},"asiatech":{"name":"آسیاتک","color":"#06B6D4"},"parsonline":{"name":"پارس‌آنلاین","color":"#22C55E"},"shatel":{"name":"شاتل","color":"#C084FC"}},"packages":[{"id":"mci_500m_1d","op":"mci","tech":"fd","name":"500 مگابایت 1 روزه","volume":0.5,"validityDays":1,"price":14289,"basePrice":12990,"ussd":"*100*31#","speed":"","note":"","unlimited":false,"order":1},{"id":"mci_1g_1d","op":"mci","tech":"fd","name":"1 گیگابایت 1 روزه","volume":1,"validityDays":1,"price":18678,"basePrice":16980,"ussd":"*100*31#","speed":"","note":"","unlimited":false,"order":2},{"id":"mci_2g_1d","op":"mci","tech":"fd","name":"2 گیگابایت 1 روزه","volume":2,"validityDays":1,"price":24530,"basePrice":22300,"ussd":"*100*31#","speed":"","note":"","unlimited":false,"order":3},{"id":"mci_2.5g_3d","op":"mci","tech":"fd","name":"2٫5 گیگابایت 3 روزه","volume":2.5,"validityDays":3,"price":32120,"basePrice":29200,"ussd":"*100*32#","speed":"","note":"","unlimited":false,"order":4},{"id":"mci_1.5g_7d","op":"mci","tech":"fd","name":"1٫5 گیگابایت 7 روزه","volume":1.5,"validityDays":7,"price":31823,"basePrice":28930,"ussd":"*100*33#","speed":"","note":"","unlimited":false,"order":5},{"id":"mci_4g_7d","op":"mci","tech":"fd","name":"4 گیگابایت 7 روزه","volume":4,"validityDays":7,"price":46717,"basePrice":42470,"ussd":"*100*33#","speed":"","note":"","unlimited":false,"order":6},{"id":"mci_2.5g_15d","op":"mci","tech":"fd","name":"2٫5 گیگابایت 15 روزه","volume":2.5,"validityDays":15,"price":42350,"basePrice":38500,"ussd":"*100*34#","speed":"","note":"","unlimited":false,"order":7},{"id":"mci_3.5g_15d","op":"mci","tech":"fd","name":"3٫5 گیگابایت 15 روزه","volume":3.5,"validityDays":15,"price":48202,"basePrice":43820,"ussd":"*100*34#","speed":"","note":"","unlimited":false,"order":8},{"id":"mci_1g_30d","op":"mci","tech":"fd","name":"1 گیگابایت 30 روزه","volume":1,"validityDays":30,"price":30657,"basePrice":27870,"ussd":"*100*2#","speed":"","note":"تمدید خودکار؛ لغو با *100*18#","unlimited":false,"order":9},{"id":"mci_2g_30d","op":"mci","tech":"fd","name":"2 گیگابایت 30 روزه","volume":2,"validityDays":30,"price":40898,"basePrice":37180,"ussd":"*100*2#","speed":"","note":"تمدید خودکار؛ لغو با *100*18#","unlimited":false,"order":10},{"id":"mci_3g_30d","op":"mci","tech":"fd","name":"3 گیگابایت 30 روزه","volume":3,"validityDays":30,"price":55495,"basePrice":50450,"ussd":"*100*2#","speed":"","note":"تمدید خودکار؛ لغو با *100*18#","unlimited":false,"order":11},{"id":"mci_4g_30d","op":"mci","tech":"fd","name":"4 گیگابایت 30 روزه","volume":4,"validityDays":30,"price":62216,"basePrice":56560,"ussd":"*100*2#","speed":"","note":"تمدید خودکار؛ لغو با *100*18#","unlimited":false,"order":12},{"id":"mci_5g_30d","op":"mci","tech":"fd","name":"5 گیگابایت 30 روزه","volume":5,"validityDays":30,"price":68926,"basePrice":62660,"ussd":"*100*2#","speed":"","note":"تمدید خودکار؛ لغو با *100*18#","unlimited":false,"order":13},{"id":"mci_6g_30d","op":"mci","tech":"fd","name":"6 گیگابایت 30 روزه","volume":6,"validityDays":30,"price":80674,"basePrice":73340,"ussd":"*100*2#","speed":"","note":"تمدید خودکار؛ لغو با *100*18#","unlimited":false,"order":14},{"id":"mci_30g_30d","op":"mci","tech":"fd","name":"30 گیگابایت 30 روزه","volume":30,"validityDays":30,"price":395010,"basePrice":359100,"ussd":"*100*2#","speed":"","note":"تمدید خودکار؛ لغو با *100*18#","unlimited":false,"order":15},{"id":"mci_50g_30d","op":"mci","tech":"fd","name":"50 گیگابایت 30 روزه","volume":50,"validityDays":30,"price":590590,"basePrice":536900,"ussd":"*100*2#","speed":"","note":"تمدید خودکار؛ لغو با *100*18#","unlimited":false,"order":16},{"id":"mci_45g_90d","op":"mci","tech":"fd","name":"45 گیگابایت 90 روزه","volume":45,"validityDays":90,"price":532532,"basePrice":484120,"ussd":"*100*4#","speed":"","note":"","unlimited":false,"order":17},{"id":"mci_60g_90d","op":"mci","tech":"fd","name":"60 گیگابایت 90 روزه","volume":60,"validityDays":90,"price":709170,"basePrice":644700,"ussd":"*100*4#","speed":"","note":"","unlimited":false,"order":18},{"id":"mci_80g_90d","op":"mci","tech":"fd","name":"80 گیگابایت 90 روزه","volume":80,"validityDays":90,"price":944790,"basePrice":858900,"ussd":"*100*4#","speed":"","note":"","unlimited":false,"order":19},{"id":"mci_100g_120d","op":"mci","tech":"fd","name":"100 گیگابایت 120 روزه","volume":100,"validityDays":120,"price":1162700,"basePrice":1057000,"ussd":"*100*4#","speed":"","note":"","unlimited":false,"order":20},{"id":"irancell_500m_1d","op":"irancell","tech":"fd","name":"500 مگابایت 1 روزه","volume":0.5,"validityDays":1,"price":14289,"basePrice":12990,"ussd":"*555*5#","speed":"","note":"","unlimited":false,"order":21},{"id":"irancell_750m_1d","op":"irancell","tech":"fd","name":"750 مگابایت 1 روزه","volume":0.75,"validityDays":1,"price":16632,"basePrice":15120,"ussd":"*555*5#","speed":"","note":"","unlimited":false,"order":22},{"id":"irancell_1.5g_1d","op":"irancell","tech":"fd","name":"1٫5 گیگابایت 1 روزه","volume":1.5,"validityDays":1,"price":21604,"basePrice":19640,"ussd":"*555*5#","speed":"","note":"","unlimited":false,"order":23},{"id":"irancell_2.5g_1d","op":"irancell","tech":"fd","name":"2٫5 گیگابایت 1 روزه","volume":2.5,"validityDays":1,"price":29975,"basePrice":27250,"ussd":"*555*5#","speed":"","note":"","unlimited":false,"order":24},{"id":"irancell_750m_3d","op":"irancell","tech":"fd","name":"750 مگابایت 3 روزه","volume":0.75,"validityDays":3,"price":19558,"basePrice":17780,"ussd":"*555*5#","speed":"","note":"","unlimited":false,"order":25},{"id":"irancell_2.5g_3d","op":"irancell","tech":"fd","name":"2٫5 گیگابایت 3 روزه","volume":2.5,"validityDays":3,"price":32120,"basePrice":29200,"ussd":"*555*5#","speed":"","note":"","unlimited":false,"order":26},{"id":"irancell_750m_7d","op":"irancell","tech":"fd","name":"750 مگابایت 7 روزه","volume":0.75,"validityDays":7,"price":24233,"basePrice":22030,"ussd":"*555*5#","speed":"","note":"","unlimited":false,"order":27},{"id":"irancell_1.5g_7d","op":"irancell","tech":"fd","name":"1٫5 گیگابایت 7 روزه","volume":1.5,"validityDays":7,"price":31823,"basePrice":28930,"ussd":"*555*5#","speed":"","note":"","unlimited":false,"order":28},{"id":"irancell_4g_7d","op":"irancell","tech":"fd","name":"4 گیگابایت 7 روزه","volume":4,"validityDays":7,"price":46871,"basePrice":42610,"ussd":"*555*5#","speed":"","note":"","unlimited":false,"order":29},{"id":"irancell_1.5g_15d","op":"irancell","tech":"fd","name":"1٫5 گیگابایت 15 روزه","volume":1.5,"validityDays":15,"price":33583,"basePrice":30530,"ussd":"*555*5#","speed":"","note":"","unlimited":false,"order":30},{"id":"irancell_3.5g_15d","op":"irancell","tech":"fd","name":"3٫5 گیگابایت 15 روزه","volume":3.5,"validityDays":15,"price":48202,"basePrice":43820,"ussd":"*555*5#","speed":"","note":"","unlimited":false,"order":31},{"id":"irancell_1g_30d","op":"irancell","tech":"fd","name":"1 گیگابایت 30 روزه","volume":1,"validityDays":30,"price":30657,"basePrice":27870,"ussd":"*555*5#","speed":"","note":"","unlimited":false,"order":32},{"id":"irancell_2g_30d","op":"irancell","tech":"fd","name":"2 گیگابایت 30 روزه","volume":2,"validityDays":30,"price":40898,"basePrice":37180,"ussd":"*555*5#","speed":"","note":"","unlimited":false,"order":33},{"id":"irancell_3g_30d","op":"irancell","tech":"fd","name":"3 گیگابایت 30 روزه","volume":3,"validityDays":30,"price":55495,"basePrice":50450,"ussd":"*555*5#","speed":"","note":"","unlimited":false,"order":34},{"id":"irancell_4g_30d","op":"irancell","tech":"fd","name":"4 گیگابایت 30 روزه","volume":4,"validityDays":30,"price":62227,"basePrice":56570,"ussd":"*555*5#","speed":"","note":"","unlimited":false,"order":35},{"id":"irancell_5g_30d","op":"irancell","tech":"fd","name":"5 گیگابایت 30 روزه","volume":5,"validityDays":30,"price":68926,"basePrice":62660,"ussd":"*555*5#","speed":"","note":"","unlimited":false,"order":36},{"id":"irancell_6g_30d","op":"irancell","tech":"fd","name":"6 گیگابایت 30 روزه","volume":6,"validityDays":30,"price":80674,"basePrice":73340,"ussd":"*555*5#","speed":"","note":"","unlimited":false,"order":37},{"id":"irancell_30g_30d","op":"irancell","tech":"fd","name":"30 گیگابایت 30 روزه","volume":30,"validityDays":30,"price":395010,"basePrice":359100,"ussd":"*555*5#","speed":"","note":"","unlimited":false,"order":38},{"id":"irancell_50g_30d","op":"irancell","tech":"fd","name":"50 گیگابایت 30 روزه","volume":50,"validityDays":30,"price":590590,"basePrice":536900,"ussd":"*555*5#","speed":"","note":"","unlimited":false,"order":39},{"id":"irancell_45g_90d","op":"irancell","tech":"fd","name":"45 گیگابایت 90 روزه","volume":45,"validityDays":90,"price":532532,"basePrice":484120,"ussd":"*555*5#","speed":"","note":"","unlimited":false,"order":40},{"id":"irancell_60g_90d","op":"irancell","tech":"fd","name":"60 گیگابایت 90 روزه","volume":60,"validityDays":90,"price":709170,"basePrice":644700,"ussd":"*555*5#","speed":"","note":"","unlimited":false,"order":41},{"id":"irancell_80g_90d","op":"irancell","tech":"fd","name":"80 گیگابایت 90 روزه","volume":80,"validityDays":90,"price":944790,"basePrice":858900,"ussd":"*555*5#","speed":"","note":"","unlimited":false,"order":42},{"id":"irancell_100g_120d","op":"irancell","tech":"fd","name":"100 گیگابایت 120 روزه","volume":100,"validityDays":120,"price":1162700,"basePrice":1057000,"ussd":"*555*5#","speed":"","note":"","unlimited":false,"order":43},{"id":"rightel_1g_1d","op":"rightel","tech":"fd","name":"1 گیگابایت 1 روزه","volume":1,"validityDays":1,"price":18150,"basePrice":16500,"ussd":"*200#","speed":"","note":"","unlimited":false,"order":44},{"id":"rightel_3g_1d","op":"rightel","tech":"fd","name":"3 گیگابایت 1 روزه","volume":3,"validityDays":1,"price":31900,"basePrice":29000,"ussd":"*200#","speed":"","note":"","unlimited":false,"order":45},{"id":"rightel_1g_3d","op":"rightel","tech":"fd","name":"1 گیگابایت 3 روزه","volume":1,"validityDays":3,"price":23760,"basePrice":21600,"ussd":"*200#","speed":"","note":"","unlimited":false,"order":46},{"id":"rightel_3g_3d","op":"rightel","tech":"fd","name":"3 گیگابایت 3 روزه","volume":3,"validityDays":3,"price":34760,"basePrice":31600,"ussd":"*200#","speed":"","note":"","unlimited":false,"order":47},{"id":"rightel_1g_7d","op":"rightel","tech":"fd","name":"1 گیگابایت 7 روزه","volume":1,"validityDays":7,"price":27610,"basePrice":25100,"ussd":"*200#","speed":"","note":"","unlimited":false,"order":48},{"id":"rightel_3g_7d","op":"rightel","tech":"fd","name":"3 گیگابایت 7 روزه","volume":3,"validityDays":7,"price":40590,"basePrice":36900,"ussd":"*200#","speed":"","note":"","unlimited":false,"order":49},{"id":"rightel_6g_7d","op":"rightel","tech":"fd","name":"6 گیگابایت 7 روزه","volume":6,"validityDays":7,"price":55220,"basePrice":50200,"ussd":"*200#","speed":"","note":"","unlimited":false,"order":50},{"id":"rightel_1.5g_15d","op":"rightel","tech":"fd","name":"1٫5 گیگابایت 15 روزه","volume":1.5,"validityDays":15,"price":32010,"basePrice":29100,"ussd":"*200#","speed":"","note":"","unlimited":false,"order":51},{"id":"rightel_5g_15d","op":"rightel","tech":"fd","name":"5 گیگابایت 15 روزه","volume":5,"validityDays":15,"price":57200,"basePrice":52000,"ussd":"*200#","speed":"","note":"","unlimited":false,"order":52},{"id":"rightel_1g_30d","op":"rightel","tech":"fd","name":"1 گیگابایت 30 روزه","volume":1,"validityDays":30,"price":28710,"basePrice":26100,"ussd":"*200#","speed":"","note":"","unlimited":false,"order":53},{"id":"rightel_2g_30d","op":"rightel","tech":"fd","name":"2 گیگابایت 30 روزه","volume":2,"validityDays":30,"price":39270,"basePrice":35700,"ussd":"*200#","speed":"","note":"","unlimited":false,"order":54},{"id":"rightel_3g_30d","op":"rightel","tech":"fd","name":"3 گیگابایت 30 روزه","volume":3,"validityDays":30,"price":51920,"basePrice":47200,"ussd":"*200#","speed":"","note":"","unlimited":false,"order":55},{"id":"rightel_4g_30d","op":"rightel","tech":"fd","name":"4 گیگابایت 30 روزه","volume":4,"validityDays":30,"price":58080,"basePrice":52800,"ussd":"*200#","speed":"","note":"","unlimited":false,"order":56},{"id":"rightel_5g_30d","op":"rightel","tech":"fd","name":"5 گیگابایت 30 روزه","volume":5,"validityDays":30,"price":63910,"basePrice":58100,"ussd":"*200#","speed":"","note":"","unlimited":false,"order":57},{"id":"rightel_6g_30d","op":"rightel","tech":"fd","name":"6 گیگابایت 30 روزه","volume":6,"validityDays":30,"price":72600,"basePrice":66000,"ussd":"*200#","speed":"","note":"","unlimited":false,"order":58},{"id":"rightel_10g_30d","op":"rightel","tech":"fd","name":"10 گیگابایت 30 روزه","volume":10,"validityDays":30,"price":115500,"basePrice":105000,"ussd":"*200#","speed":"","note":"","unlimited":false,"order":59},{"id":"rightel_20g_30d","op":"rightel","tech":"fd","name":"20 گیگابایت 30 روزه","volume":20,"validityDays":30,"price":224400,"basePrice":204000,"ussd":"*200#","speed":"","note":"","unlimited":false,"order":60},{"id":"rightel_30g_30d","op":"rightel","tech":"fd","name":"30 گیگابایت 30 روزه","volume":30,"validityDays":30,"price":330000,"basePrice":300000,"ussd":"*200#","speed":"","note":"","unlimited":false,"order":61},{"id":"rightel_50g_30d","op":"rightel","tech":"fd","name":"50 گیگابایت 30 روزه","volume":50,"validityDays":30,"price":528000,"basePrice":480000,"ussd":"*200#","speed":"","note":"","unlimited":false,"order":62},{"id":"rightel_15g_60d","op":"rightel","tech":"fd","name":"15 گیگابایت 60 روزه","volume":15,"validityDays":60,"price":198000,"basePrice":180000,"ussd":"*200#","speed":"","note":"","unlimited":false,"order":63},{"id":"rightel_35g_60d","op":"rightel","tech":"fd","name":"35 گیگابایت 60 روزه","volume":35,"validityDays":60,"price":442750,"basePrice":402500,"ussd":"*200#","speed":"","note":"","unlimited":false,"order":64},{"id":"rightel_45g_90d","op":"rightel","tech":"fd","name":"45 گیگابایت 90 روزه","volume":45,"validityDays":90,"price":515900,"basePrice":469000,"ussd":"*200#","speed":"","note":"","unlimited":false,"order":65},{"id":"rightel_60g_90d","op":"rightel","tech":"fd","name":"60 گیگابایت 90 روزه","volume":60,"validityDays":90,"price":665500,"basePrice":605000,"ussd":"*200#","speed":"","note":"","unlimited":false,"order":66},{"id":"rightel_50g_180d","op":"rightel","tech":"fd","name":"50 گیگابایت 180 روزه","volume":50,"validityDays":180,"price":539000,"basePrice":490000,"ussd":"*200#","speed":"","note":"","unlimited":false,"order":67},{"id":"rightel_80g_180d","op":"rightel","tech":"fd","name":"80 گیگابایت 180 روزه","volume":80,"validityDays":180,"price":816200,"basePrice":742000,"ussd":"*200#","speed":"","note":"","unlimited":false,"order":68},{"id":"rightel_150g_365d","op":"rightel","tech":"fd","name":"150 گیگابایت 365 روزه","volume":150,"validityDays":365,"price":1362900,"basePrice":1239000,"ussd":"*200#","speed":"","note":"","unlimited":false,"order":69},{"id":"rightel_300g_365d","op":"rightel","tech":"fd","name":"300 گیگابایت 365 روزه","volume":300,"validityDays":365,"price":2602600,"basePrice":2366000,"ussd":"*200#","speed":"","note":"","unlimited":false,"order":70},{"id":"irancell_td_7g_7d","op":"irancell","tech":"td","name":"۷ گیگابایت ۷ روزه","volume":7,"validityDays":7,"price":73040,"basePrice":66400,"ussd":"*555*8#","speed":"TD-LTE","note":"","unlimited":false,"order":71},{"id":"irancell_td_14g_7d","op":"irancell","tech":"td","name":"۱۴ گیگابایت ۷ روزه","volume":14,"validityDays":7,"price":128645,"basePrice":116950,"ussd":"*555*8#","speed":"TD-LTE","note":"","unlimited":false,"order":72},{"id":"irancell_td_10g_30d","op":"irancell","tech":"td","name":"۱۰ گیگابایت ۳۰ روزه","volume":10,"validityDays":30,"price":90706,"basePrice":82460,"ussd":"*555*8#","speed":"TD-LTE","note":"","unlimited":false,"order":73},{"id":"irancell_td_15g_30d","op":"irancell","tech":"td","name":"۱۵ گیگابایت ۳۰ روزه","volume":15,"validityDays":30,"price":119933,"basePrice":109030,"ussd":"*555*8#","speed":"TD-LTE","note":"","unlimited":false,"order":74},{"id":"irancell_td_30g_30d","op":"irancell","tech":"td","name":"۳۰ گیگابایت ۳۰ روزه","volume":30,"validityDays":30,"price":189706,"basePrice":172460,"ussd":"*555*8#","speed":"TD-LTE","note":"","unlimited":false,"order":75},{"id":"irancell_td_50g_30d","op":"irancell","tech":"td","name":"۵۰ گیگابایت ۳۰ روزه","volume":50,"validityDays":30,"price":257301,"basePrice":233910,"ussd":"*555*8#","speed":"TD-LTE","note":"","unlimited":false,"order":76},{"id":"irancell_td_90g_30d","op":"irancell","tech":"td","name":"۹۰ گیگابایت ۳۰ روزه","volume":90,"validityDays":30,"price":399036,"basePrice":362760,"ussd":"*555*8#","speed":"TD-LTE","note":"","unlimited":false,"order":77},{"id":"irancell_td_120g_90d","op":"irancell","tech":"td","name":"۱۲۰ گیگابایت ۹۰ روزه","volume":120,"validityDays":90,"price":643280,"basePrice":584800,"ussd":"*555*8#","speed":"TD-LTE","note":"","unlimited":false,"order":78},{"id":"irancell_td_300g_180d","op":"irancell","tech":"td","name":"۳۰۰ گیگابایت ۱۸۰ روزه","volume":300,"validityDays":180,"price":1314907,"basePrice":1195370,"ussd":"*555*8#","speed":"TD-LTE","note":"","unlimited":false,"order":79},{"id":"irancell_td_600g_365d","op":"irancell","tech":"td","name":"۶۰۰ گیگابایت ۳۶۵ روزه","volume":600,"validityDays":365,"price":2542617,"basePrice":2311470,"ussd":"*555*8#","speed":"TD-LTE","note":"","unlimited":false,"order":80},{"id":"rightel_td_15g_30d","op":"rightel","tech":"td","name":"۱۵ گیگابایت ۳۰ روزه","volume":15,"validityDays":30,"price":117645,"basePrice":106950,"ussd":"*200#","speed":"TD-LTE","note":"ویژه مودم/سیم‌کارت دیتا","unlimited":false,"order":81},{"id":"rightel_td_35g_30d","op":"rightel","tech":"td","name":"۳۵ گیگابایت ۳۰ روزه","volume":35,"validityDays":30,"price":232100,"basePrice":211000,"ussd":"*200#","speed":"TD-LTE","note":"ویژه مودم/سیم‌کارت دیتا","unlimited":false,"order":82},{"id":"rightel_td_55g_30d","op":"rightel","tech":"td","name":"۵۵ گیگابایت ۳۰ روزه","volume":55,"validityDays":30,"price":264990,"basePrice":240900,"ussd":"*200#","speed":"TD-LTE","note":"ویژه مودم/سیم‌کارت دیتا","unlimited":false,"order":83},{"id":"rightel_td_80g_30d","op":"rightel","tech":"td","name":"۸۰ گیگابایت ۳۰ روزه","volume":80,"validityDays":30,"price":349140,"basePrice":317400,"ussd":"*200#","speed":"TD-LTE","note":"ویژه مودم/سیم‌کارت دیتا","unlimited":false,"order":84},{"id":"rightel_td_100g_30d","op":"rightel","tech":"td","name":"۱۰۰ گیگابایت ۳۰ روزه","volume":100,"validityDays":30,"price":458040,"basePrice":416400,"ussd":"*200#","speed":"TD-LTE","note":"ویژه مودم/سیم‌کارت دیتا","unlimited":false,"order":85},{"id":"rightel_td_100g_90d","op":"rightel","tech":"td","name":"۱۰۰ گیگابایت ۹۰ روزه","volume":100,"validityDays":90,"price":590700,"basePrice":537000,"ussd":"*200#","speed":"TD-LTE","note":"ویژه مودم/سیم‌کارت دیتا","unlimited":false,"order":86},{"id":"rightel_td_300g_365d","op":"rightel","tech":"td","name":"۳۰۰ گیگابایت ۳۶۵ روزه","volume":300,"validityDays":365,"price":1706100,"basePrice":1551000,"ussd":"*200#","speed":"TD-LTE","note":"ویژه مودم/سیم‌کارت دیتا","unlimited":false,"order":87},{"id":"aptel_1g_1d","op":"aptel","tech":"fd","name":"۱ گیگابایت ۱ روزه","volume":1,"validityDays":1,"price":15400,"basePrice":14000,"ussd":"*99*3*2*1#","speed":"","note":"","unlimited":false,"order":88},{"id":"aptel_2g_3d","op":"aptel","tech":"fd","name":"۲ گیگابایت ۳ روزه","volume":2,"validityDays":3,"price":23100,"basePrice":21000,"ussd":"*99*3*2*3#","speed":"","note":"","unlimited":false,"order":89},{"id":"aptel_2g_7d","op":"aptel","tech":"fd","name":"۲ گیگابایت ۷ روزه","volume":2,"validityDays":7,"price":29700,"basePrice":27000,"ussd":"*99*3*2*3#","speed":"","note":"","unlimited":false,"order":90},{"id":"aptel_5g_7d","op":"aptel","tech":"fd","name":"۵ گیگابایت ۷ روزه","volume":5,"validityDays":7,"price":52800,"basePrice":48000,"ussd":"*99*3*2*3#","speed":"","note":"","unlimited":false,"order":91},{"id":"aptel_7g_15d","op":"aptel","tech":"fd","name":"۷ گیگابایت ۱۵ روزه","volume":7,"validityDays":15,"price":70400,"basePrice":64000,"ussd":"*99*3*2*4#","speed":"","note":"","unlimited":false,"order":92},{"id":"aptel_10g_15d","op":"aptel","tech":"fd","name":"۱۰ گیگابایت ۱۵ روزه","volume":10,"validityDays":15,"price":94600,"basePrice":86000,"ussd":"*99*3*2*4#","speed":"","note":"","unlimited":false,"order":93},{"id":"aptel_2g_30d","op":"aptel","tech":"fd","name":"۲ گیگابایت ۳۰ روزه","volume":2,"validityDays":30,"price":36300,"basePrice":33000,"ussd":"*99*3*3*1#","speed":"","note":"","unlimited":false,"order":94},{"id":"aptel_5g_30d","op":"aptel","tech":"fd","name":"۵ گیگابایت ۳۰ روزه","volume":5,"validityDays":30,"price":61600,"basePrice":56000,"ussd":"*99*3*3*1#","speed":"","note":"","unlimited":false,"order":95},{"id":"aptel_10g_30d","op":"aptel","tech":"fd","name":"۱۰ گیگابایت ۳۰ روزه","volume":10,"validityDays":30,"price":104500,"basePrice":95000,"ussd":"*99*3*3*1#","speed":"","note":"","unlimited":false,"order":96},{"id":"aptel_20g_30d","op":"aptel","tech":"fd","name":"۲۰ گیگابایت ۳۰ روزه","volume":20,"validityDays":30,"price":198000,"basePrice":180000,"ussd":"*99*3*3*1#","speed":"","note":"","unlimited":false,"order":97},{"id":"aptel_50g_90d","op":"aptel","tech":"fd","name":"۵۰ گیگابایت ۹۰ روزه","volume":50,"validityDays":90,"price":539000,"basePrice":490000,"ussd":"*99*3*3*2#","speed":"","note":"","unlimited":false,"order":98},{"id":"aptel_50g_180d","op":"aptel","tech":"fd","name":"۵۰ گیگابایت ۱۸۰ روزه","volume":50,"validityDays":180,"price":588500,"basePrice":535000,"ussd":"*99*3*3*3#","speed":"","note":"","unlimited":false,"order":99},{"id":"aptel_100g_365d","op":"aptel","tech":"fd","name":"۱۰۰ گیگابایت ۳۶۵ روزه","volume":100,"validityDays":365,"price":935000,"basePrice":850000,"ussd":"*99*3*3*4#","speed":"","note":"","unlimited":false,"order":100},{"id":"samantel_1g_1d","op":"samantel","tech":"fd","name":"۱ گیگابایت ۱ روزه","volume":1,"validityDays":1,"price":17600,"basePrice":16000,"ussd":"*9*3*1*1*1#","speed":"","note":"جمعه‌ها ۴۰٪ تخفیف","unlimited":false,"order":101},{"id":"samantel_1g_7d","op":"samantel","tech":"fd","name":"۱ گیگابایت ۷ روزه","volume":1,"validityDays":7,"price":18700,"basePrice":17000,"ussd":"*9*3*1*1*2#","speed":"","note":"جمعه‌ها ۴۰٪ تخفیف","unlimited":false,"order":102},{"id":"samantel_3g_14d","op":"samantel","tech":"fd","name":"۳ گیگابایت ۱۴ روزه","volume":3,"validityDays":14,"price":50050,"basePrice":45500,"ussd":"*9*3*1*1*7#","speed":"","note":"جمعه‌ها ۴۰٪ تخفیف","unlimited":false,"order":103},{"id":"samantel_3g_30d","op":"samantel","tech":"fd","name":"۳ گیگابایت ۳۰ روزه","volume":3,"validityDays":30,"price":53900,"basePrice":49000,"ussd":"*9*3*1*2*1#","speed":"","note":"جمعه‌ها ۴۰٪ تخفیف","unlimited":false,"order":104},{"id":"samantel_4g_30d","op":"samantel","tech":"fd","name":"۴ گیگابایت ۳۰ روزه","volume":4,"validityDays":30,"price":64900,"basePrice":59000,"ussd":"*9*3*1*2*1#","speed":"","note":"جمعه‌ها ۴۰٪ تخفیف","unlimited":false,"order":105},{"id":"samantel_8g_30d","op":"samantel","tech":"fd","name":"۸ گیگابایت ۳۰ روزه","volume":8,"validityDays":30,"price":101200,"basePrice":92000,"ussd":"*9*3*1*2*1#","speed":"","note":"طرح اینترنت دو برابر در صورت فعال بودن","unlimited":false,"order":106},{"id":"samantel_10g_30d","op":"samantel","tech":"fd","name":"۱۰ گیگابایت ۳۰ روزه","volume":10,"validityDays":30,"price":121000,"basePrice":110000,"ussd":"*9*3*1*2*1#","speed":"","note":"طرح اینترنت دو برابر در صورت فعال بودن","unlimited":false,"order":107},{"id":"samantel_20g_30d","op":"samantel","tech":"fd","name":"۲۰ گیگابایت ۳۰ روزه","volume":20,"validityDays":30,"price":242000,"basePrice":220000,"ussd":"*9*3*1*2*1#","speed":"","note":"","unlimited":false,"order":108},{"id":"samantel_10g_60d","op":"samantel","tech":"fd","name":"۱۰ گیگابایت ۶۰ روزه","volume":10,"validityDays":60,"price":126500,"basePrice":115000,"ussd":"*9*3*1*2*2#","speed":"","note":"جمعه‌ها ۴۰٪ تخفیف","unlimited":false,"order":109},{"id":"samantel_36g_180d","op":"samantel","tech":"fd","name":"۳۶ گیگابایت ۱۸۰ روزه","volume":36,"validityDays":180,"price":392700,"basePrice":357000,"ussd":"*9*3*1*3*1#","speed":"","note":"جمعه‌ها ۴۰٪ تخفیف","unlimited":false,"order":110},{"id":"samantel_150g_365d","op":"samantel","tech":"fd","name":"۱۵۰ گیگابایت ۳۶۵ روزه","volume":150,"validityDays":365,"price":1441000,"basePrice":1310000,"ussd":"*9*3*1*3*6#","speed":"","note":"","unlimited":false,"order":111},{"id":"samantel_td_10g_30d","op":"samantel","tech":"td","name":"۱۰ گیگابایت ۳۰ روزه","volume":10,"validityDays":30,"price":104500,"basePrice":95000,"ussd":"","speed":"TD-LTE","note":"طرح تمدید TD-LTE","unlimited":false,"order":112},{"id":"samantel_td_20g_30d","op":"samantel","tech":"td","name":"۲۰ گیگابایت ۳۰ روزه","volume":20,"validityDays":30,"price":204600,"basePrice":186000,"ussd":"","speed":"TD-LTE","note":"طرح تمدید TD-LTE","unlimited":false,"order":113},{"id":"samantel_td_50g_30d","op":"samantel","tech":"td","name":"۵۰ گیگابایت ۳۰ روزه","volume":50,"validityDays":30,"price":500500,"basePrice":455000,"ussd":"","speed":"TD-LTE","note":"طرح تمدید TD-LTE","unlimited":false,"order":114},{"id":"samantel_td_70g_90d","op":"samantel","tech":"td","name":"۷۰ گیگابایت ۹۰ روزه","volume":70,"validityDays":90,"price":523600,"basePrice":476000,"ussd":"","speed":"TD-LTE","note":"طرح تمدید TD-LTE","unlimited":false,"order":115},{"id":"samantel_td_80g_180d","op":"samantel","tech":"td","name":"۸۰ گیگابایت ۱۸۰ روزه","volume":80,"validityDays":180,"price":598400,"basePrice":544000,"ussd":"","speed":"TD-LTE","note":"طرح تمدید TD-LTE","unlimited":false,"order":116},{"id":"samantel_td_250g_365d","op":"samantel","tech":"td","name":"۲۵۰ گیگابایت ۳۶۵ روزه","volume":250,"validityDays":365,"price":1705000,"basePrice":1550000,"ussd":"","speed":"TD-LTE","note":"طرح تمدید TD-LTE","unlimited":false,"order":117},{"id":"shatelmobile_1g_1d","op":"shatelmobile","tech":"fd","name":"۱ گیگابایت ۱ روزه","volume":1,"validityDays":1,"price":16720,"basePrice":15200,"ussd":"","speed":"","note":"","unlimited":false,"order":118},{"id":"shatelmobile_2.5g_1d","op":"shatelmobile","tech":"fd","name":"۲٫۵ گیگابایت ۱ روزه","volume":2.5,"validityDays":1,"price":29040,"basePrice":26400,"ussd":"","speed":"","note":"","unlimited":false,"order":119},{"id":"shatelmobile_2.5g_3d","op":"shatelmobile","tech":"fd","name":"۲٫۵ گیگابایت ۳ روزه","volume":2.5,"validityDays":3,"price":31570,"basePrice":28700,"ussd":"","speed":"","note":"","unlimited":false,"order":120},{"id":"shatelmobile_1.5g_7d","op":"shatelmobile","tech":"fd","name":"۱٫۵ گیگابایت ۷ روزه","volume":1.5,"validityDays":7,"price":30580,"basePrice":27800,"ussd":"","speed":"","note":"","unlimited":false,"order":121},{"id":"shatelmobile_4g_7d","op":"shatelmobile","tech":"fd","name":"۴ گیگابایت ۷ روزه","volume":4,"validityDays":7,"price":46750,"basePrice":42500,"ussd":"","speed":"","note":"","unlimited":false,"order":122},{"id":"shatelmobile_2g_30d","op":"shatelmobile","tech":"fd","name":"۲ گیگابایت ۳۰ روزه","volume":2,"validityDays":30,"price":39270,"basePrice":35700,"ussd":"","speed":"","note":"","unlimited":false,"order":123},{"id":"shatelmobile_4g_30d","op":"shatelmobile","tech":"fd","name":"۴ گیگابایت ۳۰ روزه","volume":4,"validityDays":30,"price":60610,"basePrice":55100,"ussd":"","speed":"","note":"","unlimited":false,"order":124},{"id":"shatelmobile_6g_30d","op":"shatelmobile","tech":"fd","name":"۶ گیگابایت ۳۰ روزه","volume":6,"validityDays":30,"price":78540,"basePrice":71400,"ussd":"","speed":"","note":"","unlimited":false,"order":125},{"id":"shatelmobile_10g_30d","op":"shatelmobile","tech":"fd","name":"۱۰ گیگابایت ۳۰ روزه","volume":10,"validityDays":30,"price":109340,"basePrice":99400,"ussd":"","speed":"","note":"","unlimited":false,"order":126},{"id":"shatelmobile_30g_30d","op":"shatelmobile","tech":"fd","name":"۳۰ گیگابایت ۳۰ روزه","volume":30,"validityDays":30,"price":331100,"basePrice":301000,"ussd":"","speed":"","note":"","unlimited":false,"order":127},{"id":"shatelmobile_35g_90d","op":"shatelmobile","tech":"fd","name":"۳۵ گیگابایت ۹۰ روزه","volume":35,"validityDays":90,"price":412720,"basePrice":375200,"ussd":"","speed":"","note":"","unlimited":false,"order":128},{"id":"shatelmobile_60g_180d","op":"shatelmobile","tech":"fd","name":"۶۰ گیگابایت ۱۸۰ روزه","volume":60,"validityDays":180,"price":762300,"basePrice":693000,"ussd":"","speed":"","note":"","unlimited":false,"order":129},{"id":"mobinnet_td_10g_30d","op":"mobinnet","tech":"td","name":"۱۰ گیگابایت ۳۰ روزه","volume":10,"validityDays":30,"price":115500,"basePrice":105000,"ussd":"","speed":"TD-LTE · مودم رومیزی/جیبی","note":"طرح تمدید LTE","unlimited":false,"order":130},{"id":"mobinnet_td_20g_30d","op":"mobinnet","tech":"td","name":"۲۰ گیگابایت ۳۰ روزه","volume":20,"validityDays":30,"price":200200,"basePrice":182000,"ussd":"","speed":"TD-LTE · مودم رومیزی/جیبی","note":"طرح تمدید LTE","unlimited":false,"order":131},{"id":"mobinnet_td_35g_30d","op":"mobinnet","tech":"td","name":"۳۵ گیگابایت ۳۰ روزه","volume":35,"validityDays":30,"price":277200,"basePrice":252000,"ussd":"","speed":"TD-LTE · مودم رومیزی/جیبی","note":"طرح تمدید LTE","unlimited":false,"order":132},{"id":"mobinnet_td_50g_30d","op":"mobinnet","tech":"td","name":"۵۰ گیگابایت ۳۰ روزه","volume":50,"validityDays":30,"price":308000,"basePrice":280000,"ussd":"","speed":"TD-LTE · مودم رومیزی/جیبی","note":"طرح تمدید LTE","unlimited":false,"order":133},{"id":"mobinnet_td_80g_30d","op":"mobinnet","tech":"td","name":"۸۰ گیگابایت ۳۰ روزه","volume":80,"validityDays":30,"price":462000,"basePrice":420000,"ussd":"","speed":"TD-LTE · مودم رومیزی/جیبی","note":"طرح تمدید LTE","unlimited":false,"order":134},{"id":"mobinnet_td_120g_30d","op":"mobinnet","tech":"td","name":"۱۲۰ گیگابایت ۳۰ روزه","volume":120,"validityDays":30,"price":616000,"basePrice":560000,"ussd":"","speed":"TD-LTE · مودم رومیزی/جیبی","note":"طرح تمدید LTE","unlimited":false,"order":135},{"id":"mobinnet_td_100g_90d","op":"mobinnet","tech":"td","name":"۱۰۰ گیگابایت ۹۰ روزه","volume":100,"validityDays":90,"price":693000,"basePrice":630000,"ussd":"","speed":"TD-LTE · مودم رومیزی/جیبی","note":"طرح تمدید LTE","unlimited":false,"order":136},{"id":"mobinnet_td_400g_180d","op":"mobinnet","tech":"td","name":"۴۰۰ گیگابایت ۱۸۰ روزه","volume":400,"validityDays":180,"price":1801800,"basePrice":1638000,"ussd":"","speed":"TD-LTE · مودم رومیزی/جیبی","note":"طرح تمدید LTE","unlimited":false,"order":137},{"id":"mobinnet_td_1200g_365d","op":"mobinnet","tech":"td","name":"۱۲۰۰ گیگابایت ۳۶۵ روزه","volume":1200,"validityDays":365,"price":4774000,"basePrice":4340000,"ussd":"","speed":"TD-LTE · مودم رومیزی/جیبی","note":"طرح تمدید LTE","unlimited":false,"order":138},{"id":"mobinnet_fiber_50g_30d","op":"mobinnet","tech":"adsl","name":"۵۰ گیگابایت ۳۰ روزه","volume":50,"validityDays":30,"price":264000,"basePrice":240000,"ussd":"","speed":"فیبر نوری تا ۱۰۰۰ مگابیت","note":"طرح تمدید فیبر نوری؛ نصب/مودم جداگانه","unlimited":false,"order":139},{"id":"mobinnet_fiber_100g_30d","op":"mobinnet","tech":"adsl","name":"۱۰۰ گیگابایت ۳۰ روزه","volume":100,"validityDays":30,"price":488400,"basePrice":444000,"ussd":"","speed":"فیبر نوری تا ۱۰۰۰ مگابیت","note":"طرح تمدید فیبر نوری؛ نصب/مودم جداگانه","unlimited":false,"order":140},{"id":"mobinnet_fiber_200g_30d","op":"mobinnet","tech":"adsl","name":"۲۰۰ گیگابایت ۳۰ روزه","volume":200,"validityDays":30,"price":792000,"basePrice":720000,"ussd":"","speed":"فیبر نوری تا ۱۰۰۰ مگابیت","note":"طرح تمدید فیبر نوری؛ نصب/مودم جداگانه","unlimited":false,"order":141},{"id":"mobinnet_fiber_500g_30d","op":"mobinnet","tech":"adsl","name":"۵۰۰ گیگابایت ۳۰ روزه","volume":500,"validityDays":30,"price":1584000,"basePrice":1440000,"ussd":"","speed":"فیبر نوری تا ۱۰۰۰ مگابیت","note":"طرح تمدید فیبر نوری؛ نصب/مودم جداگانه","unlimited":false,"order":142},{"id":"mobinnet_fiber_150g_90d","op":"mobinnet","tech":"adsl","name":"۱۵۰ گیگابایت ۹۰ روزه","volume":150,"validityDays":90,"price":752400,"basePrice":684000,"ussd":"","speed":"فیبر نوری تا ۱۰۰۰ مگابیت","note":"طرح تمدید فیبر نوری؛ نصب/مودم جداگانه","unlimited":false,"order":143},{"id":"mobinnet_fiber_310g_180d","op":"mobinnet","tech":"adsl","name":"۳۱۰ گیگابایت ۱۸۰ روزه","volume":310,"validityDays":180,"price":1473120,"basePrice":1339200,"ussd":"","speed":"فیبر نوری تا ۱۰۰۰ مگابیت","note":"طرح تمدید فیبر نوری؛ نصب/مودم جداگانه","unlimited":false,"order":144},{"id":"zitel_unlimited_30d","op":"zitel","tech":"td","name":"نامحدود ۳۰ روزه","volume":null,"validityDays":30,"price":1084681,"basePrice":986074,"ussd":"","speed":"TD-LTE تا ۴۰ مگابیت","note":"نامحدود؛ مودم اوتدور و ودیعه ۳ میلیون تومان جداگانه","unlimited":true,"order":145},{"id":"zitel_unlimited_90d","op":"zitel","tech":"td","name":"نامحدود ۹۰ روزه","volume":null,"validityDays":90,"price":3254045,"basePrice":2958223,"ussd":"","speed":"TD-LTE تا ۴۰ مگابیت","note":"نامحدود؛ مودم اوتدور و ودیعه ۳ میلیون تومان جداگانه","unlimited":true,"order":146},{"id":"zitel_unlimited_180d","op":"zitel","tech":"td","name":"نامحدود ۱۸۰ روزه","volume":null,"validityDays":180,"price":6117605,"basePrice":5561459,"ussd":"","speed":"TD-LTE تا ۴۰ مگابیت","note":"نامحدود؛ مودم اوتدور و ودیعه ۳ میلیون تومان جداگانه","unlimited":true,"order":147},{"id":"zitel_unlimited_365d","op":"zitel","tech":"td","name":"نامحدود ۳۶۵ روزه","volume":null,"validityDays":365,"price":11454240,"basePrice":10412945,"ussd":"","speed":"TD-LTE تا ۴۰ مگابیت","note":"نامحدود؛ مودم اوتدور و ودیعه ۳ میلیون تومان جداگانه","unlimited":true,"order":148},{"id":"tci_adsl_4m_21g_30d","op":"tci","tech":"adsl","name":"۲۱ گیگابایت ۳۰ روزه","volume":21,"validityDays":30,"price":120230,"basePrice":109300,"ussd":"","speed":"ADSL2+ تا ۴ مگابیت","note":"هزینه دایری و مودم جداگانه","unlimited":false,"order":149},{"id":"tci_adsl_8m_21g_30d","op":"tci","tech":"adsl","name":"۲۱ گیگابایت ۳۰ روزه","volume":21,"validityDays":30,"price":135190,"basePrice":122900,"ussd":"","speed":"ADSL2+ تا ۸ مگابیت","note":"هزینه دایری و مودم جداگانه","unlimited":false,"order":150},{"id":"tci_adsl_4m_25g_30d","op":"tci","tech":"adsl","name":"۲۵ گیگابایت ۳۰ روزه","volume":25,"validityDays":30,"price":165000,"basePrice":150000,"ussd":"","speed":"ADSL2+ تا ۴ مگابیت","note":"هزینه دایری و مودم جداگانه","unlimited":false,"order":151},{"id":"tci_adsl_16m_21g_30d","op":"tci","tech":"adsl","name":"۲۱ گیگابایت ۳۰ روزه","volume":21,"validityDays":30,"price":180290,"basePrice":163900,"ussd":"","speed":"ADSL2+ تا ۱۶ مگابیت","note":"هزینه دایری و مودم جداگانه","unlimited":false,"order":152},{"id":"tci_fiber_45g_30d","op":"tci","tech":"adsl","name":"۴۵ گیگابایت ۳۰ روزه","volume":45,"validityDays":30,"price":209000,"basePrice":190000,"ussd":"","speed":"فیبر نوری تا ۱۰۰۰ مگابیت","note":"تانومـا؛ هزینه دایری و مودم جداگانه","unlimited":false,"order":153},{"id":"tci_adsl_16m_35g_30d","op":"tci","tech":"adsl","name":"۳۵ گیگابایت ۳۰ روزه","volume":35,"validityDays":30,"price":247500,"basePrice":225000,"ussd":"","speed":"ADSL2+ تا ۱۶ مگابیت","note":"هزینه دایری و مودم جداگانه","unlimited":false,"order":154},{"id":"tci_adsl_4m_50g_30d","op":"tci","tech":"adsl","name":"۵۰ گیگابایت ۳۰ روزه","volume":50,"validityDays":30,"price":268180,"basePrice":243800,"ussd":"","speed":"ADSL2+ تا ۴ مگابیت","note":"هزینه دایری و مودم جداگانه","unlimited":false,"order":155},{"id":"tci_fiber_60g_30d","op":"tci","tech":"adsl","name":"۶۰ گیگابایت ۳۰ روزه","volume":60,"validityDays":30,"price":275000,"basePrice":250000,"ussd":"","speed":"فیبر نوری تا 1000 مگابیت","note":"تانومـا؛ هزینه دایری و مودم جداگانه","unlimited":false,"order":156},{"id":"tci_vdsl_20m_60g_30d","op":"tci","tech":"adsl","name":"۶۰ گیگابایت ۳۰ روزه","volume":60,"validityDays":30,"price":360800,"basePrice":328000,"ussd":"","speed":"VDSL تا ۲۰ مگابیت","note":"هزینه دایری و مودم جداگانه","unlimited":false,"order":157},{"id":"tci_adsl_8m_70g_30d","op":"tci","tech":"adsl","name":"۷۰ گیگابایت ۳۰ روزه","volume":70,"validityDays":30,"price":362270,"basePrice":329336,"ussd":"","speed":"ADSL2+ تا ۸ مگابیت","note":"هزینه دایری و مودم جداگانه","unlimited":false,"order":158},{"id":"tci_fiber_90g_30d","op":"tci","tech":"adsl","name":"۹۰ گیگابایت ۳۰ روزه","volume":90,"validityDays":30,"price":385000,"basePrice":350000,"ussd":"","speed":"فیبر نوری تا ۱۰۰۰ مگابیت","note":"تانومـا؛ هزینه دایری و مودم جداگانه","unlimited":false,"order":159},{"id":"tci_vdsl_30m_70g_30d","op":"tci","tech":"adsl","name":"۷۰ گیگابایت ۳۰ روزه","volume":70,"validityDays":30,"price":385440,"basePrice":350400,"ussd":"","speed":"VDSL تا ۳۰ مگابیت","note":"هزینه دایری و مودم جداگانه","unlimited":false,"order":160},{"id":"tci_adsl_16m_90g_30d","op":"tci","tech":"adsl","name":"۹۰ گیگابایت ۳۰ روزه","volume":90,"validityDays":30,"price":465300,"basePrice":423000,"ussd":"","speed":"ADSL2+ تا ۱۶ مگابیت","note":"هزینه دایری و مودم جداگانه","unlimited":false,"order":161},{"id":"tci_adsl_4m_100g_30d","op":"tci","tech":"adsl","name":"۱۰۰ گیگابایت ۳۰ روزه","volume":100,"validityDays":30,"price":474540,"basePrice":431400,"ussd":"","speed":"ADSL2+ تا ۴ مگابیت","note":"هزینه دایری و مودم جداگانه","unlimited":false,"order":162},{"id":"asiatech_td_10g_30d","op":"asiatech","tech":"td","name":"۱۰ گیگابایت ۳۰ روزه","volume":10,"validityDays":30,"price":132000,"basePrice":120000,"ussd":"","speed":"TD-LTE تا ۸۰ مگابیت","note":"طرح تمدید LTE","unlimited":false,"order":163},{"id":"asiatech_td_50g_30d","op":"asiatech","tech":"td","name":"۵۰ گیگابایت ۳۰ روزه","volume":50,"validityDays":30,"price":616000,"basePrice":560000,"ussd":"","speed":"TD-LTE تا ۸۰ مگابیت","note":"طرح تمدید LTE","unlimited":false,"order":164},{"id":"asiatech_td_80g_30d","op":"asiatech","tech":"td","name":"۸۰ گیگابایت ۳۰ روزه","volume":80,"validityDays":30,"price":932800,"basePrice":848000,"ussd":"","speed":"TD-LTE تا ۸۰ مگابیت","note":"طرح تمدید LTE","unlimited":false,"order":165},{"id":"asiatech_td_120g_30d","op":"asiatech","tech":"td","name":"۱۲۰ گیگابایت ۳۰ روزه","volume":120,"validityDays":30,"price":1386000,"basePrice":1260000,"ussd":"","speed":"TD-LTE تا ۸۰ مگابیت","note":"طرح تمدید LTE","unlimited":false,"order":166},{"id":"asiatech_td_250g_30d","op":"asiatech","tech":"td","name":"۲۵۰ گیگابایت ۳۰ روزه","volume":250,"validityDays":30,"price":2750000,"basePrice":2500000,"ussd":"","speed":"TD-LTE تا ۸۰ مگابیت","note":"طرح تمدید LTE","unlimited":false,"order":167},{"id":"asiatech_td_150g_90d","op":"asiatech","tech":"td","name":"۱۵۰ گیگابایت ۹۰ روزه","volume":150,"validityDays":90,"price":1952500,"basePrice":1775000,"ussd":"","speed":"TD-LTE تا ۸۰ مگابیت","note":"سرویس ثابت LTE؛ ویژه ثبت‌نام","unlimited":false,"order":168},{"id":"asiatech_td_300g_180d","op":"asiatech","tech":"td","name":"۳۰۰ گیگابایت ۱۸۰ روزه","volume":300,"validityDays":180,"price":3685000,"basePrice":3350000,"ussd":"","speed":"TD-LTE تا ۸۰ مگابیت","note":"سرویس ثابت LTE؛ ویژه ثبت‌نام","unlimited":false,"order":169},{"id":"asiatech_td_600g_365d","op":"asiatech","tech":"td","name":"۶۰۰ گیگابایت ۳۶۵ روزه","volume":600,"validityDays":365,"price":7150000,"basePrice":6500000,"ussd":"","speed":"TD-LTE تا ۸۰ مگابیت","note":"سرویس ثابت LTE؛ ویژه ثبت‌نام","unlimited":false,"order":170},{"id":"asiatech_fiber_50g_30d","op":"asiatech","tech":"adsl","name":"۵۰ گیگابایت ۳۰ روزه","volume":50,"validityDays":30,"price":220000,"basePrice":200000,"ussd":"","speed":"فیبر نوری تا ۱۰۰۰ مگابیت","note":"آسیافیبر؛ نصب/مودم جداگانه","unlimited":false,"order":171},{"id":"asiatech_adsl_16m_20g_30d","op":"asiatech","tech":"adsl","name":"۲۰ گیگابایت ۳۰ روزه","volume":20,"validityDays":30,"price":247500,"basePrice":225000,"ussd":"","speed":"ADSL2+ تا ۱۶ مگابیت","note":"نصب/مودم جداگانه","unlimited":false,"order":172},{"id":"asiatech_fiber_100g_30d","op":"asiatech","tech":"adsl","name":"۱۰۰ گیگابایت ۳۰ روزه","volume":100,"validityDays":30,"price":412500,"basePrice":375000,"ussd":"","speed":"فیبر نوری تا ۱۰۰۰ مگابیت","note":"آسیافیبر؛ نصب/مودم جداگانه","unlimited":false,"order":173},{"id":"asiatech_adsl_8m_40g_30d","op":"asiatech","tech":"adsl","name":"۴۰ گیگابایت ۳۰ روزه","volume":40,"validityDays":30,"price":431200,"basePrice":392000,"ussd":"","speed":"ADSL2+ تا ۸ مگابیت","note":"نصب/مودم جداگانه","unlimited":false,"order":174},{"id":"asiatech_vdsl_20m_75g_30d","op":"asiatech","tech":"adsl","name":"۷۵ گیگابایت ۳۰ روزه","volume":75,"validityDays":30,"price":489500,"basePrice":445000,"ussd":"","speed":"VDSL تا ۲۰ مگابیت","note":"نصب/مودم جداگانه","unlimited":false,"order":175},{"id":"asiatech_adsl_4m_60g_30d","op":"asiatech","tech":"adsl","name":"۶۰ گیگابایت ۳۰ روزه","volume":60,"validityDays":30,"price":550000,"basePrice":500000,"ussd":"","speed":"ADSL2+ تا ۴ مگابیت","note":"نصب/مودم جداگانه","unlimited":false,"order":176},{"id":"parsonline_adsl_4m_20g_30d","op":"parsonline","tech":"adsl","name":"۲۰ گیگابایت ۳۰ روزه","volume":20,"validityDays":30,"price":165000,"basePrice":150000,"ussd":"","speed":"ADSL2+ تا ۴ مگابیت","note":"هزینه دایری و مودم جداگانه","unlimited":false,"order":177},{"id":"parsonline_adsl_8m_20g_30d","op":"parsonline","tech":"adsl","name":"۲۰ گیگابایت ۳۰ روزه","volume":20,"validityDays":30,"price":184800,"basePrice":168000,"ussd":"","speed":"ADSL2+ تا ۸ مگابیت","note":"هزینه دایری و مودم جداگانه","unlimited":false,"order":178},{"id":"parsonline_adsl_16m_20g_30d","op":"parsonline","tech":"adsl","name":"۲۰ گیگابایت ۳۰ روزه","volume":20,"validityDays":30,"price":247500,"basePrice":225000,"ussd":"","speed":"ADSL2+ تا ۱۶ مگابیت","note":"هزینه دایری و مودم جداگانه","unlimited":false,"order":179},{"id":"parsonline_adsl_4m_90g_30d","op":"parsonline","tech":"adsl","name":"۹۰ گیگابایت ۳۰ روزه","volume":90,"validityDays":30,"price":451000,"basePrice":410000,"ussd":"","speed":"ADSL2+ تا ۴ مگابیت","note":"هزینه دایری و مودم جداگانه","unlimited":false,"order":180},{"id":"parsonline_adsl_8m_250g_30d","op":"parsonline","tech":"adsl","name":"۲۵۰ گیگابایت ۳۰ روزه","volume":250,"validityDays":30,"price":770000,"basePrice":700000,"ussd":"","speed":"ADSL2+ تا ۸ مگابیت","note":"هزینه دایری و مودم جداگانه","unlimited":false,"order":181},{"id":"parsonline_adsl_12m_300g_30d","op":"parsonline","tech":"adsl","name":"۳۰۰ گیگابایت ۳۰ روزه","volume":300,"validityDays":30,"price":935000,"basePrice":850000,"ussd":"","speed":"ADSL2+ تا ۱۲ مگابیت","note":"هزینه دایری و مودم جداگانه","unlimited":false,"order":182},{"id":"parsonline_adsl_16m_450g_30d","op":"parsonline","tech":"adsl","name":"۴۵۰ گیگابایت ۳۰ روزه","volume":450,"validityDays":30,"price":1100000,"basePrice":1000000,"ussd":"","speed":"ADSL2+ تا ۱۶ مگابیت","note":"هزینه دایری و مودم جداگانه","unlimited":false,"order":183},{"id":"parsonline_adsl_4m_270g_90d","op":"parsonline","tech":"adsl","name":"۲۷۰ گیگابایت ۹۰ روزه","volume":270,"validityDays":90,"price":1353000,"basePrice":1230000,"ussd":"","speed":"ADSL2+ تا ۴ مگابیت","note":"هزینه دایری و مودم جداگانه","unlimited":false,"order":184},{"id":"parsonline_adsl_8m_750g_90d","op":"parsonline","tech":"adsl","name":"۷۵۰ گیگابایت ۹۰ روزه","volume":750,"validityDays":90,"price":2310000,"basePrice":2100000,"ussd":"","speed":"ADSL2+ تا ۸ مگابیت","note":"هزینه دایری و مودم جداگانه","unlimited":false,"order":185},{"id":"parsonline_adsl_16m_1350g_90d","op":"parsonline","tech":"adsl","name":"۱۳۵۰ گیگابایت ۹۰ روزه","volume":1350,"validityDays":90,"price":3300000,"basePrice":3000000,"ussd":"","speed":"ADSL2+ تا ۱۶ مگابیت","note":"هزینه دایری و مودم جداگانه","unlimited":false,"order":186},{"id":"shatel_adsl_4m_20g_30d","op":"shatel","tech":"adsl","name":"۲۰ گیگابایت ۳۰ روزه","volume":20,"validityDays":30,"price":165000,"basePrice":150000,"ussd":"","speed":"ADSL2+ تا ۴ مگابیت","note":"نصب/سیم و مودم جداگانه","unlimited":false,"order":187},{"id":"shatel_adsl_8m_20g_30d","op":"shatel","tech":"adsl","name":"۲۰ گیگابایت ۳۰ روزه","volume":20,"validityDays":30,"price":184800,"basePrice":168000,"ussd":"","speed":"ADSL2+ تا ۸ مگابیت","note":"نصب/سیم و مودم جداگانه","unlimited":false,"order":188},{"id":"shatel_adsl_16m_20g_30d","op":"shatel","tech":"adsl","name":"۲۰ گیگابایت ۳۰ روزه","volume":20,"validityDays":30,"price":247500,"basePrice":225000,"ussd":"","speed":"ADSL2+ تا ۱۶ مگابیت","note":"نصب/سیم و مودم جداگانه","unlimited":false,"order":189},{"id":"shatel_adsl_4m_41g_30d","op":"shatel","tech":"adsl","name":"۴۱ گیگابایت ۳۰ روزه","volume":41,"validityDays":30,"price":453970,"basePrice":412700,"ussd":"","speed":"ADSL2+ تا ۴ مگابیت","note":"نصب/سیم و مودم جداگانه","unlimited":false,"order":190},{"id":"shatel_adsl_8m_58g_30d","op":"shatel","tech":"adsl","name":"۵۸ گیگابایت ۳۰ روزه","volume":58,"validityDays":30,"price":553080,"basePrice":502800,"ussd":"","speed":"ADSL2+ تا ۸ مگابیت","note":"نصب/سیم و مودم جداگانه","unlimited":false,"order":191},{"id":"shatel_vdsl_80m_80g_30d","op":"shatel","tech":"adsl","name":"۸۰ گیگابایت ۳۰ روزه","volume":80,"validityDays":30,"price":628320,"basePrice":571200,"ussd":"","speed":"VDSL تا ۸۰ مگابیت","note":"نصب/سیم و مودم جداگانه","unlimited":false,"order":192},{"id":"shatel_adsl_4m_100g_30d","op":"shatel","tech":"adsl","name":"۱۰۰ گیگابایت ۳۰ روزه","volume":100,"validityDays":30,"price":652080,"basePrice":592800,"ussd":"","speed":"ADSL2+ تا ۴ مگابیت","note":"نصب/سیم و مودم جداگانه","unlimited":false,"order":193},{"id":"shatel_adsl_8m_205g_30d","op":"shatel","tech":"adsl","name":"۲۰۵ گیگابایت ۳۰ روزه","volume":205,"validityDays":30,"price":784190,"basePrice":712900,"ussd":"","speed":"ADSL2+ تا ۸ مگابیت","note":"نصب/سیم و مودم جداگانه","unlimited":false,"order":194},{"id":"shatel_vdsl_80m_100g_30d","op":"shatel","tech":"adsl","name":"۱۰۰ گیگابایت ۳۰ روزه","volume":100,"validityDays":30,"price":785400,"basePrice":714000,"ussd":"","speed":"VDSL تا ۸۰ مگابیت","note":"نصب/سیم و مودم جداگانه","unlimited":false,"order":195},{"id":"shatel_adsl_16m_112g_30d","op":"shatel","tech":"adsl","name":"۱۱۲ گیگابایت ۳۰ روزه","volume":112,"validityDays":30,"price":808940,"basePrice":735400,"ussd":"","speed":"ADSL2+ تا ۱۶ مگابیت","note":"نصب/سیم و مودم جداگانه","unlimited":false,"order":196},{"id":"samantel_14g_30d","op":"samantel","tech":"fd","name":"۱۴ گیگابایت ۳۰ روزه","volume":14,"validityDays":30,"price":173800,"basePrice":158000,"ussd":"*9*3*1*2*1#","speed":"","note":"نذر آب؛ بخشی از مبلغ صرف امور خیریه می‌شود","unlimited":false,"order":197},{"id":"samantel_15g_60d","op":"samantel","tech":"fd","name":"۱۵ گیگابایت ۶۰ روزه","volume":15,"validityDays":60,"price":176000,"basePrice":160000,"ussd":"*9*3*1*2*3#","speed":"","note":"جمعه‌ها ۴۰٪ تخفیف","unlimited":false,"order":198},{"id":"samantel_15g_90d","op":"samantel","tech":"fd","name":"۱۵ گیگابایت ۹۰ روزه","volume":15,"validityDays":90,"price":183700,"basePrice":167000,"ussd":"*9*3*1*2*4#","speed":"","note":"جمعه‌ها ۴۰٪ تخفیف","unlimited":false,"order":199},{"id":"samantel_18g_90d","op":"samantel","tech":"fd","name":"۱۸ گیگابایت ۹۰ روزه","volume":18,"validityDays":90,"price":205700,"basePrice":187000,"ussd":"*9*3*1*2*5#","speed":"","note":"جمعه‌ها ۴۰٪ تخفیف","unlimited":false,"order":200},{"id":"samantel_30g_90d","op":"samantel","tech":"fd","name":"۳۰ گیگابایت ۹۰ روزه","volume":30,"validityDays":90,"price":377300,"basePrice":343000,"ussd":"*9*3*1*2#","speed":"","note":"نذر آب؛ بخشی از مبلغ صرف امور خیریه می‌شود","unlimited":false,"order":201},{"id":"samantel_50g_270d","op":"samantel","tech":"fd","name":"۵۰ گیگابایت ۲۷۰ روزه","volume":50,"validityDays":270,"price":515900,"basePrice":469000,"ussd":"*9*3*1*3*3#","speed":"","note":"جمعه‌ها ۴۰٪ تخفیف","unlimited":false,"order":202},{"id":"samantel_72g_270d","op":"samantel","tech":"fd","name":"۷۲ گیگابایت ۲۷۰ روزه","volume":72,"validityDays":270,"price":742500,"basePrice":675000,"ussd":"*9*3*1*3*4#","speed":"","note":"جمعه‌ها ۴۰٪ تخفیف","unlimited":false,"order":203},{"id":"samantel_80g_365d","op":"samantel","tech":"fd","name":"۸۰ گیگابایت ۳۶۵ روزه","volume":80,"validityDays":365,"price":825000,"basePrice":750000,"ussd":"*9*3*1*3*5#","speed":"","note":"جمعه‌ها ۴۰٪ تخفیف","unlimited":false,"order":204},{"id":"samantel_200g_365d","op":"samantel","tech":"fd","name":"۲۰۰ گیگابایت ۳۶۵ روزه","volume":200,"validityDays":365,"price":2398000,"basePrice":2180000,"ussd":"*9*3*1*3#","speed":"","note":"نذر آب؛ بخشی از مبلغ صرف امور خیریه می‌شود","unlimited":false,"order":205},{"id":"samantel_400g_365d","op":"samantel","tech":"fd","name":"۴۰۰ گیگابایت ۳۶۵ روزه","volume":400,"validityDays":365,"price":3850000,"basePrice":3500000,"ussd":"*9*3*1*3#","speed":"","note":"جمعه‌ها ۴۰٪ تخفیف","unlimited":false,"order":206},{"id":"samantel_td_30g_90d","op":"samantel","tech":"td","name":"۳۰ گیگابایت ۹۰ روزه","volume":30,"validityDays":90,"price":231000,"basePrice":210000,"ussd":"","speed":"TD-LTE","note":"طرح تمدید TD-LTE؛ سرعت ۱ تا ۴۰ مگابیت","unlimited":false,"order":207},{"id":"samantel_td_180g_90d","op":"samantel","tech":"td","name":"۱۸۰ گیگابایت ۹۰ روزه","volume":180,"validityDays":90,"price":1267200,"basePrice":1152000,"ussd":"","speed":"TD-LTE","note":"طرح تمدید TD-LTE؛ سرعت ۱ تا ۴۰ مگابیت","unlimited":false,"order":208},{"id":"samantel_td_200g_180d","op":"samantel","tech":"td","name":"۲۰۰ گیگابایت ۱۸۰ روزه","volume":200,"validityDays":180,"price":1452000,"basePrice":1320000,"ussd":"","speed":"TD-LTE","note":"طرح تمدید TD-LTE؛ سرعت ۱ تا ۴۰ مگابیت","unlimited":false,"order":209},{"id":"samantel_td_500g_180d","op":"samantel","tech":"td","name":"۵۰۰ گیگابایت ۱۸۰ روزه","volume":500,"validityDays":180,"price":3465000,"basePrice":3150000,"ussd":"","speed":"TD-LTE","note":"طرح تمدید TD-LTE؛ سرعت ۱ تا ۴۰ مگابیت","unlimited":false,"order":210},{"id":"samantel_td_600g_365d","op":"samantel","tech":"td","name":"۶۰۰ گیگابایت ۳۶۵ روزه","volume":600,"validityDays":365,"price":4026000,"basePrice":3660000,"ussd":"","speed":"TD-LTE","note":"طرح تمدید TD-LTE؛ سرعت ۱ تا ۴۰ مگابیت","unlimited":false,"order":211},{"id":"samantel_td_1000g_365d","op":"samantel","tech":"td","name":"۱۰۰۰ گیگابایت ۳۶۵ روزه","volume":1000,"validityDays":365,"price":6600000,"basePrice":6000000,"ussd":"","speed":"TD-LTE","note":"طرح تمدید TD-LTE؛ سرعت ۱ تا ۴۰ مگابیت","unlimited":false,"order":212},{"id":"samantel_td_sim_25g_90d","op":"samantel","tech":"td","name":"۲۵ گیگابایت ۹۰ روزه","volume":25,"validityDays":90,"price":412500,"basePrice":375000,"ussd":"","speed":"TD-LTE","note":"سیم‌کارت + ترافیک؛ سرعت ۱ تا ۴۰ مگابیت","unlimited":false,"order":213},{"id":"samantel_td_sim_100g_90d","op":"samantel","tech":"td","name":"۱۰۰ گیگابایت ۹۰ روزه","volume":100,"validityDays":90,"price":968000,"basePrice":880000,"ussd":"","speed":"TD-LTE","note":"سیم‌کارت + ترافیک؛ سرعت ۱ تا ۴۰ مگابیت","unlimited":false,"order":214},{"id":"samantel_td_sim_200g_180d","op":"samantel","tech":"td","name":"۲۰۰ گیگابایت ۱۸۰ روزه","volume":200,"validityDays":180,"price":1672000,"basePrice":1520000,"ussd":"","speed":"TD-LTE","note":"سیم‌کارت + ترافیک؛ سرعت ۱ تا ۴۰ مگابیت","unlimited":false,"order":215},{"id":"samantel_td_sim_400g_180d","op":"samantel","tech":"td","name":"۴۰۰ گیگابایت ۱۸۰ روزه","volume":400,"validityDays":180,"price":3036000,"basePrice":2760000,"ussd":"","speed":"TD-LTE","note":"سیم‌کارت + ترافیک؛ سرعت ۱ تا ۴۰ مگابیت","unlimited":false,"order":216},{"id":"samantel_td_sim_300g_365d","op":"samantel","tech":"td","name":"۳۰۰ گیگابایت ۳۶۵ روزه","volume":300,"validityDays":365,"price":2299000,"basePrice":2090000,"ussd":"","speed":"TD-LTE","note":"سیم‌کارت + ترافیک؛ سرعت ۱ تا ۴۰ مگابیت","unlimited":false,"order":217},{"id":"samantel_td_sim_600g_365d","op":"samantel","tech":"td","name":"۶۰۰ گیگابایت ۳۶۵ روزه","volume":600,"validityDays":365,"price":4279000,"basePrice":3890000,"ussd":"","speed":"TD-LTE","note":"سیم‌کارت + ترافیک؛ سرعت ۱ تا ۴۰ مگابیت","unlimited":false,"order":218},{"id":"samantel_td_sim_1000g_365d","op":"samantel","tech":"td","name":"۱۰۰۰ گیگابایت ۳۶۵ روزه","volume":1000,"validityDays":365,"price":6820000,"basePrice":6200000,"ussd":"","speed":"TD-LTE","note":"سیم‌کارت + ترافیک؛ سرعت ۱ تا ۴۰ مگابیت","unlimited":false,"order":219},{"id":"samantel_td_modem_200g_90d","op":"samantel","tech":"td","name":"۲۰۰ گیگابایت ۹۰ روزه","volume":200,"validityDays":90,"price":12980000,"basePrice":11800000,"ussd":"","speed":"TD-LTE","note":"مودم + سیم‌کارت + ترافیک؛ نصب/ایاب‌وذهاب جداگانه","unlimited":false,"order":220},{"id":"samantel_td_modem_500g_180d","op":"samantel","tech":"td","name":"۵۰۰ گیگابایت ۱۸۰ روزه","volume":500,"validityDays":180,"price":15070000,"basePrice":13700000,"ussd":"","speed":"TD-LTE","note":"مودم + سیم‌کارت + ترافیک؛ نصب/ایاب‌وذهاب جداگانه","unlimited":false,"order":221},{"id":"samantel_td_modem_500g_365d","op":"samantel","tech":"td","name":"۵۰۰ گیگابایت ۳۶۵ روزه","volume":500,"validityDays":365,"price":15015000,"basePrice":13650000,"ussd":"","speed":"TD-LTE","note":"مودم + سیم‌کارت + ترافیک؛ نصب/ایاب‌وذهاب جداگانه","unlimited":false,"order":222},{"id":"samantel_td_modem_750g_365d","op":"samantel","tech":"td","name":"۷۵۰ گیگابایت ۳۶۵ روزه","volume":750,"validityDays":365,"price":16623750,"basePrice":15112500,"ussd":"","speed":"TD-LTE","note":"مودم + سیم‌کارت + ترافیک؛ نصب/ایاب‌وذهاب جداگانه","unlimited":false,"order":223},{"id":"samantel_td_modem_1000g_365d","op":"samantel","tech":"td","name":"۱۰۰۰ گیگابایت ۳۶۵ روزه","volume":1000,"validityDays":365,"price":18150000,"basePrice":16500000,"ussd":"","speed":"TD-LTE","note":"مودم + سیم‌کارت + ترافیک؛ نصب/ایاب‌وذهاب جداگانه","unlimited":false,"order":224},{"id":"irancell_fiber_55g_30d","op":"irancell","tech":"adsl","name":"۵۵ گیگابایت ۳۰ روزه","volume":55,"validityDays":30,"price":304920,"basePrice":277200,"ussd":"","speed":"فیبر نوری تا ۱۰۰ مگابیت","note":"بسته تمدید فیبر نوری؛ نصب/مودم جداگانه","unlimited":false,"order":225},{"id":"irancell_fiber_60g_30d","op":"irancell","tech":"adsl","name":"۶۰ گیگابایت ۳۰ روزه","volume":60,"validityDays":30,"price":361900,"basePrice":329000,"ussd":"","speed":"فیبر نوری تا ۱۰۰۰ مگابیت","note":"بسته تمدید فیبر نوری؛ نصب/مودم جداگانه","unlimited":false,"order":226},{"id":"irancell_fiber_160g_30d","op":"irancell","tech":"adsl","name":"۱۶۰ گیگابایت ۳۰ روزه","volume":160,"validityDays":30,"price":631400,"basePrice":574000,"ussd":"","speed":"فیبر نوری تا ۱۰۰ مگابیت","note":"بسته تمدید فیبر نوری؛ نصب/مودم جداگانه","unlimited":false,"order":227},{"id":"irancell_fiber_180g_30d","op":"irancell","tech":"adsl","name":"۱۸۰ گیگابایت ۳۰ روزه","volume":180,"validityDays":30,"price":816200,"basePrice":742000,"ussd":"","speed":"فیبر نوری تا ۱۰۰۰ مگابیت","note":"بسته تمدید فیبر نوری؛ نصب/مودم جداگانه","unlimited":false,"order":228},{"id":"irancell_fiber_250g_90d","op":"irancell","tech":"adsl","name":"۲۵۰ گیگابایت ۹۰ روزه","volume":250,"validityDays":90,"price":1232000,"basePrice":1120000,"ussd":"","speed":"فیبر نوری تا ۱۰۰ مگابیت","note":"بسته تمدید فیبر نوری؛ نصب/مودم جداگانه","unlimited":false,"order":229},{"id":"irancell_fiber_280g_90d","op":"irancell","tech":"adsl","name":"۲۸۰ گیگابایت ۹۰ روزه","volume":280,"validityDays":90,"price":1478400,"basePrice":1344000,"ussd":"","speed":"فیبر نوری تا ۱۰۰۰ مگابیت","note":"بسته تمدید فیبر نوری؛ نصب/مودم جداگانه","unlimited":false,"order":230},{"id":"shatelmobile_5g_15d","op":"shatelmobile","tech":"fd","name":"۵ گیگابایت ۱۵ روزه","volume":5,"validityDays":15,"price":64680,"basePrice":58800,"ussd":"","speed":"","note":"","unlimited":false,"order":231},{"id":"shatelmobile_15g_15d","op":"shatelmobile","tech":"fd","name":"۱۵ گیگابایت ۱۵ روزه","volume":15,"validityDays":15,"price":163460,"basePrice":148600,"ussd":"","speed":"","note":"","unlimited":false,"order":232},{"id":"shatelmobile_20g_7d","op":"shatelmobile","tech":"fd","name":"۲۰ گیگابایت ۷ روزه","volume":20,"validityDays":7,"price":187330,"basePrice":170300,"ussd":"","speed":"","note":"","unlimited":false,"order":233},{"id":"tci_adsl_4m_63g_90d","op":"tci","tech":"adsl","name":"۶۳ گیگابایت ۹۰ روزه","volume":63,"validityDays":90,"price":360690,"basePrice":327900,"ussd":"","speed":"ADSL2+ تا ۴ مگابیت","note":"هزینه دایری و مودم جداگانه","unlimited":false,"order":234},{"id":"tci_adsl_8m_63g_90d","op":"tci","tech":"adsl","name":"۶۳ گیگابایت ۹۰ روزه","volume":63,"validityDays":90,"price":403700,"basePrice":367000,"ussd":"","speed":"ADSL2+ تا ۸ مگابیت","note":"هزینه دایری و مودم جداگانه","unlimited":false,"order":235},{"id":"tci_adsl_4m_75g_90d","op":"tci","tech":"adsl","name":"۷۵ گیگابایت ۹۰ روزه","volume":75,"validityDays":90,"price":495000,"basePrice":450000,"ussd":"","speed":"ADSL2+ تا ۴ مگابیت","note":"هزینه دایری و مودم جداگانه","unlimited":false,"order":236},{"id":"tci_fiber_135g_90d","op":"tci","tech":"adsl","name":"۱۳۵ گیگابایت ۹۰ روزه","volume":135,"validityDays":90,"price":627000,"basePrice":570000,"ussd":"","speed":"فیبر نوری تا ۱۰۰۰ مگابیت","note":"تانومـا؛ هزینه دایری و مودم جداگانه","unlimited":false,"order":237},{"id":"tci_fiber_180g_90d","op":"tci","tech":"adsl","name":"۱۸۰ گیگابایت ۹۰ روزه","volume":180,"validityDays":90,"price":825000,"basePrice":750000,"ussd":"","speed":"فیبر نوری تا ۱۰۰۰ مگابیت","note":"تانومـا؛ هزینه دایری و مودم جداگانه","unlimited":false,"order":238},{"id":"tci_adsl_8m_210g_90d","op":"tci","tech":"adsl","name":"۲۱۰ گیگابایت ۹۰ روزه","volume":210,"validityDays":90,"price":1086800,"basePrice":988000,"ussd":"","speed":"ADSL2+ تا ۸ مگابیت","note":"هزینه دایری و مودم جداگانه","unlimited":false,"order":239},{"id":"parsonline_adsl_4m_540g_180d","op":"parsonline","tech":"adsl","name":"۵۴۰ گیگابایت ۱۸۰ روزه","volume":540,"validityDays":180,"price":2585000,"basePrice":2350000,"ussd":"","speed":"ADSL2+ تا 4 مگابیت","note":"هزینه دایری و مودم جداگانه","unlimited":false,"order":240},{"id":"parsonline_adsl_8m_1500g_180d","op":"parsonline","tech":"adsl","name":"۱۵۰۰ گیگابایت ۱۸۰ روزه","volume":1500,"validityDays":180,"price":4389000,"basePrice":3990000,"ussd":"","speed":"ADSL2+ تا 8 مگابیت","note":"هزینه دایری و مودم جداگانه","unlimited":false,"order":241},{"id":"parsonline_adsl_16m_2700g_180d","op":"parsonline","tech":"adsl","name":"۲۷۰۰ گیگابایت ۱۸۰ روزه","volume":2700,"validityDays":180,"price":6270000,"basePrice":5700000,"ussd":"","speed":"ADSL2+ تا 16 مگابیت","note":"هزینه دایری و مودم جداگانه","unlimited":false,"order":242},{"id":"parsonline_adsl_4m_1080g_365d","op":"parsonline","tech":"adsl","name":"۱۰۸۰ گیگابایت ۳۶۵ روزه","volume":1080,"validityDays":365,"price":4873000,"basePrice":4430000,"ussd":"","speed":"ADSL2+ تا 4 مگابیت","note":"هزینه دایری و مودم جداگانه","unlimited":false,"order":243},{"id":"parsonline_adsl_8m_3000g_365d","op":"parsonline","tech":"adsl","name":"۳۰۰۰ گیگابایت ۳۶۵ روزه","volume":3000,"validityDays":365,"price":8305000,"basePrice":7550000,"ussd":"","speed":"ADSL2+ تا 8 مگابیت","note":"هزینه دایری و مودم جداگانه","unlimited":false,"order":244},{"id":"parsonline_adsl_16m_5400g_365d","op":"parsonline","tech":"adsl","name":"۵۴۰۰ گیگابایت ۳۶۵ روزه","volume":5400,"validityDays":365,"price":11880000,"basePrice":10800000,"ussd":"","speed":"ADSL2+ تا 16 مگابیت","note":"هزینه دایری و مودم جداگانه","unlimited":false,"order":245},{"id":"shatel_adsl_8m_60g_90d","op":"shatel","tech":"adsl","name":"۶۰ گیگابایت ۹۰ روزه","volume":60,"validityDays":90,"price":554400,"basePrice":504000,"ussd":"","speed":"ADSL2+ تا 8 مگابیت","note":"نصب/سیم و مودم جداگانه","unlimited":false,"order":246},{"id":"shatel_adsl_4m_123g_90d","op":"shatel","tech":"adsl","name":"۱۲۳ گیگابایت ۹۰ روزه","volume":123,"validityDays":90,"price":1361910,"basePrice":1238100,"ussd":"","speed":"ADSL2+ تا 4 مگابیت","note":"نصب/سیم و مودم جداگانه","unlimited":false,"order":247},{"id":"shatel_adsl_8m_174g_90d","op":"shatel","tech":"adsl","name":"۱۷۴ گیگابایت ۹۰ روزه","volume":174,"validityDays":90,"price":1659240,"basePrice":1508400,"ussd":"","speed":"ADSL2+ تا 8 مگابیت","note":"نصب/سیم و مودم جداگانه","unlimited":false,"order":248},{"id":"shatel_vdsl_240g_90d","op":"shatel","tech":"adsl","name":"۲۴۰ گیگابایت ۹۰ روزه","volume":240,"validityDays":90,"price":1884960,"basePrice":1713600,"ussd":"","speed":"VDSL تا ۸۰ مگابیت","note":"نصب/سیم و مودم جداگانه","unlimited":false,"order":249},{"id":"asiatech_td_5g_1d","op":"asiatech","tech":"td","name":"۵ گیگابایت ۱ روزه","volume":5,"validityDays":1,"price":55000,"basePrice":50000,"ussd":"","speed":"TD-LTE","note":"گیگ‌باکس؛ ویژه مشترکین فعال","unlimited":false,"order":250},{"id":"asiatech_td_50g_7d","op":"asiatech","tech":"td","name":"۵۰ گیگابایت ۷ روزه","volume":50,"validityDays":7,"price":550000,"basePrice":500000,"ussd":"","speed":"TD-LTE","note":"گیگ‌باکس؛ ویژه مشترکین فعال","unlimited":false,"order":251},{"id":"asiatech_adsl_8m_240g_180d","op":"asiatech","tech":"adsl","name":"۲۴۰ گیگابایت ۱۸۰ روزه","volume":240,"validityDays":180,"price":2457840,"basePrice":2234400,"ussd":"","speed":"ADSL2+ تا 8 مگابیت","note":"نصب/مودم جداگانه","unlimited":false,"order":252},{"id":"asiatech_vdsl_450g_180d","op":"asiatech","tech":"adsl","name":"۴۵۰ گیگابایت ۱۸۰ روزه","volume":450,"validityDays":180,"price":2790150,"basePrice":2536500,"ussd":"","speed":"VDSL تا ۲۰ مگابیت","note":"نصب/مودم جداگانه","unlimited":false,"order":253},{"id":"asiatech_adsl_8m_1200g_180d","op":"asiatech","tech":"adsl","name":"۱۲۰۰ گیگابایت ۱۸۰ روزه","volume":1200,"validityDays":180,"price":4389000,"basePrice":3990000,"ussd":"","speed":"ADSL2+ تا 8 مگابیت","note":"نصب/مودم جداگانه","unlimited":false,"order":254}]}</script>
+<script>
+"use strict";
+
+/* ---------- i18n: FA · EN · AR · ZH ---------- */
+const LANG_LIST = ["fa", "en", "ar", "zh"];
+const I18N = {
+  appTitle: ["مقایسه بسته‌های اینترنت", "Iran Internet Plans", "مقارنة باقات الإنترنت", "伊朗上网套餐对比"],
+  langAria: ["زبان", "Language", "اللغة", "语言"],
+    themeAria: ["تغییر حالت روشن/تیره", "Toggle light/dark mode", "تبديل الوضع الفاتح/الداكن", "切换浅色/深色模式"],
+  subtitle: ["۱۲ اپراتور · موبایل (4G/5G)، TD-LTE، ADSL", "12 operators · Mobile (4G/5G), TD-LTE, ADSL", "12 مشغّلًا · موبايل (4G/5G)، TD-LTE، ADSL", "12 家运营商 · 移动 (4G/5G)、TD-LTE、ADSL"],
+  updatedPrefix: ["به‌روزرسانی", "Updated", "آخر تحديث", "更新于"],
+  vatNote: ["قیمت‌ها نهایی و شامل ۱۰٪ مالیات بر ارزش افزوده‌اند.", "Final prices include 10% VAT.", "الأسعار نهائية وتشمل ضريبة القيمة المضافة 10%.", "价格为最终价，含 10% 增值税。"],
+  usageTitle: ["مصرف تقریبی ماهانه من", "My estimated monthly usage", "استهلاكي الشهري التقريبي", "我的每月预估用量"],
+  gb: ["گیگابایت", "GB", "غيغابايت", "GB"],
+  gbShort: ["گیگ", "GB", "غيغا", "GB"],
+  smartBadge: ["پیشنهاد هوشمند", "Smart pick", "اقتراح ذكي", "智能推荐"],
+  usageRangeAria: ["مصرف تقریبی ماهانه به گیگابایت", "Estimated monthly usage in GB", "الاستهلاك الشهري التقريبي بالغيغابايت", "每月预估用量（GB）"],
+  usageChipsAria: ["انتخاب سریع مصرف ماهانه", "Quick monthly usage select", "اختيار سريع للاستهلاك الشهري", "快速选择每月用量"],
+  showRecAria: ["نمایش بسته پیشنهادی در فهرست", "Show the recommended plan in the list", "عرض الباقة المقترحة في القائمة", "在列表中显示推荐套餐"],
+  recCta: ["دیدن بسته", "View plan", "عرض الباقة", "查看套餐"],
+  filtersAria: ["فیلتر و ترتیب بسته‌ها", "Filter and sort plans", "تصفية وترتيب الباقات", "筛选与排序套餐"],
+  lblOp: ["اپراتور", "Operator", "المشغّل", "运营商"],
+  opChipsAria: ["فیلتر اپراتور", "Filter by operator", "تصفية حسب المشغّل", "按运营商筛选"],
+  lblTech: ["فناوری", "Technology", "التقنية", "技术"],
+  techChipsAria: ["فیلتر فناوری", "Filter by technology", "تصفية حسب التقنية", "按技术筛选"],
+  techHint: ["ADSL شامل ADSL، VDSL و فیبر نوری است.", "ADSL includes ADSL, VDSL and fibre.", "ADSL يشمل ADSL وVDSL والألياف البصرية.", "ADSL 包含 ADSL、VDSL 和光纤。"],
+  lblDur: ["مدت اعتبار", "Validity", "مدة الصلاحية", "有效期"],
+  durChipsAria: ["فیلتر مدت اعتبار", "Filter by validity", "تصفية حسب مدة الصلاحية", "按有效期筛选"],
+  lblSort: ["ترتیب نمایش", "Sort by", "الترتيب", "排序"],
+  sortValue: ["به‌صرفه‌ترین", "Best value", "الأوفر", "最划算"],
+  sortValueSub: ["تومان/گیگ", "Toman/GB", "تومان/غيغا", "托曼/GB"],
+  sortPrice: ["ارزان‌ترین", "Cheapest", "الأرخص", "最便宜"],
+  sortPriceSub: ["قیمت", "Price", "السعر", "价格"],
+  sortVolume: ["بیشترین", "Largest", "الأكبر", "流量最多"],
+  sortVolumeSub: ["حجم", "Data", "الحجم", "流量"],
+  pkgTitle: ["بسته‌ها", "Plans", "الباقات", "套餐"],
+  all: ["همه", "All", "الكل", "全部"],
+  techFd: ["موبایل (4G/5G)", "Mobile (4G/5G)", "موبايل (4G/5G)", "移动 (4G/5G)"],
+  techTd: ["TD-LTE", "TD-LTE", "TD-LTE", "TD-LTE"],
+  techAdsl: ["ADSL", "ADSL", "ADSL", "ADSL"],
+  durDay: ["روزانه", "Daily", "يومية", "日包"],
+  durWeek: ["هفتگی", "Weekly", "أسبوعية", "周包"],
+  durMonth: ["ماهانه", "Monthly", "شهرية", "月包"],
+  durLong: ["بلندمدت", "Long-term", "طويلة الأمد", "长期"],
+  techHelpFd: ["موبایل 4G/5G", "Mobile 4G/5G", "موبايل 4G/5G", "移动 4G/5G"],
+  techHelpTd: ["TD-LTE", "TD-LTE", "TD-LTE", "TD-LTE"],
+  techHelpAdsl: ["ADSL / VDSL / فیبر", "ADSL / VDSL / Fibre", "ADSL / VDSL / ألياف", "ADSL / VDSL / 光纤"],
+  unlimited: ["نامحدود", "Unlimited", "غير محدود", "不限量"],
+  mb: ["مگابایت", "MB", "ميغابايت", "MB"],
+  daysSuffix: ["{n} روزه", "{n} days", "{n} يوم", "{n} 天"],
+  daySuffix: ["{n} روزه", "{n} day", "{n} يوم", "{n} 天"],
+  tomanPerGb: ["{n} تومان/گیگ", "{n} Toman/GB", "{n} تومان/غيغا", "{n} 托曼/GB"],
+  toman: ["تومان", "Toman", "تومان", "托曼"],
+  recNotFoundName: ["بسته‌ی مناسبی پیدا نشد", "No suitable plan found", "لم يُعثر على باقة مناسبة", "没有找到合适的套餐"],
+  recNotFoundMeta: ["مصرف یا فناوری دیگری را امتحان کن", "Try another usage or technology", "جرّب استهلاكًا أو تقنية أخرى", "试试其他用量或技术"],
+  recEnough: ["کافی برای {n} گیگ در ماه", "enough for {n} GB per month", "يكفي {n} غيغا شهريًا", "足够每月 {n} GB"],
+  resultCount: ["{n} بسته", "{n} plans", "{n} باقة", "{n} 个套餐"],
+  resultOf: ["از {total}", "of {total}", "من {total}", "共 {total}"],
+  noResult: ["بدون نتیجه", "No results", "لا نتائج", "无结果"],
+  emptyList: ["با این فیلترها بسته‌ای پیدا نشد. یکی از فیلترها را عوض کن.", "No plans match these filters. Try changing a filter.", "لا توجد باقات تطابق هذه الفلاتر. جرّب تغيير أحد الفلاتر.", "没有符合这些筛选条件的套餐，试试更换筛选条件。"],
+  recTag: ["پیشنهاد تو", "Your pick", "اقتراحك", "为你推荐"],
+  bestPrefix: ["کمترین ", "Lowest ", "الأقل ", "最低 "],
+  copyAria: ["کپی کد دستوری {code}", "Copy USSD code {code}", "نسخ كود {code}", "复制代码 {code}"],
+  copyBtn: ["کپی", "Copy", "نسخ", "复制"],
+  onlineTag: ["خرید آنلاین", "Buy online", "شراء عبر الإنترنت", "在线购买"],
+  vatTag: ["شامل ۱۰٪ مالیات", "Incl. 10% VAT", "شامل 10% ضريبة", "含 10% 增值税"],
+  toastCopied: ["کد {code} کپی شد", "Code {code} copied", "تم نسخ الكود {code}", "已复制代码 {code}"],
+  toastSelected: ["کد انتخاب شد؛ نگه‌دار و کپی کن", "Code selected — press and hold to copy", "تم تحديد الكود — اضغط مطوّلًا للنسخ", "已选中代码——长按复制"],
+  footerSig: ["توسعه داده شده توسط مهدی عسکری · @m38d1", "Developed by Mehdi Askari · @m38d1", "تم التطوير بواسطة مهدي عسكري · @m38d1", "由 Mehdi Askari 开发 · @m38d1"]
+};
+function detectLang() {
+  try {
+    const saved = localStorage.getItem("ui:lang");
+    if (LANG_LIST.includes(saved)) return saved;
+  } catch (_) {}
+  const nav = String((navigator.languages && navigator.languages[0]) || navigator.language || "").toLowerCase();
+  if (nav.startsWith("fa")) return "fa";
+  if (nav.startsWith("ar")) return "ar";
+  if (nav.startsWith("zh")) return "zh";
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (!k || k === "ui:lang") continue;
+      if (/[\u0600-\u06FF]/.test(localStorage.getItem(k) || "")) return "fa";
+    }
+  } catch (_) {}
+  return "en";
+}
+let LANG = detectLang();
+let LANG_IDX = Math.max(0, LANG_LIST.indexOf(LANG));
+function t(k, vars) {
+  const row = I18N[k];
+  let s = row ? (row[LANG_IDX] != null ? row[LANG_IDX] : row[0]) : k;
+  if (vars) s = s.replace(/\{(\w+)\}/g, (m, n) => (vars[n] == null ? "" : String(vars[n])));
+  return s;
+}
+function pctSign() { return (LANG === "en" || LANG === "zh") ? "%" : "٪"; }
+function applyStaticTexts() {
+  document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
+  document.querySelectorAll("[data-i18n-ph]").forEach(el => { el.setAttribute("placeholder", t(el.dataset.i18nPh)); });
+  document.querySelectorAll("[data-i18n-aria]").forEach(el => { el.setAttribute("aria-label", t(el.dataset.i18nAria)); });
+}
+function applyLang(l, persist) {
+  if (!LANG_LIST.includes(l)) l = "fa";
+  LANG = l; LANG_IDX = LANG_LIST.indexOf(l);
+  if (persist) { try { localStorage.setItem("ui:lang", l); } catch (_) {} }
+  document.documentElement.lang = l;
+  document.documentElement.dir = (l === "fa" || l === "ar") ? "rtl" : "ltr";
+  document.title = t("appTitle");
+  document.querySelectorAll("#langPill [data-lang]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === l)));
+  applyStaticTexts();
+  if (typeof window.__i18nRefresh === "function") window.__i18nRefresh();
+}
+
+/* ---------- Numbers and text ---------- */
+const FA_DIGITS = "۰۱۲۳۴۵۶۷۸۹";
+const EN_DIGITS = "0123456789";
+function toFa(v) { if (LANG !== "fa") return String(v == null ? "" : v); return String(v).replace(/\d/g, d => FA_DIGITS[+d]); }
+function toEn(v) {
+  return String(v == null ? "" : v)
+    .replace(/[۰-۹]/g, d => EN_DIGITS[FA_DIGITS.indexOf(d)])
+    .replace(/[٠-٩]/g, d => String("٠١٢٣٤٥٦٧٨٩".indexOf(d)));
+}
+function faInt(n) {
+  if (!Number.isFinite(n)) return "—";
+  const neg = n < 0;
+  const s = Math.round(Math.abs(n)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, LANG === "fa" ? "٬" : ",");
+  return (neg ? "−" : "") + toFa(s);
+}
+function faDec(n, d) {
+  if (!Number.isFinite(n)) return "—";
+  const neg = n < 0;
+  const fixed = Math.abs(n).toFixed(d);
+  const parts = fixed.split(".");
+  const ip = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, LANG === "fa" ? "٬" : ",");
+  const out = parts.length > 1 ? ip + (LANG === "fa" ? "٫" : ".") + parts[1] : ip;
+  return (neg ? "−" : "") + toFa(out);
+}
+function escapeHtml(s) {
+  return String(s == null ? "" : s)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+/* ---------- Static data and storage ---------- */
+const FALLBACK = JSON.parse(document.getElementById("fallbackData").textContent);
+const PKG_PREFIX = "pkg:";
+const META_KEY = "meta:packages";
+const USAGES = [2, 5, 10, 20, 50];
+const OP_META = FALLBACK.operators || {
+  mci: { name: "همراه اول", color: "#3B82F6" },
+  irancell: { name: "ایرانسل", color: "#D99A1E" },
+  rightel: { name: "رایتل", color: "#8B6CE8" }
+};
+const OP_ORDER = Object.keys(OP_META);
+const OP_NAMES = Object.fromEntries(OP_ORDER.map(op => [op, OP_META[op].name]));
+const TECH_LABELS = { all: "همه", fd: "موبایل (4G/5G)", td: "TD-LTE", adsl: "ADSL" };
+const TECH_ORDER = ["fd", "td", "adsl"];
+const DUR_LABELS = { all: "همه", day: "روزانه", week: "هفتگی", month: "ماهانه", long: "بلندمدت" };
+const TECH_HELP = { fd: "موبایل 4G/5G", td: "TD-LTE", adsl: "ADSL / VDSL / فیبر" };
+const OP_NAME_I18N = {
+  mci: ["همراه اول", "MCI", "MCI", "MCI"],
+  irancell: ["ایرانسل", "Irancell", "Irancell", "Irancell"],
+  rightel: ["رایتل", "Rightel", "Rightel", "Rightel"],
+  aptel: ["آپتل", "Aptel", "Aptel", "Aptel"],
+  samantel: ["سامانتل", "Samantel", "Samantel", "Samantel"],
+  shatelmobile: ["شاتل موبایل", "Shatel Mobile", "Shatel Mobile", "Shatel Mobile"],
+  mobinnet: ["مبین‌نت", "Mobinnet", "Mobinnet", "Mobinnet"],
+  zitel: ["زیتل", "Zitel", "Zitel", "Zitel"],
+  tci: ["مخابرات", "TCI", "TCI", "TCI"],
+  asiatech: ["آسیاتک", "Asiatech", "Asiatech", "Asiatech"],
+  parsonline: ["پارس‌آنلاین", "ParsOnline", "ParsOnline", "ParsOnline"],
+  shatel: ["شاتل", "Shatel", "Shatel", "Shatel"]
+};
+const NOTE_I18N = {
+  "نصب/مودم جداگانه": ["نصب/مودم جداگانه", "Separate installation/modem", "تركيب/مودم منفصل", "安装/调制解调器另计"],
+  "آسیافیبر؛ نصب/مودم جداگانه": ["آسیافیبر؛ نصب/مودم جداگانه", "AsiaFibre; separate installation/modem", "آسيا فايبر؛ تركيب/مودم منفصل", "AsiaFibre；安装/调制解调器另计"],
+  "طرح تمدید LTE": ["طرح تمدید LTE", "LTE renewal plan", "باقة تجديد LTE", "LTE 续费套餐"],
+  "سرویس ثابت LTE؛ ویژه ثبت‌نام": ["سرویس ثابت LTE؛ ویژه ثبت‌نام", "Fixed LTE service; for registration", "خدمة LTE ثابتة؛ خاصة بالتسجيل", "固定 LTE 服务；注册专享"],
+  "گیگ‌باکس؛ ویژه مشترکین فعال": ["گیگ‌باکس؛ ویژه مشترکین فعال", "Gigabox; for active subscribers", "غيغابوكس؛ لمشتركي الخدمة الحاليين", "Gigabox；现有用户专享"],
+  "بسته تمدید فیبر نوری؛ نصب/مودم جداگانه": ["بسته تمدید فیبر نوری؛ نصب/مودم جداگانه", "Fibre renewal plan; separate installation/modem", "باقة تجديد الألياف البصرية؛ تركيب/مودم منفصل", "光纤续费套餐；安装/调制解调器另计"],
+  "تمدید خودکار؛ لغو با *100*18#": ["تمدید خودکار؛ لغو با *100*18#", "Auto-renewal; cancel with *100*18#", "تجديد تلقائي؛ الإلغاء بـ *100*18#", "自动续费；退订请拨 *100*18#"],
+  "طرح تمدید فیبر نوری؛ نصب/مودم جداگانه": ["طرح تمدید فیبر نوری؛ نصب/مودم جداگانه", "Fibre renewal plan; separate installation/modem", "باقة تجديد الألياف البصرية؛ تركيب/مودم منفصل", "光纤续费套餐；安装/调制解调器另计"],
+  "هزینه دایری و مودم جداگانه": ["هزینه دایری و مودم جداگانه", "Monthly line fee and modem extra", "رسوم الخط الشهرية والمودم منفصلان", "线路月费和调制解调器另计"],
+  "ویژه مودم/سیم‌کارت دیتا": ["ویژه مودم/سیم‌کارت دیتا", "For data modem/SIM", "لمودم/شريحة بيانات", "数据调制解调器/SIM 卡专享"],
+  "طرح اینترنت دو برابر در صورت فعال بودن": ["طرح اینترنت دو برابر در صورت فعال بودن", "Double-data plan when activated", "باقة إنترنت مضاعفة عند التفعيل", "开通后流量翻倍套餐"],
+  "جمعه‌ها ۴۰٪ تخفیف": ["جمعه‌ها ۴۰٪ تخفیف", "40% off on Fridays", "خصم 40% أيام الجمعة", "周五 40% 折扣"],
+  "نذر آب؛ بخشی از مبلغ صرف امور خیریه می‌شود": ["نذر آب؛ بخشی از مبلغ صرف امور خیریه می‌شود", "Nazr-e Ab; part of the amount goes to charity", "نذر ماء؛ جزء من المبلغ يذهب للأعمال الخيرية", "Nazr-e Ab；部分款项用于慈善"],
+  "طرح تمدید TD-LTE؛ سرعت ۱ تا ۴۰ مگابیت": ["طرح تمدید TD-LTE؛ سرعت ۱ تا ۴۰ مگابیت", "TD-LTE renewal plan; 1–40 Mbps", "باقة تجديد TD-LTE؛ سرعة 1 إلى 40 ميغابت", "TD-LTE 续费套餐；速率 1–40 Mbps"],
+  "طرح تمدید TD-LTE": ["طرح تمدید TD-LTE", "TD-LTE renewal plan", "باقة تجديد TD-LTE", "TD-LTE 续费套餐"],
+  "مودم + سیم‌کارت + ترافیک؛ نصب/ایاب‌وذهاب جداگانه": ["مودم + سیم‌کارت + ترافیک؛ نصب/ایاب‌وذهاب جداگانه", "Modem + SIM + data; installation/travel extra", "مودم + شريحة + بيانات؛ التركيب/الانتقال منفصل", "调制解调器 + SIM 卡 + 流量；安装/交通另计"],
+  "سیم‌کارت + ترافیک؛ سرعت ۱ تا ۴۰ مگابیت": ["سیم‌کارت + ترافیک؛ سرعت ۱ تا ۴۰ مگابیت", "SIM + data; 1–40 Mbps", "شريحة + بيانات؛ سرعة 1 إلى 40 ميغابت", "SIM 卡 + 流量；速率 1–40 Mbps"],
+  "نصب/سیم و مودم جداگانه": ["نصب/سیم و مودم جداگانه", "Installation/SIM and modem extra", "التركيب/الشريحة والمودم منفصلة", "安装/SIM 卡和调制解调器另计"],
+  "تانومـا؛ هزینه دایری و مودم جداگانه": ["تانومـا؛ هزینه دایری و مودم جداگانه", "Tanoma; monthly line fee and modem extra", "تانومـا؛ رسوم الخط الشهرية والمودم منفصلان", "Tanoma；线路月费和调制解调器另计"],
+  "نامحدود؛ مودم اوتدور و ودیعه ۳ میلیون تومان جداگانه": ["نامحدود؛ مودم اوتدور و ودیعه ۳ میلیون تومان جداگانه", "Unlimited; outdoor modem and 3M Toman deposit extra", "غير محدود؛ مودم خارجي ووديعة 3 ملايين تومان منفصلة", "不限量；室外调制解调器及 300 万托曼押金另计"]
+};
+function opName(op) { const r = OP_NAME_I18N[op]; return r ? r[LANG_IDX] : (OP_NAMES[op] || op); }
+function techLabel(k) { return k === "td" ? t("techTd") : k === "adsl" ? t("techAdsl") : k === "fd" ? t("techFd") : t("all"); }
+function durLabel(k) { return k === "day" ? t("durDay") : k === "week" ? t("durWeek") : k === "month" ? t("durMonth") : k === "long" ? t("durLong") : t("all"); }
+function techHelpLabel(k) { return k === "td" ? t("techHelpTd") : k === "adsl" ? t("techHelpAdsl") : t("techHelpFd"); }
+function noteText(s) { const key = String(s || ""); const r = NOTE_I18N[key]; return r ? r[LANG_IDX] : key; }
+function speedText(s) {
+  const raw = String(s || "");
+  if (LANG === "fa" || !raw) return raw;
+  const n = toEn(raw).trim();
+  if (n === "TD-LTE · مودم رومیزی/جیبی") return LANG === "ar" ? "TD-LTE · مودم مكتبي/جيبي" : LANG === "zh" ? "TD-LTE · 台式/随身路由器" : "TD-LTE · desktop/pocket modem";
+  const m = n.match(/^(ADSL2\+|VDSL|TD-LTE|فیبر نوری) تا (\d+) مگابیت$/);
+  if (m) {
+    const base = m[1] === "فیبر نوری" ? (LANG === "zh" ? "光纤" : LANG === "ar" ? "ألياف بصرية" : "Fibre") : m[1];
+    if (LANG === "zh") return base + " 最高 " + m[2] + " Mbps";
+    if (LANG === "ar") return base + " حتى " + m[2] + " ميغابت";
+    return base + " up to " + m[2] + " Mbps";
+  }
+  return raw;
+}
+
+function readPackages() {
+  const out = [];
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (!k || !k.startsWith(PKG_PREFIX)) continue;
+      const raw = localStorage.getItem(k);
+      if (!raw) continue;
+      try {
+        const obj = JSON.parse(raw);
+        if (!obj || typeof obj !== "object") continue;
+        const p = normalizePackage(obj, k.slice(PKG_PREFIX.length));
+        if (p) out.push(p);
+      } catch (_) {}
+    }
+  } catch (_) {}
+  if (out.length) return out;
+  return FALLBACK.packages.map((p, i) => normalizePackage(p, p.id || ("p" + i))).filter(Boolean);
+}
+
+function normalizePackage(obj, fallbackId) {
+  const price = Number(obj.price);
+  const days = Number(obj.validityDays);
+  const unlimited = !!obj.unlimited || obj.volume === null || obj.volume === "unlimited";
+  const volume = unlimited ? null : Number(obj.volume);
+  if (!Number.isFinite(price) || price <= 0 || !Number.isFinite(days) || days <= 0) return null;
+  if (!unlimited && (!Number.isFinite(volume) || volume <= 0)) return null;
+  return {
+    id: String(obj.id || fallbackId),
+    op: OP_META[obj.op] ? obj.op : "mci",
+    tech: ["fd", "td", "adsl"].includes(obj.tech) ? obj.tech : "fd",
+    name: String(obj.name || ""),
+    volume,
+    unlimited,
+    validityDays: days,
+    price,
+    basePrice: Number.isFinite(Number(obj.basePrice)) ? Number(obj.basePrice) : null,
+    ussd: String(obj.ussd || ""),
+    speed: String(obj.speed || ""),
+    note: String(obj.note || ""),
+    order: Number.isFinite(Number(obj.order)) ? Number(obj.order) : 999,
+    perGb: unlimited ? null : price / volume
+  };
+}
+
+function readMeta() {
+  try {
+    const raw = localStorage.getItem(META_KEY);
+    if (raw) {
+      const obj = JSON.parse(raw);
+      if (obj && typeof obj === "object") return obj;
+    }
+  } catch (_) {}
+  return FALLBACK.meta;
+}
+
+function loadState() {
+  const st = { op: "all", tech: "all", dur: "all", sort: "value", usage: 10 };
+  try {
+    const s = JSON.parse(sessionStorage.getItem("iran_internet_ui") || "{}");
+    if (OP_NAMES[s.op]) st.op = s.op;
+    if (["fd", "td", "adsl"].includes(s.tech)) st.tech = s.tech;
+    if (["day", "week", "month", "long"].includes(s.dur)) st.dur = s.dur;
+    if (["value", "price", "volume"].includes(s.sort)) st.sort = s.sort;
+    if (USAGES.includes(Number(s.usage))) st.usage = Number(s.usage);
+  } catch (_) {}
+  return st;
+}
+function saveState() {
+  try { sessionStorage.setItem("iran_internet_ui", JSON.stringify(state)); } catch (_) {}
+}
+const state = loadState();
+
+/* ---------- Helpers ---------- */
+function durCategory(days) {
+  if (days <= 3) return "day";
+  if (days <= 15) return "week";
+  if (days <= 45) return "month";
+  return "long";
+}
+function volumeHtml(p) {
+  if (p.unlimited) return `<span class="num">${escapeHtml(t("unlimited"))}</span>`;
+  const volume = p.volume;
+  if (volume < 1) {
+    return `<span class="num">${faInt(volume * 1000)}</span> <span class="unit">${escapeHtml(t("mb"))}</span>`;
+  }
+  const isInt = Math.abs(volume - Math.round(volume)) < 1e-9;
+  return `<span class="num">${isInt ? faInt(volume) : faDec(volume, 1)}</span> <span class="unit">${escapeHtml(t("gb"))}</span>`;
+}
+function volumeText(p) {
+  if (p.unlimited) return t("unlimited");
+  const volume = p.volume;
+  if (volume < 1) return faInt(volume * 1000) + " " + t("mb");
+  const isInt = Math.abs(volume - Math.round(volume)) < 1e-9;
+  return (isInt ? faInt(volume) : faDec(volume, 1)) + " " + t("gb");
+}
+function daysText(days) { return t(days === 1 ? "daySuffix" : "daysSuffix", { n: faInt(days) }); }
+function perGbText(p) { return p.unlimited || p.perGb == null ? t("unlimited") : t("tomanPerGb", { n: faInt(p.perGb) }); }
+
+function computeRec(packages, usage, tech) {
+  // Monthly-need recommendation among 30-day packages that cover the chosen usage.
+  // It respects the technology filter (FD/TD/ADSL) but compares across operators.
+  const candidates = packages.filter(p => {
+    if (p.unlimited || p.perGb == null) return false;
+    if (tech && tech !== "all" && p.tech !== tech) return false;
+    const c = durCategory(p.validityDays);
+    return c === "month" && p.volume >= usage;
+  });
+  if (!candidates.length) return null;
+  candidates.sort((a, b) => a.price - b.price || a.perGb - b.perGb || a.order - b.order);
+  return candidates[0];
+}
+
+function toast(msg) {
+  let el = document.getElementById("toast");
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => el.classList.remove("show"), 1900);
+}
+
+/* ---------- Copy (tap to copy; if blocked, select the visible code) ---------- */
+function copyText(text, visibleEl) {
+  let ok = false;
+  try {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "0";
+    ta.style.left = "-9999px";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    ok = document.execCommand("copy");
+    ta.remove();
+  } catch (_) { ok = false; }
+  if (!ok && visibleEl) selectElementText(visibleEl);
+  return ok;
+}
+function selectElementText(el) {
+  try {
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+  } catch (_) {}
+}
+
+/* ---------- Render ---------- */
+const opChipsEl = document.getElementById("opChips");
+const techChipsEl = document.getElementById("techChips");
+const durChipsEl = document.getElementById("durChips");
+const sortSegEl = document.getElementById("sortSeg");
+const usageChipsEl = document.getElementById("usageChips");
+const usageRangeEl = document.getElementById("usageRange");
+const pkgListEl = document.getElementById("pkgList");
+
+function renderSource() {
+  const meta = readMeta();
+  let srcLabel;
+  if (LANG === "fa") {
+    const dateLabel = meta.date_label || "۱۰ دی ۱۴۰۵";
+    srcLabel = "به‌روزرسانی: " + dateLabel;
+  } else {
+    let when = "";
+    const d = meta && meta.ts ? new Date(meta.ts) : null;
+    if (d && !isNaN(d.getTime())) {
+      const loc = LANG === "en" ? "en-GB" : LANG === "ar" ? "ar-EG-u-nu-latn" : "zh-CN";
+      try { when = new Intl.DateTimeFormat(loc, { timeZone: "Asia/Tehran", year: "numeric", month: "short", day: "numeric" }).format(d); } catch (_) { when = ""; }
+    }
+    if (!when) when = toEn(meta.date_label || "");
+    srcLabel = t("updatedPrefix") + ": " + when;
+  }
+  document.getElementById("srcLabel").textContent = srcLabel;
+  document.getElementById("srcNote").textContent = t("vatNote");
+}
+
+function buildUsageChips() {
+  usageChipsEl.innerHTML = USAGES.map(gb =>
+    `<button type="button" class="u-chip" data-gb="${gb}" aria-pressed="${state.usage === gb}">${faInt(gb)} ${escapeHtml(t("gbShort"))}</button>`
+  ).join("");
+}
+
+function renderOpChips(packages) {
+  const counts = { all: packages.length };
+  for (const op of OP_ORDER) counts[op] = 0;
+  for (const p of packages) counts[p.op]++;
+  const buttons = [`<button type="button" class="chip" data-op="all" aria-pressed="${state.op === "all"}">${escapeHtml(t("all"))} <span class="cnt">${faInt(counts.all)}</span></button>`];
+  for (const op of OP_ORDER) {
+    const meta = OP_META[op];
+    buttons.push(`<button type="button" class="chip" data-op="${op}" aria-pressed="${state.op === op}"><span class="op-dot" style="--dot:${meta.color}"></span>${escapeHtml(opName(op))} <span class="cnt">${faInt(counts[op])}</span></button>`);
+  }
+  opChipsEl.innerHTML = buttons.join("");
+}
+
+function renderTechChips(packages) {
+  const counts = { all: packages.length, fd: 0, td: 0, adsl: 0 };
+  for (const p of packages) counts[p.tech]++;
+  const buttons = [`<button type="button" class="chip" data-tech="all" aria-pressed="${state.tech === "all"}">${escapeHtml(t("all"))} <span class="cnt">${faInt(counts.all)}</span></button>`];
+  for (const tech of TECH_ORDER) {
+    buttons.push(`<button type="button" class="chip" data-tech="${tech}" aria-pressed="${state.tech === tech}" title="${escapeHtml(techHelpLabel(tech))}">${escapeHtml(techLabel(tech))} <span class="cnt">${faInt(counts[tech])}</span></button>`);
+  }
+  techChipsEl.innerHTML = buttons.join("");
+}
+
+function renderDurChips(packages) {
+  const counts = { all: packages.length, day: 0, week: 0, month: 0, long: 0 };
+  for (const p of packages) counts[durCategory(p.validityDays)]++;
+  const order = ["all", "day", "week", "month", "long"];
+  durChipsEl.innerHTML = order.map(k =>
+    `<button type="button" class="chip" data-dur="${k}" aria-pressed="${state.dur === k}">${escapeHtml(durLabel(k))} <span class="cnt">${faInt(counts[k])}</span></button>`
+  ).join("");
+}
+
+function renderSort() {
+  sortSegEl.querySelectorAll("button[data-sort]").forEach(btn => {
+    btn.setAttribute("aria-pressed", btn.dataset.sort === state.sort ? "true" : "false");
+  });
+}
+
+function renderUsage() {
+  document.getElementById("usageVal").textContent = faInt(state.usage);
+  const idx = Math.max(0, USAGES.indexOf(state.usage));
+  usageRangeEl.value = String(idx);
+  usageRangeEl.style.setProperty("--pct", (idx / (USAGES.length - 1) * 100).toFixed(1) + "%");
+  usageChipsEl.querySelectorAll(".u-chip").forEach(btn => {
+    btn.setAttribute("aria-pressed", Number(btn.dataset.gb) === state.usage ? "true" : "false");
+  });
+}
+
+function renderRec(packages) {
+  const rec = computeRec(packages, state.usage, state.tech);
+  const btn = document.getElementById("showRecBtn");
+  if (!rec) {
+    document.getElementById("recOpName").textContent = "—";
+    document.getElementById("recName").textContent = t("recNotFoundName");
+    document.getElementById("recMeta").textContent = t("recNotFoundMeta");
+    document.getElementById("recPrice").textContent = "—";
+    btn.disabled = true;
+    return;
+  }
+  btn.disabled = false;
+  btn.dataset.recId = rec.id;
+  const dot = document.getElementById("recDot");
+  dot.className = "op-dot";
+  dot.style.setProperty("--dot", OP_META[rec.op].color);
+  document.getElementById("recOpName").textContent = opName(rec.op) + " · " + techLabel(rec.tech);
+  document.getElementById("recName").textContent = volumeText(rec) + " · " + daysText(rec.validityDays);
+  document.getElementById("recMeta").textContent = perGbText(rec) + " · " + t("recEnough", { n: faInt(state.usage) });
+  document.getElementById("recPrice").innerHTML = `${faInt(rec.price)}<span class="unit">${escapeHtml(t("toman"))}</span>`;
+  return rec;
+}
+
+function volSortValue(p) { return p.unlimited ? Number.MAX_SAFE_INTEGER : p.volume; }
+
+function sortPackages(list) {
+  const arr = list.slice();
+  if (state.sort === "value") {
+    arr.sort((a, b) => (a.perGb ?? Infinity) - (b.perGb ?? Infinity) || a.price - b.price || a.order - b.order);
+  } else if (state.sort === "price") {
+    arr.sort((a, b) => a.price - b.price || (a.perGb ?? Infinity) - (b.perGb ?? Infinity) || a.order - b.order);
+  } else {
+    arr.sort((a, b) => volSortValue(b) - volSortValue(a) || (a.perGb ?? Infinity) - (b.perGb ?? Infinity) || a.order - b.order);
+  }
+  return arr;
+}
+
+function renderList(packages) {
+  const rec = computeRec(packages, state.usage, state.tech);
+  const recId = rec ? rec.id : "";
+  const filtered = packages.filter(p =>
+    (state.op === "all" || p.op === state.op) &&
+    (state.tech === "all" || p.tech === state.tech) &&
+    (state.dur === "all" || durCategory(p.validityDays) === state.dur)
+  );
+  const sorted = sortPackages(filtered);
+  const finitePer = filtered.filter(p => p.perGb != null).map(p => p.perGb);
+  const cheapest = finitePer.length ? Math.min(...finitePer) : null;
+
+  document.getElementById("resultCount").textContent = filtered.length
+    ? t("resultCount", { n: faInt(filtered.length) }) + (filtered.length !== packages.length ? " " + t("resultOf", { total: faInt(packages.length) }) : "")
+    : t("noResult");
+
+  if (!sorted.length) {
+    pkgListEl.innerHTML = `<div class="empty">${escapeHtml(t("emptyList"))}</div>`;
+    return;
+  }
+
+  pkgListEl.innerHTML = sorted.map(p => {
+    const isBest = cheapest != null && p.perGb != null && Math.abs(p.perGb - cheapest) < 0.001;
+    const isRec = p.id === recId;
+    const tags = [];
+    if (isRec) tags.push(`<span class="rec-tag">${escapeHtml(t("recTag"))}</span>`);
+    tags.push(`<span class="tech-tag">${escapeHtml(techLabel(p.tech))}</span>`);
+    tags.push(`<span class="dur-tag">${escapeHtml(daysText(p.validityDays))}</span>`);
+    const perText = p.unlimited ? t("unlimited") : (isBest ? t("bestPrefix") + perGbText(p) : perGbText(p));
+    const note = p.note ? `<div class="pkg-note">${escapeHtml(noteText(p.note))}</div>` : "";
+    const speed = p.speed ? `<div class="pkg-speed">${escapeHtml(speedText(p.speed))}</div>` : "";
+    const action = p.ussd
+      ? `<span class="ussd-box"><span class="code" dir="ltr" role="button" tabindex="0" data-act="copy" data-id="${escapeHtml(p.id)}" aria-label="${escapeHtml(t("copyAria", { code: p.ussd }))}">${escapeHtml(p.ussd)}</span><button type="button" class="copy-btn" data-act="copy" data-id="${escapeHtml(p.id)}" aria-label="${escapeHtml(t("copyAria", { code: p.ussd }))}">${escapeHtml(t("copyBtn"))}</button></span>`
+      : `<span class="online-tag">${escapeHtml(t("onlineTag"))}</span>`;
+    return `
+      <article class="pkg" data-row="${escapeHtml(p.id)}"${isRec ? ' data-rec="true"' : ""}>
+        <div class="pkg-top">
+          <span class="op-badge"><span class="op-dot" style="--dot:${OP_META[p.op].color}"></span>${escapeHtml(opName(p.op))}</span>
+          <span class="pkg-tags">${tags.join("")}</span>
+        </div>
+        ${speed}
+        <div class="pkg-mid">
+          <div class="pkg-left">
+            <div class="vol">${volumeHtml(p)}</div>
+            <div class="per-badge${isBest ? " best" : ""}">${escapeHtml(perText)}</div>
+          </div>
+          <div class="pkg-price">
+            <div class="num">${faInt(p.price)}</div>
+            <div class="unit">${escapeHtml(t("toman"))}</div>
+          </div>
+        </div>
+        <div class="pkg-foot">
+          ${action}
+          <span class="vat">${escapeHtml(t("vatTag"))}</span>
+        </div>
+        ${note}
+      </article>`;
+  }).join("");
+}
+
+function renderAll() {
+  const packages = readPackages();
+  buildUsageChips();
+  renderSource();
+  renderOpChips(packages);
+  renderTechChips(packages);
+  renderDurChips(packages);
+  renderSort();
+  renderUsage();
+  renderRec(packages);
+  renderList(packages);
+}
+
+/* ---------- Events ---------- */
+opChipsEl.addEventListener("click", e => {
+  const btn = e.target.closest("button[data-op]");
+  if (!btn) return;
+  state.op = btn.dataset.op;
+  saveState();
+  renderAll();
+});
+techChipsEl.addEventListener("click", e => {
+  const btn = e.target.closest("button[data-tech]");
+  if (!btn) return;
+  state.tech = btn.dataset.tech;
+  saveState();
+  renderAll();
+});
+durChipsEl.addEventListener("click", e => {
+  const btn = e.target.closest("button[data-dur]");
+  if (!btn) return;
+  state.dur = btn.dataset.dur;
+  saveState();
+  renderAll();
+});
+sortSegEl.addEventListener("click", e => {
+  const btn = e.target.closest("button[data-sort]");
+  if (!btn) return;
+  state.sort = btn.dataset.sort;
+  saveState();
+  renderAll();
+});
+usageChipsEl.addEventListener("click", e => {
+  const btn = e.target.closest("button[data-gb]");
+  if (!btn) return;
+  state.usage = Number(btn.dataset.gb);
+  saveState();
+  renderAll();
+});
+usageRangeEl.addEventListener("input", () => {
+  const idx = Math.max(0, Math.min(USAGES.length - 1, Number(usageRangeEl.value)));
+  state.usage = USAGES[idx];
+  saveState();
+  renderAll();
+});
+
+document.getElementById("showRecBtn").addEventListener("click", () => {
+  const packages = readPackages();
+  const rec = computeRec(packages, state.usage, state.tech);
+  if (!rec) return;
+  // Make sure the recommended card is visible even if a filter hid it.
+  if (state.op !== "all" && state.op !== rec.op) state.op = "all";
+  if (state.tech !== "all" && state.tech !== rec.tech) state.tech = "all";
+  if (state.dur !== "all" && durCategory(rec.validityDays) !== state.dur) state.dur = "all";
+  saveState();
+  renderAll();
+  requestAnimationFrame(() => {
+    const card = pkgListEl.querySelector(`[data-row="${CSS.escape(rec.id)}"]`);
+    if (!card) return;
+    card.scrollIntoView({ behavior: "smooth", block: "center" });
+    card.classList.remove("flash");
+    void card.offsetWidth;
+    card.classList.add("flash");
+  });
+});
+
+pkgListEl.addEventListener("click", e => {
+  const btn = e.target.closest('[data-act="copy"]');
+  if (!btn) return;
+  const p = readPackages().find(x => x.id === btn.dataset.id);
+  if (!p || !p.ussd) return;
+  const card = btn.closest(".pkg");
+  const codeEl = card ? card.querySelector(".code") : null;
+  const ok = copyText(p.ussd, codeEl);
+  toast(ok ? t("toastCopied", { code: p.ussd }) : t("toastSelected"));
+});
+pkgListEl.addEventListener("keydown", e => {
+  if (e.key !== "Enter" && e.key !== " ") return;
+  const btn = e.target.closest('[data-act="copy"]');
+  if (!btn) return;
+  e.preventDefault();
+  btn.click();
+});
+
+  window.__i18nRefresh = renderAll;
+  document.querySelectorAll("#langPill [data-lang]").forEach(b => {
+    b.addEventListener("click", () => applyLang(b.dataset.lang, true));
+  });
+  applyLang(LANG, false);
+</script>
+<script>
+/* ---------- Light / dark theme toggle ---------- */
+(function () {
+  var root = document.documentElement;
+  var btn = document.getElementById("themeBtn");
+  if (!btn) return;
+  var ico = btn.querySelector(".theme-ico") || btn;
+  var mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+  function current() {
+    var t = root.getAttribute("data-theme");
+    if (t === "light" || t === "dark") return t;
+    return mq && mq.matches ? "dark" : "light";
+  }
+  function paint() {
+    var dark = current() === "dark";
+    ico.textContent = dark ? "\u2600\uFE0F" : "\uD83C\uDF19";
+    btn.setAttribute("aria-pressed", String(dark));
+  }
+  btn.addEventListener("click", function () {
+    var next = current() === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("ui:theme", next); } catch (_) {}
+    paint();
+  });
+  if (mq) {
+    if (mq.addEventListener) mq.addEventListener("change", paint);
+    else if (mq.addListener) mq.addListener(paint);
+  }
+  paint();
+})();
+</script>
+</body>
+</html>

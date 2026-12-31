@@ -1,0 +1,1458 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>برنامه غذایی هفته</title>
+<script>(function(){try{var m=localStorage.getItem("ui:theme");var t=(m==="light"||m==="dark")?m:((window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light");document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<style>
+@font-face{font-family:"Vazirmatn";src:url("fonts/Vazirmatn-Regular.ttf") format("truetype");font-weight:400 500;font-display:swap;}
+@font-face{font-family:"Vazirmatn";src:url("fonts/Vazirmatn-Bold.ttf") format("truetype");font-weight:600 800;font-display:swap;}
+:root {
+  --ground: #F6F7F9;
+  --card: #FFFFFF;
+  --fill: #F1F3F5;
+  --fill-strong: #E4E7EB;
+  --text: #111214;
+  --quiet: #5F6570;
+  --faint: #9298A3;
+  --key: var(--accent-strong);
+  --on-key: #FFFFFF;
+  --accent: #EA580C;
+  --accent-strong: #C54A0A;
+  --accent-soft: rgb(234 88 12 / .12);
+  --accent-ring: rgb(234 88 12 / .34);
+  --line: rgb(15 23 42 / .08);
+  --glass: rgb(255 255 255 / .74);
+  --glass-line: rgb(15 23 42 / .07);
+  --shadow-card: 0 1px 2px rgb(16 24 40 / .04), 0 10px 26px -10px rgb(16 24 40 / .16);
+  --shadow-float: 0 14px 36px -12px rgb(16 24 40 / .22);
+  --hero-a: #8D3507;
+  --hero-b: #C54A0A;
+  --green: #147D4B;
+  --green-bg: rgb(20 125 75 / .11);
+  --amber: #9A5B06;
+  --amber-bg: rgb(154 91 6 / .13);
+  --red: #C0322B;
+  --red-bg: rgb(192 50 43 / .11);
+  --blue: #2258AD;
+  --blue-bg: rgb(34 88 173 / .11);
+  --violet: #6842BC;
+  --violet-bg: rgb(104 66 188 / .12);
+  --teal: #0E6E6A;
+  --teal-bg: rgb(14 110 106 / .11);
+  --star: #B97606;
+  --shadow: 0 8px 28px rgb(0 0 0 / .14);
+  --r-card: 20px;
+  --r-part: 12px;
+}
+:root[data-theme="dark"] {
+    --ground: #101114;
+    --card: #1B1D22;
+    --fill: rgb(255 255 255 / .07);
+    --fill-strong: rgb(255 255 255 / .14);
+    --text: #F4F5F7;
+    --quiet: #B4BAC6;
+    --faint: #7E8490;
+    --key: var(--accent-strong);
+    --on-key: #1C1207;
+    --green: #4ADE80;
+    --green-bg: rgb(74 222 128 / .14);
+    --amber: #FBBF24;
+    --amber-bg: rgb(251 191 36 / .14);
+    --red: #F87171;
+    --red-bg: rgb(248 113 113 / .14);
+    --blue: #7FB3FF;
+    --blue-bg: rgb(127 179 255 / .14);
+    --violet: #B79CFF;
+    --violet-bg: rgb(183 156 255 / .15);
+    --teal: #5ED3C8;
+    --teal-bg: rgb(94 211 200 / .14);
+    --star: #FBBF24;
+    --shadow: 0 10px 32px rgb(0 0 0 / .45);
+    --accent: #FB923C;
+    --accent-strong: #FB923C;
+    --accent-soft: rgb(251 146 60 / .16);
+    --accent-ring: rgb(251 146 60 / .42);
+    --line: rgb(255 255 255 / .09);
+    --glass: rgb(18 20 25 / .74);
+    --glass-line: rgb(255 255 255 / .08);
+    --shadow-card: 0 1px 2px rgb(0 0 0 / .35), 0 12px 28px -10px rgb(0 0 0 / .55);
+    --shadow-float: 0 16px 40px -12px rgb(0 0 0 / .6);
+    --hero-a: #8D3507;
+    --hero-b: #C54A0A;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ground: #101114;
+    --card: #1B1D22;
+    --fill: rgb(255 255 255 / .07);
+    --fill-strong: rgb(255 255 255 / .14);
+    --text: #F4F5F7;
+    --quiet: #B4BAC6;
+    --faint: #7E8490;
+    --key: var(--accent-strong);
+    --on-key: #1C1207;
+    --green: #4ADE80;
+    --green-bg: rgb(74 222 128 / .14);
+    --amber: #FBBF24;
+    --amber-bg: rgb(251 191 36 / .14);
+    --red: #F87171;
+    --red-bg: rgb(248 113 113 / .14);
+    --blue: #7FB3FF;
+    --blue-bg: rgb(127 179 255 / .14);
+    --violet: #B79CFF;
+    --violet-bg: rgb(183 156 255 / .15);
+    --teal: #5ED3C8;
+    --teal-bg: rgb(94 211 200 / .14);
+    --star: #FBBF24;
+    --shadow: 0 10px 32px rgb(0 0 0 / .45);
+    --accent: #FB923C;
+    --accent-strong: #FB923C;
+    --accent-soft: rgb(251 146 60 / .16);
+    --accent-ring: rgb(251 146 60 / .42);
+    --line: rgb(255 255 255 / .09);
+    --glass: rgb(18 20 25 / .74);
+    --glass-line: rgb(255 255 255 / .08);
+    --shadow-card: 0 1px 2px rgb(0 0 0 / .35), 0 12px 28px -10px rgb(0 0 0 / .55);
+    --shadow-float: 0 16px 40px -12px rgb(0 0 0 / .6);
+    --hero-a: #8D3507;
+    --hero-b: #C54A0A;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--ground); -webkit-text-size-adjust: 100%; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--ground);
+  color: var(--text);
+  font-family: "Vazirmatn", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+  -webkit-tap-highlight-color: transparent;
+  overflow-x: hidden;
+  min-height: 100vh;
+  overflow-wrap: break-word;
+}
+button, input, textarea, select {
+  font: inherit;
+  font-family: "Vazirmatn", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  color: inherit;
+  appearance: none;
+  -webkit-appearance: none;
+  border: 0;
+  background: none;
+  padding: 0;
+  margin: 0;
+  border-radius: 0;
+}
+button { cursor: pointer; }
+button, .tap {
+  transition: transform 120ms ease-out, background-color 150ms ease-out, color 150ms ease-out, opacity 150ms ease-out;
+}
+button:active, .tap:active { transform: scale(.97); }
+button:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--key); outline-offset: 2px; }
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+a { color: inherit; }
+h1, h2, h3, p { margin: 0; }
+
+.glyph { width: 20px; height: 20px; flex-shrink: 0; display: inline-block; vertical-align: middle; }
+.sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+.wrap {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: calc(14px + env(safe-area-inset-top)) 16px calc(44px + env(safe-area-inset-bottom));
+  min-width: 0;
+}
+
+/* Header */
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.brand img { width: 38px; height: 38px; object-fit: contain; flex-shrink: 0; }
+.brand-text { min-width: 0; }
+.brand h1 { font-size: 20px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.25; text-wrap: balance; }
+.brand .sub { font-size: 12.5px; color: var(--quiet); line-height: 1.4; }
+.top-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+.icon-btn {
+  width: 44px; height: 44px; border-radius: 999px;
+  background: var(--fill); color: var(--text);
+  display: inline-flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.icon-btn.key { background: var(--key); color: var(--on-key); }
+.pill-btn {
+  height: 44px; padding: 0 16px; border-radius: 999px;
+  background: var(--fill); color: var(--text);
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  font-size: 13.5px; font-weight: 600; white-space: nowrap; flex-shrink: 0;
+}
+.pill-btn.key { background: var(--key); color: var(--on-key); }
+
+/* Hero card (one backdrop) */
+.hero {
+  position: relative;
+  border-radius: var(--r-card);
+  padding: 18px;
+  margin-bottom: 14px;
+  background: #14181F center / cover no-repeat;
+  color: #FFFFFF;
+  overflow: hidden;
+  min-width: 0;
+}
+.hero .h-quiet { color: rgb(255 255 255 / .74); font-size: 12.5px; }
+.hero .h-fill { background: rgb(255 255 255 / .12); border-radius: var(--r-part); }
+.hero input::placeholder, .hero textarea::placeholder { color: rgb(255 255 255 / .55); }
+.hero-input {
+  width: 100%; height: 48px; border-radius: var(--r-part);
+  background: rgb(255 255 255 / .14); color: #FFFFFF;
+  padding: 0 12px; font-size: 15px; font-weight: 600; outline: none;
+}
+.hero-input:focus { box-shadow: 0 0 0 2px #FFFFFF; }
+.hero .progress { background: rgb(255 255 255 / .2); }
+.hero .progress > span { background: #FFFFFF; }
+.hero-btn {
+  height: 50px; padding: 0 22px; border-radius: 14px;
+  background: #FFFFFF; color: #111214;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  font-size: 15px; font-weight: 700; white-space: nowrap;
+}
+.hero-btn.ghost { background: rgb(255 255 255 / .14); color: #FFFFFF; padding: 0 16px; }
+.hero-big { font-size: 30px; font-weight: 800; line-height: 1.12; letter-spacing: -0.02em; }
+.hero-big .unit { font-size: 14px; font-weight: 600; color: rgb(255 255 255 / .74); margin-inline-start: 4px; letter-spacing: 0; }
+.hero-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+.hero-row.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.hero-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.hero-mini {
+  height: 44px; padding: 0 14px; border-radius: 999px;
+  background: rgb(255 255 255 / .14); color: #FFFFFF;
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12.5px; font-weight: 600; white-space: nowrap; flex-shrink: 0;
+}
+.hero-mini .glyph { width: 16px; height: 16px; }
+.hero-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 8px; }
+
+/* Chips */
+.chips {
+  display: flex; gap: 8px; overflow-x: auto;
+  margin: 0 -16px; padding: 2px 16px 2px;
+  scrollbar-width: none; min-width: 0;
+}
+.chips::-webkit-scrollbar { display: none; }
+.chip {
+  height: 44px; padding: 0 14px; border-radius: 999px;
+  background: var(--fill); color: var(--text);
+  font-size: 13.5px; font-weight: 600; white-space: nowrap;
+  display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0;
+}
+.chip .cnt { font-size: 12px; color: var(--quiet); font-weight: 500; }
+.chip[aria-pressed="true"] { background: var(--key); color: var(--on-key); }
+.chip[aria-pressed="true"] .cnt { color: inherit; opacity: .72; }
+
+/* Segmented control */
+.seg {
+  display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px;
+  padding: 4px; background: var(--fill); border-radius: 14px; min-width: 0;
+}
+.seg button {
+  height: 44px; border-radius: 10px; padding: 0 6px;
+  font-size: 13.5px; font-weight: 600; color: var(--quiet);
+  display: flex; align-items: center; justify-content: center; gap: 5px;
+  white-space: nowrap; min-width: 0;
+}
+.seg button[aria-pressed="true"] { background: var(--key); color: var(--on-key); }
+.seg button .cnt { font-size: 11.5px; opacity: .72; }
+
+/* Sections and cards */
+.sec { margin-top: 18px; }
+.sec-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 2px 8px; }
+.sec-head h2 { font-size: 15px; font-weight: 700; }
+.sec-head .more { font-size: 12.5px; color: var(--quiet); }
+.card { background: var(--card); border-radius: var(--r-card); padding: 16px; min-width: 0; }
+.list { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.item { background: var(--card); border-radius: var(--r-card); padding: 10px 14px; min-width: 0; }
+.item.tap-row { cursor: pointer; }
+.item-top { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.item-main { flex: 1; min-width: 0; }
+.item-title { font-size: 15px; font-weight: 600; line-height: 1.45; overflow-wrap: anywhere; }
+.item-title.done { color: var(--quiet); text-decoration: line-through; text-decoration-thickness: 1.5px; }
+.title-line { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+.meta { font-size: 12.5px; color: var(--quiet); line-height: 1.55; display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.note { font-size: 13px; color: var(--quiet); margin-top: 4px; line-height: 1.65; overflow-wrap: anywhere; }
+
+.rating { display: inline-flex; align-items: center; gap: 3px; color: var(--quiet); font-size: 12.5px; font-weight: 600; flex-shrink: 0; }
+.rating.on { color: var(--star); }
+.rating .glyph { width: 16px; height: 16px; }
+.rating .max { color: var(--quiet); font-weight: 500; }
+
+/* Stats */
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+.stats.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.stat { background: var(--card); border-radius: 16px; padding: 10px 12px; min-width: 0; }
+.stat .lbl { font-size: 12px; color: var(--quiet); display: flex; align-items: center; gap: 4px; }
+.stat .val { font-size: 15px; font-weight: 700; line-height: 1.4; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.stat .val .unit { font-size: 11px; font-weight: 500; color: var(--quiet); margin-inline-start: 3px; }
+
+/* Tags and dots */
+.tag {
+  display: inline-flex; align-items: center; gap: 4px;
+  height: 22px; padding: 0 8px; border-radius: 999px;
+  font-size: 11.5px; font-weight: 600; white-space: nowrap; flex-shrink: 0;
+}
+.tag .glyph { width: 13px; height: 13px; }
+.tag.green { color: var(--green); background: var(--green-bg); }
+.tag.amber { color: var(--amber); background: var(--amber-bg); }
+.tag.red { color: var(--red); background: var(--red-bg); }
+.tag.blue { color: var(--blue); background: var(--blue-bg); }
+.tag.violet { color: var(--violet); background: var(--violet-bg); }
+.tag.teal { color: var(--teal); background: var(--teal-bg); }
+.tag.plain { color: var(--quiet); background: var(--fill); }
+.dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; background: var(--quiet); display: inline-block; }
+.dot.red { background: var(--red); }
+.dot.amber { background: var(--amber); }
+.dot.green { background: var(--green); }
+.dot.blue { background: var(--blue); }
+.dot.violet { background: var(--violet); }
+.dot.teal { background: var(--teal); }
+
+/* Progress */
+.progress { height: 8px; border-radius: 999px; background: var(--fill-strong); overflow: hidden; min-width: 0; }
+.progress > span { display: block; height: 100%; border-radius: 999px; background: var(--key); transition: width 180ms ease-out; }
+.progress.green > span { background: var(--green); }
+.progress.amber > span { background: var(--amber); }
+.progress.red > span { background: var(--red); }
+.progress.blue > span { background: var(--blue); }
+.progress.violet > span { background: var(--violet); }
+.progress.teal > span { background: var(--teal); }
+.progress-row { display: flex; align-items: center; gap: 10px; margin-top: 8px; min-width: 0; }
+
+/* Buttons */
+.btn {
+  height: 48px; border-radius: 14px; padding: 0 16px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  font-size: 15px; font-weight: 600; flex: 1; min-width: 0;
+  background: var(--fill); color: var(--text); white-space: nowrap;
+}
+.btn.key { background: var(--key); color: var(--on-key); }
+.btn.danger { background: var(--red-bg); color: var(--red); }
+.btn.danger.armed { background: var(--red); color: #FFFFFF; }
+.btn.auto { flex: 0 0 auto; }
+.mini-btn {
+  height: 44px; padding: 0 12px; border-radius: 12px;
+  background: var(--fill); color: var(--text);
+  font-size: 12.5px; font-weight: 600; white-space: nowrap; flex-shrink: 0;
+  display: inline-flex; align-items: center; gap: 5px;
+}
+.mini-btn .glyph { width: 15px; height: 15px; }
+
+/* Checkbox */
+.check-hit {
+  width: 44px; height: 44px; margin: -8px;
+  display: inline-flex; align-items: center; justify-content: center;
+  flex-shrink: 0; border-radius: 12px; color: inherit;
+}
+.check {
+  width: 24px; height: 24px; border-radius: 8px;
+  border: 1.5px solid var(--quiet);
+  display: flex; align-items: center; justify-content: center;
+  color: transparent; flex-shrink: 0;
+  transition: background-color 140ms ease-out, border-color 140ms ease-out;
+}
+.check .glyph { width: 14px; height: 14px; }
+.check.on { background: var(--key); border-color: var(--key); color: var(--on-key); }
+
+/* Forms */
+.field { display: block; margin-bottom: 12px; min-width: 0; }
+.field > .lbl { display: block; font-size: 12.5px; color: var(--quiet); margin: 0 2px 5px; }
+.input {
+  display: block; width: 100%; height: 46px; border-radius: var(--r-part);
+  background: var(--fill); padding: 0 12px; font-size: 15px; color: var(--text); outline: none;
+}
+textarea.input { height: auto; min-height: 82px; padding: 10px 12px; resize: vertical; line-height: 1.6; }
+.input:focus { box-shadow: 0 0 0 2px var(--key); }
+.input::placeholder { color: var(--faint); }
+.row2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.row3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.sel-wrap { position: relative; display: block; min-width: 0; }
+.sel-wrap select { padding-inline-end: 34px; }
+.sel-wrap .sel-chev {
+  position: absolute; inset-inline-end: 10px; top: 50%; transform: translateY(-50%);
+  width: 18px; height: 18px; pointer-events: none; opacity: .7;
+}
+.hero .sel-wrap .sel-chev { opacity: .85; }
+.pick-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.pick-grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pick {
+  height: 44px; padding: 0 10px; border-radius: 12px;
+  background: var(--fill); color: var(--text);
+  font-size: 13px; font-weight: 600;
+  display: flex; align-items: center; justify-content: center; gap: 5px; min-width: 0; white-space: nowrap;
+}
+.pick[aria-pressed="true"] { background: var(--key); color: var(--on-key); }
+.pick .dot { width: 7px; height: 7px; }
+
+/* Sheet */
+.sheet-backdrop {
+  position: fixed; inset: 0; background: rgb(0 0 0 / .45); z-index: 60;
+  display: flex; align-items: flex-end; justify-content: center;
+}
+.sheet-backdrop[hidden] { display: none; }
+.sheet {
+  width: 100%; max-width: 560px; max-height: 88vh; overflow-y: auto;
+  background: var(--card); border-radius: 22px 22px 0 0;
+  padding: 10px 16px calc(18px + env(safe-area-inset-bottom));
+  box-shadow: var(--shadow);
+  animation: sheet-in 180ms ease-out;
+}
+@keyframes sheet-in { from { transform: translateY(22px); opacity: .6; } to { transform: none; opacity: 1; } }
+.grab { width: 38px; height: 4px; border-radius: 999px; background: var(--fill-strong); margin: 2px auto 12px; }
+.sheet-title { font-size: 17px; font-weight: 700; margin: 0 0 12px; }
+.actions { display: flex; gap: 8px; margin-top: 16px; }
+.hint { font-size: 12px; color: var(--quiet); margin-top: 6px; line-height: 1.5; }
+
+.empty { padding: 28px 16px; text-align: center; color: var(--quiet); font-size: 13.5px; background: var(--card); border-radius: var(--r-card); }
+
+#toast {
+  position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom));
+  transform: translateX(-50%) translateY(12px);
+  background: var(--key); color: var(--on-key);
+  padding: 10px 18px; border-radius: 999px; font-size: 13.5px; font-weight: 600;
+  opacity: 0; pointer-events: none; transition: opacity 160ms ease-out, transform 160ms ease-out;
+  z-index: 120; max-width: 82vw; text-align: center;
+}
+#toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+.pos { color: var(--green); }
+.neg { color: var(--red); }
+.num-big { font-size: 26px; font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; }
+.nowrap { white-space: nowrap; }
+
+.hero-meal { background-image: url(assets/backdrops/c4.jpg); }
+#weekView[hidden], #shopView[hidden] { display: none; }
+.day-card { padding: 12px 14px 14px; }
+.day-card.is-today { padding-top: 13px; }
+.day-name { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13.5px; font-weight: 700; margin-bottom: 8px; }
+.day-card.is-today .day-name { font-size: 15px; }
+.today-tag {
+  display: inline-flex; align-items: center; height: 22px; padding: 0 9px;
+  border-radius: 999px; background: var(--key); color: var(--on-key);
+  font-size: 11px; font-weight: 600;
+}
+.slot-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.meal-slot {
+  border-radius: 12px; background: var(--fill); min-height: 64px; min-width: 0;
+  display: flex; align-items: stretch; overflow: hidden;
+}
+.slot-main {
+  flex: 1; min-width: 0; padding: 8px 12px; text-align: start;
+  display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px;
+  border-radius: 12px; min-height: 60px;
+}
+.slot-lbl { font-size: 11.5px; color: var(--quiet); line-height: 1.3; }
+.slot-val { font-size: 13.5px; font-weight: 600; line-height: 1.45; color: var(--text); overflow-wrap: anywhere; }
+.meal-slot.empty-slot .slot-val { color: var(--faint); font-weight: 500; display: inline-flex; align-items: center; gap: 4px; }
+.meal-slot.empty-slot .slot-plus { width: 14px; height: 14px; color: var(--faint); }
+.slot-shop {
+  width: 44px; flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+  color: var(--quiet); border-radius: 12px;
+}
+.slot-shop .glyph { width: 18px; height: 18px; }
+.slot-shop:active { background: var(--fill-strong); }
+.shop-add { display: flex; gap: 8px; align-items: center; }
+.shop-add .input { flex: 1; min-width: 0; height: 48px; }
+.shop-add .icon-btn { width: 48px; height: 48px; }
+.item { padding-top: 10px; padding-bottom: 10px; }
+
+/* Meal idea picker in the sheet */
+.idea-chips { margin: 0 -16px; padding: 2px 16px 4px; }
+.idea-chips .chip { max-width: 220px; }
+
+/* Signature */
+.sign { margin-top: 28px; text-align: center; font-size: 11.5px; font-weight: 500; color: var(--faint); letter-spacing: .01em; }
+
+/* Language pill (FA · EN · AR · ZH) */
+.topbar { flex-wrap: wrap; row-gap: 8px; }
+.lang-pill {
+  display: inline-flex; align-items: center; gap: 2px; height: 44px; padding: 0 2px;
+  border-radius: 999px; background: var(--fill); flex-shrink: 0;
+}
+.lang-pill button {
+  height: 44px; min-width: 30px; padding: 0 5px; border-radius: 999px;
+  font-size: 11px; font-weight: 700; letter-spacing: .03em; color: var(--quiet);
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.lang-pill button[aria-pressed="true"] { background: var(--key); color: var(--on-key); }
+@media (max-width: 430px) {
+  .brand h1 { font-size: 17px; }
+  .brand img { width: 32px; height: 32px; }
+  .brand { gap: 8px; }
+  .top-actions { gap: 6px; }
+  .lang-pill button { min-width: 28px; padding: 0 4px; font-size: 10.5px; }
+}
+
+/* ---------- Flagship polish: glass header, signature accent, theme toggle, micro-motion ---------- */
+html { background: var(--ground); }
+body { overflow-x: clip; }
+.wrap { padding-top: 0; }
+
+.topbar {
+  position: -webkit-sticky;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  margin: 0 -16px 14px;
+  padding: calc(8px + env(safe-area-inset-top)) 16px 8px;
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  backdrop-filter: blur(14px) saturate(160%);
+  border-bottom: 1px solid var(--glass-line);
+  box-shadow: 0 10px 24px -20px rgb(15 23 42 / .45);
+}
+.theme-btn {
+  width: 44px; height: 44px; border-radius: 999px; flex-shrink: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--fill); color: var(--text);
+  border: 1px solid var(--line);
+  font-size: 18px; line-height: 1;
+  box-shadow: var(--shadow-card);
+  transition: transform 140ms ease-out, background-color 180ms ease, border-color 180ms ease;
+}
+.theme-btn:hover { background: var(--fill-strong); }
+.theme-btn:active { transform: scale(.94); }
+.theme-btn:focus-visible { outline: 2px solid var(--accent-ring); outline-offset: 2px; }
+
+/* Signature accent on controls */
+button:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--accent-ring); outline-offset: 2px; }
+.icon-btn.key, .pill-btn.key, .btn.key {
+  background: var(--accent-strong);
+  background-image: linear-gradient(135deg, rgb(255 255 255 / .16), rgb(255 255 255 / 0) 62%);
+  color: var(--on-key);
+  box-shadow: 0 10px 20px -10px var(--accent-ring);
+}
+.lang-pill button[aria-pressed="true"] { background: var(--key); color: var(--on-key); box-shadow: 0 4px 12px -6px var(--accent-ring); }
+.seg button[aria-pressed="true"], .chip[aria-pressed="true"], .pick[aria-pressed="true"] {
+  background: var(--key); color: var(--on-key);
+  box-shadow: 0 6px 14px -8px var(--accent-ring);
+}
+.check.on { background: var(--key); border-color: var(--key); color: var(--on-key); }
+.progress { box-shadow: inset 0 1px 2px rgb(15 23 42 / .10); }
+.progress > span { background: linear-gradient(90deg, var(--accent-strong), var(--accent)); }
+.hero .progress > span { background: linear-gradient(90deg, #FFFFFF, rgb(255 255 255 / .78)); }
+.input:focus { box-shadow: 0 0 0 2px var(--accent-ring); }
+.today-tag { box-shadow: 0 4px 10px -6px var(--accent-ring); }
+#toast { box-shadow: var(--shadow-float); }
+::selection { background: var(--accent-soft); }
+
+/* Crisp soft card borders + layered shadows */
+.card, .item, .stat, .empty, .sheet { border: 1px solid var(--line); }
+.card, .item, .stat, .empty { box-shadow: var(--shadow-card); }
+.sheet { border-bottom: 0; box-shadow: var(--shadow-float); }
+
+/* Elevated hero */
+.hero {
+  border-radius: 24px;
+  padding: 20px 18px;
+  border: 1px solid rgb(255 255 255 / .12);
+  box-shadow: var(--shadow-float), inset 0 1px 0 rgb(255 255 255 / .16);
+  isolation: isolate;
+}
+.hero::before {
+  content: "";
+  position: absolute; inset: 0; z-index: -1; border-radius: inherit;
+  background:
+    radial-gradient(115% 130% at 0% 0%, var(--hero-a) 0%, transparent 62%),
+    radial-gradient(90% 110% at 100% 100%, var(--hero-b) 0%, transparent 58%);
+  opacity: .84;
+}
+.hero-mini, .hbadge, .hero-delta, .hero-btn.ghost { border: 1px solid rgb(255 255 255 / .18); }
+.hero-mini:hover { background: rgb(255 255 255 / .2); }
+.hero-btn { color: var(--hero-a); box-shadow: 0 10px 22px -12px rgb(0 0 0 / .5); }
+
+/* Micro-motion */
+@keyframes polish-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.hero, .seg, .stats, .sec, .list { animation: polish-rise .34s cubic-bezier(.2, .8, .2, 1) both; }
+.hero { animation-delay: .03s; }
+.seg { animation-delay: .06s; }
+.stats, .sec, .list { animation-delay: .09s; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* Keep the header on one compact row; let the title wrap inside its space */
+.topbar { flex-wrap: nowrap; }
+.brand-text h1 { overflow-wrap: anywhere; }
+@media (max-width: 430px) {
+  .brand h1 { font-size: 16px; }
+  .brand img { width: 30px; height: 30px; }
+  .brand { gap: 7px; }
+  .top-actions { gap: 5px; }
+  .lang-pill { padding: 0 2px; gap: 1px; }
+  .lang-pill button { min-width: 26px; padding: 0 3px; font-size: 10px; }
+  .theme-btn { width: 44px; height: 44px; font-size: 17px; }
+}
+
+/* Explicit colour-scheme per active theme */
+:root[data-theme="dark"] { color-scheme: dark; }
+:root[data-theme="light"] { color-scheme: light; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { color-scheme: dark; } }
+</style>
+<style id="lang-strip">
+/* ===== Flag + code language strip: single-line horizontal scroll (batch 2) ===== */
+#langPill {
+  --_lang-bg: var(--accent-strong, var(--accent, var(--key)));
+  --_lang-ink: var(--accent-ink, var(--on-key));
+  --_lang-ring: var(--accent-ring, var(--key-soft, rgb(79 70 229 / .3)));
+  --_lang-line: var(--hairline, var(--hair, rgb(15 23 42 / .08)));
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  flex: 0 0 100%;
+  order: 10;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  height: auto;
+  margin: 0;
+  padding: 2px 2px 4px;
+  background: transparent;
+  border-radius: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  overscroll-behavior-x: contain;
+  box-sizing: border-box;
+}
+#langPill::-webkit-scrollbar { display: none; width: 0; height: 0; }
+#langPill button {
+  flex: 0 0 auto;
+  flex-shrink: 0;
+  white-space: nowrap;
+  width: auto;
+  min-width: 0;
+  height: 38px;
+  min-height: 38px;
+  padding: 0 13px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: .04em;
+  color: var(--quiet, var(--text));
+  background: var(--fill);
+  box-shadow: inset 0 0 0 1px var(--_lang-line);
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 140ms ease, background-color .18s ease, color .18s ease, box-shadow .2s ease, opacity .18s ease;
+}
+#langPill button .lang-flag {
+  font-size: 16px;
+  line-height: 1;
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+}
+#langPill button .lang-code {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .05em;
+  line-height: 1;
+  transform: translateY(-.5px);
+}
+#langPill button:active { transform: scale(.96); }
+#langPill button[aria-pressed="true"] {
+  background: var(--_lang-bg);
+  color: var(--_lang-ink);
+  box-shadow: 0 1px 2px rgb(0 0 0 / .10), 0 8px 18px -10px var(--_lang-ring);
+  font-weight: 800;
+}
+@media (hover: hover) {
+  #langPill button[aria-pressed="false"]:hover {
+    color: var(--text);
+    box-shadow: inset 0 0 0 1px var(--_lang-ring);
+  }
+}
+/* ===== Batch 2: header title row stays on one line, strip takes its own full line ===== */
+header.topbar, header.top { flex-wrap: wrap; row-gap: 8px; }
+header.topbar .brand, header.top .brand { flex: 1 1 0; min-width: 0; }
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="glyph-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+<symbol id="glyph-pencil" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="glyph-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="glyph-shopping-bag" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z M3 6h18 M16 10a4 4 0 0 1-8 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="glyph-flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z M4 22v-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand">
+      <img src="assets/pictures/cooking-pot.svg" alt="">
+      <div class="brand-text">
+        <h1 data-i18n="appTitle">برنامه غذایی هفته</h1>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="تغییر حالت روشن / تیره" data-i18n-aria="themeToggle" aria-pressed="false"><span id="themeIcon" aria-hidden="true">🌙</span></button>
+    </div>
+    <div class="lang-pill" id="langPill" role="group" aria-label="Language">
+        <button type="button" data-lang="fa" aria-pressed="true" aria-label="فارسی"><span class="lang-flag" aria-hidden="true">🇮🇷</span> <span class="lang-code">FA</span></button>
+        <button type="button" data-lang="en" aria-pressed="false" aria-label="English"><span class="lang-flag" aria-hidden="true">🇬🇧</span> <span class="lang-code">EN</span></button>
+        <button type="button" data-lang="ar" aria-pressed="false" aria-label="العربية"><span class="lang-flag" aria-hidden="true">🇸🇦</span> <span class="lang-code">AR</span></button>
+        <button type="button" data-lang="zh" aria-pressed="false" aria-label="中文"><span class="lang-flag" aria-hidden="true">🇨🇳</span> <span class="lang-code">ZH</span></button>
+      </div>
+  </header>
+
+  <section class="hero hero-meal">
+    <div class="h-quiet" data-i18n="thisWeek">برنامه‌ی این هفته</div>
+    <div class="hero-big" id="heroMeals" style="margin-top:4px">۰ <span class="unit" data-i18n="mealUnit">از ۱۴ وعده</span></div>
+    <div class="progress" style="margin-top:10px"><span id="heroBar" style="width:0%"></span></div>
+    <div class="hero-foot">
+      <span class="h-quiet" id="heroEmpty"></span>
+      <span class="h-quiet" id="heroShop"></span>
+    </div>
+  </section>
+
+  <div class="seg" id="tabSeg">
+    <button data-tab="week" aria-pressed="true" data-i18n="tabWeek">برنامه هفته</button>
+    <button data-tab="shop" aria-pressed="false"><span data-i18n="tabShop">لیست خرید</span> <span class="cnt" id="shopCnt"></span></button>
+  </div>
+
+  <div id="weekView" style="margin-top:14px">
+    <div class="list" id="dayList"></div>
+  </div>
+
+  <div id="shopView" style="margin-top:14px" hidden>
+    <div class="shop-add">
+      <input id="shopInput" class="input" placeholder="مثلاً نان سنگک" data-i18n-ph="shopPh" data-i18n-aria="shopNewAria" maxlength="60" autocomplete="off" aria-label="مورد جدید برای لیست خرید">
+      <button class="icon-btn key" id="shopAddBtn" aria-label="افزودن به لیست خرید" data-i18n-aria="shopAddAria">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-plus"></use></svg>
+      </button>
+    </div>
+    <div class="list" id="shopList" style="margin-top:12px"></div>
+    <button class="btn" id="clearDoneBtn" style="margin-top:14px" hidden data-i18n="clearDone">پاک کردن موارد تیک‌خورده</button>
+  </div>
+  <footer class="sign"><a href="https://mehdiaskari.ir" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;" data-i18n="sign">توسعه داده شده توسط مهدی عسکری · @m38d1</a></footer>
+</div>
+<div class="sheet-backdrop" id="sheet" hidden></div>
+<script>
+"use strict";
+
+/* ---------- i18n: FA · EN · AR · ZH ---------- */
+const LANG_LIST = ["fa", "en", "ar", "zh"];
+const I18N = {
+  appTitle: ["برنامه غذایی هفته", "Weekly Meal Plan", "خطة الوجبات الأسبوعية", "每周膳食计划"],
+  sign: ["توسعه داده شده توسط مهدی عسکری · \u200e@m38d1", "Developed by Mehdi Askari · @m38d1", "تم التطوير بواسطة مهدي عسكري · \u200e@m38d1", "由 Mehdi Askari 开发 · @m38d1"],
+  themeToggle: ["تغییر حالت روشن / تیره", "Toggle light / dark theme", "تبديل الوضع الفاتح / الداكن", "切换浅色 / 深色主题"],
+  thisWeek: ["برنامه‌ی این هفته", "This week's plan", "خطة هذا الأسبوع", "本周计划"],
+  mealUnit: ["از ۱۴ وعده", "of 14 meals", "من 14 وجبة", "共 14 餐"],
+  tabWeek: ["برنامه هفته", "Week plan", "خطة الأسبوع", "周计划"],
+  tabShop: ["لیست خرید", "Shopping list", "قائمة التسوق", "购物清单"],
+  shopPh: ["مثلاً نان سنگک", "e.g. Sangak bread", "مثال: خبز سنكك", "例如：桑加克面包"],
+  shopNewAria: ["مورد جدید برای لیست خرید", "New item for the shopping list", "عنصر جديد لقائمة التسوق", "购物清单新项目"],
+  shopAddAria: ["افزودن به لیست خرید", "Add to shopping list", "إضافة إلى قائمة التسوق", "添加到购物清单"],
+  clearDone: ["پاک کردن موارد تیک‌خورده", "Clear checked items", "مسح العناصر المحددة", "清除已勾选项"],
+  confirmDelete: ["تأیید حذف", "Confirm delete", "تأكيد الحذف", "确认删除"],
+  del: ["حذف", "Delete", "حذف", "删除"],
+  today: ["امروز", "Today", "اليوم", "今天"],
+  add: ["افزودن", "Add", "إضافة", "添加"],
+  addIngredientsAria: ["افزودن مواد {title} به لیست خرید", "Add ingredients for {title} to the shopping list", "إضافة مكونات {title} إلى قائمة التسوق", "将{title}的食材加入购物清单"],
+  addIngredientsTitle: ["افزودن مواد به لیست خرید", "Add ingredients to shopping list", "إضافة المكونات إلى قائمة التسوق", "将食材加入购物清单"],
+  allPlanned: ["همه‌ی وعده‌ها برنامه‌ریزی شده", "All meals are planned", "تمت جدولة جميع الوجبات", "所有餐次都已计划"],
+  mealsLeft: ["{n} وعده هنوز خالی است", "{n} meals still open", "{n} وجبة ما زالت فارغة", "还有 {n} 餐未安排"],
+  shopLeft: ["لیست خرید: {n} مورد مانده", "Shopping list: {n} left", "قائمة التسوق: بقي {n} عنصر", "购物清单：还剩 {n} 项"],
+  shopEmpty: ["لیست خرید خالی است؛ بالای صفحه مورد جدید اضافه کن.", "Shopping list is empty — add a new item above.", "قائمة التسوق فارغة — أضف عنصراً جديداً في الأعلى.", "购物清单是空的，在上方添加新项目。"],
+  mealSaved: ["{day} {slot}: «{title}» ثبت شد", "{day} {slot}: “{title}” saved", "{day} {slot}: تم حفظ «{title}»", "{day} {slot}：已保存“{title}”"],
+  foodLbl: ["غذا", "Meal", "الطعام", "菜品"],
+  foodPh: ["مثلاً قورمه سبزی", "e.g. Ghormeh Sabzi", "مثال: قورمه سبزی", "例如：香草炖肉"],
+  orPick: ["یا یکی از پیشنهادها را بزن", "Or tap one of the suggestions", "أو اختر أحد المقترحات", "或点击一个建议"],
+  cancel: ["انصراف", "Cancel", "إلغاء", "取消"],
+  save: ["ذخیره", "Save", "حفظ", "保存"],
+  enterFoodName: ["نام غذا را وارد کن", "Enter the meal name", "أدخل اسم الطعام", "请输入菜品名称"],
+  mealCleared: ["وعده خالی شد", "Meal cleared", "تم تفريغ الوجبة", "已清空该餐"],
+  unknownIngredients: ["مواد این غذا را نمی‌شناسم؛ یک پیشنهادی را انتخاب کن", "I don't know the ingredients for this meal — pick a suggestion", "لا أعرف مكونات هذا الطعام — اختر أحد المقترحات", "无法识别这道菜的食材，请选择一个建议"],
+  ingredientsAdded: ["{n} ماده به لیست خرید اضافه شد", "{n} items added to the shopping list", "أُضيف {n} عنصر إلى قائمة التسوق", "已向购物清单添加 {n} 种食材"],
+  allInShop: ["همه‌ی مواد این غذا در لیست خرید هست", "All ingredients for this meal are already on the list", "جميع مكونات هذا الطعام موجودة في القائمة", "这道菜的所有食材都已在购物清单中"],
+  enterShopName: ["نام مورد را وارد کن", "Enter the item name", "أدخل اسم العنصر", "请输入项目名称"],
+  confirmClear: ["تأیید پاک کردن {n} مورد", "Confirm clearing {n} items", "تأكيد مسح {n} عنصر", "确认清除 {n} 项"],
+  clearedToast: ["موارد تیک‌خورده پاک شد", "Checked items cleared", "تم مسح العناصر المحددة", "已清除勾选项"],
+  slotL: ["ناهار", "Lunch", "غداء", "午餐"],
+  slotD: ["شام", "Dinner", "عشاء", "晚餐"],
+  days: [["شنبه", "یک‌شنبه", "دوشنبه", "سه‌شنبه", "چهارشنبه", "پنج‌شنبه", "جمعه"], ["Sat", "Sun", "Mon", "Tue", "Wed", "Thu", "Fri"], ["السبت", "الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة"], ["周六", "周日", "周一", "周二", "周三", "周四", "周五"]],
+  ideas: [
+    ["قورمه سبزی", "زرشک پلو با مرغ", "کباب تابه‌ای", "آش رشته", "عدسی", "ماکارونی", "قیمه", "کوکو سبزی", "املت گوجه", "آبگوشت", "سوپ جو", "سالاد الویه", "ماهی قزل‌آلا", "پیتزا خانگی", "چلو گوشت", "رشته پلو", "مرغ زعفرانی", "کباب کوبیده"],
+    ["Ghormeh Sabzi (herb stew)", "Barberry rice with chicken", "Pan kebab", "Ash reshteh", "Lentil stew", "Pasta", "Gheimeh stew", "Herb kuku", "Tomato omelette", "Abgoosht (meat broth)", "Barley soup", "Olivier salad", "Grilled trout", "Homemade pizza", "Rice with meat", "Reshteh polo", "Saffron chicken", "Koobideh kebab"],
+    ["قورمه سبزی (مرق الخضار)", "أرز بالبرباريس مع الدجاج", "كباب المقلاة", "آش رشته", "حساء العدس", "مكرونة", "مرق القيمة", "كوكو الخضار", "عجة الطماطم", "آبگوشت (مرق اللحم)", "شوربة الشعير", "سلطة أوليفييه", "سمك التروتة", "بيتزا منزلية", "أرز مع اللحم", "أرز بالشعيرية", "دجاج بالزعفران", "كباب كوبيدة"],
+    ["香草炖肉 Ghormeh Sabzi", "红果米饭配鸡", "煎锅烤肉", "阿什面汤", "扁豆炖菜", "意面", "盖梅炖肉", "香草库库蛋饼", "番茄炒蛋", "肉汤 Abgoosht", "大麦汤", "奥利维耶沙拉", "烤鳟鱼", "家常披萨", "米饭配炖肉", "细面米饭", "藏红花鸡", "烤肉串 Koobideh"]
+  ]
+};
+
+function detectLang() {
+  try {
+    const saved = localStorage.getItem("ui:lang");
+    if (LANG_LIST.includes(saved)) return saved;
+  } catch (_) {}
+  const nav = String((navigator.languages && navigator.languages[0]) || navigator.language || "").toLowerCase();
+  if (nav.startsWith("fa")) return "fa";
+  if (nav.startsWith("ar")) return "ar";
+  if (nav.startsWith("zh")) return "zh";
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (!k || k === "ui:lang") continue;
+      if (/[\u0600-\u06FF]/.test(localStorage.getItem(k) || "")) return "fa";
+    }
+  } catch (_) {}
+  return "en";
+}
+let LANG = detectLang();
+let LANG_IDX = Math.max(0, LANG_LIST.indexOf(LANG));
+function t(k, vars) {
+  const row = I18N[k];
+  let s = row ? (row[LANG_IDX] != null ? row[LANG_IDX] : row[0]) : k;
+  if (vars) s = s.replace(/\{(\w+)\}/g, (m, n) => (vars[n] == null ? "" : String(vars[n])));
+  return s;
+}
+function nd(v) { return LANG === "fa" ? toFa(v) : String(v == null ? "" : v); }
+function dayName(d) { return I18N.days[LANG_IDX][d]; }
+function slotName(s) { return t(s === "d" ? "slotD" : "slotL"); }
+function ideaLabel(i) {
+  const row = I18N.ideas[LANG_IDX] || I18N.ideas[0];
+  return row[i] != null ? row[i] : I18N.ideas[0][i];
+}
+function applyStaticTexts() {
+  document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
+  document.querySelectorAll("[data-i18n-ph]").forEach(el => { el.setAttribute("placeholder", t(el.dataset.i18nPh)); });
+  document.querySelectorAll("[data-i18n-aria]").forEach(el => { el.setAttribute("aria-label", t(el.dataset.i18nAria)); });
+}
+/* ---------- Theme: manual light/dark toggle (persisted in ui:theme) ---------- */
+const THEME_KEY = "ui:theme";
+function systemTheme() {
+  try { return (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light"; }
+  catch (_) { return "light"; }
+}
+function storedTheme() {
+  try { const v = localStorage.getItem(THEME_KEY); if (v === "light" || v === "dark") return v; } catch (_) {}
+  return null;
+}
+function currentTheme() { return storedTheme() || systemTheme(); }
+function applyTheme(theme, persist) {
+  const v = theme === "dark" ? "dark" : "light";
+  document.documentElement.setAttribute("data-theme", v);
+  if (persist) { try { localStorage.setItem(THEME_KEY, v); } catch (_) {} }
+  const btn = document.getElementById("themeBtn");
+  if (btn) {
+    btn.setAttribute("aria-pressed", String(v === "dark"));
+    const ic = document.getElementById("themeIcon");
+    if (ic) ic.textContent = v === "dark" ? "☀️" : "🌙";
+  }
+}
+function initTheme() {
+  applyTheme(currentTheme(), false);
+  const btn = document.getElementById("themeBtn");
+  if (btn) btn.addEventListener("click", () => applyTheme(currentTheme() === "dark" ? "light" : "dark", true));
+  try {
+    const mq = window.matchMedia("(prefers-color-scheme: dark)");
+    const onChange = () => { if (!storedTheme()) applyTheme(systemTheme(), false); };
+    if (mq.addEventListener) mq.addEventListener("change", onChange);
+    else if (mq.addListener) mq.addListener(onChange);
+  } catch (_) {}
+}
+
+function applyLang(l, persist) {
+  if (!LANG_LIST.includes(l)) l = "fa";
+  LANG = l; LANG_IDX = LANG_LIST.indexOf(l);
+  if (persist) { try { localStorage.setItem("ui:lang", l); } catch (_) {} }
+  document.documentElement.lang = l;
+  document.documentElement.dir = (l === "fa" || l === "ar") ? "rtl" : "ltr";
+  document.title = t("appTitle");
+  document.querySelectorAll("#langPill [data-lang]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === l)));
+  applyStaticTexts();
+  if (typeof window.__i18nRefresh === "function") window.__i18nRefresh();
+}
+
+/* ---------- Numbers and text ---------- */
+const FA_DIGITS = "۰۱۲۳۴۵۶۷۸۹";
+const EN_DIGITS = "0123456789";
+
+function toFa(v) {
+  return String(v).replace(/\d/g, d => FA_DIGITS[+d]);
+}
+function toEn(v) {
+  return String(v == null ? "" : v)
+    .replace(/[۰-۹]/g, d => EN_DIGITS[FA_DIGITS.indexOf(d)])
+    .replace(/[٠-٩]/g, d => String("٠١٢٣٤٥٦٧٨٩".indexOf(d)));
+}
+function parseNum(v) {
+  const s = toEn(v).replace(/[,٬\s]/g, "").replace(/٫/g, ".");
+  if (s === "" || s === "-" || s === ".") return NaN;
+  const n = Number(s);
+  return Number.isFinite(n) ? n : NaN;
+}
+function faInt(n) {
+  if (!Number.isFinite(n)) return "—";
+  const neg = n < 0;
+  const s = Math.round(Math.abs(n)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, LANG === "fa" ? "٬" : ",");
+  return (neg ? "−" : "") + nd(s);
+}
+function faDec(n, d) {
+  if (!Number.isFinite(n)) return "—";
+  const neg = n < 0;
+  const fixed = Math.abs(n).toFixed(d);
+  const parts = fixed.split(".");
+  const ip = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, LANG === "fa" ? "٬" : ",");
+  const out = parts.length > 1 ? ip + (LANG === "fa" ? "٫" : ".") + parts[1] : ip;
+  return (neg ? "−" : "") + nd(out);
+}
+function fmtAmount(n) {
+  if (!Number.isFinite(n)) return "—";
+  const a = Math.abs(n);
+  if (a >= 1000 || Math.round(a) === a) return faInt(n);
+  return faDec(n, 2);
+}
+function escapeHtml(s) {
+  return String(s == null ? "" : s)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+function clamp(n, lo, hi) { return Math.max(lo, Math.min(hi, n)); }
+
+/* ---------- Dates (Gregorian ISO <-> Jalali) ---------- */
+const FA_MONTHS = ["فروردین", "اردیبهشت", "خرداد", "تیر", "مرداد", "شهریور", "مهر", "آبان", "آذر", "دی", "بهمن", "اسفند"];
+
+function todayISO() {
+  const d = new Date();
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+}
+function isoAddDays(iso, delta) {
+  const p = iso.split("-").map(Number);
+  const d = new Date(p[0], p[1] - 1, p[2]);
+  d.setDate(d.getDate() + delta);
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+}
+function gregorianToJalali(gy, gm, gd) {
+  const g_d_m = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334];
+  let jy = (gy <= 1600) ? 0 : 979;
+  let y = (gy <= 1600) ? gy - 621 : gy - 1600;
+  const y2 = (gm > 2) ? (y + 1) : y;
+  let days = (365 * y) + Math.floor((y2 + 3) / 4) - Math.floor((y2 + 99) / 100) + Math.floor((y2 + 399) / 400) - 80 + gd + g_d_m[gm - 1];
+  jy += 33 * Math.floor(days / 12053);
+  days %= 12053;
+  jy += 4 * Math.floor(days / 1461);
+  days %= 1461;
+  if (days > 365) {
+    jy += Math.floor((days - 1) / 365);
+    days = (days - 1) % 365;
+  }
+  const jm = (days < 186) ? 1 + Math.floor(days / 31) : 7 + Math.floor((days - 186) / 30);
+  const jd = 1 + ((days < 186) ? (days % 31) : ((days - 186) % 30));
+  return [jy, jm, jd];
+}
+function isoToJalali(iso) {
+  const p = String(iso || "").split("-").map(Number);
+  if (p.length !== 3 || p.some(x => !Number.isFinite(x))) return null;
+  return gregorianToJalali(p[0], p[1], p[2]);
+}
+function todayJalali() {
+  const j = isoToJalali(todayISO());
+  return j[0] + "/" + String(j[1]).padStart(2, "0") + "/" + String(j[2]).padStart(2, "0");
+}
+function faJalaliFull(iso) {
+  const j = isoToJalali(iso);
+  if (!j) return "";
+  return toFa(j[2]) + " " + FA_MONTHS[j[1] - 1] + " " + toFa(j[0]);
+}
+function faJalaliShortFromISO(iso) {
+  const j = isoToJalali(iso);
+  if (!j) return "";
+  return toFa(j[2]) + " " + FA_MONTHS[j[1] - 1];
+}
+function faJalaliFromStored(str) {
+  // "1405/10/05" -> "۵ دی"
+  const p = String(str || "").split("/").map(x => Number(toEn(x)));
+  if (p.length !== 3 || p.some(x => !Number.isFinite(x)) || p[1] < 1 || p[1] > 12) return toFa(String(str || ""));
+  return toFa(p[2]) + " " + FA_MONTHS[p[1] - 1];
+}
+function normalizeJalaliInput(str) {
+  const p = toEn(str).trim().replace(/[-.]/g, "/").split("/").map(x => x.trim());
+  if (p.length !== 3) return null;
+  const y = Number(p[0]), m = Number(p[1]), d = Number(p[2]);
+  if (!Number.isFinite(y) || !Number.isFinite(m) || !Number.isFinite(d)) return null;
+  if (y < 1300 || y > 1500 || m < 1 || m > 12 || d < 1 || d > 31) return null;
+  return y + "/" + String(m).padStart(2, "0") + "/" + String(d).padStart(2, "0");
+}
+
+/* ---------- Storage (one key per item) ---------- */
+const ID_CHARS = "abcdefghijkmnpqrstuvwxyz23456789";
+function makeId(prefix) {
+  let out = prefix;
+  for (let i = 0; i < 5; i++) out += ID_CHARS[Math.floor(Math.random() * ID_CHARS.length)];
+  return out;
+}
+function readItems(prefix) {
+  const out = [];
+  let keys = [];
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith(prefix)) keys.push(k);
+    }
+  } catch (_) { return out; }
+  for (const k of keys) {
+    const raw = localStorage.getItem(k);
+    if (!raw) continue;
+    try {
+      const obj = JSON.parse(raw);
+      if (obj && typeof obj === "object") {
+        obj._key = k;
+        if (!obj.id) obj.id = k.slice(prefix.length);
+        out.push(obj);
+      }
+    } catch (_) {}
+  }
+  return out;
+}
+function saveItem(prefix, obj) {
+  try { localStorage.setItem(prefix + obj.id, JSON.stringify(obj)); } catch (_) {}
+}
+function removeItem(prefix, id) {
+  try { localStorage.removeItem(prefix + id); } catch (_) {}
+}
+function nextOrder(items) {
+  let max = 0;
+  for (const it of items) {
+    const o = Number(it.order);
+    if (Number.isFinite(o) && o > max) max = o;
+  }
+  return max + 1;
+}
+
+/* ---------- UI helpers ---------- */
+function toast(msg) {
+  let el = document.getElementById("toast");
+  if (!el) {
+    el = document.createElement("div");
+    el.id = "toast";
+    el.setAttribute("role", "status");
+    document.body.appendChild(el);
+  }
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => el.classList.remove("show"), 1900);
+}
+
+const sheetEl = document.getElementById("sheet");
+function openSheet(html) {
+  if (!sheetEl) return;
+  sheetEl.innerHTML = '<div class="sheet" role="dialog" aria-modal="true">' + html + "</div>";
+  sheetEl.hidden = false;
+  document.documentElement.style.overflow = "hidden";
+  const f = sheetEl.querySelector("[data-autofocus]") || sheetEl.querySelector("input:not([type=hidden]), textarea");
+  if (f) setTimeout(() => { try { f.focus({ preventScroll: true }); } catch (_) {} }, 70);
+}
+function closeSheet() {
+  if (!sheetEl) return;
+  sheetEl.hidden = true;
+  sheetEl.innerHTML = "";
+  document.documentElement.style.overflow = "";
+}
+if (sheetEl) {
+  sheetEl.addEventListener("click", e => {
+    if (e.target === sheetEl) closeSheet();
+    else if (e.target.closest("[data-close]")) closeSheet();
+  });
+}
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && sheetEl && !sheetEl.hidden) closeSheet();
+});
+
+/* Event delegation for list rows:
+   - click on [data-act] -> onAct(action, id, el, event)
+   - click on [data-row] -> onRow(id, el, event)
+   - Enter/Space on focused row/action also fires. */
+function bindRows(container, onRow, onAct) {
+  if (!container) return;
+  container.addEventListener("click", e => {
+    const act = e.target.closest("[data-act]");
+    if (act && container.contains(act)) {
+      e.stopPropagation();
+      if (onAct) onAct(act.dataset.act, act.dataset.id || "", act, e);
+      return;
+    }
+    const row = e.target.closest("[data-row]");
+    if (row && container.contains(row)) {
+      if (onRow) onRow(row.dataset.row || row.dataset.id || "", row, e);
+    }
+  });
+  container.addEventListener("keydown", e => {
+    if (e.key !== "Enter" && e.key !== " " && e.key !== "Spacebar") return;
+    const act = e.target.closest("[data-act]");
+    if (act && container.contains(act)) {
+      e.preventDefault();
+      if (onAct) onAct(act.dataset.act, act.dataset.id || "", act, e);
+      return;
+    }
+    const row = e.target.closest("[data-row]");
+    if (row && container.contains(row) && e.target === row) {
+      e.preventDefault();
+      if (onRow) onRow(row.dataset.row || row.dataset.id || "", row, e);
+    }
+  });
+}
+
+/* Build a 2-step armed delete button behavior inside a sheet. */
+function armDelete(btn, onConfirm) {
+  let armed = false;
+  let timer = null;
+  btn.addEventListener("click", () => {
+    if (!armed) {
+      armed = true;
+      btn.classList.add("armed");
+      btn.dataset.label = btn.textContent;
+      btn.textContent = t("confirmDelete");
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        armed = false;
+        btn.classList.remove("armed");
+        btn.textContent = btn.dataset.label || t("del");
+      }, 3200);
+      return;
+    }
+    clearTimeout(timer);
+    onConfirm();
+  });
+}
+
+(() => {
+  const MEAL_P = "meal:";
+  const SHOP_P = "shop:";
+  const DAYS = ["شنبه", "یک‌شنبه", "دوشنبه", "سه‌شنبه", "چهارشنبه", "پنج‌شنبه", "جمعه"];
+
+  const MEAL_IDEAS = [
+    "قورمه سبزی", "زرشک پلو با مرغ", "کباب تابه‌ای", "آش رشته", "عدسی", "ماکارونی",
+    "قیمه", "کوکو سبزی", "املت گوجه", "آبگوشت", "سوپ جو", "سالاد الویه",
+    "ماهی قزل‌آلا", "پیتزا خانگی", "چلو گوشت", "رشته پلو", "مرغ زعفرانی", "کباب کوبیده"
+  ];
+
+  const RAW_ING = [
+    { keys: ["قورمه سبزی", "قورمه"], items: ["سبزی قورمه", "گوشت", "لپه", "لیمو عمانی"] },
+    { keys: ["زرشک پلو"], items: ["مرغ", "برنج", "زرشک", "زعفران"] },
+    { keys: ["کباب تابه"], items: ["گوشت چرخ‌کرده", "پیاز", "گوجه", "نان"] },
+    { keys: ["کباب کوبیده"], items: ["گوشت چرخ‌کرده", "پیاز", "نان", "گوجه"] },
+    { keys: ["آش رشته"], items: ["رشته آش", "حبوبات", "سبزی آش", "کشک"] },
+    { keys: ["عدسی"], items: ["عدس", "پیاز", "رب گوجه", "نان"] },
+    { keys: ["ماکارونی"], items: ["ماکارونی", "گوشت چرخ‌کرده", "سس گوجه", "پنیر پیتزا"] },
+    { keys: ["کوکو سبزی"], items: ["تخم‌مرغ", "سبزی کوکو", "آرد"] },
+    { keys: ["املت"], items: ["تخم‌مرغ", "گوجه", "روغن"] },
+    { keys: ["آبگوشت"], items: ["گوشت", "نخود", "لپه", "سیب‌زمینی"] },
+    { keys: ["سوپ جو"], items: ["جو پرک", "هویج", "مرغ", "خامه"] },
+    { keys: ["سالاد الویه", "الویه"], items: ["سیب‌زمینی", "مرغ", "تخم‌مرغ", "خیارشور", "مایونز"] },
+    { keys: ["ماهی"], items: ["ماهی قزل‌آلا", "لیمو", "سبزی", "برنج"] },
+    { keys: ["پیتزا"], items: ["نان پیتزا", "پنیر پیتزا", "قارچ", "سوسیس"] },
+    { keys: ["چلو گوشت"], items: ["برنج", "گوشت", "لپه", "رب گوجه"] },
+    { keys: ["رشته پلو"], items: ["برنج", "رشته پلو", "گوشت", "کشمش"] },
+    { keys: ["قیمه"], items: ["گوشت", "لپه", "رب گوجه", "سیب‌زمینی"] },
+    { keys: ["مرغ زعفرانی"], items: ["مرغ", "برنج", "زعفران", "کره"] },
+    { keys: ["مرغ"], items: ["مرغ", "برنج", "زعفران", "کره"] },
+    { keys: ["تخم‌مرغ"], items: ["تخم‌مرغ", "روغن", "نان"] }
+  ];
+
+  function normFood(s) {
+    return String(s == null ? "" : s)
+      .replace(/[\u200c\u200f\u200e]/g, " ")
+      .replace(/ي/g, "ی").replace(/ك/g, "ک")
+      .replace(/\s+/g, " ").trim().toLowerCase();
+  }
+  const ING_INDEX = [];
+  for (const g of RAW_ING) {
+    for (const k of g.keys) ING_INDEX.push({ key: normFood(k), items: g.items });
+  }
+  ING_INDEX.sort((a, b) => b.key.length - a.key.length);
+
+  function findIngredients(title) {
+    const t = normFood(title);
+    if (!t) return null;
+    for (const row of ING_INDEX) {
+      if (row.key && t.includes(row.key)) return row.items;
+    }
+    return null;
+  }
+
+  function todayIndex() {
+    return (new Date().getDay() + 1) % 7; // شنبه = ۰ ... جمعه = ۶
+  }
+
+  let tab = sessionStorage.getItem("meal_tab") || "week";
+  if (!["week", "shop"].includes(tab)) tab = "week";
+  let clearArmed = false;
+  let clearTimer = null;
+
+  const dayList = document.getElementById("dayList");
+  const shopList = document.getElementById("shopList");
+  const shopInput = document.getElementById("shopInput");
+  const clearBtn = document.getElementById("clearDoneBtn");
+
+  function readShop() {
+    return readItems(SHOP_P).sort((a, b) => {
+      const d = (a.done ? 1 : 0) - (b.done ? 1 : 0);
+      if (d) return d;
+      return (Number(a.order) || 0) - (Number(b.order) || 0);
+    });
+  }
+
+  function mealKey(m) {
+    const d = Number(m.day);
+    const s = m.slot === "d" ? "d" : "l";
+    if (!Number.isInteger(d) || d < 0 || d > 6) return null;
+    if (typeof m.title !== "string" || !m.title.trim()) return null;
+    return d + s;
+  }
+
+  function renderWeek() {
+    const meals = readItems(MEAL_P);
+    const byKey = {};
+    for (const m of meals) {
+      const k = mealKey(m);
+      if (k) byKey[k] = m;
+    }
+    const tIdx = todayIndex();
+    let filled = 0;
+    dayList.innerHTML = I18N.days[LANG_IDX].map((name, d) => {
+      const isToday = d === tIdx;
+      const slots = ["l", "d"].map(s => {
+        const m = byKey[d + s];
+        if (m) filled++;
+        const title = m ? escapeHtml(m.title.trim()) : "";
+        return `
+        <div class="meal-slot${m ? " filled" : " empty-slot"}">
+          <button class="slot-main" data-slot="${d}${s}" aria-label="${m ? name + " " + slotName(s) + ": " + title : name + " " + slotName(s) + " · " + t("add")}">
+            <span class="slot-lbl">${slotName(s)}</span>
+            <span class="slot-val">${m ? title : t("add") + ' <svg class="glyph slot-plus" aria-hidden="true"><use href="#glyph-plus"></use></svg>'}</span>
+          </button>
+          ${m ? `<button class="slot-shop" data-shop="${d}${s}" aria-label="${t("addIngredientsAria", { title })}" title="${t("addIngredientsTitle")}">
+            <svg class="glyph" aria-hidden="true"><use href="#glyph-shopping-bag"></use></svg>
+          </button>` : ""}
+        </div>`;
+      }).join("");
+      return `<div class="card day-card${isToday ? " is-today" : ""}">
+        <div class="day-name"><span>${name}</span>${isToday ? '<span class="today-tag">' + t("today") + '</span>' : ""}</div>
+        <div class="slot-grid">${slots}</div>
+      </div>`;
+    }).join("");
+
+    const totalSlots = 14;
+    document.getElementById("heroMeals").innerHTML = `${nd(filled)} <span class="unit">${t("mealUnit")}</span>`;
+    document.getElementById("heroBar").style.width = clamp(filled / totalSlots * 100, 0, 100) + "%";
+    document.getElementById("heroEmpty").textContent = filled >= totalSlots
+      ? t("allPlanned")
+      : t("mealsLeft", { n: nd(totalSlots - filled) });
+    const shop = readShop();
+    document.getElementById("heroShop").textContent = shop.length
+      ? t("shopLeft", { n: nd(shop.filter(x => !x.done).length) })
+      : "";
+  }
+
+  function renderShop() {
+    clearArmed = false;
+    const items = readShop();
+    document.getElementById("shopCnt").textContent = items.length ? nd(items.length) : "";
+    if (!items.length) {
+      shopList.innerHTML = `<div class="empty">${t("shopEmpty")}</div>`;
+    } else {
+      shopList.innerHTML = items.map(s => `
+        <div class="item tap-row" data-row="${escapeHtml(s.id)}" role="button" tabindex="0" aria-pressed="${s.done ? "true" : "false"}">
+          <div class="item-top">
+            <span class="check-hit" aria-hidden="true"><span class="check ${s.done ? "on" : ""}"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg></span></span>
+            <div class="item-main"><div class="item-title ${s.done ? "done" : ""}">${escapeHtml(s.name || "")}</div></div>
+          </div>
+        </div>`).join("");
+    }
+    const doneCount = items.filter(x => x.done).length;
+    clearBtn.hidden = doneCount === 0;
+    clearBtn.classList.remove("armed");
+    clearBtn.textContent = t("clearDone");
+  }
+
+  function render() {
+    document.querySelectorAll("#tabSeg button").forEach(b => {
+      b.setAttribute("aria-pressed", b.dataset.tab === tab ? "true" : "false");
+    });
+    document.getElementById("weekView").hidden = tab !== "week";
+    document.getElementById("shopView").hidden = tab !== "shop";
+    renderWeek();
+    renderShop();
+  }
+
+  function openMealSheet(d, s) {
+    const key = d + s;
+    const all = readItems(MEAL_P);
+    const it = all.find(x => x.id === "m" + key) || all.find(x => mealKey(x) === key) || null;
+
+    function saveMeal(title) {
+      const obj = { id: it && it.id ? it.id : "m" + key, day: d, slot: s, title };
+      saveItem(MEAL_P, obj);
+      closeSheet();
+      render();
+      toast(t("mealSaved", { day: dayName(d), slot: slotName(s), title }));
+    }
+
+    openSheet(`
+      <div class="grab"></div>
+      <h3 class="sheet-title">${dayName(d)} · ${slotName(s)}</h3>
+      <label class="field"><span class="lbl">${t("foodLbl")}</span>
+        <input class="input" id="fTitle" data-autofocus maxlength="60" value="${it ? escapeHtml(it.title) : ""}" placeholder="${t("foodPh")}">
+      </label>
+      <div class="field"><span class="lbl">${t("orPick")}</span>
+        <div class="chips idea-chips" id="ideaChips">
+          ${MEAL_IDEAS.map((idea, i) => `<button type="button" class="chip" data-idea="${i}">${escapeHtml(ideaLabel(i))}</button>`).join("")}
+        </div>
+      </div>
+      <div class="actions">
+        ${it ? '<button class="btn danger" id="delBtn">' + t("del") + '</button>' : ""}
+        <button class="btn" data-close>${t("cancel")}</button>
+        <button class="btn key" id="saveBtn">${t("save")}</button>
+      </div>`);
+
+    const ideaBox = document.getElementById("ideaChips");
+    ideaBox.addEventListener("click", e => {
+      const b = e.target.closest("[data-idea]");
+      if (!b) return;
+      const idea = MEAL_IDEAS[Number(b.dataset.idea)];
+      if (idea) saveMeal(idea);
+    });
+    document.getElementById("saveBtn").addEventListener("click", () => {
+      const title = document.getElementById("fTitle").value.trim();
+      if (!title) { toast(t("enterFoodName")); return; }
+      saveMeal(title);
+    });
+    const del = document.getElementById("delBtn");
+    if (del) armDelete(del, () => {
+      removeItem(MEAL_P, it.id);
+      closeSheet();
+      render();
+      toast(t("mealCleared"));
+    });
+  }
+
+  function addMealIngredients(d, s) {
+    const key = d + s;
+    const all = readItems(MEAL_P);
+    const m = all.find(x => x.id === "m" + key) || all.find(x => mealKey(x) === key);
+    if (!m) return;
+    const items = findIngredients(m.title);
+    if (!items || !items.length) {
+      toast(t("unknownIngredients"));
+      return;
+    }
+    const shop = readShop();
+    const have = new Set(shop.map(x => normFood(x.name)));
+    let order = nextOrder(shop);
+    let added = 0;
+    for (const name of items) {
+      const n = normFood(name);
+      if (have.has(n)) continue;
+      have.add(n);
+      saveItem(SHOP_P, { id: makeId("s_"), name, done: false, order: order++ });
+      added++;
+    }
+    if (added > 0) {
+      render();
+      toast(t("ingredientsAdded", { n: nd(added) }));
+    } else {
+      toast(t("allInShop"));
+    }
+  }
+
+  function toggleShop(id) {
+    const all = readShop();
+    const s = all.find(x => x.id === id);
+    if (!s) return;
+    const obj = Object.assign({}, s);
+    delete obj._key;
+    obj.done = !obj.done;
+    saveItem(SHOP_P, obj);
+    renderShop();
+    renderWeek();
+  }
+
+  function addShopItem() {
+    const name = shopInput.value.trim();
+    if (!name) { toast(t("enterShopName")); shopInput.focus(); return; }
+    const all = readShop();
+    saveItem(SHOP_P, { id: makeId("s_"), name, done: false, order: nextOrder(all) });
+    shopInput.value = "";
+    renderShop();
+    renderWeek();
+    shopInput.focus();
+  }
+
+  document.querySelectorAll("#tabSeg button").forEach(b => {
+    b.addEventListener("click", () => {
+      tab = b.dataset.tab;
+      sessionStorage.setItem("meal_tab", tab);
+      render();
+    });
+  });
+
+  dayList.addEventListener("click", e => {
+    const shopBtn = e.target.closest("[data-shop]");
+    if (shopBtn && dayList.contains(shopBtn)) {
+      const v = shopBtn.dataset.shop;
+      addMealIngredients(Number(v[0]), v[1]);
+      return;
+    }
+    const slot = e.target.closest("[data-slot]");
+    if (!slot || !dayList.contains(slot)) return;
+    const v = slot.dataset.slot;
+    openMealSheet(Number(v[0]), v[1]);
+  });
+
+  bindRows(shopList, id => toggleShop(id));
+  document.getElementById("shopAddBtn").addEventListener("click", addShopItem);
+  shopInput.addEventListener("keydown", e => {
+    if (e.key === "Enter") { e.preventDefault(); addShopItem(); }
+  });
+
+  clearBtn.addEventListener("click", () => {
+    const done = readShop().filter(x => x.done);
+    if (!done.length) return;
+    if (!clearArmed) {
+      clearArmed = true;
+      clearBtn.classList.add("armed");
+      clearBtn.textContent = t("confirmClear", { n: nd(done.length) });
+      clearTimeout(clearTimer);
+      clearTimer = setTimeout(() => renderShop(), 3200);
+      return;
+    }
+    clearTimeout(clearTimer);
+    clearArmed = false;
+    for (const x of done) removeItem(SHOP_P, x.id);
+    renderShop();
+    renderWeek();
+    toast(t("clearedToast"));
+  });
+
+  window.__i18nRefresh = render;
+  document.querySelectorAll("#langPill [data-lang]").forEach(b => {
+    b.addEventListener("click", () => applyLang(b.dataset.lang, true));
+  });
+  initTheme();
+  applyLang(LANG, false);
+})();
+</script>
+</body>
+</html>

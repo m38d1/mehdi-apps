@@ -1,0 +1,1111 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>آموزش پایتون</title>
+<script id="ui-theme-boot">(function(){var t=null;try{t=localStorage.getItem("ui:theme")}catch(e){}if(t!=="light"&&t!=="dark"){var d=false;try{d=!!(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)}catch(e){}t=d?"dark":"light"}var r=document.documentElement;r.setAttribute("data-theme",t);r.style.colorScheme=t;})();</script>
+<style>
+:root { --acc1: #1F4A77; --acc2: #3A78B8; }
+
+@font-face{font-family:"Vazirmatn";src:url("fonts/Vazirmatn-Regular.ttf") format("truetype");font-weight:400 500;font-display:swap;}
+@font-face{font-family:"Vazirmatn";src:url("fonts/Vazirmatn-Bold.ttf") format("truetype");font-weight:600 800;font-display:swap;}
+:root {
+  --ground: #F6F7F9;
+  --card: #FFFFFF;
+  --fill: #F1F3F5;
+  --fill-strong: #E4E7EB;
+  --text: #111214;
+  --quiet: #5F6570;
+  --faint: #8A909B;
+  --key: #111214;
+  --on-key: #FFFFFF;
+  --green: #147D4B;
+  --green-bg: rgb(20 125 75 / .11);
+  --amber: #8E5305;
+  --amber-bg: rgb(154 91 6 / .13);
+  --red: #C0322B;
+  --red-bg: rgb(192 50 43 / .11);
+  --blue: #2258AD;
+  --blue-bg: rgb(34 88 173 / .11);
+  --code-bg: #12171F;
+  --code-fg: #E8EEF6;
+  --code-edge: transparent;
+  --shadow: 0 8px 26px rgb(0 0 0 / .16);
+  --r-card: 18px;
+  --font: "Vazirmatn", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "Vazirmatn", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #101114;
+    --card: #1B1D22;
+    --fill: rgb(255 255 255 / .07);
+    --fill-strong: rgb(255 255 255 / .14);
+    --text: #F4F5F7;
+    --quiet: #B4BAC6;
+    --faint: #8B919D;
+    --key: #F4F5F7;
+    --on-key: #111214;
+    --green: #4ADE80;
+    --green-bg: rgb(74 222 128 / .14);
+    --amber: #FBBF24;
+    --amber-bg: rgb(251 191 36 / .13);
+    --red: #F87171;
+    --red-bg: rgb(248 113 113 / .14);
+    --blue: #7FB3FF;
+    --blue-bg: rgb(127 179 255 / .14);
+    --code-bg: #0B0D11;
+    --code-fg: #E8EEF6;
+    --code-edge: rgb(255 255 255 / .08);
+    --shadow: 0 10px 30px rgb(0 0 0 / .45);
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--ground); -webkit-text-size-adjust: 100%; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--ground);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+  -webkit-tap-highlight-color: transparent;
+  overflow-x: hidden;
+  min-height: 100vh;
+  overflow-wrap: break-word;
+}
+button, input, textarea, select {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+  padding: 0;
+  margin: 0;
+}
+button { cursor: pointer; appearance: none; -webkit-appearance: none; }
+button, .tap { transition: transform 120ms ease-out, background-color 150ms ease-out, color 150ms ease-out, opacity 150ms ease-out; }
+button:active { transform: scale(.97); }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--key); outline-offset: 2px; }
+h1, h2, h3, p { margin: 0; }
+[hidden] { display: none !important; }
+
+.wrap {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: calc(14px + env(safe-area-inset-top)) 16px calc(44px + env(safe-area-inset-bottom));
+  min-width: 0;
+}
+
+/* Header */
+.topbar { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+.brand-text { min-width: 0; }
+.brand h1 { font-size: 22px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.3; }
+.brand .sub { font-size: 12.5px; color: var(--quiet); line-height: 1.5; margin-top: 2px; }
+
+.lang-pill {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px;
+  padding: 4px; background: var(--fill); border-radius: 14px; margin-bottom: 12px;
+}
+.lang-pill button {
+  height: 44px; border-radius: 10px; font-size: 13px; font-weight: 800; letter-spacing: .02em;
+  color: var(--quiet); display: flex; align-items: center; justify-content: center;
+}
+.lang-pill button[aria-pressed="true"] { background: var(--key); color: var(--on-key); }
+
+/* Hero */
+.hero {
+  background: linear-gradient(135deg, var(--acc1), var(--acc2));
+  color: #FFFFFF; border-radius: 22px; padding: 18px 18px 16px; margin-bottom: 12px;
+  box-shadow: var(--shadow); min-width: 0;
+}
+.hero-main { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.hero-text { min-width: 0; }
+.h-quiet { color: rgb(255 255 255 / .82); font-size: 12.5px; line-height: 1.5; }
+.hero-count { font-size: 34px; font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; }
+.hero-total { font-size: 16px; font-weight: 600; color: rgb(255 255 255 / .82); margin-inline-start: 2px; }
+.ring { position: relative; width: 72px; height: 72px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+.ring svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.ring circle { fill: none; stroke-width: 6; stroke-linecap: round; }
+.ring-bg { stroke: rgb(255 255 255 / .24); }
+.ring-fg { stroke: #FFFFFF; stroke-dasharray: 163.36; stroke-dashoffset: 163.36; transition: stroke-dashoffset 260ms ease-out; }
+#ringPct { font-size: 16px; font-weight: 800; letter-spacing: -0.02em; }
+.hero-progress { height: 8px; border-radius: 999px; background: rgb(255 255 255 / .24); overflow: hidden; margin-top: 14px; min-width: 0; }
+.hero-progress > span { display: block; height: 100%; border-radius: 999px; background: #FFFFFF; transition: width 220ms ease-out; }
+
+/* Tabs */
+.seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; padding: 4px; background: var(--fill); border-radius: 14px; min-width: 0; }
+.seg button {
+  height: 44px; border-radius: 10px; padding: 0 6px; font-size: 13.5px; font-weight: 700; color: var(--quiet);
+  display: flex; align-items: center; justify-content: center; white-space: nowrap; min-width: 0;
+}
+.seg button[aria-selected="true"] { background: var(--key); color: var(--on-key); }
+
+.panel { margin-top: 14px; min-width: 0; }
+
+/* Filter pills */
+.pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; min-width: 0; }
+.pill {
+  min-height: 44px; padding: 0 12px; border-radius: 999px; background: var(--fill);
+  font-size: 12.5px; font-weight: 700; color: var(--quiet);
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px; white-space: nowrap;
+}
+.pill[aria-pressed="true"] { background: var(--key); color: var(--on-key); }
+
+/* Chapters */
+.chapters { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.chapter { min-width: 0; }
+.chapter-head {
+  width: 100%; display: flex; align-items: center; gap: 10px; text-align: start;
+  background: var(--card); border-radius: var(--r-card); padding: 12px 14px; min-height: 64px;
+  min-width: 0;
+}
+.ch-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 7px; }
+.ch-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; min-width: 0; }
+.ch-title { font-size: 14.5px; font-weight: 800; line-height: 1.45; min-width: 0; overflow-wrap: anywhere; }
+.ch-count { font-size: 11.5px; font-weight: 600; color: var(--quiet); white-space: nowrap; flex-shrink: 0; }
+.ch-bar { display: block; height: 6px; border-radius: 999px; background: var(--fill-strong); overflow: hidden; }
+.ch-bar > span { display: block; height: 100%; border-radius: 999px; background: var(--key); transition: width 220ms ease-out; }
+.ch-chev { width: 20px; height: 20px; color: var(--faint); transition: transform 160ms ease-out; flex-shrink: 0; }
+.chapter.open .ch-chev { transform: rotate(180deg); }
+.chapter-body { padding-top: 10px; }
+
+/* Lessons */
+.lessons { display: grid; grid-template-columns: 1fr; gap: 10px; min-width: 0; }
+.lesson { background: var(--card); border-radius: var(--r-card); overflow: hidden; min-width: 0; }
+.lesson-head { display: flex; align-items: center; gap: 4px; padding: 6px 8px 6px 6px; }
+.lesson-toggle {
+  flex: 1; display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 6px 6px;
+  text-align: start; min-width: 0;
+}
+.num { font-size: 12.5px; font-weight: 700; color: var(--faint); min-width: 20px; flex-shrink: 0; }
+.lesson-title { flex: 1; font-size: 15px; font-weight: 700; line-height: 1.5; min-width: 0; }
+.lesson.done .lesson-title { color: var(--quiet); }
+.chev { width: 20px; height: 20px; color: var(--faint); transition: transform 160ms ease-out; flex-shrink: 0; }
+.lesson.open .chev { transform: rotate(180deg); }
+.tick {
+  width: 44px; height: 44px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center;
+  color: var(--quiet); border: 1.5px solid var(--fill-strong); flex-shrink: 0;
+}
+.tick svg { width: 20px; height: 20px; }
+.tick.on { background: var(--key); border-color: var(--key); color: var(--on-key); }
+.lesson-body { padding: 2px 14px 14px; display: flex; flex-direction: column; gap: 10px; }
+.lesson-desc { font-size: 14px; color: var(--quiet); line-height: 1.8; margin: 0; }
+
+.code-wrap { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.code {
+  margin: 0; background: var(--code-bg); color: var(--code-fg); border-radius: 12px; padding: 12px 14px;
+  font-family: var(--mono); font-size: 12.8px; line-height: 1.7; direction: ltr; text-align: left;
+  white-space: pre; overflow-x: auto; max-width: 100%; border: 1px solid var(--code-edge);
+  -webkit-overflow-scrolling: touch; scrollbar-width: thin;
+}
+.copy-btn, .got-btn {
+  height: 44px; padding: 0 14px; border-radius: 12px; background: var(--fill); color: var(--text);
+  font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  white-space: nowrap; flex-shrink: 0;
+}
+.code-wrap .copy-btn { align-self: flex-start; }
+.tip { display: flex; gap: 8px; align-items: flex-start; background: var(--amber-bg); border-radius: 12px; padding: 10px 12px; font-size: 13px; line-height: 1.7; }
+.tip-lbl { font-weight: 800; color: var(--amber); white-space: nowrap; }
+.tip-text { color: var(--text); min-width: 0; }
+.got-btn { width: 100%; }
+.got-btn svg { width: 18px; height: 18px; }
+.got-btn.on { background: var(--green-bg); color: var(--green); }
+
+/* Subnet calculator */
+.calc { background: var(--fill); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.calc-title { font-size: 13px; font-weight: 800; }
+.calc-row { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 8px; }
+.calc label { display: block; min-width: 0; }
+.calc .cl { display: block; font-size: 11.5px; color: var(--quiet); margin-bottom: 4px; }
+.calc .input { width: 100%; height: 46px; border-radius: 11px; background: var(--card); padding: 0 10px; font-size: 14.5px; font-weight: 600; color: var(--text); outline: none; }
+.calc .input:focus { box-shadow: 0 0 0 2px var(--key); }
+.calc select.input { appearance: auto; -webkit-appearance: auto; }
+.calc-err { font-size: 12.5px; font-weight: 700; color: var(--red); }
+.calc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.calc-cell { background: var(--card); border-radius: 10px; padding: 8px 10px; min-width: 0; }
+.calc-cell .cv { font-size: 13.5px; font-weight: 700; margin-top: 2px; overflow-wrap: anywhere; }
+
+/* Cheat sheet */
+.search-wrap { margin-bottom: 10px; }
+.search-input {
+  width: 100%; height: 48px; border-radius: 14px; background: var(--card); padding: 0 14px;
+  font-size: 15px; color: var(--text); outline: none; border: 1.5px solid transparent;
+}
+.search-input:focus { border-color: var(--key); }
+.search-input::placeholder { color: var(--faint); }
+.search-count { display: block; margin: 6px 4px 0; font-size: 12px; color: var(--quiet); }
+.cheat-list { display: grid; grid-template-columns: 1fr; gap: 10px; min-width: 0; }
+.card { background: var(--card); border-radius: var(--r-card); padding: 14px; min-width: 0; }
+.cheat-item { display: flex; flex-direction: column; gap: 8px; }
+.cheat-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.cheat-title { font-size: 14.5px; font-weight: 700; line-height: 1.5; min-width: 0; }
+.cheat-desc { font-size: 13px; color: var(--quiet); line-height: 1.7; margin: 0; }
+.empty { padding: 26px 14px; text-align: center; color: var(--quiet); font-size: 13.5px; background: var(--card); border-radius: var(--r-card); grid-column: 1 / -1; }
+
+/* Quiz */
+.quiz-card { display: flex; flex-direction: column; gap: 12px; padding: 16px; }
+.quiz-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12.5px; color: var(--quiet); }
+.q-best { font-weight: 600; text-align: end; }
+.q-prog { height: 6px; border-radius: 999px; background: var(--fill-strong); overflow: hidden; }
+.q-prog > span { display: block; height: 100%; border-radius: 999px; background: var(--key); transition: width 200ms ease-out; }
+.q-text { font-size: 16.5px; font-weight: 700; line-height: 1.65; margin: 0; }
+.opts { display: flex; flex-direction: column; gap: 8px; }
+.opt {
+  min-height: 50px; padding: 10px 12px; border-radius: 13px; background: var(--fill);
+  display: flex; align-items: center; gap: 10px; text-align: start; font-size: 14px; font-weight: 600; line-height: 1.55; width: 100%;
+}
+.opt:disabled { cursor: default; transform: none; }
+.opt-letter {
+  width: 26px; height: 26px; border-radius: 8px; background: var(--card); display: inline-flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 800; color: var(--quiet); flex-shrink: 0;
+}
+.opt-text { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.opt.correct { background: var(--green-bg); color: var(--green); }
+.opt.correct .opt-letter { background: var(--green); color: var(--card); }
+.opt.wrong { background: var(--red-bg); color: var(--red); }
+.opt.wrong .opt-letter { background: var(--red); color: var(--card); }
+.opt.dim { opacity: .5; }
+.explain { border-radius: 12px; padding: 10px 12px; font-size: 13.5px; line-height: 1.75; color: var(--text); }
+.explain.ok { background: var(--green-bg); }
+.explain.bad { background: var(--red-bg); }
+.explain b { display: block; font-size: 13px; margin-bottom: 2px; }
+.explain.ok b { color: var(--green); }
+.explain.bad b { color: var(--red); }
+.btn {
+  height: 48px; border-radius: 14px; padding: 0 16px; display: inline-flex; align-items: center; justify-content: center;
+  gap: 6px; font-size: 15px; font-weight: 700; background: var(--fill); color: var(--text); width: 100%;
+}
+.btn.key { background: var(--key); color: var(--on-key); }
+.quiz-end { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+.q-big { font-size: 38px; font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; }
+.q-big-total { font-size: 18px; font-weight: 600; color: var(--quiet); }
+.q-done { font-size: 15px; font-weight: 700; }
+.q-desc { font-size: 13.5px; color: var(--quiet); line-height: 1.7; }
+.tag { display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+.tag.green { color: var(--green); background: var(--green-bg); }
+
+#toast {
+  position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom));
+  transform: translateX(-50%) translateY(12px);
+  background: var(--key); color: var(--on-key);
+  padding: 10px 18px; border-radius: 999px; font-size: 13.5px; font-weight: 700;
+  opacity: 0; pointer-events: none; transition: opacity 160ms ease-out, transform 160ms ease-out;
+  z-index: 120; max-width: 84vw; text-align: center;
+}
+#toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+@media (min-width: 700px) {
+  .lessons, .cheat-list { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  .wrap { max-width: 920px; }
+}
+
+</style>
+<style id="ui-polish">:root { color-scheme: light; --acc1: #015682; --acc2: #027BB9; --ground: #F5F6FA; --card: #FFFFFF; --fill: #EEF0F6; --fill-strong: #DDE1EC; --text: #15171C; --quiet: #555B6A; --faint: #858B99; --key: #027BB9; --on-key: #FFFFFF; --green: #147D4B; --green-bg: rgb(20 125 75 / .11); --amber: #8E5305; --amber-bg: rgb(154 91 6 / .13); --red: #C0322B; --red-bg: rgb(192 50 43 / .11); --blue: #2258AD; --blue-bg: rgb(34 88 173 / .11); --code-bg: #12171F; --code-fg: #E8EEF6; --code-edge: transparent; --shadow: 0 1px 2px rgb(16 24 40 / .05), 0 10px 24px rgb(30 27 75 / .08); --r-card: 18px; --font: "Vazirmatn", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif; --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "Vazirmatn", monospace; --key-soft: rgb(2 132 199 / 0.12); --hair: rgb(15 23 42 / .08); --glass: rgb(245 246 250 / .72); --shadow-sm: 0 1px 2px rgb(16 24 40 / .05), 0 3px 10px rgb(30 27 75 / .06); --accent: #0284C7; --accent-strong: #027BB9; --accent-soft: rgb(2 132 199 / 0.12); --accent-ring: rgb(2 132 199 / 0.38) }
+@media (prefers-color-scheme: dark) { html:not([data-theme="light"]) { color-scheme: dark; --ground: #0C0E16; --card: #161A26; --fill: rgb(255 255 255 / .06); --fill-strong: rgb(255 255 255 / .12); --text: #F2F4FA; --quiet: #B3B9CB; --faint: #858CA0; --key: #1E92CD; --on-key: #0C0E16; --green: #4ADE80; --green-bg: rgb(74 222 128 / .14); --amber: #FBBF24; --amber-bg: rgb(251 191 36 / .13); --red: #F87171; --red-bg: rgb(248 113 113 / .14); --blue: #7FB3FF; --blue-bg: rgb(127 179 255 / .14); --code-bg: #0B0D11; --code-fg: #E8EEF6; --code-edge: rgb(255 255 255 / .08); --shadow: 0 1px 2px rgb(0 0 0 / .4), 0 12px 28px rgb(0 0 0 / .38); --key-soft: rgb(30 146 205 / 0.16); --hair: rgb(255 255 255 / .09); --glass: rgb(12 14 22 / .68); --shadow-sm: 0 1px 2px rgb(0 0 0 / .35), 0 4px 12px rgb(0 0 0 / .28); --accent: #1E92CD; --accent-strong: #1E92CD; --accent-soft: rgb(30 146 205 / 0.16); --accent-ring: rgb(30 146 205 / 0.34); --acc1: #015682; --acc2: #027BB9 } }
+html[data-theme="light"] { color-scheme: light; --acc1: #015682; --acc2: #027BB9; --ground: #F5F6FA; --card: #FFFFFF; --fill: #EEF0F6; --fill-strong: #DDE1EC; --text: #15171C; --quiet: #555B6A; --faint: #858B99; --key: #027BB9; --on-key: #FFFFFF; --green: #147D4B; --green-bg: rgb(20 125 75 / .11); --amber: #8E5305; --amber-bg: rgb(154 91 6 / .13); --red: #C0322B; --red-bg: rgb(192 50 43 / .11); --blue: #2258AD; --blue-bg: rgb(34 88 173 / .11); --code-bg: #12171F; --code-fg: #E8EEF6; --code-edge: transparent; --shadow: 0 1px 2px rgb(16 24 40 / .05), 0 10px 24px rgb(30 27 75 / .08); --r-card: 18px; --font: "Vazirmatn", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif; --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "Vazirmatn", monospace; --key-soft: rgb(2 132 199 / 0.12); --hair: rgb(15 23 42 / .08); --glass: rgb(245 246 250 / .72); --shadow-sm: 0 1px 2px rgb(16 24 40 / .05), 0 3px 10px rgb(30 27 75 / .06); --accent: #0284C7; --accent-strong: #027BB9; --accent-soft: rgb(2 132 199 / 0.12); --accent-ring: rgb(2 132 199 / 0.38) }
+html[data-theme="dark"] { color-scheme: dark; --ground: #0C0E16; --card: #161A26; --fill: rgb(255 255 255 / .06); --fill-strong: rgb(255 255 255 / .12); --text: #F2F4FA; --quiet: #B3B9CB; --faint: #858CA0; --key: #1E92CD; --on-key: #0C0E16; --green: #4ADE80; --green-bg: rgb(74 222 128 / .14); --amber: #FBBF24; --amber-bg: rgb(251 191 36 / .13); --red: #F87171; --red-bg: rgb(248 113 113 / .14); --blue: #7FB3FF; --blue-bg: rgb(127 179 255 / .14); --code-bg: #0B0D11; --code-fg: #E8EEF6; --code-edge: rgb(255 255 255 / .08); --shadow: 0 1px 2px rgb(0 0 0 / .4), 0 12px 28px rgb(0 0 0 / .38); --key-soft: rgb(30 146 205 / 0.16); --hair: rgb(255 255 255 / .09); --glass: rgb(12 14 22 / .68); --shadow-sm: 0 1px 2px rgb(0 0 0 / .35), 0 4px 12px rgb(0 0 0 / .28); --accent: #1E92CD; --accent-strong: #1E92CD; --accent-soft: rgb(30 146 205 / 0.16); --accent-ring: rgb(30 146 205 / 0.34); --acc1: #015682; --acc2: #027BB9 }
+
+@keyframes uiFadeSlide { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+@keyframes uiToastPop {
+  0% { transform: translateX(-50%) translateY(14px) scale(.9); opacity: 0; }
+  60% { transform: translateX(-50%) translateY(-2px) scale(1.03); opacity: 1; }
+  100% { transform: translateX(-50%) translateY(0) scale(1); opacity: 1; }
+}
+.theme-btn {
+  width: 44px; height: 44px; border-radius: 13px; flex-shrink: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--fill); color: var(--text); font-size: 19px; line-height: 1;
+  box-shadow: var(--shadow-sm);
+  transition: transform 140ms ease-out, background-color 160ms ease-out, box-shadow 180ms ease-out;
+}
+.theme-btn:active { transform: scale(.92); }
+html { accent-color: var(--accent); }
+::selection { background: var(--accent-soft); }
+body { transition: background-color 200ms ease-out, color 200ms ease-out; }
+@supports (overflow-x: clip) { body { overflow-x: clip; } }
+#toast.show { animation: uiToastPop 240ms ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+/* ===== Flagship visual polish: glass header, accent system, light/dark, motion ===== */
+.wrap { padding-top: 0; }
+.glasshead {
+  position: sticky; top: 0; z-index: 40;
+  margin: 0 -16px 12px; padding: calc(8px + env(safe-area-inset-top)) 16px 10px;
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(14px) saturate(1.6); backdrop-filter: blur(14px) saturate(1.6);
+  border-bottom: 1px solid var(--hair);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glasshead { background: var(--ground); }
+}
+.topbar { align-items: center; margin-bottom: 8px; gap: 10px; }
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.brand-text { min-width: 0; }
+.brand .sub { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lang-pill { margin-bottom: 0; }
+
+.hero {
+  position: relative; overflow: hidden;
+  background: linear-gradient(135deg, var(--acc1), var(--acc2));
+  padding: 20px 18px 16px; border-radius: 24px;
+  box-shadow: 0 1px 2px rgb(16 24 40 / .12), 0 14px 30px var(--accent-ring);
+  transition: box-shadow 250ms ease-out;
+}
+.hero::before {
+  content: ""; position: absolute; inset: -40% -20% auto auto; width: 220px; height: 220px; border-radius: 50%;
+  background: radial-gradient(circle, rgb(255 255 255 / .22), transparent 68%); pointer-events: none;
+}
+.hero::after {
+  content: ""; position: absolute; inset: auto auto -60% -15%; width: 200px; height: 200px; border-radius: 50%;
+  background: radial-gradient(circle, rgb(255 255 255 / .14), transparent 70%); pointer-events: none;
+}
+.hero > * { position: relative; z-index: 1; }
+.hero-progress > span { transition: width 260ms ease-out; }
+
+.ch-bar > span, .q-prog > span { background: linear-gradient(90deg, var(--acc1), var(--acc2)); }
+
+.chapter-head, .lesson, .card, .empty, .search-input, .calc-cell, .calc .input {
+  box-shadow: var(--shadow-sm);
+}
+.opt { box-shadow: inset 0 0 0 1px var(--hair); }
+.btn.key, .got-btn.on, .tick.on { box-shadow: 0 6px 16px -8px var(--accent-ring); }
+
+.chapter-head, .lesson, .card, .pill, .seg button, .btn, .tick {
+  transition: transform 140ms ease-out, background-color 160ms ease-out, color 160ms ease-out,
+              box-shadow 180ms ease-out, border-color 160ms ease-out, opacity 160ms ease-out;
+}
+.seg button[aria-selected="true"], .pill[aria-pressed="true"], .lang-pill button[aria-pressed="true"] {
+  box-shadow: 0 6px 14px -8px var(--accent-ring);
+}
+.panel:not([hidden]) { animation: uiFadeSlide 200ms ease-out; }
+.chapter-body:not([hidden]) > .lessons { animation: uiFadeSlide 200ms ease-out; }
+.lesson-body:not([hidden]) { animation: uiFadeSlide 200ms ease-out; }
+
+@media (hover: hover) and (pointer: fine) {
+  .chapter-head:hover, .lesson:hover, .card:hover { transform: translateY(-1px); box-shadow: var(--shadow); }
+  .btn.key:hover, .seg button[aria-selected="true"]:hover, .pill[aria-pressed="true"]:hover,
+  .lang-pill button[aria-pressed="true"]:hover, .theme-btn:hover, .copy-btn:hover, .got-btn:hover { filter: brightness(1.06); }
+}
+</style>
+<style id="lang-strip">
+/* ===== Flag + code language strip: single-line horizontal scroll (batch 2) ===== */
+#langPill {
+  --_lang-bg: var(--accent-strong, var(--accent, var(--key)));
+  --_lang-ink: var(--accent-ink, var(--on-key));
+  --_lang-ring: var(--accent-ring, var(--key-soft, rgb(79 70 229 / .3)));
+  --_lang-line: var(--hairline, var(--hair, rgb(15 23 42 / .08)));
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  flex: 0 0 100%;
+  order: 10;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  height: auto;
+  margin: 0;
+  padding: 2px 2px 4px;
+  background: transparent;
+  border-radius: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  overscroll-behavior-x: contain;
+  box-sizing: border-box;
+}
+#langPill::-webkit-scrollbar { display: none; width: 0; height: 0; }
+#langPill button {
+  flex: 0 0 auto;
+  flex-shrink: 0;
+  white-space: nowrap;
+  width: auto;
+  min-width: 0;
+  height: 38px;
+  min-height: 38px;
+  padding: 0 13px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: .04em;
+  color: var(--quiet, var(--text));
+  background: var(--fill);
+  box-shadow: inset 0 0 0 1px var(--_lang-line);
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 140ms ease, background-color .18s ease, color .18s ease, box-shadow .2s ease, opacity .18s ease;
+}
+#langPill button .lang-flag {
+  font-size: 16px;
+  line-height: 1;
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+}
+#langPill button .lang-code {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .05em;
+  line-height: 1;
+  transform: translateY(-.5px);
+}
+#langPill button:active { transform: scale(.96); }
+#langPill button[aria-pressed="true"] {
+  background: var(--_lang-bg);
+  color: var(--_lang-ink);
+  box-shadow: 0 1px 2px rgb(0 0 0 / .10), 0 8px 18px -10px var(--_lang-ring);
+  font-weight: 800;
+}
+@media (hover: hover) {
+  #langPill button[aria-pressed="false"]:hover {
+    color: var(--text);
+    box-shadow: inset 0 0 0 1px var(--_lang-ring);
+  }
+}
+/* ===== Batch 2: header title row stays on one line, strip takes its own full line ===== */
+header.topbar, header.top { flex-wrap: wrap; row-gap: 8px; }
+header.topbar .brand, header.top .brand { flex: 1 1 0; min-width: 0; }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="glasshead" id="glassHead">
+    <div class="topbar">
+      <div class="brand">
+        <div class="brand-text">
+          <h1 id="appTitle"></h1>
+          <div class="sub" id="appSub"></div>
+        </div>
+      </div>
+      <button type="button" class="theme-btn" id="themeBtn" aria-label="تغییر حالت روشن/تاریک" title="تغییر حالت روشن/تاریک">🌙</button>
+    </div>
+    <div class="lang-pill" id="langPill" role="group">
+        <button type="button" data-lang="fa" aria-pressed="false" aria-label="فارسی"><span class="lang-flag" aria-hidden="true">🇮🇷</span> <span class="lang-code">FA</span></button>
+        <button type="button" data-lang="en" aria-pressed="false" aria-label="English"><span class="lang-flag" aria-hidden="true">🇬🇧</span> <span class="lang-code">EN</span></button>
+        <button type="button" data-lang="ar" aria-pressed="false" aria-label="العربية"><span class="lang-flag" aria-hidden="true">🇸🇦</span> <span class="lang-code">AR</span></button>
+        <button type="button" data-lang="zh" aria-pressed="false" aria-label="中文"><span class="lang-flag" aria-hidden="true">🇨🇳</span> <span class="lang-code">ZH</span></button>
+      </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-main">
+      <div class="hero-text">
+        <div class="h-quiet" id="heroLabel" data-i18n="learned"></div>
+        <div class="hero-count"><span id="heroDone">0</span><span class="hero-total">/ <span id="heroTotal">24</span></span></div>
+        <div class="h-quiet" id="heroBest"></div>
+      </div>
+      <div class="ring" aria-hidden="true">
+        <svg viewBox="0 0 64 64"><circle class="ring-bg" cx="32" cy="32" r="26"></circle><circle class="ring-fg" id="ringFg" cx="32" cy="32" r="26"></circle></svg>
+        <span id="ringPct"></span>
+      </div>
+    </div>
+    <div class="hero-progress"><span id="heroBar" style="width:0%"></span></div>
+  </section>
+
+  <div class="seg" id="tabSeg" role="tablist">
+    <button type="button" role="tab" data-tab="lessons" aria-selected="true" data-i18n="tab_lessons"></button>
+    <button type="button" role="tab" data-tab="cheat" aria-selected="false" data-i18n="tab_cheat"></button>
+    <button type="button" role="tab" data-tab="quiz" aria-selected="false" data-i18n="tab_quiz"></button>
+  </div>
+
+  <main>
+    <section class="panel" id="panel-lessons" role="tabpanel">
+      <div class="pills" id="chFilter" role="group"></div>
+      <div class="chapters" id="chapterList"></div>
+    </section>
+
+    <section class="panel" id="panel-cheat" role="tabpanel" hidden>
+      <div class="search-wrap">
+        <input id="cheatSearch" class="search-input" type="search" autocomplete="off" inputmode="search" data-i18n-ph="search_ph" aria-label="Search">
+        <span class="search-count" id="cheatCount"></span>
+      </div>
+      <div class="cheat-list" id="cheatList"></div>
+    </section>
+
+    <section class="panel" id="panel-quiz" role="tabpanel" hidden>
+      <div class="pills" id="quizFilter" role="group"></div>
+      <div class="quiz-card card" id="quizCard"></div>
+    </section>
+  </main>
+</div>
+<div id="toast" role="status"></div>
+
+<script>
+var APP = {"slug": "learn-python-fa", "icon": "🐍", "icon_image": "skills/mini-app/assets/laptop-coffee.png", "acc1": "#1F4A77", "acc2": "#3A78B8", "title": {"fa": "آموزش پایتون", "en": "Learn Python", "ar": "تعلّم Python", "zh": "Python 课程"}, "sub": {"fa": "۲۴ درس در ۴ فصل: از متغیر تا خودکارسازی اکسل", "en": "24 lessons in 4 chapters: variables to Excel automation", "ar": "٢٤ درسًا في ٤ فصول: من المتغيرات إلى أتمتة Excel", "zh": "4 章 24 课：从变量到 Excel 自动化"}, "chapters": [{"n": 1, "t": {"fa": "مبانی زبان", "en": "Language basics", "ar": "أساسيات اللغة", "zh": "语言基础"}}, {"n": 2, "t": {"fa": "کار با داده و فایل", "en": "Data & files", "ar": "التعامل مع البيانات والملفات", "zh": "数据与文件"}}, {"n": 3, "t": {"fa": "ساختار برنامه", "en": "Program structure", "ar": "بنية البرنامج", "zh": "程序结构"}}, {"n": 4, "t": {"fa": "خودکارسازی و پروژه", "en": "Automation & projects", "ar": "الأتمتة والمشاريع", "zh": "自动化与项目"}}], "lessons": [{"id": "py1", "ch": 1, "t": {"fa": "متغیرها و انواع داده", "en": "Variables & data types", "ar": "المتغيرات وأنواع البيانات", "zh": "变量与数据类型"}, "d": {"fa": "در پایتون لازم نیست نوع متغیر را اعلام کنی؛ مقدار نوع را مشخص می‌کند. عدد صحیح (int)، اعشاری (float)، رشته (str) و بولین (bool) پایه‌های کارند. با type() نوع را ببین و با int()/float()/str() تبدیل کن.", "en": "Python infers types from values — no declaration needed. int, float, str and bool are the basics. Check a type with type() and convert with int()/float()/str().", "ar": "لا تحتاج إلى إعلان نوع المتغير في Python؛ القيمة تحدد النوع. الأنواع الأساسية int وfloat وstr وbool. افحص النوع بـ type() وحوّل بـ int()/float()/str().", "zh": "Python 无需声明类型，值决定类型：int、float、str、bool 是基础；用 type() 查看类型，用 int()/float()/str() 转换。"}, "code": "name = \"Sara\"\nage = 34\nratio = 0.75\nok = True\nprint(type(age))   # <class 'int'>", "tip": {"fa": "نام متغیر را انگلیسی و معنادار بگذار و از حروف بزرگ/کوچک استفاده کن: total_weight نه Total-Weight.", "en": "Use clear English names and snake_case: total_weight rather than Total-Weight.", "ar": "استخدم أسماء إنجليزية واضحة بصيغة snake_case: total_weight.", "zh": "变量名用清晰的英文 snake_case，如 total_weight。"}}, {"id": "py2", "ch": 1, "t": {"fa": "رشته‌ها و f-string", "en": "Strings & f-strings", "ar": "السلاسل النصية و f-string", "zh": "字符串与 f-string"}, "d": {"fa": "با f قبل از کوتیشن، متغیرها و عبارت‌ها را داخل {} درج کن. متدهای strip، lower، split، replace و join پرکاربردترین‌اند و کار با متن فارسی/عربی را راحت می‌کنند.", "en": "Prefix a string with f and put variables or expressions inside {}. strip, lower, split, replace and join are the everyday methods — they work fine with Persian text too.", "ar": "أضف f قبل النص وأدرج المتغيرات داخل {}. الدوال strip وlower وsplit وreplace وjoin هي الأكثر استخدامًا وتعمل مع النص العربي والفارسي.", "zh": "在字符串前加 f，用 {} 插入变量或表达式；strip、lower、split、replace、join 是常用方法，对波斯语文本同样适用。"}, "code": "name = \"Sara\"\nprint(f\"hello {name}!\")          # f-string\ncols = \"a,b,c\".split(\",\")        # ['a', 'b', 'c']\nprint(\"-\".join(cols))            # a-b-c\nprint(\"  x \".strip().upper())    # X", "tip": {"fa": "برای دقت اعشار از قالب درون f-string استفاده کن: {value:.1f} یا {pct:.0%}.", "en": "Format numbers inside the f-string: {value:.1f} or {pct:.0%}.", "ar": "نسّق الأرقام داخل الـ f-string: {value:.1f} أو {pct:.0%}.", "zh": "可在 f-string 内格式化数字：{value:.1f} 或 {pct:.0%}。"}}, {"id": "py3", "ch": 1, "t": {"fa": "شرط‌ها و حلقه‌ها", "en": "Conditions & loops", "ar": "الشروط والحلقات", "zh": "条件与循环"}, "d": {"fa": "با if/elif/else تصمیم بگیر و با for روی لیست یا range تکرار کن. بلوک کد با تورفتگی چهارفاصله‌ای مشخص می‌شود (نه آکولاد). while تا وقتی شرط درست است ادامه می‌دهد.", "en": "Branch with if/elif/else and repeat with for over a list or range. Blocks are marked by indentation (four spaces), not braces. while repeats as long as the condition is true.", "ar": "استخدم if/elif/else للتفريع وfor للتكرار على قائمة أو range. تُحدَّد الكتل بالمسافات البادئة (أربع مسافات) لا بالأقواس. ويكرّر while ما دام الشرط صحيحًا.", "zh": "用 if/elif/else 分支，用 for 遍历列表或 range；代码块靠四空格缩进（不是花括号）；while 在条件为真时持续循环。"}, "code": "for i in range(1, 6):\n    if i % 2 == 0:\n        print(i, \"even\")\n    else:\n        print(i, \"odd\")\n\ntotal = 0\nwhile total < 10:\n    total += 3\nprint(total)   # 12", "tip": {"fa": "برای توقف زودهنگام حلقه از break و برای رد کردن یک دور از continue استفاده کن.", "en": "Use break to stop a loop early and continue to skip one iteration.", "ar": "استخدم break لإيقاف الحلقة وcontinue لتخطي تكرار.", "zh": "break 提前结束循环，continue 跳过本次循环。"}}, {"id": "py4", "ch": 1, "t": {"fa": "لیست، دیکشنری و set", "en": "Lists, dicts & sets", "ar": "القوائم والقواميس وset", "zh": "列表、字典与集合"}, "d": {"fa": "لیست ترتیب را نگه می‌دارد، دیکشنری کلید-مقدار است و set مقدار تکراری را حذف می‌کند. برای خواندن امن دیکشنری از get(key, default) استفاده کن تا KeyError نگیری.", "en": "A list keeps order, a dict maps keys to values, and a set drops duplicates. Read dicts safely with get(key, default) to avoid KeyError.", "ar": "تحافظ القائمة على الترتيب، والقاموس يربط المفتاح بالقيمة، وset يحذف التكرار. اقرأ القاموس بأمان بـ get(key, default).", "zh": "列表有序，字典存键值，集合自动去重；用 get(key, default) 安全读取字典，避免 KeyError。"}, "code": "scores = {\"ali\": 18, \"sara\": 20}\nscores[\"reza\"] = 15\nprint(scores.get(\"nima\", 0))   # 0\n\nnums = [3, 1, 2, 1]\nprint(sorted(set(nums)))        # [1, 2, 3]\nprint([n * 2 for n in nums if n > 1])  # [6, 4, 2]", "tip": {"fa": "لیست‌ساز درون‌خطی (list comprehension) جای حلقه‌های کوتاه را می‌گیرد و خواناتر است.", "en": "A list comprehension replaces short loops and reads better.", "ar": "استبدل الحلقات القصيرة بـ list comprehension.", "zh": "短循环可用列表推导式替代，更简洁易读。"}}, {"id": "py11", "ch": 1, "t": {"fa": "نصب، اجرا و محیط مجازی (venv)", "en": "Install, run & virtualenv (venv)", "ar": "التثبيت والتشغيل والبيئة الافتراضية (venv)", "zh": "安装、运行与虚拟环境 (venv)"}, "d": {"fa": "پایتون را از python.org نصب کن و کد را با python app.py اجرا کن. برای هر پروژه یک محیط مجازی بساز تا کتابخانه‌هایش جدا بمانند: python -m venv .venv و بعد فعال‌سازی آن.", "en": "Install Python from python.org and run code with python app.py. Give each project its own virtual environment so libraries stay separate: python -m venv .venv, then activate it.", "ar": "ثبّت Python من python.org وشغّل الكود بـ python app.py. وأنشئ بيئة افتراضية لكل مشروع لتبقى المكتبات منفصلة: python -m venv .venv ثم فعّلها.", "zh": "从 python.org 安装 Python，用 python app.py 运行；每个项目建独立虚拟环境：python -m venv .venv 再激活。"}, "code": "python --version\npython -m venv .venv\n.venv\\Scripts\\activate        # Windows\nsource .venv/bin/activate      # macOS / Linux\npip install openpyxl\npython app.py", "tip": {"fa": "هر پروژه یک محیط مجازی جدا داشته باش تا نصب‌های پروژه‌ها روی هم اثر نگذارند؛ فهرست بسته‌ها را با pip freeze > requirements.txt ذخیره کن.", "en": "Keep a separate venv per project so installs never collide; save the list with pip freeze > requirements.txt.", "ar": "اجعل لكل مشروع بيئة منفصلة كي لا تتعارض التثبيتات؛ واحفظ القائمة بـ pip freeze > requirements.txt.", "zh": "每个项目单独一个虚拟环境，避免库冲突；用 pip freeze > requirements.txt 保存依赖列表。"}}, {"id": "py12", "ch": 1, "t": {"fa": "اعداد، عملگرها و تبدیل نوع", "en": "Numbers, operators & type casting", "ar": "الأعداد والمعاملات وتحويل النوع", "zh": "数字、运算符与类型转换"}, "d": {"fa": "تقسیم / همیشه عدد اعشاری می‌دهد و // تقسیم صحیح (بدون اعشار) است. عملگر % باقی‌مانده و ** توان است. ورودی input() همیشه رشته است؛ قبل از محاسبه با int() یا float() تبدیل کن.", "en": "/ always yields a float, // is floor division, % is the remainder and ** is power. input() always returns a string; convert with int() or float() before doing maths.", "ar": "يعطي / دائمًا عددًا عشريًا و// قسمتًا صحيحًا، و% الباقي و** الأس. وinput() يعيد نصًا دائمًا؛ حوّله بـ int() أو float() قبل الحساب.", "zh": "/ 总是得到浮点数，// 是整除，% 取余，** 是乘方；input() 永远返回字符串，运算前先 int() 或 float() 转换。"}, "code": "print(7 // 2)      # 3\nprint(7 % 2)       # 1\nprint(2 ** 10)     # 1024\nn = int(\"42\") + float(\"3.5\")   # 45.5\nprint(round(3.14159, 2))       # 3.14\nage = int(input(\"age: \"))", "tip": {"fa": "برای مقایسه اعداد اعشاری مستقیم == نزن؛ اختلاف را با abs(a-b) < 1e-9 بسنج.", "en": "Avoid comparing floats with ==; test abs(a-b) < 1e-9 instead.", "ar": "تجنّب مقارنة الأعداد العشرية بـ ==؛ استخدم abs(a-b) < 1e-9.", "zh": "浮点数别直接用 == 比较，用 abs(a-b) < 1e-9 判断。"}}, {"id": "py5", "ch": 2, "t": {"fa": "توابع و آرگومان‌ها", "en": "Functions & arguments", "ar": "الدوال والوسائط", "zh": "函数与参数"}, "d": {"fa": "تابع با def تعریف می‌شود و با return مقدار برمی‌گرداند. مقدار پیش‌فرض (مثل unit=\"%\") و آرگومان کلیدی، تابع را خواناتر و انعطاف‌پذیرتر می‌کند.", "en": "Define functions with def and send values back with return. Default values (like unit=\"%\") and keyword arguments make calls readable and flexible.", "ar": "تُعرَّف الدالة بـ def وتُعيد القيمة بـ return. القيم الافتراضية (مثل unit=\"%\") والوسائط المسمّاة تزيد الوضوح والمرونة.", "zh": "用 def 定义函数、return 返回值；默认参数（如 unit=\"%\"）与关键字参数让调用更清晰灵活。"}, "code": "def progress(done, total, unit=\"%\"):\n    if total == 0:\n        return 0\n    return round(done / total * 100, 1)\n\nprint(progress(3, 10))        # 30.0\nprint(progress(total=4, done=1))  # 25.0", "tip": {"fa": "تابع کوچک با یک کار مشخص بنویس؛ نام خوب (فعل + ملاحظه) نیاز به توضیح را کم می‌کند.", "en": "Keep each function small with one job; a good name (verb + noun) removes the need for comments.", "ar": "اجعل كل دالة صغيرة بمهمة واحدة واسمها دالًا على عملها.", "zh": "函数要小而专，名字用“动词+名词”。"}}, {"id": "py6", "ch": 2, "t": {"fa": "فایل و JSON", "en": "Files & JSON", "ar": "الملفات و JSON", "zh": "文件与 JSON"}, "d": {"fa": "با with open فایل را باز کن تا در پایان خودکار بسته شود. encoding=\"utf-8\" را همیشه بنویس تا متن فارسی درست خوانده شود. ماژول json برای ذخیره و خواندن ساختارها عالی است.", "en": "Open files with with open so they close automatically, and always pass encoding=\"utf-8\" for non-English text. The json module saves and loads structured data cleanly.", "ar": "افتح الملفات بـ with open ليُغلق تلقائيًا، ومرّر encoding=\"utf-8\" دائمًا للنصوص غير الإنجليزية. وحدة json تحفظ وتقرأ البيانات المهيكلة.", "zh": "用 with open 打开文件会自动关闭，并始终指定 encoding=\"utf-8\" 以正确读写波斯语；json 模块适合保存和加载结构化数据。"}, "code": "import json\n\ndata = {\"done\": [1, 2, 3]}\nwith open(\"state.json\", \"w\", encoding=\"utf-8\") as f:\n    json.dump(data, f, ensure_ascii=False)\n\nwith open(\"state.json\", encoding=\"utf-8\") as f:\n    obj = json.load(f)\nprint(obj[\"done\"])   # [1, 2, 3]", "tip": {"fa": "برای مسیر فایل از pathlib.Path استفاده کن: Path(\"data\") / \"state.json\". برای JSON فارسی ensure_ascii=False بگذار تا حروف خوانا بمانند.", "en": "For file paths use pathlib.Path: Path(\"data\") / \"state.json\". For Persian JSON pass ensure_ascii=False so text stays readable.", "ar": "لمسارات الملفات استخدم pathlib.Path: Path(\"data\") / \"state.json\". وللـ JSON الفارسي استخدم ensure_ascii=False.", "zh": "处理路径可用 pathlib.Path：Path(\"data\") / \"state.json\"；波斯语 JSON 用 ensure_ascii=False 保持可读。"}}, {"id": "py7", "ch": 2, "t": {"fa": "مدیریت خطا با try/except", "en": "Error handling with try/except", "ar": "معالجة الأخطاء بـ try/except", "zh": "用 try/except 处理错误"}, "d": {"fa": "کد مشکوک را در try بگذار و خطای مشخص (مثل ValueError یا FileNotFoundError) را در except بگیر. except Exception آخرین خط دفاع است؛ خطا را بی‌صدا قورت نده و پیام روشن چاپ کن.", "en": "Put risky code in try and catch a specific error (ValueError, FileNotFoundError) in except. except Exception is the last line of defence — never swallow errors silently; print a clear message.", "ar": "ضع الكود المحتمل للخطأ في try والتقط خطأ محددًا (ValueError أو FileNotFoundError) في except. استخدم except Exception كخط أخير مع رسالة واضحة.", "zh": "把可能出错的代码放进 try，在 except 中捕获具体异常（ValueError、FileNotFoundError）；Exception 是最后防线，别静默吞错。"}, "code": "try:\n    n = int(input(\"number: \"))\n    print(100 / n)\nexcept ZeroDivisionError:\n    print(\"division by zero\")\nexcept ValueError:\n    print(\"not a number\")\nfinally:\n    print(\"done\")", "tip": {"fa": "با raise می‌توانی خطای خودت را بسازی وقتی ورودی نامعتبر است.", "en": "Use raise to throw your own error for invalid input.", "ar": "استخدم raise لرفع خطأك الخاص عند إدخال غير صالح.", "zh": "输入不合法时可用 raise 抛出自己的异常。"}}, {"id": "py13", "ch": 2, "t": {"fa": "ماژول‌ها و کتابخانه استاندارد", "en": "Modules & the standard library", "ar": "الوحدات والمكتبة القياسية", "zh": "模块与标准库"}, "d": {"fa": "هر فایل py. یک ماژول است؛ با import از ماژول‌های دیگر (یا کتابخانه استاندارد) استفاده کن. pathlib برای مسیر، datetime برای تاریخ، random و math برای عدد تصادفی و محاسبات، همه بدون نصب اضافه در دسترس‌اند.", "en": "Every .py file is a module; use import to pull from other modules or the standard library. pathlib for paths, datetime for dates, random and math for randomness and maths — all built in.", "ar": "كل ملف .py وحدة؛ استخدم import للاستيراد من الوحدات أو المكتبة القياسية: pathlib للمسارات وdatetime للتواريخ وrandom وmath — كلها جاهزة.", "zh": ".py 文件就是模块；用 import 引入其他模块或标准库：pathlib 处理路径、datetime 处理日期、random 与 math 提供随机数和数学函数，都是内置的。"}, "code": "from pathlib import Path\nfrom datetime import date, timedelta\nimport random, math\n\nprint((date.today() + timedelta(days=7)).isoformat())\nprint(Path(\"data\") / \"state.json\")\nprint(random.choice([1, 2, 3]), round(math.sqrt(2), 3))", "tip": {"fa": "کتابخانه استاندارد بدون pip در دسترس است؛ قبل از نصب پکیج جدید ببین آیا راه‌حل استاندارد دارد (روش‌های pathlib از os.path بهترند).", "en": "The standard library needs no pip; check it before installing a package (pathlib beats os.path).", "ar": "المكتبة القياسية لا تحتاج pip؛ راجعها قبل تثبيت حزمة (pathlib أفضل من os.path).", "zh": "标准库无需 pip，先看它够不够用（pathlib 优于 os.path）。"}}, {"id": "py14", "ch": 2, "t": {"fa": "خواندن و نوشتن CSV", "en": "Reading & writing CSV", "ar": "قراءة وكتابة CSV", "zh": "读写 CSV"}, "d": {"fa": "ماژول csv خط‌به‌خط با دیکشنری کار می‌کند: DictReader هر ردیف را به دیکشنری با کلید نام ستون تبدیل می‌کند و DictWriter برعکس می‌نویسد. برای فایل فارسی encoding=\"utf-8-sig\" بگذار تا اکسل حروف را درست نشان دهد.", "en": "The csv module works row by row as dicts: DictReader turns each row into a dict keyed by column name and DictWriter does the reverse. For Persian files use encoding=\"utf-8-sig\" so Excel shows the letters correctly.", "ar": "تعمل وحدة csv مع الصفوف كقواميس: يحوّل DictReader كل صف إلى قاموس بمفاتيح أسماء الأعمدة والعكس مع DictWriter. وللملفات الفارسية استخدم encoding=\"utf-8-sig\" ليظهرها Excel صحيحة.", "zh": "csv 模块按字典逐行处理：DictReader 把每行变成以列名为键的字典，DictWriter 反之；波斯语文件用 encoding=\"utf-8-sig\"，Excel 才能正确显示。"}, "code": "import csv\n\nwith open(\"tasks.csv\", newline=\"\", encoding=\"utf-8-sig\") as f:\n    rows = list(csv.DictReader(f))\nprint(rows[0][\"name\"], rows[0][\"done\"])\n\nwith open(\"out.csv\", \"w\", newline=\"\", encoding=\"utf-8-sig\") as f:\n    w = csv.DictWriter(f, fieldnames=[\"name\", \"done\"])\n    w.writeheader()\n    w.writerow({\"name\": \"ali\", \"done\": 1})", "tip": {"fa": "برای pandas هم pd.read_csv(..., encoding=\"utf-8-sig\") بگذار؛ و newline=\"\" را در open فراموش نکن تا خطوط خالی اضافه نیفتد.", "en": "For pandas pass pd.read_csv(..., encoding=\"utf-8-sig\") too, and never omit newline=\"\" in open to avoid blank rows.", "ar": "وفي pandas استخدم pd.read_csv(..., encoding=\"utf-8-sig\") ولا تنسَ newline=\"\" لتجنب الأسطر الفارغة.", "zh": "pandas 同样用 pd.read_csv(..., encoding=\"utf-8-sig\")；open 里的 newline=\"\" 不要漏，避免多出空行。"}}, {"id": "py15", "ch": 2, "t": {"fa": "مرتب‌سازی و پردازش: sorted، zip، enumerate", "en": "Sorting & processing: sorted, zip, enumerate", "ar": "الترتيب والمعالجة: sorted وzip وenumerate", "zh": "排序与处理：sorted、zip、enumerate"}, "d": {"fa": "sorted با key=lambda لیست را بر اساس هر معیاری مرتب می‌کند و reverse=True نزولی می‌کند. enumerate شمارنده به حلقه می‌دهد و zip دو لیست را موازی می‌چرخاند. sorted لیست تازه برمی‌گرداند ولی list.sort() درجا تغییر می‌دهد.", "en": "sorted with key=lambda orders a list by any criterion and reverse=True flips it. enumerate adds a counter to a loop and zip walks two lists in parallel. sorted returns a new list while list.sort() sorts in place.", "ar": "يرتّب sorted بقيمة key=lambda حسب أي معيار ويرجّع reverse=True الترتيب. ويعطي enumerate عدّادًا للحلقة ويزاوج zip قائمتين. sorted يعيد قائمة جديدة وlist.sort() يرتّب في المكان.", "zh": "sorted 配合 key=lambda 可按任意条件排序，reverse=True 倒序；enumerate 给循环加计数，zip 并行遍历两个列表；sorted 返回新列表，list.sort() 原地排序。"}, "code": "items = [(\"b\", 2), (\"a\", 3), (\"c\", 1)]\nprint(sorted(items, key=lambda x: x[1], reverse=True))\nfor i, (name, score) in enumerate(items, 1):\n    print(i, name, score)\nprint(list(zip([1, 2], \"ab\")))      # [(1, 'a'), (2, 'b')]\nprint([x for x in items if x[1] > 1])", "tip": {"fa": "برای حذف/فیلتر از حلقه‌های شرطی داخل list comprehension استفاده کن؛ خواناتر و سریع‌تر از append در حلقه است.", "en": "Filter with a conditional inside a list comprehension; it reads better and runs faster than append in a loop.", "ar": "رشّح بشرط داخل list comprehension؛ أوضح وأسرع من append في حلقة.", "zh": "筛选直接在列表推导式里写条件，比循环 append 更清晰更快。"}}, {"id": "py8", "ch": 3, "t": {"fa": "کلاس‌ها و شیءگرایی", "en": "Classes & OOP", "ar": "الفئات والبرمجة الكائنية", "zh": "类与面向对象"}, "d": {"fa": "کلاس با class تعریف می‌شود؛ __init__ سازنده است و self به نمونه جاری اشاره دارد. متدها رفتار شیء را می‌سازند و ارث‌بری با class Child(Parent) انجام می‌شود.", "en": "Define a class with class; __init__ is the constructor and self is the current instance. Methods define behaviour, and inheritance is class Child(Parent).", "ar": "تُعرَّف الفئة بـ class، و__init__ هي البانية وself يشير إلى النسخة الحالية. المتدات تحدد السلوك والوراثة بـ class Child(Parent).", "zh": "用 class 定义类，__init__ 是构造函数，self 指向当前实例；方法定义行为，继承写 class Child(Parent)。"}, "code": "class Task:\n    def __init__(self, name, done=False):\n        self.name = name\n        self.done = done\n\n    def finish(self):\n        self.done = True\n\nt = Task(\"report\")\nt.finish()\nprint(t.name, t.done)   # report True", "tip": {"fa": "برای چاپ خوانای شیء متد __str__ را تعریف کن تا print(t) معنادار باشد.", "en": "Implement __str__ so print(t) shows something meaningful.", "ar": "عرّف __str__ ليعرض print(t) شيئًا مفيدًا.", "zh": "实现 __str__ 让 print(t) 输出有意义的内容。"}}, {"id": "py16", "ch": 3, "t": {"fa": "ارث‌بری و dataclass", "en": "Inheritance & dataclasses", "ar": "الوراثة وdataclass", "zh": "继承与 dataclass"}, "d": {"fa": "کلاس فرزند با class Child(Parent) همه متدهای پدر را به ارث می‌برد و با super().__init__() می‌تواند سازنده پدر را صدا بزند. برای کلاس‌های فقط‌داده‌ای از @dataclass استفاده کن: __init__، __repr__ و __eq__ خودکار ساخته می‌شوند.", "en": "class Child(Parent) inherits every parent method, and super().__init__() calls the parent constructor. For data-only classes use @dataclass: __init__, __repr__ and __eq__ are generated for you.", "ar": "ترث class Child(Parent) كل متدات الأب، وsuper().__init__() يستدعي بانية الأب. وللفئات البياناتية استخدم @dataclass: تُولَّد __init__ و__repr__ و__eq__ تلقائيًا.", "zh": "class Child(Parent) 继承父类全部方法，super().__init__() 调用父类构造函数；纯数据类用 @dataclass，自动生成 __init__、__repr__ 和 __eq__。"}, "code": "from dataclasses import dataclass, field\n\n@dataclass\nclass Task:\n    name: str\n    done: bool = False\n    tags: list[str] = field(default_factory=list)\n\nt = Task(\"report\")\nprint(t)   # Task(name='report', done=False, tags=[])\n\nclass UrgentTask(Task):\n    def finish(self):\n        self.done = True", "tip": {"fa": "برای لیست یا دیکشنری در dataclass از field(default_factory=list) استفاده کن، نه مقدار پیش‌فرض =[] تا بین نمونه‌ها مشترک نشود.", "en": "For lists or dicts in a dataclass use field(default_factory=list), not =[], so instances do not share one object.", "ar": "للقوائم في dataclass استخدم field(default_factory=list) لا =[] كي لا تتشارك النسخ كائنًا واحدًا.", "zh": "dataclass 里的列表/字典要用 field(default_factory=list)，不要写 =[]，以免多个实例共用同一对象。"}}, {"id": "py17", "ch": 3, "t": {"fa": "لامبدا، generator و yield", "en": "Lambda, generators & yield", "ar": "لامبدا والمولّدات وyield", "zh": "lambda、生成器与 yield"}, "d": {"fa": "lambda تابع کوتاه یک‌خطی است. تابعی که yield دارد generator است: به‌جای برگرداندن کل لیست، مقادیر را یکی‌یکی تولید می‌کند و حافظه کمتری می‌گیرد. برای پیمایش فایل‌ها یا لیست‌های بزرگ مناسب است.", "en": "lambda is a short one-line function. A function with yield is a generator: it produces values one at a time instead of returning a whole list, using less memory — good for large files or streams.", "ar": "لامبدا دالة قصيرة في سطر. والدالة التي تحتوي yield هي مولّد: ينتج القيم واحدةً واحدة بدل إعادة قائمة كاملة، بذاكرة أقل.", "zh": "lambda 是单行短函数；含 yield 的函数是生成器，逐个产出值而不是一次返回整个列表，更省内存，适合大文件或大流。"}, "code": "def countdown(n):\n    while n > 0:\n        yield n\n        n -= 1\n\nprint(list(countdown(3)))   # [3, 2, 1]\n\nsquares = (x * x for x in range(5))  # generator expression\nprint(next(squares))        # 0\n\nadd = lambda a, b: a + b\nprint(add(2, 3))", "tip": {"fa": "generator را فقط یک‌بار می‌توان پیمود؛ اگر چند بار لازم است، آن را list(...) کن یا تابع را دوباره صدا بزن.", "en": "A generator can be consumed only once; if you need it twice, wrap it in list(...) or call the function again.", "ar": "يمكن استهلاك المولّد مرة واحدة؛ إن احتجته مرتين فلفّه بـ list(...) أو أعد استدعاء الدالة.", "zh": "生成器只能遍历一次；需要多次使用就 list(...) 或重新调用函数。"}}, {"id": "py18", "ch": 3, "t": {"fa": "تاریخ و زمان با datetime", "en": "Dates & times with datetime", "ar": "التاريخ والوقت مع datetime", "zh": "用 datetime 处理日期时间"}, "d": {"fa": "date برای تاریخ و datetime برای تاریخ+ساعت است. strftime قالب خروجی (yyyy-mm-dd) را می‌سازد و timedelta برای جمع و تفریق روزهاست. weekday() دوشنبه را ۰ برمی‌گرداند.", "en": "date is a calendar day and datetime adds the clock. strftime formats output (yyyy-mm-dd) and timedelta adds or subtracts days. weekday() returns 0 for Monday.", "ar": "date للتاريخ وdatetime للتاريخ والوقت. ينسّق strftime الإخراج (yyyy-mm-dd) ويُستخدم timedelta لجمع الأيام وطرحها. ويعيد weekday() صفرًا للاثنين.", "zh": "date 表示日期，datetime 含时间；strftime 格式化输出（yyyy-mm-dd），timedelta 加减天数；weekday() 中周一是 0。"}, "code": "from datetime import datetime, date, timedelta\n\nnow = datetime.now()\nprint(now.strftime(\"%Y-%m-%d %H:%M\"))\nd = date(2026, 12, 31) + timedelta(days=10)\nprint(d.isoformat())   # 2027-01-10\nprint(d.weekday())     # 0 = Monday\ndelta = date(2027, 1, 15) - date(2026, 12, 31)\nprint(delta.days)      # 15", "tip": {"fa": "برای محاسبات تاریخ (مهلت، اختلاف روز، روز کاری) از timedelta استفاده کن؛ تاریخ‌ها را ISO (yyyy-mm-dd) ذخیره کن تا مرتب‌سازی درست کار کند.", "en": "Use timedelta for date maths (deadlines, day gaps); store dates as ISO (yyyy-mm-dd) so sorting works.", "ar": "استخدم timedelta لحسابات التاريخ (المهل، الفروق)؛ وخزّن التواريخ بصيغة ISO (yyyy-mm-dd) ليعمل الترتيب.", "zh": "日期运算（截止、天数差）用 timedelta；日期存成 ISO（yyyy-mm-dd）才能正确排序。"}}, {"id": "py19", "ch": 3, "t": {"fa": "متن فارسی و عبارت‌های باقاعده (regex)", "en": "Persian text & regular expressions", "ar": "النص الفارسي والتعبيرات النمطية (regex)", "zh": "波斯语文本与正则表达式"}, "d": {"fa": "ماژول re برای پیدا کردن الگو در متن است: re.findall همه موارد، re.sub جایگزینی و re.match تطبیق از ابتدا. در پایتون ۳ رشته‌ها یونیکد هستند و حروف فارسی بدون تنظیم خاص کار می‌کنند؛ نیم‌فاصله (ZWNJ) کاراکتر \\u200c است.", "en": "The re module finds patterns: re.findall returns all matches, re.sub replaces and re.match anchors at the start. Python 3 strings are Unicode so Persian works out of the box; the half-space (ZWNJ) is \\u200c.", "ar": "وحدة re لإيجاد الأنماط: re.findall تعيد كل المطابقات وre.sub تستبدل وre.match من البداية. نصوص Python 3 يونيكود فتعمل الفارسية تلقائيًا؛ ونصف المسافة (ZWNJ) هو \\u200c.", "zh": "re 模块用于查找模式：re.findall 返回全部匹配，re.sub 替换，re.match 从头匹配；Python 3 字符串是 Unicode，波斯语无需额外设置，半空格（ZWNJ）是 \\u200c。"}, "code": "import re\n\ntext = \"  کد پروژه: P-1045 و P-1046  \"\ncodes = re.findall(r\"P-\\d+\", text)\nprint(codes)                       # ['P-1045', 'P-1046']\nprint(re.sub(r\"\\s+\", \" \", text).strip())\nprint(\"\\u200c\" in \"می‌شود\")        # True — ZWNJ", "tip": {"fa": "الگوی regex را همیشه با r\"...\" بنویس تا بک‌اسلش‌ها escape نشوند؛ برای چک کردن وجود الگو از re.search یا re.fullmatch استفاده کن.", "en": "Always write regex patterns as r\"...\" so backslashes are not escaped; use re.search or re.fullmatch to test for a pattern.", "ar": "اكتب أنماط regex دائمًا كـ r\"...\" لئلا تُهرب الشرطات العكسية؛ وللفحص استخدم re.search أو re.fullmatch.", "zh": "正则模式始终写成 r\"...\"，避免反斜杠被转义；检测是否存在用 re.search 或 re.fullmatch。"}}, {"id": "py20", "ch": 3, "t": {"fa": "تست، logging و دیباگ", "en": "Testing, logging & debugging", "ar": "الاختبار وlogging والتنقيح", "zh": "测试、日志与调试"}, "d": {"fa": "برای تست از assert و توابع test_ استفاده کن؛ pytest فایل‌های test_*.py را خودکار پیدا و اجرا می‌کند. به‌جای print های موقت از logging با سطح (INFO/ERROR) استفاده کن تا خروجی قابل کنترل باشد.", "en": "Use assert and test_ functions; pytest automatically finds and runs test_*.py files. Replace temporary prints with logging at INFO/ERROR levels so output is controllable.", "ar": "استخدم assert ودوال test_؛ فـ pytest يجد ويشغّل ملفات test_*.py تلقائيًا. واستبدل جملات print المؤقتة بـ logging بمستويات INFO/ERROR.", "zh": "用 assert 和 test_ 函数测试，pytest 会自动发现并运行 test_*.py；用带级别的 logging（INFO/ERROR）替代临时 print，输出更可控。"}, "code": "import logging\nlogging.basicConfig(level=logging.INFO, format=\"%(levelname)s %(message)s\")\nlogging.info(\"started\")\n\nassert 2 + 2 == 4, \"math is broken\"\n\n# test_app.py  →  run: python -m pytest -q\ndef test_progress():\n    assert progress(1, 4) == 25.0", "tip": {"fa": "خطا را با اجرای pdb/breakpoint() و دیدن متغیرها پیدا کن: breakpoint() در کد بگذار و در ترمینال با n، p و c قدم بردار.", "en": "Find bugs with breakpoint() and inspect variables: step with n, print with p and continue with c in the terminal.", "ar": "اعثر على الأخطاء بـ breakpoint() وافحص المتغيرات: n للخطوة وp للطباعة وc للمتابعة.", "zh": "用 breakpoint() 排查：终端里 n 单步、p 打印变量、c 继续。"}}, {"id": "py9", "ch": 4, "t": {"fa": "ماژول‌ها و درخواست HTTP با requests", "en": "Modules & HTTP with requests", "ar": "الوحدات وطلبات HTTP مع requests", "zh": "模块与用 requests 发请求"}, "d": {"fa": "کتابخانه‌ها را با pip install نصب و با import استفاده کن. requests.get پاسخ را می‌دهد؛ status_code، ok و json() مهم‌ترین بخش‌های پاسخ‌اند. همیشه timeout بگذار تا برنامه بی‌نهایت منتظر نماند.", "en": "Install packages with pip install and load them with import. requests.get returns a response; status_code, ok and json() are what you usually need. Always pass a timeout.", "ar": "ثبّت الحزم بـ pip install واستوردها بـ import. يعيد requests.get استجابةً؛ أهم أجزائها status_code و ok و json(). ضع timeout دائمًا.", "zh": "用 pip install 安装库，import 引入；requests.get 返回响应，常用 status_code、ok、json()；务必设置 timeout。"}, "code": "import requests\n\nr = requests.get(\"https://api.github.com/repos/python/cpython\", timeout=10)\nprint(r.status_code)\nif r.ok:\n    data = r.json()\n    print(data.get(\"full_name\"))", "tip": {"fa": "برای ذخیره کتابخانه‌ها در پروژه، فهرست‌شان را در requirements.txt بنویس.", "en": "Record your dependencies in requirements.txt.", "ar": "اكمش تبعياتك في requirements.txt.", "zh": "把依赖记录在 requirements.txt 中。"}}, {"id": "py10", "ch": 4, "t": {"fa": "اکسل با pandas و openpyxl", "en": "Excel with pandas & openpyxl", "ar": "Excel مع pandas وopenpyxl", "zh": "用 pandas 和 openpyxl 处理 Excel"}, "d": {"fa": "pandas برای تحلیل جدولی: pd.read_excel می‌خواند و to_excel می‌نویسد. openpyxl برای ویرایش ساختاری فایل (سلول، فرمول، استایل) است. pandas فرمول را محاسبه نمی‌کند و فقط مقدارهای ذخیره‌شده را می‌خواند.", "en": "pandas is for tabular analysis: pd.read_excel reads, to_excel writes. openpyxl edits the workbook structurally (cells, formulas, styles). pandas never recalculates formulas — it reads cached values only.", "ar": "pandas للتحليل الجدولي: read_excel يقرأ وto_excel يكتب. openpyxl يعدّل الملف هيكليًا (خلايا وصيغ وأنماط). pandas لا يحسب الصيغ بل يقرأ القيم المخزنة.", "zh": "pandas 用于表格分析：read_excel 读取、to_excel 写入；openpyxl 用于结构化编辑（单元格、公式、样式）；pandas 不重新计算公式，只读已存的值。"}, "code": "import pandas as pd\nfrom openpyxl import load_workbook\n\ndf = pd.read_excel(\"report.xlsx\", sheet_name=\"Sheet1\")\nprint(df[\"Progress\"].mean())\n\nwb = load_workbook(\"report.xlsx\")\nws = wb.active\nws[\"A1\"] = 0.75\nwb.save(\"report.xlsx\")", "tip": {"fa": "نصب: pip install pandas openpyxl — سپس در پایتون باز کن و تست کن.", "en": "Install: pip install pandas openpyxl — then open and test in Python.", "ar": "التثبيت: pip install pandas openpyxl ثم جرّب في Python.", "zh": "安装：pip install pandas openpyxl，然后在 Python 中测试。"}}, {"id": "py21", "ch": 4, "t": {"fa": "کار با API: هدر، احراز هویت و صفحه‌بندی", "en": "Working with APIs: headers, auth & paging", "ar": "العمل مع API: الترويسات والمصادقة والتقسيم لصفحات", "zh": "调用 API：请求头、认证与分页"}, "d": {"fa": "بسیاری از APIها توکن را در هدر Authorization می‌خواهند و داده را صفحه‌به‌صفحه می‌دهند. قبل از json() حتماً r.raise_for_status() را صدا بزن تا خطای ۴xx/۵xx پنهان نماند؛ توکن را در متغیر محیطی نگه دار، نه در کد.", "en": "Many APIs expect a token in the Authorization header and page results. Call r.raise_for_status() before json() so 4xx/5xx errors are not hidden; keep tokens in environment variables, never in code.", "ar": "معظم الـ API تطلب الرمز في ترويسة Authorization وتقسّم النتائج لصفحات. نادِ r.raise_for_status() قبل json() كي لا تختفي أخطاء 4xx/5xx؛ واحفظ الرمز في متغير بيئة لا في الكود.", "zh": "很多 API 要求在 Authorization 头里带令牌并分页返回；在 json() 前先 r.raise_for_status() 避免吞掉 4xx/5xx 错误；令牌放环境变量，不写进代码。"}, "code": "import os, requests\n\nTOKEN = os.environ[\"API_TOKEN\"]\nh = {\"Authorization\": f\"Bearer {TOKEN}\"}\nr = requests.get(\"https://api.example.com/items\",\n                 headers=h, params={\"page\": 1}, timeout=15)\nr.raise_for_status()\nfor item in r.json().get(\"results\", []):\n    print(item[\"name\"])", "tip": {"fa": "برای صفحه‌بندی از while استفاده کن و وقتی results خالی شد یا next نداشت توقف کن؛ بین درخواست‌ها کمی sleep بگذار تا rate limit نخوری (429).", "en": "Page with a while loop, stopping when results is empty or next is missing; sleep briefly between calls to avoid a 429 rate limit.", "ar": "قسّم الصفحات بحلقة while وتوقّف عندما تفرغ results أو يغيب next؛ وتوقّف قليلًا بين الطلبات لتجنب 429.", "zh": "用 while 循环分页，results 为空或没有 next 时停止；请求间稍作 sleep 避免 429 限流。"}}, {"id": "py22", "ch": 4, "t": {"fa": "ساخت گزارش اکسل با openpyxl (استایل و نمودار)", "en": "Build Excel reports with openpyxl (styles & charts)", "ar": "بناء تقارير Excel بـ openpyxl (أنماط ومخططات)", "zh": "用 openpyxl 生成 Excel 报告（样式与图表）"}, "d": {"fa": "با openpyxl از صفر یک فایل اکسل بساز: ws.append ردیف اضافه می‌کند، سلول‌ها استایل می‌گیرند و BarChart/LineChart از یک محدوده ساخته و در شیت جاسازی می‌شود. فایل را با wb.save ذخیره کن.", "en": "Create a workbook from scratch with openpyxl: ws.append adds rows, cells take styles, and BarChart/LineChart read a range and are embedded in the sheet. Save with wb.save.", "ar": "أنشئ ملف Excel من الصفر بـ openpyxl: يضيف ws.append الصفوف وتأخذ الخلايا أنماطًا، ويُبنى BarChart من نطاق ويُدمج في الورقة. واحفظ بـ wb.save.", "zh": "用 openpyxl 从零建工作簿：ws.append 追加行，单元格可设样式，BarChart 等读取区域并嵌入工作表；最后 wb.save 保存。"}, "code": "from openpyxl import Workbook\nfrom openpyxl.chart import BarChart, Reference\n\nwb = Workbook()\nws = wb.active\nws.append([\"Task\", \"Progress\"])\nws.append([\"Design\", 0.8])\nws.append([\"Build\", 0.5])\nchart = BarChart()\nchart.title = \"Progress\"\nchart.add_data(Reference(ws, min_col=2, min_row=1, max_row=3),\n               titles_from_data=True)\nws.add_chart(chart, \"D2\")\nwb.save(\"report.xlsx\")", "tip": {"fa": "openpyxl فرمول را محاسبه نمی‌کند؛ یا مقدار نهایی را بنویس یا فایل را یک‌بار در اکسل باز و ذخیره کن تا محاسبه شود. برای استایل سلول از openpyxl.styles.Font و PatternFill استفاده کن.", "en": "openpyxl does not calculate formulas; write the final value or open and save the file once in Excel. Use openpyxl.styles.Font and PatternFill for cell styling.", "ar": "openpyxl لا يحسب الصيغ؛ اكتب القيمة النهائية أو افتح الملف في Excel واحفظه مرة. وللأنماط استخدم Font وPatternFill.", "zh": "openpyxl 不计算公式；写最终值或在 Excel 中打开保存一次即可。单元格样式用 openpyxl.styles.Font 和 PatternFill。"}}, {"id": "py23", "ch": 4, "t": {"fa": "اجرای هم‌زمان: threading و asyncio", "en": "Concurrency: threading & asyncio", "ar": "التنفيذ المتزامن: threading وasyncio", "zh": "并发执行：threading 与 asyncio"}, "d": {"fa": "برای کارهای I/O (دانلود، خواندن فایل، درخواست HTTP) می‌توانی چند کار را هم‌زمان اجرا کنی: threading.Thread هر کار را در نخ جداگانه می‌گرداند و join منتظر پایانش است. asyncio برای برنامه‌های async با «await» است.", "en": "For I/O-bound work (downloads, file reads, HTTP) run several tasks at once: threading.Thread runs each job in a thread and join waits for it. asyncio is for async code with await.", "ar": "لأعمال I/O (التنزيل وقراءة الملفات وطلبات HTTP) شغّل عدة مهام معًا: threading.Thread يشغّل كل مهمة في خيط وjoin ينتظر انتهاءها. وasyncio للأكواد غير المتزامنة بـ await.", "zh": "I/O 密集型任务（下载、读文件、HTTP 请求）可并发执行：threading.Thread 各跑一线程，join 等待结束；asyncio 用于 await 式异步代码。"}, "code": "import threading, time\n\ndef job(name):\n    time.sleep(1)\n    print(name, \"done\")\n\nts = [threading.Thread(target=job, args=(f\"t{i}\",)) for i in range(3)]\nfor t in ts: t.start()\nfor t in ts: t.join()\nprint(\"all finished\")", "tip": {"fa": "برای کارهای I/O (دانلود، فایل) threading سبک‌تر و کافی است؛ کارهای سنگین CPU در پایتون به multiprocessing نیاز دارد چون GIL مانع اجرای هم‌زمان نخ‌ها می‌شود.", "en": "For I/O (downloads, files) threading is light and enough; CPU-heavy work needs multiprocessing because the GIL blocks parallel threads.", "ar": "لأعمال I/O يكفي threading الخفيف؛ أما الأعمال الثقيلة على CPU فتحتاج multiprocessing لأن GIL يمنع توازي الخيوط.", "zh": "I/O 任务用 threading 足够且轻量；CPU 密集任务需要 multiprocessing，因为 GIL 会限制线程并行。"}}, {"id": "py24", "ch": 4, "t": {"fa": "پروژه: اسکریپت خط فرمان گزارش با argparse", "en": "Project: a report CLI with argparse", "ar": "مشروع: سكربت سطر أوامر للتقرير بـ argparse", "zh": "项目：用 argparse 写报表命令行工具"}, "d": {"fa": "argparse آرگومان‌های خط فرمان را با نام و توضیح تعریف می‌کند و --help خودکار می‌سازد. منطق برنامه را در تابع main() بگذار و با if __name__ == \"__main__\": main() اجرا کن تا هم به‌عنوان اسکریپت و هم به‌عنوان ماژول قابل استفاده باشد.", "en": "argparse defines command-line arguments with names and help text and builds --help automatically. Put the logic in main() and run it under if __name__ == \"__main__\": so it works both as a script and a module.", "ar": "يعرّف argparse وسائط سطر الأوامر بأسماء ووصف وينشئ --help تلقائيًا. ضع المنطق في main() وشغّله تحت if __name__ == \"__main__\": ليصلح كسكربت وكوحدة.", "zh": "argparse 定义命令行参数并自动生成 --help；逻辑放进 main()，用 if __name__ == \"__main__\": 调用，既可当脚本也可当模块。"}, "code": "import argparse\n\ndef main():\n    p = argparse.ArgumentParser(description=\"Progress report\")\n    p.add_argument(\"--file\", required=True, help=\"input .xlsx\")\n    p.add_argument(\"--out\", default=\"report.xlsx\")\n    args = p.parse_args()\n    print(f\"reading {args.file} -> {args.out}\")\n\nif __name__ == \"__main__\":\n    main()", "tip": {"fa": "با --help خودکار راهنما ساخته می‌شود؛ منطق را در تابع main() بگذار و با if __name__ == \"__main__\": main() صدا بزن.", "en": "Run with --help to see the generated usage; keep logic in main() and call it under if __name__ == \"__main__\":.", "ar": "شغّله بـ --help لعرض الاستخدام؛ وابقِ المنطق في main() وناده تحت if __name__ == \"__main__\":.", "zh": "用 --help 就能看到自动生成的说明；逻辑放在 main() 里并在 if __name__ == \"__main__\": 下调用。"}}], "cheat": [{"t": {"fa": "چاپ و f-string", "en": "Print & f-string", "ar": "الطباعة و f-string", "zh": "打印与 f-string"}, "code": "print(f\"{name}: {score:.1f}\")", "d": {"fa": "مقدار و قالب‌بندی در یک خط.", "en": "Value and format in one line.", "ar": "القيمة والتنسيق في سطر.", "zh": "一行完成取值与格式化。"}}, {"t": {"fa": "شمارش با ایندکس", "en": "Enumerate", "ar": "العدّ مع الفهرس", "zh": "带索引遍历"}, "code": "for i, x in enumerate(items, 1):", "d": {"fa": "شمارش از ۱.", "en": "Start counting from 1.", "ar": "ابدأ العد من 1.", "zh": "从 1 开始计数。"}}, {"t": {"fa": "لیست‌ساز", "en": "List comprehension", "ar": "List comprehension", "zh": "列表推导式"}, "code": "[x * 2 for x in nums if x > 0]", "d": {"fa": "حلقه کوتاه در یک خط.", "en": "A short loop in one line.", "ar": "حلقة قصيرة في سطر.", "zh": "一行式循环。"}}, {"t": {"fa": "دیکشنری امن", "en": "Safe dict get", "ar": "قراءة قاموس آمنة", "zh": "安全读取字典"}, "code": "d.get(\"key\", \"default\")", "d": {"fa": "بدون خطای KeyError.", "en": "No KeyError.", "ar": "دون KeyError.", "zh": "不会抛 KeyError。"}}, {"t": {"fa": "تعریف تابع", "en": "Define a function", "ar": "تعريف دالة", "zh": "定义函数"}, "code": "def f(x):\n    return x * 2", "d": {"fa": "تورفتگی چهارفاصله.", "en": "Four-space indent.", "ar": "مسافة بادئة أربع مسافات.", "zh": "缩进四空格。"}}, {"t": {"fa": "خواندن فایل", "en": "Read a file", "ar": "قراءة ملف", "zh": "读取文件"}, "code": "with open(\"a.txt\", encoding=\"utf-8\") as f:\n    text = f.read()", "d": {"fa": "فایل خودکار بسته می‌شود.", "en": "The file closes automatically.", "ar": "يُغلق الملف تلقائيًا.", "zh": "文件会自动关闭。"}}, {"t": {"fa": "JSON", "en": "JSON", "ar": "JSON", "zh": "JSON"}, "code": "json.loads(s) / json.dumps(o, ensure_ascii=False)", "d": {"fa": "تبدیل متن و شیء.", "en": "Convert text and objects.", "ar": "تحويل النص والكائنات.", "zh": "文本与对象互转。"}}, {"t": {"fa": "گرفتن خطا", "en": "Catch errors", "ar": "التقاط الأخطاء", "zh": "捕获异常"}, "code": "try:\n    ...\nexcept Exception as e:\n    print(e)", "d": {"fa": "پیام خطا را چاپ کن.", "en": "Print the error message.", "ar": "اطبع رسالة الخطأ.", "zh": "打印错误信息。"}}, {"t": {"fa": "کلاس", "en": "Class", "ar": "فئة", "zh": "类"}, "code": "class A:\n    def __init__(self, x):\n        self.x = x", "d": {"fa": "سازنده با self.", "en": "Constructor with self.", "ar": "البانية مع self.", "zh": "带 self 的构造函数。"}}, {"t": {"fa": "درخواست HTTP", "en": "HTTP request", "ar": "طلب HTTP", "zh": "HTTP 请求"}, "code": "requests.get(url, timeout=10).json()", "d": {"fa": "همیشه timeout بگذار.", "en": "Always set a timeout.", "ar": "ضع timeout دائمًا.", "zh": "务必设置 timeout。"}}, {"t": {"fa": "خواندن اکسل", "en": "Read Excel", "ar": "قراءة Excel", "zh": "读取 Excel"}, "code": "pd.read_excel(\"file.xlsx\")", "d": {"fa": "نیاز به pip install pandas openpyxl.", "en": "Needs pip install pandas openpyxl.", "ar": "يتطلب pip install pandas openpyxl.", "zh": "需 pip install pandas openpyxl。"}}, {"t": {"fa": "نصب کتابخانه", "en": "Install packages", "ar": "تثبيت الحزم", "zh": "安装库"}, "code": "pip install pandas openpyxl", "d": {"fa": "در ترمینال/CMD اجرا کن.", "en": "Run in Terminal/CMD.", "ar": "نفّذ في Terminal/CMD.", "zh": "在终端/CMD 中运行。"}}, {"t": {"fa": "CSV فارسی", "en": "Persian CSV", "ar": "CSV فارسي", "zh": "波斯语 CSV"}, "code": "open(\"f.csv\", encoding=\"utf-8-sig\")", "d": {"fa": "BOM تا اکسل حروف را درست نشان دهد.", "en": "BOM so Excel shows letters correctly.", "ar": "BOM ليظهرها Excel صحيحة.", "zh": "加 BOM 让 Excel 正确显示。"}}, {"t": {"fa": "مرتب‌سازی با کلید", "en": "Sort with a key", "ar": "الترتيب بمفتاح", "zh": "按键排序"}, "code": "sorted(items, key=lambda x: x[1])", "d": {"fa": "نزولی با reverse=True.", "en": "Descending with reverse=True.", "ar": "تنازليًا بـ reverse=True.", "zh": "倒序加 reverse=True。"}}, {"t": {"fa": "نوشتن فایل", "en": "Write a file", "ar": "كتابة ملف", "zh": "写入文件"}, "code": "with open(\"out.txt\", \"w\", encoding=\"utf-8\") as f:\n    f.write(\"ok\")", "d": {"fa": "حالت w فایل را بازنویسی می‌کند.", "en": "Mode w overwrites the file.", "ar": "الوضع w يستبدل الملف.", "zh": "w 模式会覆盖原文件。"}}, {"t": {"fa": "تاریخ و زمان", "en": "Date & time", "ar": "التاريخ والوقت", "zh": "日期与时间"}, "code": "datetime.now().strftime(\"%Y-%m-%d %H:%M\")", "d": {"fa": "قالب خروجی تاریخ.", "en": "Format a date for output.", "ar": "تنسيق التاريخ للإخراج.", "zh": "格式化日期输出。"}}, {"t": {"fa": "محاسبه تاریخ", "en": "Date maths", "ar": "حساب التاريخ", "zh": "日期运算"}, "code": "date.today() + timedelta(days=7)", "d": {"fa": "جمع و تفریق روز.", "en": "Add or subtract days.", "ar": "جمع الأيام وطرحها.", "zh": "加减天数。"}}, {"t": {"fa": "regex", "en": "Regex findall", "ar": "Regex findall", "zh": "正则 findall"}, "code": "re.findall(r\"P-\\d+\", text)", "d": {"fa": "استخراج همه الگوها از متن.", "en": "Extract every pattern match.", "ar": "استخراج كل المطابقات.", "zh": "提取文本中所有匹配。"}}, {"t": {"fa": "dataclass", "en": "Dataclass", "ar": "Dataclass", "zh": "dataclass"}, "code": "@dataclass\nclass Task:\n    name: str", "d": {"fa": "__init__ و __repr__ خودکار.", "en": "Auto __init__ and __repr__.", "ar": "__init__ و__repr__ تلقائيًا.", "zh": "自动生成 __init__ 和 __repr__。"}}, {"t": {"fa": "generator", "en": "Generator", "ar": "المولّد", "zh": "生成器"}, "code": "def gen():\n    yield 1", "d": {"fa": "تولید تدریجی مقادیر.", "en": "Produce values lazily.", "ar": "إنتاج القيم تدريجيًا.", "zh": "惰性逐个产出值。"}}, {"t": {"fa": "آرگومان خط فرمان", "en": "CLI arguments", "ar": "وسائط سطر الأوامر", "zh": "命令行参数"}, "code": "argparse.ArgumentParser().parse_args()", "d": {"fa": "--help خودکار ساخته می‌شود.", "en": "--help is generated automatically.", "ar": "--help يُنشأ تلقائيًا.", "zh": "自动生成 --help。"}}, {"t": {"fa": "محیط مجازی", "en": "Virtual environment", "ar": "البيئة الافتراضية", "zh": "虚拟环境"}, "code": "python -m venv .venv", "d": {"fa": "سپس activate کن.", "en": "Then activate it.", "ar": "ثم فعّلها.", "zh": "然后激活。"}}], "quiz": [{"ch": 1, "q": {"fa": "خروجی len([1, 2, 3]) چیست؟", "en": "What is len([1, 2, 3])?", "ar": "ما ناتج len([1, 2, 3])؟", "zh": "len([1, 2, 3]) 的结果是？"}, "o": ["3", "2", "[1, 2, 3]", {"fa": "خطا", "en": "Error", "ar": "خطأ", "zh": "报错"}], "a": 0, "e": {"fa": "len() تعداد اعضای لیست را برمی‌گرداند.", "en": "len() returns the number of items.", "ar": "len() تعيد عدد العناصر.", "zh": "len() 返回元素个数。"}}, {"ch": 1, "q": {"fa": "کدام ساختار داده کلید-مقدار را نگه می‌دارد؟", "en": "Which data structure stores key-value pairs?", "ar": "أي بنية بيانات تخزّن المفتاح-القيمة؟", "zh": "哪种数据结构存储键值对？"}, "o": ["dict", "list", "tuple", "str"], "a": 0, "e": {"fa": "دیکشنری با {} ساخته می‌شود: {\"a\": 1}.", "en": "A dict is built with {}: {\"a\": 1}.", "ar": "القاموس يُبنى بـ {}: {\"a\": 1}.", "zh": "字典用 {} 创建：{\"a\": 1}。"}}, {"ch": 1, "q": {"fa": "کدام گزینه یک f-string درست است؟", "en": "Which one is a valid f-string?", "ar": "أي خيار f-string صحيح؟", "zh": "下面哪个是合法的 f-string？"}, "o": ["f\"progress = {done}\"", "\"progress = {done}\"", "format(f)", "f = \"done\""], "a": 0, "e": {"fa": "حرف f قبل از کوتیشن، عبارت داخل {} را محاسبه می‌کند.", "en": "The f prefix evaluates the text inside {}.", "ar": "البادئة f تحسب ما داخل {}.", "zh": "f 前缀会计算 {} 内的表达式。"}}, {"ch": 2, "q": {"fa": "تابع در پایتون با کدام کلیدواژه تعریف می‌شود؟", "en": "Which keyword defines a function in Python?", "ar": "أي كلمة مفتاحية تُعرّف دالة في Python؟", "zh": "Python 中用哪个关键字定义函数？"}, "o": ["def", "func", "function", "lambda"], "a": 0, "e": {"fa": "def name(args): — تابع را تعریف می‌کند.", "en": "def name(args): defines the function.", "ar": "def name(args): تُعرّف الدالة.", "zh": "def name(args): 定义函数。"}}, {"ch": 2, "q": {"fa": "try/except برای چه کاری است؟", "en": "What is try/except for?", "ar": "ما الغرض من try/except؟", "zh": "try/except 的作用是？"}, "o": [{"fa": "گرفتن و مدیریت خطا", "en": "Catching and handling errors", "ar": "التقاط الأخطاء ومعالجتها", "zh": "捕获并处理错误"}, {"fa": "تعریف حلقه", "en": "Defining a loop", "ar": "تعريف حلقة", "zh": "定义循环"}, {"fa": "ساخت ماژول", "en": "Creating a module", "ar": "إنشاء وحدة", "zh": "创建模块"}, {"fa": "چاپ خروجی", "en": "Printing output", "ar": "طباعة المخرجات", "zh": "打印输出"}], "a": 0, "e": {"fa": "کد پرخطر را در try می‌گذاریم و خطا را در except می‌گیریم.", "en": "Risky code goes in try and the error is caught in except.", "ar": "يوضع الكود المحتمل للخطأ في try ويُلتقط الخطأ في except.", "zh": "把可能出错的代码放 try，异常在 except 中处理。"}}, {"ch": 2, "q": {"fa": "کدام روش فایل را در پایان خودکار می‌بندد؟", "en": "Which pattern closes the file automatically?", "ar": "أي نمط يغلق الملف تلقائيًا؟", "zh": "哪种写法能在结束时自动关闭文件？"}, "o": [{"fa": "with open(...) as f:", "en": "with open(...) as f:", "ar": "with open(...) as f:", "zh": "with open(...) as f:"}, {"fa": "f = open(...)", "en": "f = open(...)", "ar": "f = open(...)", "zh": "f = open(...)"}, {"fa": "open(...).read()", "en": "open(...).read()", "ar": "open(...).read()", "zh": "open(...).read()"}, {"fa": "close(f)", "en": "close(f)", "ar": "close(f)", "zh": "close(f)"}], "a": 0, "e": {"fa": "with open فایل را حتی در صورت خطا خودکار می‌بندد.", "en": "with open closes the file even if an error occurs.", "ar": "with open يغلق الملف حتى عند وقوع خطأ.", "zh": "with open 即使出错也会自动关闭文件。"}}, {"ch": 3, "q": {"fa": "برای یک کلاس فقط‌داده‌ای (name، done) کدام گزینه کوتاه‌ترین راه است؟", "en": "For a data-only class (name, done) which is the shortest route?", "ar": "لفئة بياناتية فقط (name، done) ما أقصر طريق؟", "zh": "只存数据（name、done）的类，哪种写法最简洁？"}, "o": ["@dataclass", "@property", "@staticmethod", "class Data: pass"], "a": 0, "e": {"fa": "@dataclass خودکار __init__، __repr__ و __eq__ را می‌سازد.", "en": "@dataclass generates __init__, __repr__ and __eq__.", "ar": "@dataclass يولّد __init__ و__repr__ و__eq__.", "zh": "@dataclass 自动生成 __init__、__repr__ 和 __eq__。"}}, {"ch": 3, "q": {"fa": "تابعی که در آن yield هست چه چیزی برمی‌گرداند؟", "en": "A function containing yield returns what?", "ar": "الدالة التي تحتوي yield تعيد ماذا؟", "zh": "含有 yield 的函数返回什么？"}, "o": [{"fa": "یک generator", "en": "A generator", "ar": "مولّدًا", "zh": "生成器"}, {"fa": "یک لیست کامل", "en": "A full list", "ar": "قائمة كاملة", "zh": "完整列表"}, {"fa": "یک دیکشنری", "en": "A dict", "ar": "قاموسًا", "zh": "字典"}, {"fa": "یک رشته", "en": "A string", "ar": "نصًا", "zh": "字符串"}], "a": 0, "e": {"fa": "yield مقدار را یکی‌یکی تولید می‌کند و تابع را به generator تبدیل می‌کند.", "en": "yield emits values lazily and makes the function a generator.", "ar": "yield ينتج القيم تدريجيًا ويجعل الدالة مولّدًا.", "zh": "yield 惰性产出值，并把函数变成生成器。"}}, {"ch": 3, "q": {"fa": "خروجی date.weekday() برای روز دوشنبه چیست؟", "en": "What does date.weekday() return for a Monday?", "ar": "ماذا يعيد date.weekday() ليوم الاثنين؟", "zh": "周一调用 date.weekday() 返回什么？"}, "o": ["0", "1", "7", "2"], "a": 0, "e": {"fa": "در پایتون weekday() دوشنبه را ۰ می‌شمارد (یکشنبه ۶).", "en": "Python weekday() counts Monday as 0 (Sunday is 6).", "ar": "برمجياً weekday() يحسب الاثنين 0 (الأحد 6).", "zh": "Python 的 weekday() 中周一是 0（周日为 6）。"}}, {"ch": 4, "q": {"fa": "کدام کتابخانه فایل اکسل .xlsx را می‌خواند؟", "en": "Which library reads .xlsx files?", "ar": "أي مكتبة تقرأ ملفات .xlsx؟", "zh": "哪个库能读取 .xlsx 文件？"}, "o": ["pandas (pd.read_excel)", "requests", "json", "datetime"], "a": 0, "e": {"fa": "pandas با pd.read_excel و openpyxl سلول‌ها را می‌خواند.", "en": "pandas via pd.read_excel, and openpyxl at cell level.", "ar": "pandas عبر read_excel وopenpyxl على مستوى الخلايا.", "zh": "pandas 用 read_excel，openpyxl 可读单元格。"}}, {"ch": 4, "q": {"fa": "توکن API را کجا باید نگه داشت؟", "en": "Where should an API token be kept?", "ar": "أين يجب حفظ رمز API؟", "zh": "API 令牌应该放在哪里？"}, "o": [{"fa": "در متغیر محیطی (os.environ)", "en": "In an environment variable (os.environ)", "ar": "في متغير بيئة (os.environ)", "zh": "环境变量 (os.environ)"}, {"fa": "مستقیم داخل کد", "en": "Hard-coded in the code", "ar": "مكتوبًا في الكود", "zh": "直接写死在代码里"}, {"fa": "در نام فایل", "en": "In the file name", "ar": "في اسم الملف", "zh": "文件名里"}, {"fa": "در print", "en": "In a print statement", "ar": "في print", "zh": "print 语句里"}], "a": 0, "e": {"fa": "توکن را در کد ننویس؛ os.environ[\"API_TOKEN\"] بخوان تا در مخزن کد لو نرود.", "en": "Never hard-code it; read os.environ[\"API_TOKEN\"] so it does not leak into the repo.", "ar": "لا تكتبه في الكود؛ اقرأ os.environ[\"API_TOKEN\"] كي لا يتسرّب.", "zh": "不要写进代码；读 os.environ[\"API_TOKEN\"] 避免泄露到仓库。"}}, {"ch": 4, "q": {"fa": "برای ساخت فایل اکسل جدید با نمودار از کدام کتابخانه استفاده می‌کنیم؟", "en": "Which library builds a new Excel file with a chart?", "ar": "أي مكتبة تبني ملف Excel جديدًا بمخطط؟", "zh": "要新建带图表的 Excel 文件用哪个库？"}, "o": ["openpyxl", "requests", "csv", "json"], "a": 0, "e": {"fa": "openpyxl با Workbook، BarChart و wb.save فایل را از صفر می‌سازد.", "en": "openpyxl builds it from scratch with Workbook, BarChart and wb.save.", "ar": "openpyxl يبنيها من الصفر بـ Workbook وBarChart وwb.save.", "zh": "openpyxl 用 Workbook、BarChart 和 wb.save 从零创建。"}}]};
+var I18N = {"lang": {"fa": "زبان", "en": "Language", "ar": "اللغة", "zh": "语言"}, "tab_lessons": {"fa": "درس‌ها", "en": "Lessons", "ar": "الدروس", "zh": "课程"}, "tab_cheat": {"fa": "خلاصه", "en": "Cheat sheet", "ar": "ورقة الغش", "zh": "速查表"}, "tab_quiz": {"fa": "آزمونک", "en": "Quiz", "ar": "اختبار", "zh": "小测验"}, "learned": {"fa": "درس آموخته‌شده", "en": "lessons learned", "ar": "دروس متعلَّمة", "zh": "已学课程"}, "best": {"fa": "بهترین آزمونک: {s} از {t}", "en": "Best quiz: {s} of {t}", "ar": "أفضل اختبار: {s} من {t}", "zh": "最佳测验：{s} / {t}"}, "best_none": {"fa": "هنوز آزمون نداده‌ای", "en": "No quiz taken yet", "ar": "لم تجرِ الاختبار بعد", "zh": "尚未测验"}, "got": {"fa": "یاد گرفتم", "en": "Got it", "ar": "فهمت", "zh": "学会了"}, "got_toast": {"fa": "آموخته شد ✓", "en": "Marked as learned ✓", "ar": "تم وضع علامة التعلّم ✓", "zh": "已标记为学会 ✓"}, "undone_toast": {"fa": "از آموخته‌ها برداشته شد", "en": "Removed from learned", "ar": "أُزيل من المتعلَّم", "zh": "已取消标记"}, "copy": {"fa": "کپی", "en": "Copy", "ar": "نسخ", "zh": "复制"}, "copied": {"fa": "کپی شد ✓", "en": "Copied ✓", "ar": "تم النسخ ✓", "zh": "已复制 ✓"}, "copy_failed": {"fa": "کپی نشد", "en": "Copy failed", "ar": "فشل النسخ", "zh": "复制失败"}, "tip": {"fa": "نکته", "en": "Tip", "ar": "نصيحة", "zh": "提示"}, "search_ph": {"fa": "جستجو در خلاصه…", "en": "Search the cheat sheet…", "ar": "ابحث في ورقة الغش…", "zh": "搜索速查表…"}, "cheat_count": {"fa": "{n} مورد", "en": "{n} items", "ar": "{n} عنصرًا", "zh": "{n} 项"}, "cheat_empty": {"fa": "چیزی پیدا نشد", "en": "Nothing found", "ar": "لا توجد نتائج", "zh": "没有找到结果"}, "q_of": {"fa": "سؤال {a} از {b}", "en": "Question {a} of {b}", "ar": "السؤال {a} من {b}", "zh": "第 {a} 题，共 {b} 题"}, "correct": {"fa": "درست است!", "en": "Correct!", "ar": "إجابة صحيحة!", "zh": "答对了！"}, "wrong": {"fa": "اشتباه بود", "en": "Not quite", "ar": "إجابة خاطئة", "zh": "答错了"}, "next_q": {"fa": "سؤال بعدی", "en": "Next question", "ar": "السؤال التالي", "zh": "下一题"}, "see_result": {"fa": "دیدن نتیجه", "en": "See result", "ar": "عرض النتيجة", "zh": "查看结果"}, "quiz_done": {"fa": "آزمونک تمام شد", "en": "Quiz complete", "ar": "انتهى الاختبار", "zh": "测验完成"}, "score_line": {"fa": "{s} از {t} درست", "en": "{s} of {t} correct", "ar": "{s} من {t} صحيحة", "zh": "答对 {s} / {t}"}, "new_best": {"fa": "رکورد جدید!", "en": "New best!", "ar": "رقم قياسي جديد!", "zh": "新纪录！"}, "retry": {"fa": "تلاش دوباره", "en": "Try again", "ar": "إعادة المحاولة", "zh": "再试一次"}, "calc_ip": {"fa": "آدرس IPv4", "en": "IPv4 address", "ar": "عنوان IPv4", "zh": "IPv4 地址"}, "calc_prefix": {"fa": "پیشوند CIDR", "en": "CIDR prefix", "ar": "بادئة CIDR", "zh": "CIDR 前缀"}, "calc_net": {"fa": "آدرس شبکه", "en": "Network address", "ar": "عنوان الشبكة", "zh": "网络地址"}, "calc_bcast": {"fa": "آدرس Broadcast", "en": "Broadcast address", "ar": "عنوان البث", "zh": "广播地址"}, "calc_first": {"fa": "اولین میزبان", "en": "First host", "ar": "أول مضيف", "zh": "首个主机"}, "calc_last": {"fa": "آخرین میزبان", "en": "Last host", "ar": "آخر مضيف", "zh": "最后主机"}, "calc_mask": {"fa": "ماسک زیرشبکه", "en": "Subnet mask", "ar": "قناع الشبكة", "zh": "子网掩码"}, "calc_wild": {"fa": "ماسک Wildcard", "en": "Wildcard mask", "ar": "قناع Wildcard", "zh": "通配符掩码"}, "calc_hosts": {"fa": "میزبان‌های قابل استفاده", "en": "Usable hosts", "ar": "المضيفات القابلة للاستخدام", "zh": "可用主机数"}, "calc_total": {"fa": "کل آدرس‌ها", "en": "Total addresses", "ar": "إجمالي العناوين", "zh": "地址总数"}, "calc_class": {"fa": "کلاس", "en": "Class", "ar": "الفئة", "zh": "类别"}, "calc_bad": {"fa": "آدرس IPv4 معتبر نیست", "en": "Invalid IPv4 address", "ar": "عنوان IPv4 غير صالح", "zh": "IPv4 地址无效"}, "calc_title": {"fa": "ماشین‌حساب زیرشبکه IPv4", "en": "IPv4 subnet calculator", "ar": "حاسبة الشبكة الفرعية IPv4", "zh": "IPv4 子网计算器"}, "all_chapters": {"fa": "همه فصل‌ها", "en": "All chapters", "ar": "كل الفصول", "zh": "全部章节"}, "chapter_short": {"fa": "فصل {n}", "en": "Ch. {n}", "ar": "فصل {n}", "zh": "第 {n} 章"}, "chapter_prefix": {"fa": "فصل {n}", "en": "Chapter {n}", "ar": "الفصل {n}", "zh": "第 {n} 章"}, "ch_progress": {"fa": "{d} از {t} درس", "en": "{d} of {t} lessons", "ar": "{d} من {t} دروس", "zh": "{d} / {t} 课"}, "quiz_all": {"fa": "همه {n} سؤال", "en": "All {n} questions", "ar": "كل {n} سؤالًا", "zh": "全部 {n} 题"}, "quiz_chapter": {"fa": "فصل {n} · {k} سؤال", "en": "Ch. {n} · {k} Q", "ar": "فصل {n} · {k} أسئلة", "zh": "第 {n} 章 · {k} 题"}};
+
+"use strict";
+
+var LANGS = ["fa", "en", "ar", "zh"];
+var lng = "fa";
+var activeTab = "lessons";
+var doneSet = new Set();
+var openSet = new Set();
+var closedChapters = new Set([2, 3, 4]);
+var chFilter = 0;
+var quizFilter = 0;
+var cheatQuery = "";
+var quiz = { i: 0, picked: [], finished: false, score: 0, newBest: false };
+var calcState = { ip: "192.168.1.10", prefix: 24 };
+var lessonIdx = {};
+
+var chapterList = document.getElementById("chapterList");
+var chFilterEl = document.getElementById("chFilter");
+var cheatList = document.getElementById("cheatList");
+var cheatSearch = document.getElementById("cheatSearch");
+var cheatCount = document.getElementById("cheatCount");
+var quizCard = document.getElementById("quizCard");
+var quizFilterEl = document.getElementById("quizFilter");
+var tabSeg = document.getElementById("tabSeg");
+var langPill = document.getElementById("langPill");
+var toastEl = document.getElementById("toast");
+
+function S(o) {
+  if (o == null) return "";
+  if (typeof o === "string") return o;
+  return o[lng] != null ? o[lng] : (o.en != null ? o.en : "");
+}
+function T(key, vars) {
+  var d = I18N[key] || {};
+  var s = d[lng] != null ? d[lng] : (d.en != null ? d.en : key);
+  if (vars) {
+    s = s.replace(/\{(\w+)\}/g, function (m, k) { return (k in vars) ? String(vars[k]) : m; });
+  }
+  return s;
+}
+function esc(s) {
+  return String(s == null ? "" : s)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+var NF = {};
+function loc() { return lng === "fa" ? "fa-IR" : lng === "ar" ? "ar-EG" : "en-US"; }
+function fmt(n) {
+  try {
+    if (!NF[loc()]) NF[loc()] = new Intl.NumberFormat(loc());
+    return NF[loc()].format(n);
+  } catch (e) { return String(n); }
+}
+function pctFmt(frac) {
+  try { return new Intl.NumberFormat(loc(), { style: "percent", maximumFractionDigits: 0 }).format(frac); }
+  catch (e) { return Math.round(frac * 100) + "%"; }
+}
+function getBest(key) {
+  var k = key || "quiz:best";
+  var v = 0;
+  try { v = Number(localStorage.getItem(k) || 0) || 0; } catch (e) {}
+  return v;
+}
+function curBestKey() { return quizFilter ? "quiz:best:ch" + quizFilter : "quiz:best"; }
+function toast(msg) {
+  if (!toastEl) return;
+  toastEl.textContent = msg;
+  toastEl.classList.add("show");
+  clearTimeout(toast._t);
+  toast._t = setTimeout(function () { toastEl.classList.remove("show"); }, 1900);
+}
+function copyText(text) {
+  function fallback() {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      toast(ok ? T("copied") : T("copy_failed"));
+    } catch (e) { toast(T("copy_failed")); }
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function () { toast(T("copied")); }, fallback);
+  } else fallback();
+}
+
+/* ---------- Language & chrome ---------- */
+function applyLangAttrs() {
+  document.documentElement.lang = lng;
+  document.documentElement.dir = (lng === "fa" || lng === "ar") ? "rtl" : "ltr";
+  document.title = S(APP.title);
+}
+function applyChrome() {
+  var els = document.querySelectorAll("[data-i18n]");
+  for (var i = 0; i < els.length; i++) els[i].textContent = T(els[i].getAttribute("data-i18n"));
+  var phs = document.querySelectorAll("[data-i18n-ph]");
+  for (var j = 0; j < phs.length; j++) phs[j].placeholder = T(phs[j].getAttribute("data-i18n-ph"));
+  document.getElementById("appTitle").textContent = S(APP.title);
+  document.getElementById("appSub").textContent = S(APP.sub);
+  langPill.setAttribute("aria-label", T("lang"));
+  var btns = langPill.querySelectorAll("button[data-lang]");
+  for (var k = 0; k < btns.length; k++) {
+    btns[k].setAttribute("aria-pressed", btns[k].getAttribute("data-lang") === lng ? "true" : "false");
+  }
+  cheatSearch.setAttribute("aria-label", T("search_ph"));
+}
+function setLang(l) {
+  if (LANGS.indexOf(l) === -1) return;
+  lng = l;
+  try { localStorage.setItem("lang", l); } catch (e) {}
+  applyLangAttrs();
+  applyChrome();
+  renderLessons();
+  renderCheat();
+  renderQuizFilter();
+  renderQuiz();
+  updateHero();
+}
+function updateHero() {
+  var total = APP.lessons.length;
+  var done = doneSet.size;
+  var pct = total ? done / total : 0;
+  document.getElementById("heroDone").textContent = fmt(done);
+  document.getElementById("heroTotal").textContent = fmt(total);
+  document.getElementById("heroLabel").textContent = T("learned");
+  document.getElementById("ringPct").textContent = pctFmt(pct);
+  var C = 2 * Math.PI * 26;
+  var fg = document.getElementById("ringFg");
+  fg.style.strokeDasharray = C + " " + C;
+  fg.style.strokeDashoffset = String(C * (1 - pct));
+  document.getElementById("heroBar").style.width = (pct * 100) + "%";
+  var best = getBest("quiz:best");
+  document.getElementById("heroBest").textContent = best ? T("best", { s: fmt(best), t: fmt(APP.quiz.length) }) : T("best_none");
+}
+
+/* ---------- Subnet calculator ---------- */
+function parseIp(s) {
+  var p = String(s || "").trim().split(".");
+  if (p.length !== 4) return null;
+  var out = [];
+  for (var i = 0; i < 4; i++) {
+    var part = p[i];
+    if (!/^\d{1,3}$/.test(part)) return null;
+    if (part.length > 1 && part.charAt(0) === "0") return null;
+    var v = Number(part);
+    if (v < 0 || v > 255) return null;
+    out.push(v);
+  }
+  return out;
+}
+function intToIp(n) {
+  n = n >>> 0;
+  return [(n >>> 24) & 255, (n >>> 16) & 255, (n >>> 8) & 255, n & 255].join(".");
+}
+function calcHtml() {
+  var opts = [];
+  for (var p = 0; p <= 32; p++) {
+    opts.push('<option value="' + p + '"' + (p === calcState.prefix ? " selected" : "") + ">/" + p + "</option>");
+  }
+  return '<div class="calc" id="calc">' +
+    '<div class="calc-title">' + esc(T("calc_title")) + "</div>" +
+    '<div class="calc-row">' +
+      '<label><span class="cl">' + esc(T("calc_ip")) + '</span><input class="input" id="calcIp" type="text" dir="ltr" inputmode="decimal" autocomplete="off" spellcheck="false" value="' + esc(calcState.ip) + '"></label>' +
+      '<label><span class="cl">' + esc(T("calc_prefix")) + '</span><select class="input" id="calcPrefix">' + opts.join("") + "</select></label>" +
+    "</div>" +
+    '<div class="calc-err" id="calcErr" hidden>' + esc(T("calc_bad")) + "</div>" +
+    '<div class="calc-grid" id="calcOut"></div>' +
+    "</div>";
+}
+function updateCalc() {
+  var ipEl = document.getElementById("calcIp");
+  var preEl = document.getElementById("calcPrefix");
+  var outEl = document.getElementById("calcOut");
+  var errEl = document.getElementById("calcErr");
+  if (!ipEl || !preEl || !outEl || !errEl) return;
+  calcState.ip = ipEl.value;
+  calcState.prefix = Number(preEl.value);
+  var parsed = parseIp(ipEl.value);
+  if (!parsed) {
+    errEl.hidden = false;
+    outEl.innerHTML = "";
+    return;
+  }
+  errEl.hidden = true;
+  var p = calcState.prefix;
+  var ipNum = ((parsed[0] << 24) | (parsed[1] << 16) | (parsed[2] << 8) | parsed[3]) >>> 0;
+  var mask = p === 0 ? 0 : (0xFFFFFFFF << (32 - p)) >>> 0;
+  var net = (ipNum & mask) >>> 0;
+  var wild = (~mask) >>> 0;
+  var bcast = (net | wild) >>> 0;
+  var total = Math.pow(2, 32 - p);
+  var usable = p >= 31 ? (p === 32 ? 1 : 2) : total - 2;
+  var first = p >= 31 ? net : (net + 1) >>> 0;
+  var last = p >= 31 ? bcast : (bcast - 1) >>> 0;
+  var cls = "—";
+  var o1 = parsed[0];
+  if (o1 < 128) cls = "A (1–126)";
+  else if (o1 < 192) cls = "B (128–191)";
+  else if (o1 < 224) cls = "C (192–223)";
+  else if (o1 < 240) cls = "D (multicast)";
+  else cls = "E (reserved)";
+  var rows = [
+    [T("calc_net"), intToIp(net)],
+    [T("calc_bcast"), intToIp(bcast)],
+    [T("calc_first"), intToIp(first)],
+    [T("calc_last"), intToIp(last)],
+    [T("calc_mask"), intToIp(mask)],
+    [T("calc_wild"), intToIp(wild)],
+    [T("calc_hosts"), fmt(usable)],
+    [T("calc_total"), fmt(total)],
+    [T("calc_class"), cls]
+  ];
+  outEl.innerHTML = rows.map(function (r) {
+    return '<div class="calc-cell"><div class="cl">' + esc(r[0]) + '</div><div class="cv"><span dir="ltr">' + esc(r[1]) + "</span></div></div>";
+  }).join("");
+}
+
+/* ---------- Lessons & chapters ---------- */
+function renderChFilter() {
+  var html = '<button type="button" class="pill" data-ch="0" aria-pressed="' + (chFilter === 0 ? "true" : "false") + '">' + esc(T("all_chapters")) + "</button>";
+  APP.chapters.forEach(function (ch) {
+    html += '<button type="button" class="pill" data-ch="' + ch.n + '" aria-pressed="' + (chFilter === ch.n ? "true" : "false") + '" title="' + esc(S(ch.t)) + '">' + esc(T("chapter_short", { n: fmt(ch.n) })) + "</button>";
+  });
+  chFilterEl.innerHTML = html;
+}
+function lessonHtml(ls) {
+  var open = openSet.has(ls.id);
+  var done = doneSet.has(ls.id);
+  var body = '<p class="lesson-desc">' + esc(S(ls.d)) + "</p>";
+  if (ls.code) {
+    body += '<div class="code-wrap"><pre class="code" dir="ltr"><code>' + esc(ls.code) + '</code></pre><button class="copy-btn" type="button" data-copy>' + esc(T("copy")) + "</button></div>";
+  }
+  if (ls.calc) body += calcHtml();
+  if (ls.tip) body += '<div class="tip"><span class="tip-lbl">' + esc(T("tip")) + '</span><span class="tip-text">' + esc(S(ls.tip)) + "</span></div>";
+  body += '<button class="got-btn' + (done ? " on" : "") + '" type="button" data-tick="' + ls.id + '" aria-pressed="' + (done ? "true" : "false") + '">' +
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>' +
+    "<span>" + esc(T("got")) + "</span></button>";
+  return '<article class="lesson' + (open ? " open" : "") + (done ? " done" : "") + '" data-id="' + ls.id + '">' +
+    '<div class="lesson-head">' +
+      '<button class="lesson-toggle" type="button" data-toggle="' + ls.id + '" aria-expanded="' + (open ? "true" : "false") + '">' +
+        '<span class="num">' + esc(fmt(lessonIdx[ls.id] || 0)) + "</span>" +
+        '<span class="lesson-title">' + esc(S(ls.t)) + "</span>" +
+        '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>' +
+      "</button>" +
+      '<button class="tick' + (done ? " on" : "") + '" type="button" data-tick="' + ls.id + '" aria-pressed="' + (done ? "true" : "false") + '" aria-label="' + esc(T("got")) + '">' +
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>' +
+      "</button>" +
+    "</div>" +
+    '<div class="lesson-body"' + (open ? "" : " hidden") + ">" + body + "</div>" +
+    "</article>";
+}
+function chapterHtml(ch) {
+  var n = ch.n;
+  var ls = APP.lessons.filter(function (l) { return l.ch === n; });
+  var done = ls.filter(function (l) { return doneSet.has(l.id); }).length;
+  var pct = ls.length ? done / ls.length : 0;
+  var open = !closedChapters.has(n);
+  return '<section class="chapter' + (open ? " open" : "") + '" data-chapter="' + n + '">' +
+    '<button class="chapter-head" type="button" data-chtoggle="' + n + '" aria-expanded="' + (open ? "true" : "false") + '">' +
+      '<span class="ch-info">' +
+        '<span class="ch-top">' +
+          '<span class="ch-title">' + esc(T("chapter_prefix", { n: fmt(n) }) + " · " + S(ch.t)) + "</span>" +
+          '<span class="ch-count">' + esc(T("ch_progress", { d: fmt(done), t: fmt(ls.length) })) + "</span>" +
+        "</span>" +
+        '<span class="ch-bar" aria-hidden="true"><span style="width:' + (pct * 100) + '%"></span></span>' +
+      "</span>" +
+      '<svg class="ch-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>' +
+    "</button>" +
+    '<div class="chapter-body"' + (open ? "" : " hidden") + ">" +
+      '<div class="lessons">' + ls.map(lessonHtml).join("") + "</div>" +
+    "</div>" +
+    "</section>";
+}
+function renderLessons() {
+  renderChFilter();
+  var chs = APP.chapters.filter(function (ch) { return chFilter === 0 || ch.n === chFilter; });
+  chapterList.innerHTML = chs.map(chapterHtml).join("");
+  if (APP.lessons.some(function (l) { return l.calc; })) updateCalc();
+}
+function toggleDone(id) {
+  if (doneSet.has(id)) {
+    doneSet.delete(id);
+    try { localStorage.removeItem("done:" + id); } catch (e) {}
+    toast(T("undone_toast"));
+  } else {
+    doneSet.add(id);
+    try { localStorage.setItem("done:" + id, "1"); } catch (e) {}
+    toast(T("got_toast"));
+  }
+  renderLessons();
+  updateHero();
+}
+
+/* ---------- Cheat sheet ---------- */
+function renderCheat() {
+  var q = cheatQuery.trim().toLowerCase();
+  var items = APP.cheat.filter(function (it) {
+    if (!q) return true;
+    return JSON.stringify(it).toLowerCase().indexOf(q) !== -1;
+  });
+  cheatCount.textContent = T("cheat_count", { n: fmt(items.length) });
+  if (!items.length) {
+    cheatList.innerHTML = '<div class="empty">' + esc(T("cheat_empty")) + "</div>";
+    return;
+  }
+  cheatList.innerHTML = items.map(function (it) {
+    return '<article class="cheat-item card">' +
+      '<div class="cheat-top"><h3 class="cheat-title">' + esc(S(it.t)) + '</h3><button class="copy-btn" type="button" data-copy>' + esc(T("copy")) + "</button></div>" +
+      '<pre class="code" dir="ltr"><code>' + esc(it.code) + "</code></pre>" +
+      '<p class="cheat-desc">' + esc(S(it.d)) + "</p>" +
+      "</article>";
+  }).join("");
+}
+
+/* ---------- Quiz ---------- */
+function quizQuestions() {
+  if (!quizFilter) return APP.quiz;
+  return APP.quiz.filter(function (q) { return q.ch === quizFilter; });
+}
+function renderQuizFilter() {
+  var total = APP.quiz.length;
+  var html = '<button type="button" class="pill" data-qch="0" aria-pressed="' + (quizFilter === 0 ? "true" : "false") + '">' + esc(T("quiz_all", { n: fmt(total) })) + "</button>";
+  APP.chapters.forEach(function (ch) {
+    var k = APP.quiz.filter(function (q) { return q.ch === ch.n; }).length;
+    html += '<button type="button" class="pill" data-qch="' + ch.n + '" aria-pressed="' + (quizFilter === ch.n ? "true" : "false") + '" title="' + esc(S(ch.t)) + '">' + esc(T("quiz_chapter", { n: fmt(ch.n), k: fmt(k) })) + "</button>";
+  });
+  quizFilterEl.innerHTML = html;
+}
+function renderQuiz() {
+  var Q = quizQuestions();
+  if (quiz.finished) {
+    var bestNow = getBest(curBestKey());
+    quizCard.innerHTML = '<div class="quiz-end">' +
+      '<div class="q-big">' + esc(fmt(quiz.score)) + '<span class="q-big-total"> / ' + esc(fmt(Q.length)) + "</span></div>" +
+      '<div class="q-done">' + esc(T("quiz_done")) + "</div>" +
+      '<div class="q-desc">' + esc(T("score_line", { s: fmt(quiz.score), t: fmt(Q.length) })) + "</div>" +
+      (quiz.newBest ? '<span class="tag green">' + esc(T("new_best")) + "</span>" : "") +
+      '<div class="q-desc">' + esc(bestNow ? T("best", { s: fmt(bestNow), t: fmt(Q.length) }) : T("best_none")) + "</div>" +
+      '<button class="btn key" type="button" data-quiz="retry">' + esc(T("retry")) + "</button>" +
+      "</div>";
+    return;
+  }
+  var q = Q[quiz.i];
+  var picked = quiz.picked[quiz.i];
+  var answered = picked != null;
+  var best = getBest(curBestKey());
+  var pct = ((quiz.i + (answered ? 1 : 0)) / Q.length) * 100;
+  var optsHtml = q.o.map(function (op, idx) {
+    var cls = "opt";
+    if (answered) {
+      if (idx === q.a) cls += " correct";
+      else if (idx === picked) cls += " wrong";
+      else cls += " dim";
+    }
+    return '<button class="' + cls + '" type="button" data-opt="' + idx + '"' + (answered ? " disabled" : "") + ">" +
+      '<span class="opt-letter">' + "ABCD".charAt(idx) + "</span>" +
+      '<span class="opt-text">' + esc(S(op)) + "</span></button>";
+  }).join("");
+  quizCard.innerHTML =
+    '<div class="quiz-top"><span class="q-num">' + esc(T("q_of", { a: fmt(quiz.i + 1), b: fmt(Q.length) })) + "</span>" +
+      '<span class="q-best">' + esc(best ? T("best", { s: fmt(best), t: fmt(Q.length) }) : "") + "</span></div>" +
+    '<div class="q-prog"><span style="width:' + pct + '%"></span></div>' +
+    '<h2 class="q-text">' + esc(S(q.q)) + "</h2>" +
+    '<div class="opts">' + optsHtml + "</div>" +
+    (answered
+      ? '<div class="explain ' + (picked === q.a ? "ok" : "bad") + '"><b>' + esc(picked === q.a ? T("correct") : T("wrong")) + "</b>" + esc(S(q.e)) + "</div>" +
+        '<button class="btn key" type="button" data-quiz="next">' + esc(quiz.i === Q.length - 1 ? T("see_result") : T("next_q")) + "</button>"
+      : "");
+}
+
+/* ---------- Tabs ---------- */
+function setTab(name) {
+  activeTab = name;
+  try { sessionStorage.setItem("tab", name); } catch (e) {}
+  var btns = tabSeg.querySelectorAll("[data-tab]");
+  for (var i = 0; i < btns.length; i++) {
+    btns[i].setAttribute("aria-selected", btns[i].getAttribute("data-tab") === name ? "true" : "false");
+  }
+  ["lessons", "cheat", "quiz"].forEach(function (t) {
+    document.getElementById("panel-" + t).hidden = (t !== name);
+  });
+  if (name === "quiz") renderQuiz();
+}
+
+/* ---------- Events ---------- */
+tabSeg.addEventListener("click", function (e) {
+  var b = e.target.closest("[data-tab]");
+  if (b) setTab(b.getAttribute("data-tab"));
+});
+langPill.addEventListener("click", function (e) {
+  var b = e.target.closest("[data-lang]");
+  if (b) setLang(b.getAttribute("data-lang"));
+});
+chFilterEl.addEventListener("click", function (e) {
+  var b = e.target.closest("[data-ch]");
+  if (!b) return;
+  chFilter = Number(b.getAttribute("data-ch"));
+  if (chFilter) closedChapters.delete(chFilter);
+  renderLessons();
+});
+quizFilterEl.addEventListener("click", function (e) {
+  var b = e.target.closest("[data-qch]");
+  if (!b) return;
+  quizFilter = Number(b.getAttribute("data-qch"));
+  quiz = { i: 0, picked: [], finished: false, score: 0, newBest: false };
+  renderQuizFilter();
+  renderQuiz();
+});
+chapterList.addEventListener("click", function (e) {
+  var cp = e.target.closest("[data-copy]");
+  if (cp) {
+    var wrap = cp.closest(".code-wrap");
+    var code = wrap ? wrap.querySelector("code") : null;
+    if (code) copyText(code.textContent);
+    return;
+  }
+  var tk = e.target.closest("[data-tick]");
+  if (tk) { toggleDone(tk.getAttribute("data-tick")); return; }
+  var tg = e.target.closest("[data-toggle]");
+  if (tg) {
+    var id = tg.getAttribute("data-toggle");
+    if (openSet.has(id)) openSet.delete(id); else openSet.add(id);
+    renderLessons();
+    return;
+  }
+  var ct = e.target.closest("[data-chtoggle]");
+  if (ct) {
+    var n = Number(ct.getAttribute("data-chtoggle"));
+    if (closedChapters.has(n)) closedChapters.delete(n); else closedChapters.add(n);
+    renderLessons();
+  }
+});
+chapterList.addEventListener("input", function (e) {
+  if (e.target && (e.target.id === "calcIp" || e.target.id === "calcPrefix")) updateCalc();
+});
+chapterList.addEventListener("change", function (e) {
+  if (e.target && (e.target.id === "calcIp" || e.target.id === "calcPrefix")) updateCalc();
+});
+cheatList.addEventListener("click", function (e) {
+  var cp = e.target.closest("[data-copy]");
+  if (!cp) return;
+  var item = cp.closest(".cheat-item");
+  var code = item ? item.querySelector("code") : null;
+  if (code) copyText(code.textContent);
+});
+cheatSearch.addEventListener("input", function () {
+  cheatQuery = cheatSearch.value;
+  renderCheat();
+});
+quizCard.addEventListener("click", function (e) {
+  var opt = e.target.closest("[data-opt]");
+  if (opt) {
+    if (opt.disabled) return;
+    if (quiz.picked[quiz.i] == null) {
+      quiz.picked[quiz.i] = Number(opt.getAttribute("data-opt"));
+      renderQuiz();
+    }
+    return;
+  }
+  var act = e.target.closest("[data-quiz]");
+  if (!act) return;
+  var action = act.getAttribute("data-quiz");
+  var Q = quizQuestions();
+  if (action === "next") {
+    if (quiz.i < Q.length - 1) {
+      quiz.i++;
+      renderQuiz();
+    } else {
+      var score = Q.reduce(function (s, q, i) { return s + (quiz.picked[i] === q.a ? 1 : 0); }, 0);
+      quiz.score = score;
+      var key = curBestKey();
+      var prev = getBest(key);
+      quiz.newBest = score > prev;
+      if (score > prev) { try { localStorage.setItem(key, String(score)); } catch (e) {} }
+      quiz.finished = true;
+      renderQuiz();
+      updateHero();
+    }
+  } else if (action === "retry") {
+    quiz = { i: 0, picked: [], finished: false, score: 0, newBest: false };
+    renderQuiz();
+  }
+});
+
+/* ---------- Init ---------- */
+function init() {
+  var saved = null;
+  try { saved = localStorage.getItem("lang"); } catch (e) {}
+  if (saved && LANGS.indexOf(saved) !== -1) {
+    lng = saved;
+  } else {
+    var nl = (navigator.language || "en").toLowerCase();
+    if (nl.indexOf("fa") === 0) lng = "fa";
+    else if (nl.indexOf("ar") === 0) lng = "ar";
+    else if (nl.indexOf("zh") === 0) lng = "zh";
+    else lng = "en";
+  }
+  APP.lessons.forEach(function (ls, i) {
+    lessonIdx[ls.id] = i + 1;
+    var v = null;
+    try { v = localStorage.getItem("done:" + ls.id); } catch (e) {}
+    if (v) doneSet.add(ls.id);
+  });
+  try {
+    var t = sessionStorage.getItem("tab");
+    if (t === "lessons" || t === "cheat" || t === "quiz") activeTab = t;
+  } catch (e) {}
+  applyLangAttrs();
+  applyChrome();
+  renderLessons();
+  renderCheat();
+  renderQuizFilter();
+  renderQuiz();
+  updateHero();
+  setTab(activeTab);
+}
+init();
+
+</script>
+<div style="text-align:center;padding:18px 0 calc(20px + env(safe-area-inset-bottom));font-size:11.5px;color:#8E95A2;letter-spacing:0.2px;"><a id="dev-sig" href="https://mehdiaskari.ir" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;">توسعه داده شده توسط مهدی عسکری · @m38d1</a></div><script>(function(){var m={fa:"توسعه داده شده توسط مهدی عسکری · @m38d1",en:"Developed by Mehdi Askari · @m38d1",ar:"تم التطوير بواسطة مهدي عسكري · @m38d1",zh:"由 Mehdi Askari 开发 · @m38d1"};function u(){var e=document.getElementById("dev-sig");if(e)e.textContent=m[document.documentElement.lang]||m.fa;}u();new MutationObserver(u).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});})();</script>
+<script id="ui-theme">
+(function(){
+  var KEY="ui:theme", root=document.documentElement;
+  var btn=document.getElementById("themeBtn");
+  var LAB={
+    toLight:{fa:"تغییر به حالت روشن",en:"Switch to light mode",ar:"التبديل إلى الوضع الفاتح",zh:"切换到浅色模式"},
+    toDark:{fa:"تغییر به حالت تاریک",en:"Switch to dark mode",ar:"التبديل إلى الوضع الداكن",zh:"切换到深色模式"}
+  };
+  function lang(){var l=root.getAttribute("lang")||"fa";return LAB.toLight[l]?l:"fa";}
+  function paint(){
+    var dark=root.getAttribute("data-theme")==="dark";
+    if(btn){
+      btn.textContent=dark?"☀️":"🌙";
+      var lab=(dark?LAB.toLight:LAB.toDark)[lang()];
+      btn.setAttribute("aria-label",lab);btn.setAttribute("title",lab);
+      btn.setAttribute("aria-pressed",String(dark));
+    }
+  }
+  function set(t,persist){
+    t=t==="dark"?"dark":"light";
+    root.setAttribute("data-theme",t);
+    root.style.colorScheme=t;
+    if(persist){try{localStorage.setItem(KEY,t);}catch(e){}}
+    paint();
+  }
+  if(btn){btn.addEventListener("click",function(){set(root.getAttribute("data-theme")==="dark"?"light":"dark",true);});}
+  window.addEventListener("storage",function(e){if(e.key===KEY&&(e.newValue==="dark"||e.newValue==="light"))set(e.newValue,false);});
+  new MutationObserver(paint).observe(root,{attributes:true,attributeFilter:["lang"]});
+  paint();
+  var head=document.querySelector(".glasshead, header.top, .topbar");
+  if(head){
+    var setH=function(){root.style.setProperty("--head-h",head.offsetHeight+"px");};
+    if(window.ResizeObserver){new ResizeObserver(setH).observe(head);}
+    window.addEventListener("resize",setH);setH();
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1051 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>آموزش زبان انگلیسی</title>
+<style>
+:root { --acc1: #4F46E5; --acc2: #2563EB; }
+
+@font-face{font-family:"Vazirmatn";src:url("fonts/Vazirmatn-Regular.ttf") format("truetype");font-weight:400 500;font-display:swap;}
+@font-face{font-family:"Vazirmatn";src:url("fonts/Vazirmatn-Bold.ttf") format("truetype");font-weight:600 800;font-display:swap;}
+:root {
+  color-scheme: light;
+  --ground: #F5F6FA;
+  --card: #FFFFFF;
+  --fill: #EEF0F6;
+  --fill-strong: #DDE1EC;
+  --text: #15171C;
+  --quiet: #555B6A;
+  --faint: #858B99;
+  --key: #4F46E5;
+  --key-soft: rgb(79 70 229 / .12);
+  --on-key: #FFFFFF;
+  --green: #0E7A4B;
+  --green-bg: rgb(16 185 129 / .13);
+  --amber: #8E5305;
+  --amber-bg: rgb(154 91 6 / .12);
+  --red: #C0322B;
+  --red-bg: rgb(192 50 43 / .11);
+  --blue: #2258AD;
+  --blue-bg: rgb(34 88 173 / .11);
+  --code-bg: #121628;
+  --code-fg: #E9ECFF;
+  --code-edge: transparent;
+  --hair: rgb(15 23 42 / .08);
+  --glass: rgb(245 246 250 / .72);
+  --shadow: 0 1px 2px rgb(16 24 40 / .05), 0 10px 24px rgb(30 27 75 / .08);
+  --shadow-sm: 0 1px 2px rgb(16 24 40 / .05), 0 3px 10px rgb(30 27 75 / .06);
+  --r-card: 18px;
+  --font: "Vazirmatn", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "Vazirmatn", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) {
+    color-scheme: dark;
+    --ground: #0C0E16;
+    --card: #161A26;
+    --fill: rgb(255 255 255 / .06);
+    --fill-strong: rgb(255 255 255 / .12);
+    --text: #F2F4FA;
+    --quiet: #B3B9CB;
+    --faint: #858CA0;
+    --key: #818CF8;
+    --key-soft: rgb(129 140 248 / .16);
+    --on-key: #0C0E16;
+    --green: #4ADE80;
+    --green-bg: rgb(52 211 153 / .15);
+    --amber: #FBBF24;
+    --amber-bg: rgb(251 191 36 / .12);
+    --red: #F87171;
+    --red-bg: rgb(248 113 113 / .13);
+    --blue: #93B4FF;
+    --blue-bg: rgb(147 180 255 / .13);
+    --code-bg: #080B14;
+    --code-fg: #E7EAFF;
+    --code-edge: rgb(255 255 255 / .08);
+    --hair: rgb(255 255 255 / .09);
+    --glass: rgb(12 14 22 / .68);
+    --shadow: 0 1px 2px rgb(0 0 0 / .4), 0 12px 28px rgb(0 0 0 / .38);
+    --shadow-sm: 0 1px 2px rgb(0 0 0 / .35), 0 4px 12px rgb(0 0 0 / .28);
+  }
+}
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --ground: #0C0E16;
+  --card: #161A26;
+  --fill: rgb(255 255 255 / .06);
+  --fill-strong: rgb(255 255 255 / .12);
+  --text: #F2F4FA;
+  --quiet: #B3B9CB;
+  --faint: #858CA0;
+  --key: #818CF8;
+  --key-soft: rgb(129 140 248 / .16);
+  --on-key: #0C0E16;
+  --green: #4ADE80;
+  --green-bg: rgb(52 211 153 / .15);
+  --amber: #FBBF24;
+  --amber-bg: rgb(251 191 36 / .12);
+  --red: #F87171;
+  --red-bg: rgb(248 113 113 / .13);
+  --blue: #93B4FF;
+  --blue-bg: rgb(147 180 255 / .13);
+  --code-bg: #080B14;
+  --code-fg: #E7EAFF;
+  --code-edge: rgb(255 255 255 / .08);
+  --hair: rgb(255 255 255 / .09);
+  --glass: rgb(12 14 22 / .68);
+  --shadow: 0 1px 2px rgb(0 0 0 / .4), 0 12px 28px rgb(0 0 0 / .38);
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / .35), 0 4px 12px rgb(0 0 0 / .28);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--ground); -webkit-text-size-adjust: 100%; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--ground);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+  -webkit-tap-highlight-color: transparent;
+  overflow-x: hidden;
+  overflow-x: clip;
+  min-height: 100vh;
+  overflow-wrap: break-word;
+}
+button, input, textarea, select {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+  padding: 0;
+  margin: 0;
+}
+button { cursor: pointer; appearance: none; -webkit-appearance: none; }
+button, .tap { transition: transform 120ms ease-out, background-color 150ms ease-out, color 150ms ease-out, opacity 150ms ease-out, border-color 150ms ease-out; }
+button:active { transform: scale(.97); }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--key); outline-offset: 2px; }
+h1, h2, h3, p { margin: 0; }
+[hidden] { display: none !important; }
+@keyframes fadeSlide { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+@keyframes toastPop {
+  0% { transform: translateX(-50%) translateY(14px) scale(.9); opacity: 0; }
+  60% { transform: translateX(-50%) translateY(-2px) scale(1.03); opacity: 1; }
+  100% { transform: translateX(-50%) translateY(0) scale(1); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+.wrap {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 0 16px calc(44px + env(safe-area-inset-bottom));
+  min-width: 0;
+}
+
+/* Glass sticky header */
+.glasshead {
+  position: sticky; top: 0; z-index: 70;
+  margin: 0 -16px 12px; padding: calc(8px + env(safe-area-inset-top)) 16px 10px;
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(14px) saturate(1.6); backdrop-filter: blur(14px) saturate(1.6);
+  border-bottom: 1px solid var(--hair);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glasshead { background: var(--ground); }
+}
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.brand-text { min-width: 0; }
+.brand h1 { font-size: 20px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.3; }
+.brand .sub { font-size: 11.5px; color: var(--quiet); line-height: 1.45; margin-top: 1px; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; }
+.icon-btn {
+  width: 44px; height: 44px; border-radius: 13px; flex-shrink: 0;
+  background: var(--fill); display: inline-flex; align-items: center; justify-content: center;
+  font-size: 19px; line-height: 1; box-shadow: var(--shadow-sm);
+}
+
+.lang-pill {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px;
+  padding: 4px; background: var(--fill); border-radius: 14px;
+}
+.lang-pill button {
+  height: 44px; border-radius: 10px; font-size: 13px; font-weight: 800; letter-spacing: .02em;
+  color: var(--quiet); display: flex; align-items: center; justify-content: center;
+}
+.lang-pill button[aria-pressed="true"] { background: var(--key); color: var(--on-key); }
+
+/* Hero */
+.hero {
+  position: relative; overflow: hidden;
+  background: linear-gradient(135deg, var(--acc1), var(--acc2));
+  color: #FFFFFF; border-radius: 22px; padding: 18px 18px 14px; margin-bottom: 12px;
+  box-shadow: 0 1px 2px rgb(30 27 75 / .12), 0 14px 30px rgb(79 70 229 / .26); min-width: 0;
+}
+.hero::before {
+  content: ""; position: absolute; inset: -40% -20% auto auto; width: 220px; height: 220px; border-radius: 50%;
+  background: radial-gradient(circle, rgb(255 255 255 / .22), transparent 68%); pointer-events: none;
+}
+.hero-main { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.hero-text { min-width: 0; }
+.h-quiet { color: rgb(255 255 255 / .82); font-size: 12.5px; line-height: 1.5; }
+.hero-count { font-size: 34px; font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; }
+.hero-total { font-size: 16px; font-weight: 600; color: rgb(255 255 255 / .82); margin-inline-start: 2px; }
+.ring { position: relative; width: 72px; height: 72px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+.ring svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.ring circle { fill: none; stroke-width: 6; stroke-linecap: round; }
+.ring-bg { stroke: rgb(255 255 255 / .24); }
+.ring-fg { stroke: #FFFFFF; stroke-dasharray: 163.36; stroke-dashoffset: 163.36; transition: stroke-dashoffset 320ms ease-out; }
+#ringPct { font-size: 16px; font-weight: 800; letter-spacing: -0.02em; }
+.hero-progress { position: relative; height: 8px; border-radius: 999px; background: rgb(255 255 255 / .24); overflow: hidden; margin-top: 14px; min-width: 0; }
+.hero-progress > span { display: block; height: 100%; border-radius: 999px; background: #FFFFFF; transition: width 260ms ease-out; }
+.hero-stats { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+.hstat {
+  min-width: 0; background: rgb(255 255 255 / .15); border: 1px solid rgb(255 255 255 / .16);
+  border-radius: 12px; padding: 7px 10px; font-size: 12px; font-weight: 600; line-height: 1.5;
+  color: #FFFFFF; text-align: center; overflow-wrap: anywhere;
+}
+
+/* Tabs */
+.seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; padding: 4px; background: var(--fill); border-radius: 14px; min-width: 0; }
+.seg button {
+  height: 44px; border-radius: 10px; padding: 0 6px; font-size: 13.5px; font-weight: 700; color: var(--quiet);
+  display: flex; align-items: center; justify-content: center; white-space: nowrap; min-width: 0;
+}
+.seg button[aria-selected="true"] { background: var(--key); color: var(--on-key); }
+
+.panel { margin-top: 14px; min-width: 0; }
+
+/* Filter pills */
+.pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; min-width: 0; }
+.pill {
+  min-height: 44px; padding: 0 12px; border-radius: 999px; background: var(--fill);
+  font-size: 12.5px; font-weight: 700; color: var(--quiet);
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px; white-space: nowrap;
+}
+.pill[aria-pressed="true"] { background: var(--key); color: var(--on-key); }
+
+/* Chapters */
+.chapters { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.chapter { min-width: 0; }
+.chapter-head {
+  width: 100%; display: flex; align-items: center; gap: 10px; text-align: start;
+  background: var(--card); border-radius: var(--r-card); padding: 12px 14px; min-height: 64px;
+  min-width: 0; box-shadow: var(--shadow-sm);
+}
+.ch-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 7px; }
+.ch-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; min-width: 0; }
+.ch-title { font-size: 14.5px; font-weight: 800; line-height: 1.45; min-width: 0; overflow-wrap: anywhere; }
+.ch-count { font-size: 11.5px; font-weight: 600; color: var(--quiet); white-space: nowrap; flex-shrink: 0; }
+.ch-bar { display: block; height: 6px; border-radius: 999px; background: var(--fill-strong); overflow: hidden; }
+.ch-bar > span { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--acc1), var(--acc2)); transition: width 260ms ease-out; }
+.ch-chev { width: 20px; height: 20px; color: var(--faint); transition: transform 160ms ease-out; flex-shrink: 0; }
+.chapter.open .ch-chev { transform: rotate(180deg); }
+.chapter-body { padding-top: 10px; }
+.chapter-body:not([hidden]) > .lessons { animation: fadeSlide 200ms ease-out; }
+
+/* Lessons */
+.lessons { display: grid; grid-template-columns: 1fr; gap: 10px; min-width: 0; }
+.lesson { background: var(--card); border-radius: var(--r-card); overflow: hidden; min-width: 0; box-shadow: var(--shadow-sm); }
+.lesson-head { display: flex; align-items: center; gap: 4px; padding: 6px 8px 6px 6px; }
+.lesson-toggle {
+  flex: 1; display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 6px 6px;
+  text-align: start; min-width: 0;
+}
+.num { font-size: 12.5px; font-weight: 700; color: var(--faint); min-width: 20px; flex-shrink: 0; }
+.lesson-title { flex: 1; font-size: 15px; font-weight: 700; line-height: 1.5; min-width: 0; }
+.lesson.done .lesson-title { color: var(--quiet); }
+.chev { width: 20px; height: 20px; color: var(--faint); transition: transform 160ms ease-out; flex-shrink: 0; }
+.lesson.open .chev { transform: rotate(180deg); }
+.tick {
+  width: 44px; height: 44px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center;
+  color: var(--quiet); border: 1.5px solid var(--fill-strong); flex-shrink: 0; background: transparent;
+}
+.tick svg { width: 20px; height: 20px; }
+.tick.on { background: var(--green); border-color: var(--green); color: var(--card); }
+.lesson-body { padding: 2px 14px 14px; display: flex; flex-direction: column; gap: 10px; }
+.lesson-body:not([hidden]) { animation: fadeSlide 200ms ease-out; }
+.lesson-desc { font-size: 14px; color: var(--quiet); line-height: 1.8; margin: 0; }
+
+.code-wrap { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.code {
+  margin: 0; background: var(--code-bg); color: var(--code-fg); border-radius: 12px; padding: 12px 14px;
+  font-family: var(--mono); font-size: 12.8px; line-height: 1.7; direction: ltr; text-align: left;
+  white-space: pre-wrap; overflow-wrap: anywhere; overflow-x: auto; max-width: 100%; border: 1px solid var(--code-edge);
+  -webkit-overflow-scrolling: touch; scrollbar-width: thin;
+}
+.copy-btn, .got-btn {
+  height: 44px; padding: 0 14px; border-radius: 12px; background: var(--fill); color: var(--text);
+  font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  white-space: nowrap; flex-shrink: 0;
+}
+.code-wrap .copy-btn { align-self: flex-start; }
+.tip { display: flex; gap: 8px; align-items: flex-start; background: var(--amber-bg); border-radius: 12px; padding: 10px 12px; font-size: 13px; line-height: 1.7; }
+.tip-lbl { font-weight: 800; color: var(--amber); white-space: nowrap; }
+.tip-text { color: var(--text); min-width: 0; }
+.got-btn { width: 100%; }
+.got-btn svg { width: 18px; height: 18px; }
+.got-btn.on { background: var(--green-bg); color: var(--green); }
+
+/* Cheat sheet */
+.search-wrap { margin-bottom: 10px; }
+.search-input {
+  width: 100%; height: 48px; border-radius: 14px; background: var(--card); padding: 0 14px;
+  font-size: 15px; color: var(--text); outline: none; border: 1.5px solid var(--hair);
+  box-shadow: var(--shadow-sm);
+}
+.search-input:focus { border-color: var(--key); }
+.search-input::placeholder { color: var(--faint); }
+.search-count { display: block; margin: 6px 4px 0; font-size: 12px; color: var(--quiet); }
+.cheat-list { display: grid; grid-template-columns: 1fr; gap: 10px; min-width: 0; }
+.card { background: var(--card); border-radius: var(--r-card); padding: 14px; min-width: 0; box-shadow: var(--shadow-sm); }
+.cheat-item { display: flex; flex-direction: column; gap: 8px; }
+.cheat-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.cheat-title { font-size: 14.5px; font-weight: 700; line-height: 1.5; min-width: 0; }
+.cheat-desc { font-size: 13px; color: var(--quiet); line-height: 1.7; margin: 0; }
+.empty { padding: 26px 14px; text-align: center; color: var(--quiet); font-size: 13.5px; background: var(--card); border-radius: var(--r-card); grid-column: 1 / -1; }
+
+/* Quiz */
+.quiz-card { display: flex; flex-direction: column; gap: 12px; padding: 16px; }
+.quiz-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12.5px; color: var(--quiet); }
+.q-best { font-weight: 600; text-align: end; }
+.q-prog { height: 6px; border-radius: 999px; background: var(--fill-strong); overflow: hidden; }
+.q-prog > span { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--acc1), var(--acc2)); transition: width 220ms ease-out; }
+.q-text { font-size: 16.5px; font-weight: 700; line-height: 1.65; margin: 0; }
+.opts { display: flex; flex-direction: column; gap: 8px; }
+.opt {
+  min-height: 50px; padding: 10px 12px; border-radius: 13px; background: var(--fill);
+  display: flex; align-items: center; gap: 10px; text-align: start; font-size: 14px; font-weight: 600; line-height: 1.55; width: 100%;
+}
+.opt:disabled { cursor: default; transform: none; }
+.opt-letter {
+  width: 26px; height: 26px; border-radius: 8px; background: var(--card); display: inline-flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 800; color: var(--quiet); flex-shrink: 0;
+}
+.opt-text { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.opt.correct { background: var(--green-bg); color: var(--green); }
+.opt.correct .opt-letter { background: var(--green); color: var(--card); }
+.opt.wrong { background: var(--red-bg); color: var(--red); }
+.opt.wrong .opt-letter { background: var(--red); color: var(--card); }
+.opt.dim { opacity: .5; }
+.explain { border-radius: 12px; padding: 10px 12px; font-size: 13.5px; line-height: 1.75; color: var(--text); }
+.explain.ok { background: var(--green-bg); }
+.explain.bad { background: var(--red-bg); }
+.explain b { display: block; font-size: 13px; margin-bottom: 2px; }
+.explain.ok b { color: var(--green); }
+.explain.bad b { color: var(--red); }
+.btn {
+  height: 48px; border-radius: 14px; padding: 0 16px; display: inline-flex; align-items: center; justify-content: center;
+  gap: 6px; font-size: 15px; font-weight: 700; background: var(--fill); color: var(--text); width: 100%;
+}
+.btn.key { background: var(--key); color: var(--on-key); }
+.quiz-end { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+.q-big { font-size: 38px; font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; }
+.q-big-total { font-size: 18px; font-weight: 600; color: var(--quiet); }
+.q-done { font-size: 15px; font-weight: 700; }
+.q-desc { font-size: 13.5px; color: var(--quiet); line-height: 1.7; }
+.tag { display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+.tag.green { color: var(--green); background: var(--green-bg); }
+
+/* Footer signature */
+.sig { text-align: center; font-size: 11.5px; color: var(--faint); letter-spacing: .02em; margin-top: 22px; opacity: .9; }
+.sig a { color: inherit; text-decoration: none; display: inline-block; padding: 8px 10px; }
+.sig a:active { opacity: .6; }
+
+#toast {
+  position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom));
+  transform: translateX(-50%) translateY(12px);
+  background: var(--key); color: var(--on-key);
+  padding: 10px 18px; border-radius: 999px; font-size: 13.5px; font-weight: 700;
+  opacity: 0; pointer-events: none; transition: opacity 160ms ease-out, transform 160ms ease-out;
+  z-index: 120; max-width: 84vw; text-align: center;
+}
+#toast.show { opacity: 1; transform: translateX(-50%) translateY(0); animation: toastPop 240ms ease-out; }
+
+@media (min-width: 700px) {
+  .lessons, .cheat-list { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  .wrap { max-width: 920px; }
+  .hero-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+</style>
+<style id="lang-strip">
+/* ===== Flag + code language strip: single-line horizontal scroll (batch 1) ===== */
+#langPill {
+  --_lang-bg: var(--accent-strong, var(--accent, var(--key)));
+  --_lang-ink: var(--accent-ink, var(--on-key));
+  --_lang-ring: var(--accent-ring, var(--key-soft, rgb(79 70 229 / .3)));
+  --_lang-line: var(--hairline, var(--hair, rgb(15 23 42 / .08)));
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  flex: 0 0 100%;
+  order: 10;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  height: auto;
+  margin: 0;
+  padding: 2px 2px 4px;
+  background: transparent;
+  border-radius: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  overscroll-behavior-x: contain;
+  box-sizing: border-box;
+}
+#langPill::-webkit-scrollbar { display: none; width: 0; height: 0; }
+#langPill button {
+  flex: 0 0 auto;
+  flex-shrink: 0;
+  white-space: nowrap;
+  width: auto;
+  min-width: 0;
+  height: 38px;
+  min-height: 38px;
+  padding: 0 13px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: .04em;
+  color: var(--quiet, var(--text));
+  background: var(--fill);
+  box-shadow: inset 0 0 0 1px var(--_lang-line);
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 140ms ease, background-color .18s ease, color .18s ease, box-shadow .2s ease, opacity .18s ease;
+}
+#langPill button .lang-flag {
+  font-size: 16px;
+  line-height: 1;
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+}
+#langPill button .lang-code {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .05em;
+  line-height: 1;
+  transform: translateY(-.5px);
+}
+#langPill button:active { transform: scale(.96); }
+#langPill button[aria-pressed="true"] {
+  background: var(--_lang-bg);
+  color: var(--_lang-ink);
+  box-shadow: 0 1px 2px rgb(0 0 0 / .10), 0 8px 18px -10px var(--_lang-ring);
+  font-weight: 800;
+}
+@media (hover: hover) {
+  #langPill button[aria-pressed="false"]:hover {
+    color: var(--text);
+    box-shadow: inset 0 0 0 1px var(--_lang-ring);
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="glasshead" id="glassHead">
+    <div class="topbar">
+      <div class="brand">
+        <div class="brand-text">
+          <h1 id="appTitle"></h1>
+          <div class="sub" id="appSub"></div>
+        </div>
+      </div>
+      <button type="button" class="icon-btn" id="themeBtn" aria-label="Theme">🌙</button>
+    </div>
+    <div class="lang-pill" id="langPill" role="group">
+        <button type="button" data-lang="fa" aria-pressed="false" aria-label="فارسی"><span class="lang-flag" aria-hidden="true">🇮🇷</span> <span class="lang-code">FA</span></button>
+        <button type="button" data-lang="en" aria-pressed="false" aria-label="English"><span class="lang-flag" aria-hidden="true">🇬🇧</span> <span class="lang-code">EN</span></button>
+        <button type="button" data-lang="ar" aria-pressed="false" aria-label="العربية"><span class="lang-flag" aria-hidden="true">🇸🇦</span> <span class="lang-code">AR</span></button>
+        <button type="button" data-lang="zh" aria-pressed="false" aria-label="中文"><span class="lang-flag" aria-hidden="true">🇨🇳</span> <span class="lang-code">ZH</span></button>
+      </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-main">
+      <div class="hero-text">
+        <div class="h-quiet" id="heroLabel" data-i18n="learned"></div>
+        <div class="hero-count"><span id="heroDone">0</span><span class="hero-total">/ <span id="heroTotal">24</span></span></div>
+        <div class="h-quiet" id="heroBest"></div>
+      </div>
+      <div class="ring" aria-hidden="true">
+        <svg viewBox="0 0 64 64"><circle class="ring-bg" cx="32" cy="32" r="26"></circle><circle class="ring-fg" id="ringFg" cx="32" cy="32" r="26"></circle></svg>
+        <span id="ringPct"></span>
+      </div>
+    </div>
+    <div class="hero-progress"><span id="heroBar" style="width:0%"></span></div>
+    <div class="hero-stats">
+      <div class="hstat" id="heroCh"></div>
+      <div class="hstat" id="heroStreak"></div>
+    </div>
+  </section>
+
+  <div class="seg" id="tabSeg" role="tablist">
+    <button type="button" role="tab" data-tab="lessons" aria-selected="true" data-i18n="tab_lessons"></button>
+    <button type="button" role="tab" data-tab="cheat" aria-selected="false" data-i18n="tab_cheat"></button>
+    <button type="button" role="tab" data-tab="quiz" aria-selected="false" data-i18n="tab_quiz"></button>
+  </div>
+
+  <main>
+    <section class="panel" id="panel-lessons" role="tabpanel">
+      <div class="pills" id="chFilter" role="group"></div>
+      <div class="chapters" id="chapterList"></div>
+    </section>
+
+    <section class="panel" id="panel-cheat" role="tabpanel" hidden>
+      <div class="search-wrap">
+        <input id="cheatSearch" class="search-input" type="search" autocomplete="off" inputmode="search" data-i18n-ph="search_ph" aria-label="Search">
+        <span class="search-count" id="cheatCount"></span>
+      </div>
+      <div class="cheat-list" id="cheatList"></div>
+    </section>
+
+    <section class="panel" id="panel-quiz" role="tabpanel" hidden>
+      <div class="pills" id="quizFilter" role="group"></div>
+      <div class="quiz-card card" id="quizCard"></div>
+    </section>
+  </main>
+
+  <footer class="sig"><a href="https://mehdiaskari.ir" target="_blank" rel="noopener" data-i18n="footer_sig"></a></footer>
+</div>
+<div id="toast" role="status"></div>
+
+<script>
+var APP = {"slug": "learn-english-fa", "icon": "🇬🇧", "icon_image": "skills/mini-app/assets/book-stack.png", "acc1": "#4F46E5", "acc2": "#2563EB", "title": {"fa": "آموزش زبان انگلیسی", "en": "Learn English", "ar": "تعلّم اللغة الإنجليزية", "zh": "英语课程"}, "sub": {"fa": "۲۴ درس کاربردی در ۴ فصل: مکالمه، گرامر، کار و اصطلاحات", "en": "24 practical lessons in 4 chapters: conversation, grammar, work & idioms", "ar": "٢٤ درسًا عمليًا في ٤ فصول: المحادثة والقواعد والعمل والتعابير", "zh": "4 章 24 节实用课：对话、语法、职场与习语"}, "chapters": [{"n": 1, "t": {"fa": "مقدماتی و مکالمه روزمره", "en": "Everyday basics & conversation", "ar": "الأساسيات والمحادثة اليومية", "zh": "日常基础与对话"}}, {"n": 2, "t": {"fa": "گرامر کاربردی و جمله‌سازی", "en": "Practical grammar & sentence building", "ar": "القواعد التطبيقية وبناء الجمل", "zh": "实用语法与造句"}}, {"n": 3, "t": {"fa": "کار، ایمیل و تکنولوژی", "en": "Work, email & technology", "ar": "العمل والبريد والتقنية", "zh": "工作、邮件与科技"}}, {"n": 4, "t": {"fa": "مکالمه طبیعی، سفر و اصطلاحات", "en": "Natural talk, travel & idioms", "ar": "المحادثة الطبيعية والسفر والتعابير", "zh": "自然口语、旅行与习语"}}], "lessons": [{"id": "en1", "ch": 1, "t": {"fa": "احوال‌پرسی و معرفی", "en": "Greetings & introductions", "ar": "التحية والتعريف بالنفس", "zh": "问候与自我介绍"}, "d": {"fa": "چند عبارت کوتاه برای شروع هر مکالمه کافی است: سلام و احوال‌پرسی، گفتن اسمت و جواب‌دادن با «Nice to meet you». در محیط رسمی از Good morning و در جمع دوستانه از Hi یا What's up? استفاده کن.", "en": "A few short phrases start any conversation: greet, say your name, and answer with 'Nice to meet you.' Use 'Good morning' in formal settings and 'Hi' or 'What's up?' with friends.", "ar": "عبارات قصيرة تفتح أي محادثة: ألقِ التحية، اذكر اسمك، وأجب بـ Nice to meet you. استخدم Good morning في المواقف الرسمية وHi أو What's up? بين الأصدقاء.", "zh": "几句短语就能开启任何对话：打招呼、说出名字，并用 Nice to meet you 回应。正式场合用 Good morning，朋友之间用 Hi 或 What's up?。"}, "code": "A: Hi, I'm Sara. Nice to meet you!\nB: Nice to meet you too, Sara. I'm Ali.\nA: How are you today?\nB: I'm fine, thanks. And you?", "tip": {"fa": "تلفظ nice /naɪs/ و meet /miːt/. «Me too» کوتاه‌تر است، ولی در جلسه‌ی رسمی جمله‌ی کامل را بگو.", "en": "Pronounce nice /naɪs/ and meet /miːt/. 'Me too' is shorter, but say the full sentence in formal meetings.", "ar": "انطق nice /naɪs/ وmeet /miːt/. «Me too» أقصر، لكن قل الجملة الكاملة في الاجتماعات الرسمية.", "zh": "nice 读 /naɪs/，meet 读 /miːt/；'Me too' 更短，正式场合请说完整句。"}}, {"id": "en2", "ch": 1, "t": {"fa": "اعداد، ساعت و تاریخ", "en": "Numbers, time & dates", "ar": "الأرقام والوقت والتاريخ", "zh": "数字、时间与日期"}, "d": {"fa": "ساعت را با past (بعد از ساعت) و to (مانده به ساعت) بگو: 7:15 می‌شود quarter past seven و 6:50 می‌شود ten to seven. تاریخ را در ایمیل کامل و بدون ابهام بنویس: 5 May 2026.", "en": "Tell the time with past (after the hour) and to (before the hour): 7:15 is quarter past seven, 6:50 is ten to seven. Write dates in full in emails: 5 May 2026.", "ar": "قل الوقت بـ past (بعد الساعة) وto (قبل الساعة): 7:15 هي quarter past seven و6:50 هي ten to seven. واكتب التاريخ كاملًا في البريد: 5 May 2026.", "zh": "用 past（过几分）和 to（差几分）说时间：7:15 是 quarter past seven，6:50 是 ten to seven；邮件里写完整日期：5 May 2026。"}, "code": "What time is it?  — It's half past seven. (7:30)\nIt's a quarter to nine. (8:45)\nMy meeting is on Monday, May 5th, at 10 a.m.\nIt costs twenty-three dollars and fifty cents.", "tip": {"fa": "ساعت با at، روز با on و ماه/سال با in می‌آید: at 9 a.m. on Monday, in May.", "en": "Use at for clock time, on for days and in for months/years: at 9 a.m. on Monday, in May.", "ar": "استخدم at للساعة وon لليوم وin للشهر والسنة: at 9 a.m. on Monday, in May.", "zh": "钟点用 at，星期用 on，月份/年份用 in：at 9 a.m. on Monday, in May。"}}, {"id": "en3", "ch": 1, "t": {"fa": "سفارش در کافه و رستوران", "en": "Ordering at a café & restaurant", "ar": "الطلب في المقهى والمطعم", "zh": "在咖啡馆和餐厅点餐"}, "d": {"fa": "برای سفارش مؤدبانه از I'd like… (I would like) استفاده کن و برای درخواست از Could I have…؟. صورت‌حساب در بریتانیا the bill و در آمریکا the check است.", "en": "Order politely with 'I'd like…' (I would like) and ask with 'Could I have…?'. The bill is 'the bill' in the UK and 'the check' in the US.", "ar": "اطلب بأدب مستخدمًا I'd like… (I would like) واسأل بـ Could I have…?. الفاتورة the bill في البريطانية وthe check في الأمريكية.", "zh": "点餐用 I'd like…（= I would like），请求用 Could I have…?；账单英式说 the bill，美式说 the check。"}, "code": "Waiter: Are you ready to order?\nYou: Yes, I'd like a chicken sandwich, please.\nWaiter: Anything to drink?\nYou: A glass of water, please. Could we have the bill?", "tip": {"fa": "برای پیشنهاد دادن: Would you like…? و برای قبول‌کردن: Yes, please؛ برای رد کردن: No, thank you.", "en": "Offer with 'Would you like…?', accept with 'Yes, please', refuse with 'No, thank you'.", "ar": "اعرض بـ Would you like…? واقبل بـ Yes, please وارفض بـ No, thank you.", "zh": "提议用 Would you like…?，接受说 Yes, please，拒绝说 No, thank you。"}}, {"id": "en4", "ch": 1, "t": {"fa": "مسیرپرسی و حمل‌ونقل", "en": "Asking for directions & transport", "ar": "السؤال عن الاتجاهات والمواصلات", "zh": "问路与交通"}, "d": {"fa": "قیدهای مکان را با هم یاد بگیر: go straight، turn left/right، next to، across from. عبارت a five-minute walk یعنی پنج دقیقه پیاده.", "en": "Learn direction phrases together: go straight, turn left/right, next to, across from. 'A five-minute walk' means five minutes on foot.", "ar": "تعلّم عبارات الاتجاه معًا: go straight، turn left/right، next to، across from. وa five-minute walk تعني خمس دقائق سيرًا.", "zh": "一起记方向短语：go straight、turn left/right、next to、across from；a five-minute walk 意思是步行五分钟。"}, "code": "Excuse me, how do I get to the train station?\nGo straight for two blocks, then turn left at the bank.\nIs it far from here? — No, it's a five-minute walk.\nWhich bus goes to the airport? — Take bus number 12.", "tip": {"fa": "برای شروع سؤال از Excuse me استفاده کن؛ و برای تشکر: Thank you so much!", "en": "Start with 'Excuse me' to ask politely, and finish with 'Thank you so much!'", "ar": "ابدأ بـ Excuse me للسؤال المهذب، وأنهِ بـ Thank you so much!", "zh": "礼貌提问以 Excuse me 开头，结尾说 Thank you so much!。"}}, {"id": "en5", "ch": 1, "t": {"fa": "خرید و قیمت‌پرسی", "en": "Shopping & asking prices", "ar": "الشراء والسؤال عن السعر", "zh": "购物与问价"}, "d": {"fa": "برای یک کالا How much is this? و برای چند کالا How much are these? را به کار ببر. برای پرو کردن لباس: Can I try it on? و برای پرداخت: Can I pay by card?", "en": "Ask 'How much is this?' for one item and 'How much are these?' for several. To try clothes: 'Can I try it on?' To pay: 'Can I pay by card?'", "ar": "اسأل How much is this? لسلعة واحدة وHow much are these? لعدة أشياء. لتجربة الملابس: Can I try it on? وللدفع: Can I pay by card?", "zh": "一件商品问 How much is this?，多件问 How much are these?；试穿说 Can I try it on?，付款说 Can I pay by card?。"}, "code": "How much is this jacket? — It's 45 dollars.\nDo you have this in a larger size?\nCan I try it on? — Sure, the fitting room is over there.\nI'll take it. Can I pay by card?", "tip": {"fa": "برای چانه‌زدن یا تخفیف: Is there any discount? و اگر گران بود: That's a bit too expensive.", "en": "Ask for a discount with 'Is there any discount?'; if it costs too much: 'That's a bit too expensive.'", "ar": "اطلب خصمًا بـ Is there any discount? وإذا كان غاليًا: That's a bit too expensive.", "zh": "想打折说 Is there any discount?；太贵时说 That's a bit too expensive。"}}, {"id": "en6", "ch": 1, "t": {"fa": "تماس تلفنی کوتاه", "en": "Short phone calls", "ar": "مكالمات هاتفية قصيرة", "zh": "简短电话沟通"}, "d": {"fa": "در انگلیسیِ تلفن می‌گوییم «This is Ali» نه «I am Ali». برای منتظر نگه‌داشتن: Hold on a moment, please. و برای پیغام: Can I take a message?", "en": "On the phone we say 'This is Ali', not 'I am Ali'. To ask someone to wait: 'Hold on a moment, please.' To take a message: 'Can I take a message?'", "ar": "في الهاتف نقول This is Ali لا I am Ali. للانتظار: Hold on a moment, please. ولتلقي رسالة: Can I take a message?", "zh": "电话里说 This is Ali，而不是 I am Ali；请对方稍等说 Hold on a moment, please；留言说 Can I take a message?。"}, "code": "Hello, this is Ali. Could I speak to Sara, please?\nShe's not available right now. Can I take a message?\nSure, please ask her to call me back at 555-0142.\nThe line is busy. Let me try again later.", "tip": {"fa": "عبارت‌های کلیدی تلفن: the line is busy، call back، wrong number، hang up.", "en": "Key phone phrases: the line is busy, call back, wrong number, hang up.", "ar": "عبارات الهاتف الأساسية: the line is busy، call back، wrong number، hang up.", "zh": "电话关键词：the line is busy、call back、wrong number、hang up。"}}, {"id": "en7", "ch": 2, "t": {"fa": "Present Simple vs Continuous", "en": "Present Simple vs Present Continuous", "ar": "المضارع البسيط مقابل المستمر", "zh": "一般现在时 vs 现在进行时"}, "d": {"fa": "Present Simple برای عادت‌ها و حقایق است (every day, usually) و Present Continuous برای کاری که همین حالا یا این روزها در جریان است (now, at the moment). با he/she/it فعل s می‌گیرد: works.", "en": "Present Simple is for habits and facts (every day, usually). Present Continuous is for what is happening now or these days (now, at the moment). With he/she/it add -s: works.", "ar": "المضارع البسيط للعادات والحقائق (every day, usually)، والمضارع المستمر لما يحدث الآن أو هذه الأيام (now, at the moment). مع he/she/it نضيف s: works.", "zh": "一般现在时用于习惯和事实（every day、usually）；现在进行时用于此刻或近期正在进行的事（now、at the moment）；he/she/it 后动词加 s：works。"}, "code": "I work in Bushehr every day.          # habit\nHe usually goes to the gym at 7.       # he + goes\nShe is working from home this week.    # now / this period\nI'm not working now. What are you doing?", "tip": {"fa": "فعل‌های know, like, want, need, believe حالت‌اند، نه عمل؛ آن‌ها را به‌صورت Continuous به کار نبر.", "en": "State verbs like know, like, want, need, believe are not actions; don't use them in the continuous form.", "ar": "أفعال الحالة مثل know وlike وwant وneed وbelieve ليست أحداثًا؛ لا تستخدمها في الصيغة المستمرة.", "zh": "know、like、want、need、believe 是状态动词，不用进行时。"}}, {"id": "en8", "ch": 2, "t": {"fa": "Past Simple و افعال بی‌قاعده", "en": "Past Simple & irregular verbs", "ar": "الماضي البسيط والأفعال الشاذة", "zh": "一般过去时与不规则动词"}, "d": {"fa": "برای کار تمام‌شده در گذشته از Past Simple استفاده کن: فعل + ed (worked) یا شکل دوم فعل بی‌قاعده (go → went). سؤال و منفی با did و فعل ساده ساخته می‌شود: Did you go? / I didn't go.", "en": "Use Past Simple for finished actions in the past: verb + -ed (worked) or the second form of irregular verbs (go → went). Questions and negatives use did + base verb: Did you go? / I didn't go.", "ar": "استخدم الماضي البسيط للأعمال المنتهية: الفعل + ed (worked) أو الشكل الثاني للفعل الشاذ (go → went). والسؤال والمنفي بـ did + الفعل الأساسي: Did you go? / I didn't go.", "zh": "已完成的事用一般过去时：动词 + ed（worked）或不规则动词的第二形式（go → went）；疑问和否定用 did + 动词原形：Did you go? / I didn't go。"}, "code": "I visited the site yesterday.\nShe went to Tehran last week.       # go → went\nWe didn't have time to finish.\nDid you see the report?  — Yes, I did.", "tip": {"fa": "ده فعل بی‌قاعده‌ی پرکاربرد: go–went، come–came، see–saw، get–got، make–made، take–took، say–said، tell–told، think–thought، buy–bought.", "en": "Ten common irregulars: go–went, come–came, see–saw, get–got, make–made, take–took, say–said, tell–told, think–thought, buy–bought.", "ar": "عشرة أفعال شاذة شائعة: go–went، come–came، see–saw، get–got، make–made، take–took، say–said، tell–told، think–thought، buy–bought.", "zh": "十个常用不规则动词：go–went、come–came、see–saw、get–got、make–made、take–took、say–said、tell–told、think–thought、buy–bought。"}}, {"id": "en9", "ch": 2, "t": {"fa": "آینده: will / going to", "en": "Future: will / going to", "ar": "المستقبل: will / going to", "zh": "将来时：will / going to"}, "d": {"fa": "will برای تصمیم لحظه‌ای، پیشنهاد و پیش‌بینی کلی است؛ be going to برای برنامه‌ای که از قبل تصمیم گرفته‌ای یا نشانه‌ی روشنی از آینده. بعد از will فعل ساده می‌آید.", "en": "'Will' is for decisions made now, offers and general predictions. 'Be going to' is for plans you already decided or clear evidence in the present. After will, use the base verb.", "ar": "تُستخدم will لقرار يُتخذ الآن والعرض والتوقع العام، وbe going to لخطة مُقررة مسبقًا أو دليل واضح. وبعد will يأتي الفعل الأساسي.", "zh": "will 用于临时决定、提议和一般预测；be going to 用于已计划好的事或眼下有明确迹象的事；will 后接动词原形。"}, "code": "The meeting will start at 9 a.m.\nI'll help you with that report.            # decision now\nWe're going to travel to Dubai next month. # plan\nLook at those clouds! It's going to rain.", "tip": {"fa": "کوتاه‌شده‌ی will، 'll است: I'll call you back؛ منفی آن won't است: It won't rain.", "en": "The short form of will is 'll: I'll call you back; the negative is won't: It won't rain.", "ar": "اختصار will هو 'll: I'll call you back؛ والنفي won't: It won't rain.", "zh": "will 的缩写是 'll：I'll call you back；否定是 won't：It won't rain。"}}, {"id": "en10", "ch": 2, "t": {"fa": "افعال وجهی: can / could / should / must", "en": "Modal verbs: can / could / should / must", "ar": "الأفعال الناقصة: can / could / should / must", "zh": "情态动词：can / could / should / must"}, "d": {"fa": "افعال وجهی توانایی (can)، درخواست مؤدبانه (could)، نصیحت (should) و اجبار (must) را می‌رسانند. بعد از آن‌ها فعل ساده و بدون to می‌آید.", "en": "Modals express ability (can), polite requests (could), advice (should) and obligation (must). They are followed by the base verb without 'to'.", "ar": "الأفعال الناقصة تعبّر عن القدرة (can) والطلب المهذب (could) والنصيحة (should) والإلزام (must)، ويأتي بعدها الفعل الأساسي بدون to.", "zh": "情态动词表达能力（can）、礼貌请求（could）、建议（should）和义务（must），其后直接跟动词原形（不加 to）。"}, "code": "I can speak English and Persian.\nCould you send me the file, please?    # polite request\nYou should check the numbers again.    # advice\nYou must wear a helmet on site.        # obligation", "tip": {"fa": "could مؤدبانه‌تر از can است. mustn't یعنی ممنوع، ولی don't have to یعنی لازم نیست؛ این دو را با هم اشتباه نگیر.", "en": "Could is more polite than can. mustn't means prohibited, while don't have to means not necessary — don't mix them up.", "ar": "could أكثر تهذيبًا من can. mustn't تعني ممنوع، أما don't have to فتعني غير ضروري — لا تخلط بينهما.", "zh": "could 比 can 更礼貌；mustn't 是禁止，don't have to 是不必，别混淆。"}}, {"id": "en11", "ch": 2, "t": {"fa": "حروف اضافه: in / on / at", "en": "Prepositions: in / on / at", "ar": "حروف الجر: in / on / at", "zh": "介词：in / on / at"}, "d": {"fa": "in برای فضای بسته و بازه‌های بزرگ (in the room, in May, in 2026)، on برای سطح و روز (on the table, on Monday) و at برای نقطه‌ی دقیق و مکان مشخص (at 5 p.m., at the door, at work).", "en": "In for enclosed spaces and long periods (in the room, in May, in 2026), on for surfaces and days (on the table, on Monday), at for exact points and specific places (at 5 p.m., at the door, at work).", "ar": "in للمساحات المغلقة والفترات الطويلة (in the room, in May, in 2026)، وon للأسطح والأيام (on the table, on Monday)، وat للنقطة الدقيقة والمكان المحدد (at 5 p.m., at the door, at work).", "zh": "in 用于封闭空间和长时段（in the room、in May、in 2026）；on 用于表面和星期（on the table、on Monday）；at 用于精确点和具体地点（at 5 p.m.、at the door、at work）。"}, "code": "The keys are on the desk.\nWe have a meeting at 10 a.m. on Monday.\nI live in Bushehr, in the south of Iran.\nShe's at work right now.", "tip": {"fa": "قاعده‌ی زمان: at ساعت، on روز، in ماه/سال. قاعده‌ی مکان: at نقطه، on سطح، in داخل.", "en": "Time rule: at clock time, on day, in month/year. Place rule: at a point, on a surface, in inside.", "ar": "قاعدة الوقت: at للساعة، on لليوم، in للشهر/السنة. وقاعدة المكان: at للنقطة، on للسطح، in للداخل.", "zh": "时间口诀：at 钟点、on 星期、in 月/年；地点口诀：at 点、on 面、in 内。"}}, {"id": "en12", "ch": 2, "t": {"fa": "سؤال و منفی‌سازی", "en": "Questions & negatives", "ar": "السؤال والنفي", "zh": "疑问句与否定句"}, "d": {"fa": "برای سؤال بله/خیر فعل کمکی (do/does/did/is/are/can/will) را اول جمله بیاور. برای سؤال با کلمه‌ی پرسشی: کلمه‌ی پرسشی + فعل کمکی + فاعل + فعل ساده. منفی با not روی فعل کمکی ساخته می‌شود.", "en": "For yes/no questions, start with the auxiliary (do/does/did/is/are/can/will). For wh-questions: question word + auxiliary + subject + base verb. Negatives add not to the auxiliary.", "ar": " للسؤال بنعم/لا ابدأ بالفعل المساعد (do/does/did/is/are/can/will). وللسؤال بأداة الاستفهام: الأداة + المساعد + الفاعل + الفعل الأساسي. والنفي بإضافة not إلى المساعد.", "zh": "一般疑问句把助动词（do/does/did/is/are/can/will）放句首；特殊疑问句：疑问词 + 助动词 + 主语 + 动词原形；否定在助动词后加 not。"}, "code": "Do you like coffee?  — No, I don't.\nWhere does she live?  — She lives in Shiraz.\nDid they arrive on time?  — Yes, they did.\nWhy didn't you call me?", "tip": {"fa": "بعد از do/does/did فعل را ساده بگذار: Where does she live? نه lives. کلمه‌های پرسشی: what, where, when, who, why, how, which.", "en": "After do/does/did use the base verb: Where does she live? not lives. Question words: what, where, when, who, why, how, which.", "ar": "بعد do/does/did استخدم الفعل الأساسي: Where does she live? لا lives. أدوات الاستفهام: what, where, when, who, why, how, which.", "zh": "do/does/did 后用动词原形：Where does she live? 不是 lives。疑问词：what、where、when、who、why、how、which。"}}, {"id": "en13", "ch": 3, "t": {"fa": "نوشتن ایمیل حرفه‌ای", "en": "Writing a professional email", "ar": "كتابة بريد مهني", "zh": "写专业邮件"}, "d": {"fa": "ایمیل کاری کوتاه و روشن است: موضوع دقیق، سلام محترمانه، یک جمله درباره‌ی هدف ایمیل، جزئیات در چند خط و پایان مؤدبانه. از I'm writing to… و Could you please… استفاده کن.", "en": "A work email is short and clear: a precise subject, a polite greeting, one sentence stating the purpose, details in a few lines and a polite closing. Use 'I'm writing to…' and 'Could you please…'.", "ar": "البريد المهني قصير وواضح: موضوع دقيق، تحية مهذبة، جملة واحدة عن الهدف، التفاصيل في أسطر قليلة، وخاتمة مهذبة. استخدم I'm writing to… وCould you please….", "zh": "工作邮件要简短清晰：主题精确、礼貌问候、一句话说明目的、几行细节、礼貌结尾。用 I'm writing to… 和 Could you please…。"}, "code": "Subject: Progress report – Training Center project\n\nDear Mr. Karimi,\n\nI hope this email finds you well. I'm writing to share the latest\nproject schedule. Please find the updated plan attached.\n\nCould you please confirm before Thursday?\n\nBest regards,\nMehdi Askari", "tip": {"fa": "بستن‌های رایج: Best regards (رسمی)، Kind regards (خیلی رسمی) و Thanks (دوستانه). موضوع را خلاصه و دقیق بنویس.", "en": "Common closings: Best regards (formal), Kind regards (very formal) and Thanks (friendly). Keep the subject short and precise.", "ar": "خواتيم شائعة: Best regards (رسمي)، Kind regards (رسمي جدًا)، Thanks (ودّي). واجعل الموضوع قصيرًا ودقيقًا.", "zh": "常用结尾：Best regards（正式）、Kind regards（很正式）、Thanks（友好）；主题要短而精确。"}}, {"id": "en14", "ch": 3, "t": {"fa": "عبارات جلسه آنلاین (Zoom/Meet)", "en": "Online meeting phrases (Zoom/Meet)", "ar": "عبارات الاجتماعات عبر الإنترنت (Zoom/Meet)", "zh": "在线会议用语（Zoom/Meet）"}, "d": {"fa": "در جلسه‌ی آنلاین برای شروع، قطع‌شدن صدا، درخواست تکرار و جمع‌بندی جمله‌های آماده داری. You're breaking up یعنی صدا یا تصویر قطع و وصل می‌شود.", "en": "Online meetings have ready-made phrases for starting, being muted, asking to repeat and wrapping up. 'You're breaking up' means your sound or video keeps cutting out.", "ar": "في الاجتماعات عبر الإنترنت عبارات جاهزة للبدء، وكتم الصوت، وطلب التكرار، والتلخيص. وYou're breaking up تعني أن الصوت أو الصورة يتقطع.", "zh": "在线会议有现成句式：开场、被静音、请求重复、总结。You're breaking up 表示声音或画面断断续续。"}, "code": "Can everyone see my screen?\nSorry, you're on mute.\nCould you repeat that, please? You're breaking up.\nLet me share my screen.\nTo sum up, we agreed on three action items.", "tip": {"fa": "برای پرسیدن دوباره: Sorry, could you say that again? و برای پایان جلسه: Let's wrap up.", "en": "To ask again: 'Sorry, could you say that again?' To close: 'Let's wrap up.'", "ar": "للسؤال مجددًا: Sorry, could you say that again? وللإنهاء: Let's wrap up.", "zh": "请对方再说一遍：Sorry, could you say that again?；结束会议：Let's wrap up。"}}, {"id": "en15", "ch": 3, "t": {"fa": "مصاحبه شغلی", "en": "Job interview", "ar": "مقابلة العمل", "zh": "求职面试"}, "d": {"fa": "در مصاحبه با STAR جواب بده: Situation (موقعیت)، Task (وظیفه)، Action (کاری که کردی) و Result (نتیجه). برای تجربه‌ات از I have … years of experience in… استفاده کن.", "en": "Answer with STAR in interviews: Situation, Task, Action, Result. Talk about experience with 'I have … years of experience in…'.", "ar": "أجب في المقابلة بطريقة STAR: Situation ثم Task ثم Action ثم Result. وتحدّث عن خبرتك بـ I have … years of experience in….", "zh": "面试用 STAR 法回答：Situation（情境）、Task（任务）、Action（行动）、Result（结果）；谈经验用 I have … years of experience in…。"}, "code": "Tell me about yourself. — I have five years of experience in project planning.\nWhat are your strengths? — I'm detail-oriented and good at meeting deadlines.\nWhy do you want this job? — I'd like to grow in a more technical role.\nDo you have any questions for us? — Yes, what does success look like in this role?", "tip": {"fa": "برای سؤال‌های سخت کوتاه فکر کن و با یک مثال واقعی جواب بده. To be honest, … شروع مؤدبانه‌ای برای جواب است.", "en": "For hard questions, pause briefly and answer with a real example. 'To be honest, …' is a polite way to start.", "ar": "في الأسئلة الصعبة تمهّل قليلًا وأجب بمثال حقيقي. وTo be honest, … بداية مهذبة.", "zh": "遇到难题稍作思考，用真实例子回答；To be honest, … 是礼貌的开场。"}}, {"id": "en16", "ch": 3, "t": {"fa": "اصطلاحات IT و برنامه‌نویسی", "en": "IT & programming vocabulary", "ar": "مصطلحات تقنية المعلومات والبرمجة", "zh": "IT 与编程词汇"}, "d": {"fa": "واژه‌های کلیدی کار روزمره‌ی فنی: bug (خطا)، feature (قابلیت)، deploy (انتشار روی سرور)، repository (مخزن کد)، pull request و environment.", "en": "Key everyday tech words: bug, feature, deploy, repository, pull request and environment.", "ar": "كلمات تقنية أساسية: bug، feature، deploy، repository، pull request، environment.", "zh": "日常技术关键词：bug（缺陷）、feature（功能）、deploy（部署）、repository（代码库）、pull request、environment（环境）。"}, "code": "We need to fix this bug before the release.\nI'll open a pull request on GitHub.\nThe app is deployed to production.\nLet's test the new feature in the staging environment.", "tip": {"fa": "اختصارهای رایج کاری: TBD (بعداً مشخص می‌شود)، ASAP (در اسرع وقت)، WIP (در حال انجام) و ETA (زمان تخمینی رسیدن).", "en": "Common work abbreviations: TBD (to be decided), ASAP (as soon as possible), WIP (work in progress) and ETA (estimated time of arrival).", "ar": "اختصارات شائعة: TBD (يُحدَّد لاحقًا)، ASAP (في أسرع وقت)، WIP (قيد العمل)، ETA (الوقت المتوقع).", "zh": "常见工作缩写：TBD（待定）、ASAP（尽快）、WIP（进行中）、ETA（预计完成时间）。"}}, {"id": "en17", "ch": 3, "t": {"fa": "مدیریت پروژه و ددلاین", "en": "Project management & deadlines", "ar": "إدارة المشاريع والمواعيد النهائية", "zh": "项目管理与截止日期"}, "d": {"fa": "برای صحبت درباره‌ی زمان‌بندی و پیشرفت از این عبارت‌ها استفاده کن: on track (طبق برنامه)، behind schedule (عقب از برنامه)، ahead of schedule (جلوتر از برنامه)، milestone و deliverable.", "en": "Use these phrases for schedule and progress: on track, behind schedule, ahead of schedule, milestone and deliverable.", "ar": "استخدم هذه العبارات للجدول الزمني والتقدم: on track، behind schedule، ahead of schedule، milestone، deliverable.", "zh": "谈进度和工期用这些短语：on track（按计划）、behind schedule（落后于计划）、ahead of schedule（提前）、milestone（里程碑）、deliverable（交付物）。"}, "code": "The project is on track to finish by March.\nWe're behind schedule by three days.\nLet's set a milestone for the end of this phase.\nThe deadline has been moved to next Monday.", "tip": {"fa": "a tight deadline یعنی ددلاین فشرده؛ to meet the deadline یعنی به موقع تحویل دادن؛ to push the deadline یعنی عقب انداختن آن.", "en": "'A tight deadline' is a very short time limit; 'to meet the deadline' means deliver on time; 'to push the deadline' means delay it.", "ar": "a tight deadline تعني موعدًا ضيقًا؛ to meet the deadline أي التسليم في الوقت؛ to push the deadline أي تأجيله.", "zh": "a tight deadline 指时间很紧；meet the deadline 是按期完成；push the deadline 是把截止日期推后。"}}, {"id": "en18", "ch": 3, "t": {"fa": "گزارش پیشرفت و فیدبک", "en": "Progress reports & feedback", "ar": "تقارير التقدم والتغذية الراجعة", "zh": "进度汇报与反馈"}, "d": {"fa": "گزارش پیشرفت سه بخش دارد: چه کاری انجام شد، چه چیزی مانع است و قدم بعدی چیست. فیدبک سازنده هم با یک نکته‌ی مثبت و یک پیشنهاد مشخص داده می‌شود.", "en": "A progress report has three parts: what was done, what is blocking and what comes next. Good feedback gives one positive point and one specific suggestion.", "ar": "تقرير التقدم من ثلاثة أجزاء: ما أُنجز، وما يعيق العمل، والخطوة التالية. والتغذية الراجعة الجيدة تذكر نقطة إيجابية واقتراحًا محددًا.", "zh": "进度报告分三部分：已完成什么、卡在哪里、下一步是什么；好的反馈先肯定一点，再给一条具体建议。"}, "code": "So far, we have completed 60% of the tasks.\nWe're currently waiting for client approval.\nNext step: finalize the schedule by Friday.\nGreat job on the presentation! One suggestion: keep the slides shorter.", "tip": {"fa": "با so far، currently، next step و however جمله‌ها را به هم وصل کن و گزارش را کوتاه و نقطه‌ای بنویس.", "en": "Link your points with so far, currently, next step and however, and keep the report short and bulleted.", "ar": "اربط النقاط بـ so far وcurrently وnext step وhowever، واجعل التقرير قصيرًا ومختصرًا.", "zh": "用 so far、currently、next step、however 串联要点，报告写得简短、分点。"}}, {"id": "en19", "ch": 4, "t": {"fa": "فرودگاه و هتل", "en": "Airport & hotel", "ar": "المطار والفندق", "zh": "机场与酒店"}, "d": {"fa": "در فرودگاه واژه‌های کلیدی: boarding pass، aisle seat، window seat، gate و layover. در هتل: reservation، check-in، check-out و wake-up call.", "en": "Airport keywords: boarding pass, aisle seat, window seat, gate and layover. Hotel keywords: reservation, check-in, check-out and wake-up call.", "ar": "كلمات المطار: boarding pass، aisle seat، window seat، gate، layover. وكلمات الفندق: reservation، check-in، check-out، wake-up call.", "zh": "机场关键词：boarding pass、aisle seat、window seat、gate、layover；酒店关键词：reservation、check-in、check-out、wake-up call。"}, "code": "Here's my passport and boarding pass.\nCould I have an aisle seat, please?\nHow long is the layover in Istanbul? — About two hours.\nI have a reservation under the name Askari.\nCould I get a wake-up call at 6 a.m.?", "tip": {"fa": "aisle seat /aɪl siːt/ یعنی صندلی کنار راهرو و window seat یعنی کنار پنجره. check in یعنی ورود/پذیرش و check out یعنی تخلیه.", "en": "Aisle seat /aɪl siːt/ is the seat next to the passage; window seat is by the window. Check in is arriving at the hotel; check out is leaving.", "ar": "aisle seat /aɪl siːt/ هي المقعد المجاور للممر، وwindow seat بجوار النافذة. check in أي الوصول إلى الفندق وcheck out أي المغادرة.", "zh": "aisle seat /aɪl siːt/ 是靠过道的座位，window seat 靠窗；check in 是入住，check out 是退房。"}}, {"id": "en20", "ch": 4, "t": {"fa": "بیان نظر و مخالفت محترمانه", "en": "Giving opinions & disagreeing politely", "ar": "إبداء الرأي والاعتراض المهذب", "zh": "表达观点与礼貌反对"}, "d": {"fa": "نظرت را با I think…، In my opinion… یا From my point of view… بگو و مخالفت را نرم کن: I see your point, but… / I'm not sure I agree.", "en": "Give your opinion with 'I think…', 'In my opinion…' or 'From my point of view…' and soften disagreement: 'I see your point, but…' / 'I'm not sure I agree.'", "ar": "عبّر عن رأيك بـ I think… أو In my opinion… أو From my point of view…، وخفّف الاعتراض بـ I see your point, but… / I'm not sure I agree.", "zh": "用 I think…、In my opinion…、From my point of view… 表达观点；礼貌反对说 I see your point, but… 或 I'm not sure I agree。"}, "code": "In my opinion, we should start the training earlier.\nI see your point, but the budget is not approved yet.\nI'm afraid I disagree. Could we look at the data again?\nThat's a fair point. Let me think about it.", "tip": {"fa": "در جلسه‌ی کاری «I disagree» خیلی خشک است؛ با I'm afraid… یا I see your point, but… شروع کن.", "en": "'I disagree' sounds blunt in a work meeting; start with 'I'm afraid…' or 'I see your point, but…' instead.", "ar": "عبارة I disagree جافة في اجتماع العمل؛ ابدأ بـ I'm afraid… أو I see your point, but….", "zh": "在工作会议上 I disagree 显得生硬，先说 I'm afraid… 或 I see your point, but…。"}}, {"id": "en21", "ch": 4, "t": {"fa": "۱۵ Phrasal Verb پرکاربرد", "en": "15 common phrasal verbs", "ar": "١٥ فعلًا مركّبًا شائعًا", "zh": "15 个常用短语动词"}, "d": {"fa": "فعل‌های مرکب با اضافه‌شدن حرف اضافه معنی تازه می‌گیرند. این پانزده تا پرکاربردترین‌اند و در مکالمه‌ی روزمره و کاری مدام می‌شنوی‌شان.", "en": "Phrasal verbs get a new meaning when a particle is added. These fifteen are the most common and you will hear them every day at work and in conversation.", "ar": "تأخذ الأفعال المركبة معنى جديدًا بإضافة حرف الجر. هذه الخمسة عشر هي الأكثر شيوعًا وستسمعها يوميًا في العمل والمحادثة.", "zh": "短语动词加上小品词后意思会改变；这 15 个最常用，日常和工作对话中经常听到。"}, "code": "Turn on the light, please.\nI'll pick you up at 7.\nDid you find out the meeting time?\nDon't give up — try again.\nI'm looking for my keys.\nWe need to put off the meeting until Monday.", "tip": {"fa": "پانزده فعل: turn on/off، pick up، find out، give up، look for، carry on، put off، set up، check out، hang up، fill in، get along with، look forward to، take back، wake up.", "en": "The fifteen: turn on/off, pick up, find out, give up, look for, carry on, put off, set up, check out, hang up, fill in, get along with, look forward to, take back, wake up.", "ar": "الخمسة عشر: turn on/off، pick up، find out، give up، look for، carry on، put off، set up، check out، hang up، fill in، get along with، look forward to، take back، wake up.", "zh": "这 15 个：turn on/off、pick up、find out、give up、look for、carry on、put off、set up、check out、hang up、fill in、get along with、look forward to、take back、wake up。"}}, {"id": "en22", "ch": 4, "t": {"fa": "اصطلاحات روزمره‌ی بومی (Idioms)", "en": "Everyday idioms", "ar": "التعابير اليومية الأصيلة", "zh": "日常地道习语"}, "d": {"fa": "اصطلاح را کلمه‌به‌کلمه ترجمه نکن؛ معنی کلی‌اش مهم است. این شش اصطلاح در مکالمه‌ی انگلیسی‌زبان‌ها خیلی زیاد است.", "en": "Don't translate idioms word by word; the overall meaning matters. These six come up all the time in native conversation.", "ar": "لا تترجم التعابير كلمة بكلمة؛ المعنى العام هو المهم. هذه الستة تُستخدم كثيرًا في المحادثة.", "zh": "习语不能逐字翻译，整体意思才重要；这六个在英语日常对话中非常常见。"}, "code": "Break a leg!            – Good luck!\nIt's up to you.         – You decide.\nI'm under the weather.  – I feel sick.\nThat's a piece of cake. – It's very easy.\nOnce in a blue moon.    – Very rarely.\nLet the cat out of the bag. – Reveal a secret.", "tip": {"fa": "Break a leg یعنی «موفق باشی» (قبل از اجرا)، piece of cake یعنی خیلی آسان و under the weather یعنی کسل یا بیمار.", "en": "'Break a leg' means good luck (before a performance), 'a piece of cake' means very easy, and 'under the weather' means feeling unwell.", "ar": "Break a leg تعني حظًا سعيدًا (قبل الأداء)، وa piece of cake تعني سهل جدًا، وunder the weather تعني متوعك.", "zh": "Break a leg 是“祝你好运”（演出前），a piece of cake 是“很简单”，under the weather 是“身体不舒服”。"}}, {"id": "en23", "ch": 4, "t": {"fa": "لینکینگ و تلفظ روان", "en": "Linking & smooth pronunciation", "ar": "الربط والنطق السلس", "zh": "连读与流畅发音"}, "d": {"fa": "انگلیسی‌زبان‌ها کلمه‌ها را جدا تلفظ نمی‌کنند: صامت آخر به مصوت اول کلمه‌ی بعد می‌چسبد (linking) و بعضی صداها در گفتار سریع حذف یا ادغام می‌شوند.", "en": "Native speakers don't say words one by one: the final consonant links to the next word's first vowel, and some sounds merge or drop in fast speech.", "ar": "لا ينطق أهل اللغة الكلمات منفصلة: الصامت الأخير يرتبط بمصوت الكلمة التالية، وبعض الأصوات تندمج أو تُحذف في الكلام السريع.", "zh": "母语者不会一个词一个词地说：词尾辅音与下一词开头的元音连读，快速语流中有些音会合并或省略。"}, "code": "an apple        → a-napple      /əˈnæp.əl/\nturn it off     → tur-ni-toff\nWhat are you doing? → whaddaya doin'?\nI want to go    → I wanna go\nDid you eat?    → Didja eat?", "tip": {"fa": "تکیه (stress) را روی هجای مهم بگذار؛ تکیه معنی جمله را عوض می‌کند: I didn't say HE stole the money یعنی او دزدید، نه کس دیگر.", "en": "Put stress on the important syllable; stress changes meaning: 'I didn't say HE stole the money' means he did it, not someone else.", "ar": "ضع النبر على المقطع المهم؛ فالنبر يغيّر المعنى: I didn't say HE stole the money أي هو سرق لا غيره.", "zh": "重音落在关键的音节上，重音会改变句意：I didn't say HE stole the money 强调是“他”偷的，不是别人。"}}, {"id": "en24", "ch": 4, "t": {"fa": "خطاهای رایج فارسی‌زبان‌ها", "en": "Common Persian-speaker mistakes", "ar": "الأخطاء الشائعة لدى الناطقين بالفارسية", "zh": "波斯语者的常见错误"}, "d": {"fa": "ترجمه‌ی تحت‌اللفظی از فارسی و واژه‌های دوستِ نادرست (false friends) بیشترین خطاها را می‌سازند: «من ۲۵ سالمه» را نمی‌گویند I have 25 years.", "en": "Literal translation from Persian and false friends cause most errors: for age we don't say 'I have 25 years' but 'I am 25 years old'.", "ar": "الترجمة الحرفية من الفارسية والأصدقاء المزيفون (false friends) يسببان معظم الأخطاء: للعمر لا نقول I have 25 years بل I am 25 years old.", "zh": "从波斯语直译和“假朋友”造成最多错误：说年龄不用 I have 25 years，而用 I am 25 years old。"}, "code": "✗ I have 25 years.             → ✓ I am 25 years old.\n✗ I am agree with you.         → ✓ I agree with you.\n✗ Open the light, please.      → ✓ Turn on the light, please.\n✗ I have a question, can I ask? → ✓ Can I ask a question?\n✗ I'm boring. (wrong meaning)  → ✓ I'm bored.", "tip": {"fa": "I'm boring یعنی «من آدم خسته‌کننده‌ای‌ام»، ولی I'm bored یعنی «حوصله‌ام سر رفته». «چند سالت است؟» هم How old are you? است.", "en": "'I'm boring' means I make others bored; 'I'm bored' means I feel boredom. And 'How old are you?' asks someone's age.", "ar": "I'm boring تعني أنني ممل، أما I'm bored فتعني أشعر بالملل. وللسؤال عن العمر: How old are you?", "zh": "I'm boring 是“我让人无聊”，I'm bored 是“我觉得无聊”；问年龄说 How old are you?。"}}], "cheat": [{"t": {"fa": "احوال‌پرسی و شروع گفتگو", "en": "Greetings & openers", "ar": "التحية وبدء الحديث", "zh": "问候与开场"}, "code": "Hi / Hello / Good morning / Good evening\nHow are you? — I'm fine, thanks. And you?\nNice to meet you. — Nice to meet you too.\nWhat's up? (informal) — Not much.\nHave a nice day! / Take care!", "d": {"fa": "Hi دوستانه، Good morning رسمی و How are you? تقریباً همه‌جا کار می‌کند. جواب کوتاه I'm fine, thanks کافی است.", "en": "Hi is friendly, Good morning is formal, and How are you? works almost anywhere. A short 'I'm fine, thanks' is enough.", "ar": "Hi ودّية، وGood morning رسمية، وHow are you? تصلح في أي مكان. ويكفي رد قصير: I'm fine, thanks.", "zh": "Hi 友好，Good morning 正式，How are you? 几乎通用；回答 I'm fine, thanks 就够了。"}}, {"t": {"fa": "کلمات پرسشی و ساخت سؤال", "en": "Question words & question forms", "ar": "أدوات الاستفهام وبناء السؤال", "zh": "疑问词与提问"}, "code": "What / Where / When / Who / Why / How / Which\nHow much? (price)  How many? (count)  How long? (time)  How far? (distance)\nWhere do you live?  Where does she work?\nDid they call you?  Can you help me?", "d": {"fa": "برای سؤال بله/خیر فعل کمکی اول جمله می‌آید؛ بعد از do/does/did فعل ساده است. How much برای قیمت و How many برای تعداد است.", "en": "Yes/no questions put the auxiliary first; after do/does/did use the base verb. How much is for price and How many for countable number.", "ar": "أسئلة نعم/لا تبدأ بالفعل المساعد، وبعد do/does/did فعل أساسي. How much للسعر وHow many للعدد.", "zh": "一般疑问句助动词提前；do/does/did 后用动词原形。How much 问价格，How many 问可数数量。"}}, {"t": {"fa": "ساعت، تاریخ و اعداد", "en": "Time, dates & numbers", "ar": "الوقت والتاريخ والأرقام", "zh": "时间、日期与数字"}, "code": "3:15 = quarter past three    3:30 = half past three\n3:45 = quarter to four       3:50 = ten to four\non Monday · in May · in 2026 · at 10 a.m.\nMonday, May 5, 2026  →  May 5th, 2026 (US) / 5 May 2026 (UK)\n21 = twenty-one   100 = a hundred   1,000 = a thousand", "d": {"fa": "at برای ساعت، on برای روز و in برای ماه و سال؛ تاریخ آمریکایی ماه/روز و بریتانیایی روز/ماه است.", "en": "At for clock time, on for days, in for months and years. US dates are month/day and UK dates are day/month.", "ar": "at للساعة، on لليوم، in للشهر والسنة. التاريخ الأمريكي شهر/يوم والبريطاني يوم/شهر.", "zh": "at 用于钟点，on 用于星期，in 用于月份和年份；美式日期月/日，英式日/月。"}}, {"t": {"fa": "کافه و رستوران", "en": "Café & restaurant", "ar": "المقهى والمطعم", "zh": "咖啡馆与餐厅"}, "code": "I'd like a coffee, please.\nCould I have the menu, please?\nAnything to drink? — Just water, thanks.\nCould we have the bill / check, please?\nKeep the change.  ·  Is service included?", "d": {"fa": "I'd like… و Could I have…? مؤدبانه‌ترین شکل سفارش‌اند؛ صورت‌حساب در بریتانیا bill و در آمریکا check است.", "en": "I'd like… and Could I have…? are the politest ways to order; the bill is 'the bill' in the UK and 'the check' in the US.", "ar": "I'd like… وCould I have…? أرقى صيغ الطلب؛ والفاتورة the bill في البريطانية وthe check في الأمريكية.", "zh": "I'd like… 和 Could I have…? 是最礼貌的点餐方式；账单英式 the bill，美式 the check。"}}, {"t": {"fa": "مسیر و حمل‌ونقل", "en": "Directions & transport", "ar": "الاتجاهات والمواصلات", "zh": "问路与交通"}, "code": "Excuse me, how do I get to the station?\nGo straight · turn left · turn right · at the corner\nIt's next to the bank · It's across from the hotel\nIs it within walking distance?\nTake the metro / bus / taxi to the city center.", "d": {"fa": "go straight یعنی مستقیم برو، next to یعنی بغلِ و across from یعنی روبه‌روی. a five-minute walk یعنی پنج دقیقه پیاده.", "en": "Go straight means continue ahead, next to means beside, across from means opposite. A five-minute walk is five minutes on foot.", "ar": "go straight أي استمر للأمام، next to أي بجانب، across from أي مقابل. a five-minute walk أي خمس دقائق سيرًا.", "zh": "go straight 一直走，next to 在……旁边，across from 在……对面；a five-minute walk 步行五分钟。"}}, {"t": {"fa": "خرید و قیمت", "en": "Shopping & prices", "ar": "الشراء والأسعار", "zh": "购物与价格"}, "code": "How much is this? — It's $20.\nDo you have this in a different size / color?\nCan I try it on? · Where is the fitting room?\nIs there any discount? · Is it on sale?\nI'll take it. · Can I pay by card?", "d": {"fa": "برای یک کالا How much is this? و برای چند کالا How much are these?. I'll take it یعنی این را می‌خرم.", "en": "Use How much is this? for one item and How much are these? for several. 'I'll take it' means I'll buy it.", "ar": "استخدم How much is this? لسلعة وHow much are these? لعدة. وI'll take it تعني سآخذها.", "zh": "一件用 How much is this?，多件用 How much are these?；I'll take it 意思是“我买了”。"}}, {"t": {"fa": "مکالمه تلفنی", "en": "Phone calls", "ar": "المكالمات الهاتفية", "zh": "电话用语"}, "code": "Hello, this is Sara. (not \"I am Sara\")\nCould I speak to Mr. Karimi, please?\nHold on a moment, please. · The line is busy.\nCan I take a message? · Could you call back later?\nSorry, I think I have the wrong number.", "d": {"fa": "در تلفن می‌گوییم This is… نه I am…. hold on یعنی گوشی را نگه دار و call back یعنی دوباره زنگ بزن.", "en": "On the phone we say 'This is…', not 'I am…'. Hold on means wait, and call back means phone again later.", "ar": "في الهاتف نقول This is… لا I am…. وhold on أي انتظر، وcall back أي اتصل مجددًا.", "zh": "电话里说 This is…，不说 I am…；hold on 请稍等，call back 稍后再打。"}}, {"t": {"fa": "حال ساده و استمراری", "en": "Present Simple vs Continuous", "ar": "المضارع البسيط والمستمر", "zh": "一般现在时与现在进行时"}, "code": "Present Simple:    I / you / we / they work      he / she / it works\n                   Do you work?   He doesn't work.\nPresent Continu.:  I am working   he is working   they are working\nTime words: always, usually, every day → Simple\n            now, right now, at the moment → Continuous", "d": {"fa": "عادت و حقیقت ← ساده؛ همین حالا ← استمراری. فعل‌های حالتی مثل know، like و want استمراری نمی‌شوند.", "en": "Habits and facts → simple; happening now → continuous. State verbs like know, like and want are not used in the continuous.", "ar": "العادات والحقائق ← بسيط؛ ما يحدث الآن ← مستمر. وأفعال الحالة مثل know وlike وwant لا تُستخدم مستمرة.", "zh": "习惯和事实用一般现在时；此刻进行用现在进行时；know、like、want 等状态动词不用进行时。"}}, {"t": {"fa": "گذشته ساده و افعال بی‌قاعده", "en": "Past Simple & irregular verbs", "ar": "الماضي البسيط والأفعال الشاذة", "zh": "一般过去时与不规则动词"}, "code": "Regular:        work → worked    study → studied    stop → stopped\nIrregular:      go → went · come → came · see → saw · get → got\n                make → made · take → took · say → said · tell → told\n                think → thought · buy → bought\nQuestion: Did you go?      Negative: I didn't go.", "d": {"fa": "با did فعل به شکل ساده برمی‌گردد: Did you go? نه Did you went?. قیدهای گذشته: yesterday، last week، ago.", "en": "With did the verb returns to its base form: Did you go? not Did you went? Past time words: yesterday, last week, ago.", "ar": "مع did يعود الفعل إلى شكله الأساسي: Did you go? لا Did you went?. كلمات الماضي: yesterday، last week، ago.", "zh": "用了 did 动词回到原形：Did you go? 不是 Did you went?；过去时间词：yesterday、last week、ago。"}}, {"t": {"fa": "آینده: will / going to", "en": "Future: will / going to", "ar": "المستقبل: will / going to", "zh": "将来时：will / going to"}, "code": "will + verb        → I'll call you.  It won't rain.\ngoing to + verb    → We're going to move next year.\nDecision now       → I'll have the tea.\nPlan / evidence    → She's going to study medicine.\n                     Look out! He's going to fall.", "d": {"fa": "will برای تصمیم لحظه‌ای و پیش‌بینی؛ going to برای برنامه‌ی قبلی یا نشانه‌ی آشکار در همین لحظه.", "en": "Will for an instant decision or a general prediction; going to for a previous plan or clear evidence right now.", "ar": "will لقرار لحظي أو توقع عام، وgoing to لخطة مسبقة أو دليل واضح الآن.", "zh": "will 用于临时决定或一般预测；going to 用于早先的计划或眼前明确的迹象。"}}, {"t": {"fa": "افعال وجهی", "en": "Modal verbs", "ar": "الأفعال الناقصة", "zh": "情态动词"}, "code": "can    — ability / informal request:  I can swim. Can you help me?\ncould  — past ability / polite request: Could you repeat that?\nshould — advice:  You should rest.\nmust   — obligation:  You must wear a badge.\nmay    — permission / possibility:  May I come in?\nmustn't = prohibited   ·   don't have to = not necessary", "d": {"fa": "بعد از افعال وجهی فعل ساده بدون to می‌آید. could مؤدبانه‌تر از can است و mustn't با don't have to فرق دارد.", "en": "Modals are followed by the base verb without 'to'. Could is more polite than can, and mustn't differs from don't have to.", "ar": "يأتي بعد الأفعال الناقصة فعل أساسي بدون to. وcould أكثر تهذيبًا من can، وmustn't تختلف عن don't have to.", "zh": "情态动词后接不带 to 的动词原形；could 比 can 更礼貌，mustn't 与 don't have to 意思不同。"}}, {"t": {"fa": "حروف اضافه in/on/at", "en": "Prepositions in/on/at", "ar": "حروف الجر in/on/at", "zh": "介词 in/on/at"}, "code": "TIME   at 5 p.m. · at night · at noon · at the weekend\n       on Monday · on May 5th · on my birthday\n       in May · in 2026 · in summer · in the morning\nPLACE  at the door · at home · at work · at the station\n       on the table · on the wall · on the bus · on the floor\n       in the room · in the car · in Bushehr · in the box", "d": {"fa": "زمان: at ساعت، on روز، in ماه/سال/فصل. مکان: at نقطه، on سطح، in داخل. In the morning با in ولی at night با at.", "en": "Time: at clock time, on days, in months/years/seasons. Place: at a point, on a surface, in inside. 'In the morning' but 'at night'.", "ar": "الوقت: at للساعة، on للأيام، in للأشهر والسنوات والفصول. المكان: at للنقطة، on للسطح، in للداخل.", "zh": "时间：at 钟点、on 星期、in 月/年/季节；地点：at 点、on 面、in 内；in the morning 但 at night。"}}, {"t": {"fa": "ایمیل حرفه‌ای", "en": "Professional email", "ar": "البريد المهني", "zh": "职场邮件"}, "code": "Subject: Updated schedule – Training Center project\n\nDear Mr. Karimi, / Hi Sara,\nI hope this email finds you well.\nI'm writing to ask about / share / confirm …\nPlease find the report attached.\nCould you please reply by Thursday?\n\nBest regards,  ·  Kind regards,  ·  Thanks and regards,", "d": {"fa": "موضوع دقیق، یک جمله درباره‌ی هدف، درخواست روشن و بستن مؤدبانه. I hope this email finds you well شروع رسمی رایج است.", "en": "A precise subject, one sentence on the purpose, a clear request and a polite closing. 'I hope this email finds you well' is a common formal opener.", "ar": "موضوع دقيق، جملة عن الهدف، طلب واضح، وخاتمة مهذبة. وI hope this email finds you well افتتاحية رسمية شائعة.", "zh": "主题精确、一句话说明目的、请求明确、结尾礼貌；I hope this email finds you well 是常见正式开场。"}}, {"t": {"fa": "جلسه آنلاین", "en": "Online meetings", "ar": "الاجتماعات عبر الإنترنت", "zh": "在线会议"}, "code": "Can everyone hear me? · You're on mute.\nLet me share my screen.\nSorry, could you repeat that? You're breaking up.\nI'll get back to you on that.\nTo sum up, we agreed on three action items.\nLet's take this offline.", "d": {"fa": "on mute یعنی میکروفون بسته؛ breaking up یعنی صدا/تصویر قطع و وصل؛ get back to you یعنی بعداً جواب می‌دهم.", "en": "On mute means the mic is off; breaking up means the audio/video keeps cutting out; get back to you means I'll answer later.", "ar": "on mute أي الميكروفون مغلق؛ breaking up أي الصوت يتقطع؛ get back to you أي سأجيبك لاحقًا.", "zh": "on mute 是麦克风关着；breaking up 是声音/画面断续；get back to you 是稍后答复。"}}, {"t": {"fa": "مصاحبه شغلی", "en": "Job interview", "ar": "مقابلة العمل", "zh": "求职面试"}, "code": "Tell me about yourself.\nI have 5 years of experience in project planning.\nMy strengths are attention to detail and clear communication.\nWhy did you leave your last job?\nWhere do you see yourself in five years?\nDo you have any questions for us?\nSTAR: Situation → Task → Action → Result", "d": {"fa": "با STAR مثال بزن: موقعیت، وظیفه، کاری که کردی و نتیجه. در پایان حتماً یک سؤال خوب بپرس.", "en": "Answer with STAR: situation, task, action and result. Always ask one good question at the end.", "ar": "أجب بطريقة STAR: الموقف، المهمة، الفعل، النتيجة. واسأل سؤالًا جيدًا في النهاية.", "zh": "用 STAR 结构举例：情境、任务、行动、结果；最后一定要问一个好问题。"}}, {"t": {"fa": "اصطلاحات IT و برنامه‌نویسی", "en": "IT & programming terms", "ar": "مصطلحات التقنية والبرمجة", "zh": "IT 与编程术语"}, "code": "bug · fix · feature · release · deploy · production / staging\nrepository (repo) · commit · branch · pull request (PR) · merge\nfrontend · backend · database · query · API · server · cache\ndeadline · sprint · ticket · issue · review", "d": {"fa": "deploy یعنی انتشار نسخه روی سرور، staging یعنی محیط آزمایش و release یعنی انتشار رسمی. PR یعنی pull request.", "en": "Deploy is releasing to the server, staging is the test environment, release is the official publication and PR is a pull request.", "ar": "deploy أي النشر على الخادم، staging بيئة الاختبار، release النشر الرسمي، وPR هو pull request.", "zh": "deploy 是部署到服务器，staging 是测试环境，release 是正式发布，PR 是 pull request。"}}, {"t": {"fa": "مدیریت پروژه و ددلاین", "en": "Project management & deadlines", "ar": "إدارة المشاريع والمواعيد النهائية", "zh": "项目管理与截止日期"}, "code": "The project is on track / ahead of schedule / behind schedule.\nWe need to meet the deadline.\nLet's set a milestone for next week.\nThe deliverable is due on Friday.\nWe have a tight deadline — two days left.\nCan we push the deadline to Monday?", "d": {"fa": "on track یعنی طبق برنامه، behind schedule یعنی عقب از برنامه، deliverable یعنی خروجی قابل تحویل و due on یعنی موعدش است.", "en": "On track means as planned, behind schedule means late, a deliverable is an item to hand over, and due on means the deadline is that day.", "ar": "on track أي حسب الخطة، behind schedule أي متأخر، deliverable أي مخرج مطلوب، due on أي الموعد النهائي.", "zh": "on track 是按计划，behind schedule 是落后，deliverable 是交付物，due on 是截止于某天。"}}, {"t": {"fa": "گزارش پیشرفت و فیدبک", "en": "Progress reports & feedback", "ar": "تقارير التقدم والتغذية الراجعة", "zh": "进度汇报与反馈"}, "code": "So far, we have completed 60% of the tasks.\nCurrently, we're waiting for approval.\nNext step: finalize the plan by Friday.\nThe main blocker is the missing data.\nGreat job on …! One suggestion: …\nI have some feedback on the report.\nCould you clarify what you mean by …?", "d": {"fa": "گزارش را با so far (تا الآن)، currently (فعلاً) و next step (قدم بعد) بخش‌بندی کن؛ فیدبک را با یک نکته‌ی مثبت شروع کن.", "en": "Structure the report with so far, currently and next step; start feedback with one positive point.", "ar": "اقسّم التقرير بـ so far وcurrently وnext step، وابدأ التغذية الراجعة بنقطة إيجابية.", "zh": "用 so far、currently、next step 分段；反馈先从一个肯定点开始。"}}, {"t": {"fa": "فرودگاه و هتل", "en": "Airport & hotel", "ar": "المطار والفندق", "zh": "机场与酒店"}, "code": "Here's my passport and boarding pass.\nWindow seat or aisle seat?\nHow long is the layover? · Which gate is it?\nI have a reservation under the name Askari.\nIs breakfast included? · Could I have a wake-up call?\nWhat time is check-out? — At noon.", "d": {"fa": "boarding pass کارت پرواز، aisle /aɪl/ راهرو، layover توقف بین دو پرواز، check-in ورود و check-out تخلیه است.", "en": "Boarding pass is the flight card, aisle /aɪl/ is the corridor, layover is a stop between flights, check-in is arrival and check-out is leaving.", "ar": "boarding pass بطاقة الصعود، aisle /aɪl/ الممر، layover التوقف بين رحلتين، check-in الوصول، check-out المغادرة.", "zh": "boarding pass 登机牌，aisle /aɪl/ 过道，layover 中转停留，check-in 入住，check-out 退房。"}}, {"t": {"fa": "نظر دادن و مخالفت محترمانه", "en": "Opinions & polite disagreement", "ar": "إبداء الرأي والاعتراض المهذب", "zh": "表达观点与礼貌反对"}, "code": "In my opinion, … / From my point of view, …\nI think we should …\nI see your point, but …\nI'm afraid I disagree. / I'm not sure I agree.\nThat's a fair point. Let me think about it.\nCould we look at the data once more?", "d": {"fa": "برای مخالفت محترمانه اول نظر طرف مقابل را تأیید کن (I see your point) و بعد مخالفتت را با but بگو.", "en": "To disagree politely, first acknowledge the other view (I see your point) and then state yours after 'but'.", "ar": "للاعتراض المهذب اعترف أولًا برأي الطرف الآخر (I see your point) ثم اذكر رأيك بعد but.", "zh": "礼貌反对时先认可对方观点（I see your point），再用 but 说出自己的看法。"}}, {"t": {"fa": "تلفظ، لینکینگ و خطاهای رایج", "en": "Pronunciation, linking & common mistakes", "ar": "اللفظ والربط والأخطاء الشائعة", "zh": "发音、连读与常见错误"}, "code": "an apple → a-napple · turn it off → tur-ni-toff\nI want to → I wanna · Did you → Didja\n✗ I have 25 years. → ✓ I am 25 years old.\n✗ I am agree. → ✓ I agree.\n✗ Open the light. → ✓ Turn on the light.\n✗ I'm boring. → ✓ I'm bored. (boring = makes others bored)", "d": {"fa": "صامت آخر به مصوت اول کلمه‌ی بعد می‌چسبد. در انگلیسی «چراغ را روشن کن» می‌شود turn on the light نه open the light.", "en": "The final consonant links to the next word's first vowel. In English we 'turn on the light', not 'open the light'.", "ar": "الصامت الأخير يرتبط بمصوت الكلمة التالية. ونقول turn on the light لا open the light.", "zh": "词尾辅音与下一个词的元音连读；英语说 turn on the light，不说 open the light。"}}, {"t": {"fa": "افعال مرکب و اصطلاحات", "en": "Phrasal verbs & idioms", "ar": "الأفعال المركبة والتعابير", "zh": "短语动词与习语"}, "code": "turn on/off — start/stop a device\npick up — collect someone/something\nfind out — discover information\ngive up — stop trying\nlook for — try to find\ncarry on — continue\nput off — delay\nset up — arrange or install\ncheck out — pay and leave / look at\nhang up — end a phone call\nfill in — complete a form\nget along with — have a good relation\nlook forward to — wait with pleasure\ntake back — return / withdraw\nwake up — stop sleeping", "d": {"fa": "برای حفظ‌کردن این پانزده فعل، هر کدام را در یک جمله‌ی واقعی از کار و روزمره‌ات به کار ببر. اصطلاح‌های پرکاربرد هم در درس ۲۲ آمده‌اند.", "en": "To learn these fifteen, use each one in a real sentence from your work and daily life. Common idioms are in lesson 22.", "ar": "لحفظ هذه الخمسة عشر استخدم كل فعل في جملة واقعية من عملك ويومك. والتعابير الشائعة في الدرس ٢٢.", "zh": "记住这 15 个词：每个词都放进一句工作或生活里的真实句子。常见习语见第 22 课。"}}], "quiz": [{"ch": 1, "a": 0, "q": {"fa": "کدام گزینه برای معرفی رسمی درست است؟", "en": "Which sentence is correct for a formal introduction?", "ar": "أي جملة صحيحة للتعريف الرسمي بالنفس؟", "zh": "哪句适合正式自我介绍？"}, "o": ["Nice to meet you. My name is Ali.", "Me Ali.", "I am Ali, what your name?", "Nice meet you."], "e": {"fa": "«Nice to meet you» و «My name is Ali» درست و مؤدبانه‌اند؛ «Me Ali» و «Nice meet you» (بدون to) غلط‌اند.", "en": "'Nice to meet you' and 'My name is Ali' are correct and polite; 'Me Ali' and 'Nice meet you' (without to) are wrong.", "ar": "«Nice to meet you» و«My name is Ali» صحيحتان ومهذبتان؛ و«Me Ali» و«Nice meet you» (بدون to) خاطئتان.", "zh": "'Nice to meet you' 和 'My name is Ali' 正确且礼貌；'Me Ali' 和 'Nice meet you'（缺 to）是错的。"}}, {"ch": 1, "a": 0, "q": {"fa": "برای پرسیدن قیمت یک کالا چه می‌گویی؟", "en": "How do you ask the price of one item?", "ar": "كيف تسأل عن سعر سلعة واحدة؟", "zh": "怎样问一件商品的价格？"}, "o": ["How much is this?", "How many is this?", "What price this has?", "How much cost?"], "e": {"fa": "برای یک کالا How much is this? درست است؛ How many برای شمارش است و How much cost? ساخت اشتباه است.", "en": "'How much is this?' is correct for one item; How many is for counting, and 'How much cost?' is not a correct question.", "ar": "الصحيح How much is this? لسلعة واحدة؛ وHow many للعد، وHow much cost? صياغة خاطئة.", "zh": "一件商品用 How much is this?'；How many 用于计数，'How much cost?' 结构错误。"}}, {"ch": 1, "a": 0, "q": {"fa": "ساعت ۸:۴۵ را چطور می‌گویی؟", "en": "It's 8:45. How do you say the time?", "ar": "الساعة 8:45. كيف تقول الوقت؟", "zh": "8:45 用英语怎么说？"}, "o": ["It's a quarter to nine.", "It's a quarter past eight.", "It's half past nine.", "It's eight forty-five to nine."], "e": {"fa": "۸:۴۵ یعنی یک‌ربع مانده به ۹: a quarter to nine. Quarter past eight می‌شود ۸:۱۵.", "en": "8:45 is a quarter to nine. 'Quarter past eight' is 8:15.", "ar": "8:45 هي a quarter to nine. أما quarter past eight فهي 8:15.", "zh": "8:45 是 a quarter to nine；quarter past eight 是 8:15。"}}, {"ch": 2, "a": 0, "q": {"fa": "جای خالی: I ___ in Bushehr every day.", "en": "Fill in: I ___ in Bushehr every day.", "ar": "أكمل: I ___ in Bushehr every day.", "zh": "填空：I ___ in Bushehr every day."}, "o": ["work", "am working", "works", "working"], "e": {"fa": "قید every day عادت است ← Present Simple؛ با I فعل ساده می‌آید: work.", "en": "'Every day' is a habit → Present Simple; with 'I' the verb has no -s: work.", "ar": "every day عادة ← المضارع البسيط؛ ومع I يأتي الفعل دون s: work.", "zh": "every day 表示习惯 → 一般现在时；主语 I 后动词不加 s：work。"}}, {"ch": 2, "a": 0, "q": {"fa": "جای خالی: She ___ to Tehran last week.", "en": "Fill in: She ___ to Tehran last week.", "ar": "أكمل: She ___ to Tehran last week.", "zh": "填空：She ___ to Tehran last week."}, "o": ["went", "goes", "gone", "going"], "e": {"fa": "last week گذشته است ← Past Simple؛ شکل دوم go می‌شود went.", "en": "'Last week' is past → Past Simple; the second form of go is went.", "ar": "last week ماضٍ ← الماضي البسيط؛ والشكل الثاني من go هو went.", "zh": "last week 是过去 → 一般过去时；go 的过去式是 went。"}}, {"ch": 2, "a": 0, "q": {"fa": "جای خالی: The meeting is ___ Monday ___ 10 a.m.", "en": "Fill in: The meeting is ___ Monday ___ 10 a.m.", "ar": "أكمل: The meeting is ___ Monday ___ 10 a.m.", "zh": "填空：The meeting is ___ Monday ___ 10 a.m."}, "o": ["on / at", "in / on", "at / in", "on / in"], "e": {"fa": "روزها با on و ساعت با at می‌آیند: on Monday at 10 a.m.", "en": "Days take 'on' and clock times take 'at': on Monday at 10 a.m.", "ar": "الأيام تأخذ on والساعة تأخذ at: on Monday at 10 a.m.", "zh": "星期用 on，钟点用 at：on Monday at 10 a.m.。"}}, {"ch": 3, "a": 0, "q": {"fa": "کدام موضوع برای ایمیل کاری بهتر است؟", "en": "Which subject line is best for a work email?", "ar": "أي عنوان بريد أفضل لرسالة عمل؟", "zh": "哪条邮件主题最适合工作邮件？"}, "o": ["Updated schedule – Training Center project", "Hi", "Email", "no subject"], "e": {"fa": "موضوع ایمیل کاری باید کوتاه و دقیق بگوید ایمیل درباره‌ی چیست؛ «Hi» یا خالی‌گذاشتن موضوع حرفه‌ای نیست.", "en": "A work email subject should say briefly and precisely what the email is about; 'Hi' or no subject is not professional.", "ar": "يجب أن يوضح عنوان بريد العمل بدقة موجزًا موضوع الرسالة؛ و«Hi» أو تركه فارغًا غير مهني.", "zh": "工作邮件主题要简短精确地说明内容；'Hi' 或空主题都不专业。"}}, {"ch": 3, "a": 0, "q": {"fa": "جای خالی: We're ___ schedule — the project will finish three days late.", "en": "Fill in: We're ___ schedule — the project will finish three days late.", "ar": "أكمل: We're ___ schedule — the project will finish three days late.", "zh": "填空：We're ___ schedule — the project will finish three days late."}, "o": ["behind", "on", "ahead of", "under"], "e": {"fa": "behind schedule یعنی عقب از برنامه؛ on track یعنی طبق برنامه و ahead of schedule یعنی جلوتر از برنامه.", "en": "'Behind schedule' means late; 'on track' means as planned and 'ahead of schedule' means early.", "ar": "behind schedule أي متأخر؛ on track أي حسب الخطة؛ ahead of schedule أي مبكر.", "zh": "behind schedule 是落后于计划；on track 按计划；ahead of schedule 提前。"}}, {"ch": 3, "a": 0, "q": {"fa": "جای خالی: Sorry, you're on ___. Can you unmute?", "en": "Fill in: Sorry, you're on ___. Can you unmute?", "ar": "أكمل: Sorry, you're on ___. Can you unmute?", "zh": "填空：Sorry, you're on ___. Can you unmute?"}, "o": ["mute", "line", "hold", "busy"], "e": {"fa": "on mute یعنی میکروفون بسته است؛ unmute یعنی باز کردن میکروفون.", "en": "'On mute' means the microphone is off; unmute means turn the mic on.", "ar": "on mute أي الميكروفون مغلق؛ وunmute أي فتح الميكروفون.", "zh": "on mute 表示麦克风关闭；unmute 是取消静音。"}}, {"ch": 4, "a": 0, "q": {"fa": "جای خالی: I'm ___ — I think I have a cold.", "en": "Fill in: I'm ___ — I think I have a cold.", "ar": "أكمل: I'm ___ — I think I have a cold.", "zh": "填空：I'm ___ — I think I have a cold."}, "o": ["under the weather", "in the weather", "on the weather", "over the moon"], "e": {"fa": "under the weather یعنی کسل یا بیمار؛ over the moon یعنی خیلی خوشحال.", "en": "'Under the weather' means feeling unwell; 'over the moon' means very happy.", "ar": "under the weather تعني متوعك؛ وover the moon تعني سعيد جدًا.", "zh": "under the weather 是身体不舒服；over the moon 是非常高兴。"}}, {"ch": 4, "a": 0, "q": {"fa": "کدام جمله درست است؟", "en": "Choose the correct sentence.", "ar": "اختر الجملة الصحيحة.", "zh": "选择正确的句子。"}, "o": ["I am 25 years old.", "I have 25 years.", "I am 25 years.", "I has 25 years."], "e": {"fa": "سن در انگلیسی با be بیان می‌شود: I am 25 years old؛ «I have 25 years» ترجمه‌ی تحت‌اللفظی فارسی است.", "en": "Age uses the verb be: I am 25 years old; 'I have 25 years' is a literal translation error.", "ar": "العمر يُعبَّر عنه بـ be: I am 25 years old؛ وI have 25 years خطأ ترجمة حرفية.", "zh": "英语年龄用 be 动词：I am 25 years old；I have 25 years 是直译错误。"}}, {"ch": 4, "a": 0, "q": {"fa": "جای خالی: ___ the light, please. It's dark in here.", "en": "Fill in: ___ the light, please. It's dark in here.", "ar": "أكمل: ___ the light, please. It's dark in here.", "zh": "填空：___ the light, please. It's dark in here."}, "o": ["Turn on", "Open", "Make on", "Put on"], "e": {"fa": "برای روشن کردن لامپ یا دستگاه: turn on the light؛ «open the light» ترجمه‌ی اشتباه از فارسی است.", "en": "To switch a light on we say 'turn on the light'; 'open the light' is a translation error.", "ar": "لتشغيل الضوء نقول turn on the light؛ وopen the light خطأ ترجمة.", "zh": "开灯说 turn on the light；open the light 是直译错误。"}}]};
+var I18N = {"lang": {"fa": "زبان", "en": "Language", "ar": "اللغة", "zh": "语言"}, "tab_lessons": {"fa": "درس‌ها", "en": "Lessons", "ar": "الدروس", "zh": "课程"}, "tab_cheat": {"fa": "خلاصه", "en": "Summary", "ar": "الخلاصة", "zh": "速查表"}, "tab_quiz": {"fa": "آزمونک", "en": "Quiz", "ar": "اختبار", "zh": "小测验"}, "learned": {"fa": "درس آموخته‌شده", "en": "lessons learned", "ar": "دروس متعلَّمة", "zh": "已学课程"}, "best": {"fa": "بهترین آزمونک: {s} از {t}", "en": "Best quiz: {s} of {t}", "ar": "أفضل اختبار: {s} من {t}", "zh": "最佳测验：{s} / {t}"}, "best_none": {"fa": "هنوز آزمون نداده‌ای", "en": "No quiz taken yet", "ar": "لم تجرِ الاختبار بعد", "zh": "尚未测验"}, "got": {"fa": "یاد گرفتم", "en": "Got it", "ar": "فهمت", "zh": "学会了"}, "got_toast": {"fa": "آموخته شد ✓", "en": "Marked as learned ✓", "ar": "تم وضع علامة التعلّم ✓", "zh": "已标记为学会 ✓"}, "undone_toast": {"fa": "از آموخته‌ها برداشته شد", "en": "Removed from learned", "ar": "أُزيل من المتعلَّم", "zh": "已取消标记"}, "copy": {"fa": "کپی", "en": "Copy", "ar": "نسخ", "zh": "复制"}, "copied": {"fa": "کپی شد ✓", "en": "Copied ✓", "ar": "تم النسخ ✓", "zh": "已复制 ✓"}, "copy_failed": {"fa": "کپی نشد", "en": "Copy failed", "ar": "فشل النسخ", "zh": "复制失败"}, "tip": {"fa": "نکته", "en": "Note", "ar": "ملاحظة", "zh": "提示"}, "search_ph": {"fa": "جستجو در خلاصه…", "en": "Search the summary…", "ar": "ابحث في الخلاصة…", "zh": "搜索速查表…"}, "cheat_count": {"fa": "{n} مورد", "en": "{n} items", "ar": "{n} عنصرًا", "zh": "{n} 项"}, "cheat_empty": {"fa": "چیزی پیدا نشد", "en": "Nothing found", "ar": "لا توجد نتائج", "zh": "没有找到结果"}, "q_of": {"fa": "سؤال {a} از {b}", "en": "Question {a} of {b}", "ar": "السؤال {a} من {b}", "zh": "第 {a} 题，共 {b} 题"}, "correct": {"fa": "درست است!", "en": "Correct!", "ar": "إجابة صحيحة!", "zh": "答对了！"}, "wrong": {"fa": "اشتباه بود", "en": "Not quite", "ar": "إجابة خاطئة", "zh": "答错了"}, "next_q": {"fa": "سؤال بعدی", "en": "Next question", "ar": "السؤال التالي", "zh": "下一题"}, "see_result": {"fa": "دیدن نتیجه", "en": "See result", "ar": "عرض النتيجة", "zh": "查看结果"}, "quiz_done": {"fa": "آزمونک تمام شد", "en": "Quiz complete", "ar": "انتهى الاختبار", "zh": "测验完成"}, "score_line": {"fa": "{s} از {t} درست", "en": "{s} of {t} correct", "ar": "{s} من {t} صحيحة", "zh": "答对 {s} / {t}"}, "new_best": {"fa": "رکورد جدید!", "en": "New best!", "ar": "رقم قياسي جديد!", "zh": "新纪录！"}, "retry": {"fa": "تلاش دوباره", "en": "Try again", "ar": "إعادة المحاولة", "zh": "再试一次"}, "calc_ip": {"fa": "آدرس IPv4", "en": "IPv4 address", "ar": "عنوان IPv4", "zh": "IPv4 地址"}, "calc_prefix": {"fa": "پیشوند CIDR", "en": "CIDR prefix", "ar": "بادئة CIDR", "zh": "CIDR 前缀"}, "calc_net": {"fa": "آدرس شبکه", "en": "Network address", "ar": "عنوان الشبكة", "zh": "网络地址"}, "calc_bcast": {"fa": "آدرس Broadcast", "en": "Broadcast address", "ar": "عنوان البث", "zh": "广播地址"}, "calc_first": {"fa": "اولین میزبان", "en": "First host", "ar": "أول مضيف", "zh": "首个主机"}, "calc_last": {"fa": "آخرین میزبان", "en": "Last host", "ar": "آخر مضيف", "zh": "最后主机"}, "calc_mask": {"fa": "ماسک زیرشبکه", "en": "Subnet mask", "ar": "قناع الشبكة", "zh": "子网掩码"}, "calc_wild": {"fa": "ماسک Wildcard", "en": "Wildcard mask", "ar": "قناع Wildcard", "zh": "通配符掩码"}, "calc_hosts": {"fa": "میزبان‌های قابل استفاده", "en": "Usable hosts", "ar": "المضيفات القابلة للاستخدام", "zh": "可用主机数"}, "calc_total": {"fa": "کل آدرس‌ها", "en": "Total addresses", "ar": "إجمالي العناوين", "zh": "地址总数"}, "calc_class": {"fa": "کلاس", "en": "Class", "ar": "الفئة", "zh": "类别"}, "calc_bad": {"fa": "آدرس IPv4 معتبر نیست", "en": "Invalid IPv4 address", "ar": "عنوان IPv4 غير صالح", "zh": "IPv4 地址无效"}, "calc_title": {"fa": "ماشین‌حساب زیرشبکه IPv4", "en": "IPv4 subnet calculator", "ar": "حاسبة الشبكة الفرعية IPv4", "zh": "IPv4 子网计算器"}, "all_chapters": {"fa": "همه فصل‌ها", "en": "All chapters", "ar": "كل الفصول", "zh": "全部章节"}, "chapter_short": {"fa": "فصل {n}", "en": "Ch. {n}", "ar": "فصل {n}", "zh": "第 {n} 章"}, "chapter_prefix": {"fa": "فصل {n}", "en": "Chapter {n}", "ar": "الفصل {n}", "zh": "第 {n} 章"}, "ch_progress": {"fa": "{d} از {t} درس", "en": "{d} of {t} lessons", "ar": "{d} من {t} دروس", "zh": "{d} / {t} 课"}, "quiz_all": {"fa": "همه {n} سؤال", "en": "All {n} questions", "ar": "كل {n} سؤالًا", "zh": "全部 {n} 题"}, "quiz_chapter": {"fa": "فصل {n} · {k} سؤال", "en": "Ch. {n} · {k} Q", "ar": "فصل {n} · {k} أسئلة", "zh": "第 {n} 章 · {k} 题"}, "theme_to_light": {"fa": "حالت روشن", "en": "Light mode", "ar": "الوضع الفاتح", "zh": "浅色模式"}, "theme_to_dark": {"fa": "حالت تیره", "en": "Dark mode", "ar": "الوضع الداكن", "zh": "深色模式"}, "chapters_done": {"fa": "{d} از {t} فصل کامل", "en": "{d} of {t} chapters done", "ar": "{d} من {t} فصول مكتملة", "zh": "已完成 {d} / {t} 章"}, "streak": {"fa": "{n} روز پیوسته", "en": "{n}-day streak", "ar": "{n} يوم متواصل", "zh": "连续 {n} 天"}, "streak_none": {"fa": "امروز شروع کن", "en": "Start today", "ar": "ابدأ اليوم", "zh": "今天开始"}, "copy_select": {"fa": "متن انتخاب شد؛ برای کپی نگه دار", "en": "Text selected — press and hold to copy", "ar": "تم تحديد النص — اضغط مطولًا للنسخ", "zh": "已选中文本——长按即可复制"}, "footer_sig": {"fa": "توسعه داده شده توسط مهدی عسکری · @m38d1", "en": "Developed by Mehdi Askari · @m38d1", "ar": "تم التطوير بواسطة مهدي عسكري · @m38d1", "zh": "由 Mehdi Askari 开发 · @m38d1"}};
+
+"use strict";
+
+var LANGS = ["fa", "en", "ar", "zh"];
+var lng = "fa";
+var theme = "light";
+var activeTab = "lessons";
+var doneSet = new Set();
+var openSet = new Set();
+var closedChapters = new Set([2, 3, 4]);
+var chFilter = 0;
+var quizFilter = 0;
+var cheatQuery = "";
+var quiz = { i: 0, picked: [], finished: false, score: 0, newBest: false };
+var lessonIdx = {};
+
+var chapterList = document.getElementById("chapterList");
+var chFilterEl = document.getElementById("chFilter");
+var cheatList = document.getElementById("cheatList");
+var cheatSearch = document.getElementById("cheatSearch");
+var cheatCount = document.getElementById("cheatCount");
+var quizCard = document.getElementById("quizCard");
+var quizFilterEl = document.getElementById("quizFilter");
+var tabSeg = document.getElementById("tabSeg");
+var langPill = document.getElementById("langPill");
+var themeBtn = document.getElementById("themeBtn");
+var toastEl = document.getElementById("toast");
+
+function S(o) {
+  if (o == null) return "";
+  if (typeof o === "string") return o;
+  return o[lng] != null ? o[lng] : (o.en != null ? o.en : "");
+}
+function T(key, vars) {
+  var d = I18N[key] || {};
+  var s = d[lng] != null ? d[lng] : (d.en != null ? d.en : key);
+  if (vars) {
+    s = s.replace(/\{(\w+)\}/g, function (m, k) { return (k in vars) ? String(vars[k]) : m; });
+  }
+  return s;
+}
+function esc(s) {
+  return String(s == null ? "" : s)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+var NF = {};
+function loc() { return lng === "fa" ? "fa-IR" : lng === "ar" ? "ar-EG" : "en-US"; }
+function fmt(n) {
+  try {
+    if (!NF[loc()]) NF[loc()] = new Intl.NumberFormat(loc());
+    return NF[loc()].format(n);
+  } catch (e) { return String(n); }
+}
+function pctFmt(frac) {
+  try { return new Intl.NumberFormat(loc(), { style: "percent", maximumFractionDigits: 0 }).format(frac); }
+  catch (e) { return Math.round(frac * 100) + "%"; }
+}
+function getBest(key) {
+  var k = key || "quiz:best";
+  var v = 0;
+  try { v = Number(localStorage.getItem(k) || 0) || 0; } catch (e) {}
+  return v;
+}
+function curBestKey() { return quizFilter ? "quiz:best:ch" + quizFilter : "quiz:best"; }
+function toast(msg) {
+  if (!toastEl) return;
+  toastEl.textContent = msg;
+  toastEl.classList.remove("show");
+  void toastEl.offsetWidth;
+  toastEl.classList.add("show");
+  clearTimeout(toast._t);
+  toast._t = setTimeout(function () { toastEl.classList.remove("show"); }, 1900);
+}
+function copyText(text, el) {
+  function fallback() {
+    var ta = null;
+    var ok = false;
+    try {
+      if (el && window.getSelection && document.createRange) {
+        var r = document.createRange();
+        r.selectNodeContents(el);
+        var sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(r);
+      } else {
+        ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+      }
+      try { ok = document.execCommand("copy"); } catch (e2) { ok = false; }
+    } catch (e) { ok = false; }
+    if (ta && ta.parentNode) ta.parentNode.removeChild(ta);
+    toast(ok ? T("copied") : T("copy_select"));
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    try {
+      navigator.clipboard.writeText(text).then(function () { toast(T("copied")); }, fallback);
+    } catch (e) { fallback(); }
+  } else fallback();
+}
+
+/* ---------- Theme ---------- */
+function paintTheme() {
+  if (theme === "dark") document.documentElement.setAttribute("data-theme", "dark");
+  else document.documentElement.setAttribute("data-theme", "light");
+  document.documentElement.style.colorScheme = theme;
+  themeBtn.textContent = theme === "dark" ? "☀️" : "🌙";
+  themeBtn.setAttribute("aria-label", T(theme === "dark" ? "theme_to_light" : "theme_to_dark"));
+  themeBtn.setAttribute("title", T(theme === "dark" ? "theme_to_light" : "theme_to_dark"));
+}
+function setTheme(t, persist) {
+  theme = t === "dark" ? "dark" : "light";
+  if (persist) { try { localStorage.setItem("ui:theme", theme); } catch (e) {} }
+  paintTheme();
+}
+function initTheme() {
+  var saved = null;
+  try { saved = localStorage.getItem("ui:theme"); } catch (e) {}
+  if (saved === "dark" || saved === "light") {
+    setTheme(saved, false);
+  } else {
+    var sysDark = false;
+    try { sysDark = !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches); } catch (e) {}
+    setTheme(sysDark ? "dark" : "light", false);
+  }
+}
+
+/* ---------- Streak ---------- */
+function dayStr(d) {
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+}
+function getStreak() {
+  var s = 0, day = null;
+  try { s = Number(localStorage.getItem("ui:streak") || 0) || 0; day = localStorage.getItem("ui:streakday"); } catch (e) {}
+  if (!day) return 0;
+  var today = new Date();
+  var tStr = dayStr(today);
+  var y = new Date(today.getTime());
+  y.setDate(y.getDate() - 1);
+  if (day === tStr || day === dayStr(y)) return s;
+  return 0;
+}
+function markStreak() {
+  var today = new Date();
+  var tStr = dayStr(today);
+  var y = new Date(today.getTime());
+  y.setDate(y.getDate() - 1);
+  var last = null, s = 0;
+  try { last = localStorage.getItem("ui:streakday"); s = Number(localStorage.getItem("ui:streak") || 0) || 0; } catch (e) {}
+  if (last === tStr) return;
+  s = (last === dayStr(y)) ? s + 1 : 1;
+  try { localStorage.setItem("ui:streak", String(s)); localStorage.setItem("ui:streakday", tStr); } catch (e) {}
+}
+
+/* ---------- Language & chrome ---------- */
+function applyLangAttrs() {
+  document.documentElement.lang = lng;
+  document.documentElement.dir = (lng === "fa" || lng === "ar") ? "rtl" : "ltr";
+  document.title = S(APP.title);
+}
+function applyChrome() {
+  var els = document.querySelectorAll("[data-i18n]");
+  for (var i = 0; i < els.length; i++) els[i].textContent = T(els[i].getAttribute("data-i18n"));
+  var phs = document.querySelectorAll("[data-i18n-ph]");
+  for (var j = 0; j < phs.length; j++) phs[j].placeholder = T(phs[j].getAttribute("data-i18n-ph"));
+  document.getElementById("appTitle").textContent = S(APP.title);
+  document.getElementById("appSub").textContent = S(APP.sub);
+  langPill.setAttribute("aria-label", T("lang"));
+  var btns = langPill.querySelectorAll("button[data-lang]");
+  for (var k = 0; k < btns.length; k++) {
+    btns[k].setAttribute("aria-pressed", btns[k].getAttribute("data-lang") === lng ? "true" : "false");
+  }
+  cheatSearch.setAttribute("aria-label", T("search_ph"));
+  paintTheme();
+}
+function setLang(l) {
+  if (LANGS.indexOf(l) === -1) return;
+  lng = l;
+  try { localStorage.setItem("ui:lang", l); } catch (e) {}
+  applyLangAttrs();
+  applyChrome();
+  renderLessons();
+  renderCheat();
+  renderQuizFilter();
+  renderQuiz();
+  updateHero();
+}
+function chaptersDoneCount() {
+  var n = 0;
+  APP.chapters.forEach(function (ch) {
+    var ls = APP.lessons.filter(function (l) { return l.ch === ch.n; });
+    if (ls.length && ls.every(function (l) { return doneSet.has(l.id); })) n++;
+  });
+  return n;
+}
+function updateHero() {
+  var total = APP.lessons.length;
+  var done = doneSet.size;
+  var pct = total ? done / total : 0;
+  document.getElementById("heroDone").textContent = fmt(done);
+  document.getElementById("heroTotal").textContent = fmt(total);
+  document.getElementById("heroLabel").textContent = T("learned");
+  document.getElementById("ringPct").textContent = pctFmt(pct);
+  var C = 2 * Math.PI * 26;
+  var fg = document.getElementById("ringFg");
+  fg.style.strokeDasharray = C + " " + C;
+  fg.style.strokeDashoffset = String(C * (1 - pct));
+  document.getElementById("heroBar").style.width = (pct * 100) + "%";
+  var best = getBest("quiz:best");
+  document.getElementById("heroBest").textContent = best ? T("best", { s: fmt(best), t: fmt(APP.quiz.length) }) : T("best_none");
+  document.getElementById("heroCh").textContent = T("chapters_done", { d: fmt(chaptersDoneCount()), t: fmt(APP.chapters.length) });
+  var st = getStreak();
+  document.getElementById("heroStreak").textContent = st ? T("streak", { n: fmt(st) }) : T("streak_none");
+}
+
+/* ---------- Lessons & chapters ---------- */
+function renderChFilter() {
+  var html = '<button type="button" class="pill" data-ch="0" aria-pressed="' + (chFilter === 0 ? "true" : "false") + '">' + esc(T("all_chapters")) + "</button>";
+  APP.chapters.forEach(function (ch) {
+    html += '<button type="button" class="pill" data-ch="' + ch.n + '" aria-pressed="' + (chFilter === ch.n ? "true" : "false") + '" title="' + esc(S(ch.t)) + '">' + esc(T("chapter_short", { n: fmt(ch.n) })) + "</button>";
+  });
+  chFilterEl.innerHTML = html;
+}
+function lessonHtml(ls) {
+  var open = openSet.has(ls.id);
+  var done = doneSet.has(ls.id);
+  var body = '<p class="lesson-desc">' + esc(S(ls.d)) + "</p>";
+  if (ls.code) {
+    body += '<div class="code-wrap"><pre class="code" dir="ltr"><code>' + esc(ls.code) + '</code></pre><button class="copy-btn" type="button" data-copy>' + esc(T("copy")) + "</button></div>";
+  }
+  if (ls.tip) body += '<div class="tip"><span class="tip-lbl">' + esc(T("tip")) + '</span><span class="tip-text">' + esc(S(ls.tip)) + "</span></div>";
+  body += '<button class="got-btn' + (done ? " on" : "") + '" type="button" data-tick="' + ls.id + '" aria-pressed="' + (done ? "true" : "false") + '">' +
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>' +
+    "<span>" + esc(T("got")) + "</span></button>";
+  return '<article class="lesson' + (open ? " open" : "") + (done ? " done" : "") + '" data-id="' + ls.id + '">' +
+    '<div class="lesson-head">' +
+      '<button class="lesson-toggle" type="button" data-toggle="' + ls.id + '" aria-expanded="' + (open ? "true" : "false") + '">' +
+        '<span class="num">' + esc(fmt(lessonIdx[ls.id] || 0)) + "</span>" +
+        '<span class="lesson-title">' + esc(S(ls.t)) + "</span>" +
+        '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>' +
+      "</button>" +
+      '<button class="tick' + (done ? " on" : "") + '" type="button" data-tick="' + ls.id + '" aria-pressed="' + (done ? "true" : "false") + '" aria-label="' + esc(T("got")) + '">' +
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>' +
+      "</button>" +
+    "</div>" +
+    '<div class="lesson-body"' + (open ? "" : " hidden") + ">" + body + "</div>" +
+    "</article>";
+}
+function chapterHtml(ch) {
+  var n = ch.n;
+  var ls = APP.lessons.filter(function (l) { return l.ch === n; });
+  var done = ls.filter(function (l) { return doneSet.has(l.id); }).length;
+  var pct = ls.length ? done / ls.length : 0;
+  var open = !closedChapters.has(n);
+  return '<section class="chapter' + (open ? " open" : "") + '" data-chapter="' + n + '">' +
+    '<button class="chapter-head" type="button" data-chtoggle="' + n + '" aria-expanded="' + (open ? "true" : "false") + '">' +
+      '<span class="ch-info">' +
+        '<span class="ch-top">' +
+          '<span class="ch-title">' + esc(T("chapter_prefix", { n: fmt(n) }) + " · " + S(ch.t)) + "</span>" +
+          '<span class="ch-count">' + esc(T("ch_progress", { d: fmt(done), t: fmt(ls.length) })) + "</span>" +
+        "</span>" +
+        '<span class="ch-bar" aria-hidden="true"><span style="width:' + (pct * 100) + '%"></span></span>' +
+      "</span>" +
+      '<svg class="ch-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>' +
+    "</button>" +
+    '<div class="chapter-body"' + (open ? "" : " hidden") + ">" +
+      '<div class="lessons">' + ls.map(lessonHtml).join("") + "</div>" +
+    "</div>" +
+    "</section>";
+}
+function renderLessons() {
+  renderChFilter();
+  var chs = APP.chapters.filter(function (ch) { return chFilter === 0 || ch.n === chFilter; });
+  chapterList.innerHTML = chs.map(chapterHtml).join("");
+}
+function toggleDone(id) {
+  if (doneSet.has(id)) {
+    doneSet.delete(id);
+    try { localStorage.removeItem("done:" + id); } catch (e) {}
+    toast(T("undone_toast"));
+  } else {
+    doneSet.add(id);
+    try { localStorage.setItem("done:" + id, "1"); } catch (e) {}
+    markStreak();
+    toast(T("got_toast"));
+  }
+  renderLessons();
+  updateHero();
+}
+
+/* ---------- Cheat sheet ---------- */
+function renderCheat() {
+  var q = cheatQuery.trim().toLowerCase();
+  var items = APP.cheat.filter(function (it) {
+    if (!q) return true;
+    return JSON.stringify(it).toLowerCase().indexOf(q) !== -1;
+  });
+  cheatCount.textContent = T("cheat_count", { n: fmt(items.length) });
+  if (!items.length) {
+    cheatList.innerHTML = '<div class="empty">' + esc(T("cheat_empty")) + "</div>";
+    return;
+  }
+  cheatList.innerHTML = items.map(function (it) {
+    return '<article class="cheat-item card">' +
+      '<div class="cheat-top"><h3 class="cheat-title">' + esc(S(it.t)) + '</h3><button class="copy-btn" type="button" data-copy>' + esc(T("copy")) + "</button></div>" +
+      '<pre class="code" dir="ltr"><code>' + esc(it.code) + "</code></pre>" +
+      '<p class="cheat-desc">' + esc(S(it.d)) + "</p>" +
+      "</article>";
+  }).join("");
+}
+
+/* ---------- Quiz ---------- */
+function quizQuestions() {
+  if (!quizFilter) return APP.quiz;
+  return APP.quiz.filter(function (q) { return q.ch === quizFilter; });
+}
+function renderQuizFilter() {
+  var total = APP.quiz.length;
+  var html = '<button type="button" class="pill" data-qch="0" aria-pressed="' + (quizFilter === 0 ? "true" : "false") + '">' + esc(T("quiz_all", { n: fmt(total) })) + "</button>";
+  APP.chapters.forEach(function (ch) {
+    var k = APP.quiz.filter(function (q) { return q.ch === ch.n; }).length;
+    html += '<button type="button" class="pill" data-qch="' + ch.n + '" aria-pressed="' + (quizFilter === ch.n ? "true" : "false") + '" title="' + esc(S(ch.t)) + '">' + esc(T("quiz_chapter", { n: fmt(ch.n), k: fmt(k) })) + "</button>";
+  });
+  quizFilterEl.innerHTML = html;
+}
+function renderQuiz() {
+  var Q = quizQuestions();
+  if (quiz.finished) {
+    var bestNow = getBest(curBestKey());
+    quizCard.innerHTML = '<div class="quiz-end">' +
+      '<div class="q-big">' + esc(fmt(quiz.score)) + '<span class="q-big-total"> / ' + esc(fmt(Q.length)) + "</span></div>" +
+      '<div class="q-done">' + esc(T("quiz_done")) + "</div>" +
+      '<div class="q-desc">' + esc(T("score_line", { s: fmt(quiz.score), t: fmt(Q.length) })) + "</div>" +
+      (quiz.newBest ? '<span class="tag green">' + esc(T("new_best")) + "</span>" : "") +
+      '<div class="q-desc">' + esc(bestNow ? T("best", { s: fmt(bestNow), t: fmt(Q.length) }) : T("best_none")) + "</div>" +
+      '<button class="btn key" type="button" data-quiz="retry">' + esc(T("retry")) + "</button>" +
+      "</div>";
+    return;
+  }
+  var q = Q[quiz.i];
+  var picked = quiz.picked[quiz.i];
+  var answered = picked != null;
+  var best = getBest(curBestKey());
+  var pct = ((quiz.i + (answered ? 1 : 0)) / Q.length) * 100;
+  var optsHtml = q.o.map(function (op, idx) {
+    var cls = "opt";
+    if (answered) {
+      if (idx === q.a) cls += " correct";
+      else if (idx === picked) cls += " wrong";
+      else cls += " dim";
+    }
+    return '<button class="' + cls + '" type="button" data-opt="' + idx + '"' + (answered ? " disabled" : "") + ">" +
+      '<span class="opt-letter">' + "ABCD".charAt(idx) + "</span>" +
+      '<span class="opt-text" dir="auto">' + esc(S(op)) + "</span></button>";
+  }).join("");
+  quizCard.innerHTML =
+    '<div class="quiz-top"><span class="q-num">' + esc(T("q_of", { a: fmt(quiz.i + 1), b: fmt(Q.length) })) + "</span>" +
+      '<span class="q-best">' + esc(best ? T("best", { s: fmt(best), t: fmt(Q.length) }) : "") + "</span></div>" +
+    '<div class="q-prog"><span style="width:' + pct + '%"></span></div>' +
+    '<h2 class="q-text">' + esc(S(q.q)) + "</h2>" +
+    '<div class="opts">' + optsHtml + "</div>" +
+    (answered
+      ? '<div class="explain ' + (picked === q.a ? "ok" : "bad") + '"><b>' + esc(picked === q.a ? T("correct") : T("wrong")) + "</b>" + esc(S(q.e)) + "</div>" +
+        '<button class="btn key" type="button" data-quiz="next">' + esc(quiz.i === Q.length - 1 ? T("see_result") : T("next_q")) + "</button>"
+      : "");
+}
+
+/* ---------- Tabs ---------- */
+function setTab(name) {
+  activeTab = name;
+  try { sessionStorage.setItem("tab", name); } catch (e) {}
+  var btns = tabSeg.querySelectorAll("[data-tab]");
+  for (var i = 0; i < btns.length; i++) {
+    btns[i].setAttribute("aria-selected", btns[i].getAttribute("data-tab") === name ? "true" : "false");
+  }
+  ["lessons", "cheat", "quiz"].forEach(function (t) {
+    document.getElementById("panel-" + t).hidden = (t !== name);
+  });
+  if (name === "quiz") renderQuiz();
+}
+
+/* ---------- Events ---------- */
+tabSeg.addEventListener("click", function (e) {
+  var b = e.target.closest("[data-tab]");
+  if (b) setTab(b.getAttribute("data-tab"));
+});
+langPill.addEventListener("click", function (e) {
+  var b = e.target.closest("[data-lang]");
+  if (b) setLang(b.getAttribute("data-lang"));
+});
+themeBtn.addEventListener("click", function () {
+  setTheme(theme === "dark" ? "light" : "dark", true);
+});
+chFilterEl.addEventListener("click", function (e) {
+  var b = e.target.closest("[data-ch]");
+  if (!b) return;
+  chFilter = Number(b.getAttribute("data-ch"));
+  if (chFilter) closedChapters.delete(chFilter);
+  renderLessons();
+});
+quizFilterEl.addEventListener("click", function (e) {
+  var b = e.target.closest("[data-qch]");
+  if (!b) return;
+  quizFilter = Number(b.getAttribute("data-qch"));
+  quiz = { i: 0, picked: [], finished: false, score: 0, newBest: false };
+  renderQuizFilter();
+  renderQuiz();
+});
+chapterList.addEventListener("click", function (e) {
+  var cp = e.target.closest("[data-copy]");
+  if (cp) {
+    var wrap = cp.closest(".code-wrap");
+    var code = wrap ? wrap.querySelector("code") : null;
+    if (code) copyText(code.textContent, code);
+    return;
+  }
+  var tk = e.target.closest("[data-tick]");
+  if (tk) { toggleDone(tk.getAttribute("data-tick")); return; }
+  var tg = e.target.closest("[data-toggle]");
+  if (tg) {
+    var id = tg.getAttribute("data-toggle");
+    if (openSet.has(id)) openSet.delete(id); else openSet.add(id);
+    renderLessons();
+    return;
+  }
+  var ct = e.target.closest("[data-chtoggle]");
+  if (ct) {
+    var n = Number(ct.getAttribute("data-chtoggle"));
+    if (closedChapters.has(n)) closedChapters.delete(n); else closedChapters.add(n);
+    renderLessons();
+  }
+});
+cheatList.addEventListener("click", function (e) {
+  var cp = e.target.closest("[data-copy]");
+  if (!cp) return;
+  var item = cp.closest(".cheat-item");
+  var code = item ? item.querySelector("code") : null;
+  if (code) copyText(code.textContent, code);
+});
+cheatSearch.addEventListener("input", function () {
+  cheatQuery = cheatSearch.value;
+  renderCheat();
+});
+quizCard.addEventListener("click", function (e) {
+  var opt = e.target.closest("[data-opt]");
+  if (opt) {
+    if (opt.disabled) return;
+    if (quiz.picked[quiz.i] == null) {
+      quiz.picked[quiz.i] = Number(opt.getAttribute("data-opt"));
+      renderQuiz();
+    }
+    return;
+  }
+  var act = e.target.closest("[data-quiz]");
+  if (!act) return;
+  var action = act.getAttribute("data-quiz");
+  var Q = quizQuestions();
+  if (action === "next") {
+    if (quiz.i < Q.length - 1) {
+      quiz.i++;
+      renderQuiz();
+    } else {
+      var score = Q.reduce(function (s, q, i) { return s + (quiz.picked[i] === q.a ? 1 : 0); }, 0);
+      quiz.score = score;
+      var key = curBestKey();
+      var prev = getBest(key);
+      quiz.newBest = score > prev;
+      if (score > prev) { try { localStorage.setItem(key, String(score)); } catch (e) {} }
+      quiz.finished = true;
+      renderQuiz();
+      updateHero();
+    }
+  } else if (action === "retry") {
+    quiz = { i: 0, picked: [], finished: false, score: 0, newBest: false };
+    renderQuiz();
+  }
+});
+
+/* ---------- Init ---------- */
+function init() {
+  var saved = null;
+  try { saved = localStorage.getItem("ui:lang"); } catch (e) {}
+  if (saved && LANGS.indexOf(saved) !== -1) {
+    lng = saved;
+  } else {
+    var nl = (navigator.language || "en").toLowerCase();
+    if (nl.indexOf("fa") === 0) lng = "fa";
+    else if (nl.indexOf("ar") === 0) lng = "ar";
+    else if (nl.indexOf("zh") === 0) lng = "zh";
+    else lng = "en";
+  }
+  initTheme();
+  APP.lessons.forEach(function (ls, i) {
+    lessonIdx[ls.id] = i + 1;
+    var v = null;
+    try { v = localStorage.getItem("done:" + ls.id); } catch (e) {}
+    if (v) doneSet.add(ls.id);
+  });
+  try {
+    var t = sessionStorage.getItem("tab");
+    if (t === "lessons" || t === "cheat" || t === "quiz") activeTab = t;
+  } catch (e) {}
+  applyLangAttrs();
+  applyChrome();
+  renderLessons();
+  renderCheat();
+  renderQuizFilter();
+  renderQuiz();
+  updateHero();
+  setTab(activeTab);
+}
+init();
+
+</script>
+</body>
+</html>
