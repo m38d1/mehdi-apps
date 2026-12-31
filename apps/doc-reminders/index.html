@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="مدارک، بیمه‌نامه، کارت خودرو، گارانتی و اشتراک‌ها را با شمارش معکوس انقضا یادآور شو — آفلاین.">
+<title>یادآور مدارک و گارانتی</title>
+<script id="ui-theme-boot">(function(){var t=null;try{t=localStorage.getItem("ui:theme")}catch(e){}if(t!=="light"&&t!=="dark"){var d=false;try{d=!!(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)}catch(e){}t=d?"dark":"light"}var r=document.documentElement;r.setAttribute("data-theme",t);r.style.colorScheme=t;})();</script>
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="./icons/icon-192.png">
+<meta name="theme-color" content="#D97706" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#78350F" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="یادآور مدارک">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand">
+      <img src="./icons/mark.svg" alt="">
+      <div class="brand-text">
+        <h1 data-i18n="appTitle">یادآور مدارک و گارانتی</h1>
+        <div class="sub" data-i18n="appSub">انقضای مدارک، بیمه، گارانتی و اشتراک‌ها — آفلاین</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button type="button" class="theme-btn" id="themeBtn" aria-label="تغییر حالت روشن/تاریک" title="تغییر حالت روشن/تاریک">🌙</button>
+      <button type="button" class="icon-btn key" id="addBtn" data-i18n-aria="addBtn" aria-label="افزودن مدرک">
+        <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+    </div>
+    <div id="langPill" role="group" aria-label="Language">
+      <button type="button" data-lang="fa" aria-pressed="true" aria-label="فارسی"><span class="lang-flag" aria-hidden="true">🇮🇷</span> <span class="lang-code">FA</span></button>
+      <button type="button" data-lang="en" aria-pressed="false" aria-label="English"><span class="lang-flag" aria-hidden="true">🇬🇧</span> <span class="lang-code">EN</span></button>
+      <button type="button" data-lang="ar" aria-pressed="false" aria-label="العربية"><span class="lang-flag" aria-hidden="true">🇸🇦</span> <span class="lang-code">AR</span></button>
+      <button type="button" data-lang="zh" aria-pressed="false" aria-label="中文"><span class="lang-flag" aria-hidden="true">🇨🇳</span> <span class="lang-code">ZH</span></button>
+    </div>
+  </header>
+
+  <section class="hero hero-docs">
+    <div class="h-quiet" data-i18n="heroTitle">نزدیک‌ترین انقضا</div>
+    <div class="h-big" id="heroBig">…</div>
+    <div class="h-quiet" id="heroSub" style="margin-top:4px">…</div>
+    <div class="h-row">
+      <div class="h-stat"><div class="lbl" data-i18n="statActive">فعال</div><div class="val" id="statActive">۰</div></div>
+      <div class="h-stat"><div class="lbl" data-i18n="statSoon">نزدیک انقضا</div><div class="val" id="statSoon">۰</div></div>
+      <div class="h-stat"><div class="lbl" data-i18n="statExpired">منقضی</div><div class="val" id="statExpired">۰</div></div>
+    </div>
+  </section>
+
+  <div class="card tools-card">
+    <div class="search-wrap">
+      <svg class="glyph search-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input type="search" id="searchInput" class="input search-input" data-i18n-ph="searchPh" data-i18n-aria="searchAria" placeholder="جست‌وجو در عنوان یا یادداشت…" aria-label="جست‌وجو">
+    </div>
+    <div class="chips" id="catChips" role="tablist"></div>
+    <div class="chips" id="statusChips" role="tablist"></div>
+    <div class="tools-row">
+      <label class="sort-wrap" for="sortSelect"><span data-i18n="sortLabel">مرتب‌سازی</span>
+        <select id="sortSelect" class="input sort-select">
+          <option value="expiry" data-i18n="sortExpiry">نزدیک‌ترین انقضا</option>
+          <option value="newest" data-i18n="sortNewest">جدیدترین</option>
+          <option value="title" data-i18n="sortTitle">عنوان (الفبا)</option>
+        </select>
+      </label>
+    </div>
+    <div class="io-row">
+      <button type="button" class="mini-btn" id="copySummaryBtn">
+        <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+        <span data-i18n="copySummary">کپی خلاصه</span>
+      </button>
+      <button type="button" class="mini-btn" id="exportBtn">
+        <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M4 20h16"/></svg>
+        <span data-i18n="exportBtn">خروجی JSON</span>
+      </button>
+      <button type="button" class="mini-btn" id="importBtn">
+        <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V5M7 10l5-5 5 5M4 20h16"/></svg>
+        <span data-i18n="importBtn">ورود از JSON</span>
+      </button>
+      <input type="file" id="importFile" accept=".json,application/json" class="sr">
+    </div>
+  </div>
+
+  <div class="list" id="docList"></div>
+
+  <footer class="made-by"><a href="https://mehdiaskari.ir" target="_blank" rel="noopener" data-i18n="madeBy">توسعه داده شده توسط مهدی عسکری · @m38d1</a></footer>
+</div>
+
+<!-- ===== Add / edit sheet ===== -->
+<div class="sheet-backdrop" id="sheetBackdrop" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="grab"></div>
+    <h2 class="sheet-title" id="sheetTitle">افزودن مدرک</h2>
+    <form id="docForm" novalidate>
+      <div class="field">
+        <label class="lbl" for="fTitle" data-i18n="fTitle">عنوان</label>
+        <input id="fTitle" class="input" type="text" maxlength="90" autocomplete="off" data-i18n-ph="fTitlePh" placeholder="مثلاً گذرنامه">
+      </div>
+      <div class="field">
+        <span class="lbl" data-i18n="fCategory">دسته‌بندی</span>
+        <div class="cat-grid" id="fCatGrid"></div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label class="lbl" for="fIssue" data-i18n="fIssue">تاریخ صدور (اختیاری)</label>
+          <input id="fIssue" class="input" type="date">
+        </div>
+        <div class="field">
+          <label class="lbl" for="fExpiry" data-i18n="fExpiry">تاریخ انقضا</label>
+          <input id="fExpiry" class="input" type="date">
+        </div>
+      </div>
+      <div class="hint" id="fShamsiHint"></div>
+      <div class="field">
+        <label class="lbl" for="fLead" data-i18n="fLead">یادآوری چند روز قبل</label>
+        <input id="fLead" class="input" type="number" inputmode="numeric" min="0" max="365" value="30">
+        <div class="chips lead-chips" id="fLeadChips"></div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="fNotes" data-i18n="fNotes">یادداشت</label>
+        <textarea id="fNotes" class="input" maxlength="600" data-i18n-ph="fNotesPh" placeholder="شماره، محل نگهداری، جزئیات…"></textarea>
+      </div>
+      <div class="err" id="formErr" hidden></div>
+      <div class="actions">
+        <button type="button" class="btn ghost" id="fCancel" data-i18n="cancel">انصراف</button>
+        <button type="submit" class="btn key" id="fSave" data-i18n="save">ذخیره</button>
+      </div>
+      <button type="button" class="btn danger block" id="fDelete" style="margin-top:8px" data-i18n="delete">حذف</button>
+    </form>
+  </div>
+</div>
+
+<!-- ===== Confirm sheet ===== -->
+<div class="sheet-backdrop" id="confirmBackdrop" hidden>
+  <div class="sheet confirm-sheet" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="grab"></div>
+    <h2 class="sheet-title" id="confirmTitle"></h2>
+    <p class="confirm-body" id="confirmBody"></p>
+    <div class="actions">
+      <button type="button" class="btn ghost" id="confirmNo" data-i18n="confirmCancel">انصراف</button>
+      <button type="button" class="btn danger" id="confirmYes" data-i18n="confirmDelYes">حذف شود</button>
+    </div>
+  </div>
+</div>
+
+<script src="./core.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>

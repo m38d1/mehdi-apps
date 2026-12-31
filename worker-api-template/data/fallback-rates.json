@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "endpoint": "rates",
+  "source": "sample-fallback",
+  "sample": true,
+  "fetchedAt": "2025-01-01T00:00:00.000Z",
+  "notice": "SAMPLE/FALLBACK DATA — illustrative values only, NOT live currency or gold rates. Shown only when no upstream is configured or the upstream is unreachable.",
+  "data": {
+    "base": "IRR",
+    "displayUnit": "toman",
+    "updatedAt": "2025-01-01T00:00:00.000Z",
+    "currencies": [
+      { "code": "USD", "name": "US Dollar", "nameFa": "دلار آمریکا", "toman": 612000 },
+      { "code": "EUR", "name": "Euro", "nameFa": "یورو", "toman": 641000 },
+      { "code": "GBP", "name": "British Pound", "nameFa": "پوند انگلیس", "toman": 758000 },
+      { "code": "AED", "name": "UAE Dirham", "nameFa": "درهم امارات", "toman": 167000 },
+      { "code": "TRY", "name": "Turkish Lira", "nameFa": "لیر ترکیه", "toman": 17400 },
+      { "code": "CNY", "name": "Chinese Yuan", "nameFa": "یوان چین", "toman": 84500 }
+    ],
+    "gold": [
+      { "id": "gold-18k", "name": "18K Gold (gram)", "nameFa": "طلای ۱۸ عیار (گرم)", "unit": "gram", "toman": 3860000 },
+      { "id": "gold-24k", "name": "24K Gold (gram)", "nameFa": "طلای ۲۴ عیار (گرم)", "unit": "gram", "toman": 5150000 },
+      { "id": "coin-bahar", "name": "Bahar Azadi Coin", "nameFa": "سکه بهار آزادی", "unit": "coin", "toman": 44800000 },
+      { "id": "coin-emami", "name": "Emami Coin", "nameFa": "سکه امامی", "unit": "coin", "toman": 49100000 }
+    ]
+  }
+}

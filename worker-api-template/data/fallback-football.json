@@ -1,0 +1,57 @@
+{
+  "ok": true,
+  "endpoint": "football",
+  "source": "sample-fallback",
+  "sample": true,
+  "fetchedAt": "2025-01-01T00:00:00.000Z",
+  "notice": "SAMPLE/FALLBACK DATA — illustrative fixtures only, NOT a live football feed. Shown only when no upstream is configured or the upstream is unreachable.",
+  "data": {
+    "updatedAt": "2025-01-01T00:00:00.000Z",
+    "leagues": [
+      { "id": "epl", "name": "Premier League", "nameFa": "لیگ برتر انگلیس" },
+      { "id": "laliga", "name": "La Liga", "nameFa": "لالیگا اسپانیا" }
+    ],
+    "matches": [
+      {
+        "id": "sample-epl-001",
+        "league": "epl",
+        "home": "Arsenal",
+        "away": "Chelsea",
+        "kickoff": "2025-01-04T12:30:00.000Z",
+        "status": "scheduled",
+        "venue": "Emirates Stadium",
+        "score": null
+      },
+      {
+        "id": "sample-epl-002",
+        "league": "epl",
+        "home": "Liverpool",
+        "away": "Manchester City",
+        "kickoff": "2025-01-05T16:00:00.000Z",
+        "status": "scheduled",
+        "venue": "Anfield",
+        "score": null
+      },
+      {
+        "id": "sample-laliga-001",
+        "league": "laliga",
+        "home": "Real Madrid",
+        "away": "Barcelona",
+        "kickoff": "2025-01-05T19:00:00.000Z",
+        "status": "scheduled",
+        "venue": "Santiago Bernabéu",
+        "score": null
+      },
+      {
+        "id": "sample-laliga-002",
+        "league": "laliga",
+        "home": "Atletico Madrid",
+        "away": "Getafe",
+        "kickoff": "2025-01-06T15:15:00.000Z",
+        "status": "scheduled",
+        "venue": "Metropolitano",
+        "score": null
+      }
+    ]
+  }
+}

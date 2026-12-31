@@ -1,0 +1,38 @@
+{
+  "id": "./",
+  "name": "مقایسه بسته‌های اینترنت",
+  "short_name": "بسته‌های اینترنت",
+  "description": "مقایسهٔ ۱۲ اپراتور و بسته‌های موبایل، TD-LTE و ADSL بر اساس تومان به ازای هر گیگ.",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F6F7F9",
+  "theme_color": "#0EA5E9",
+  "categories": [
+    "utilities",
+    "finance"
+  ],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "name": "ماشین‌حساب و تبدیل واحد",
+  "short_name": "ماشین‌حساب",
+  "description": "ماشین‌حساب با تاریخچه و تبدیل واحدهای طول، وزن، دما، مساحت، حجم، سرعت، داده و زمان — کاملاً آفلاین.",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F5F6FA",
+  "theme_color": "#2563EB",
+  "categories": [
+    "utilities",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

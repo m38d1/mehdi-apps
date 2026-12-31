@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="سازندهٔ QR، تولید رمز قوی، ساعت جهانی و دنگ‌شمار — چهار ابزار کاربردی، کاملاً آفلاین.">
+<title>جعبه‌ابزار روزمره</title>
+<script id="ui-theme-boot">(function(){var t=null;try{t=localStorage.getItem("ui:theme")}catch(e){}if(t!=="light"&&t!=="dark"){var d=false;try{d=!!(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)}catch(e){}t=d?"dark":"light"}var r=document.documentElement;r.setAttribute("data-theme",t);r.style.colorScheme=t;})();</script>
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="./icons/icon-192.png">
+<meta name="theme-color" content="#DB2777" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#831843" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="جعبه‌ابزار">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand">
+      <img src="./icons/mark.svg" alt="">
+      <div class="brand-text">
+        <h1 data-i18n="appTitle">جعبه‌ابزار روزمره</h1>
+        <div class="sub" data-i18n="appSub">QR · رمز عبور · ساعت جهانی · دنگ‌شمار — آفلاین</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button type="button" class="theme-btn" id="themeBtn" aria-label="تغییر حالت روشن/تاریک" title="تغییر حالت روشن/تاریک">🌙</button>
+    </div>
+    <div id="langPill" role="group" aria-label="Language">
+      <button type="button" data-lang="fa" aria-pressed="true" aria-label="فارسی"><span class="lang-flag" aria-hidden="true">🇮🇷</span> <span class="lang-code">FA</span></button>
+      <button type="button" data-lang="en" aria-pressed="false" aria-label="English"><span class="lang-flag" aria-hidden="true">🇬🇧</span> <span class="lang-code">EN</span></button>
+      <button type="button" data-lang="ar" aria-pressed="false" aria-label="العربية"><span class="lang-flag" aria-hidden="true">🇸🇦</span> <span class="lang-code">AR</span></button>
+      <button type="button" data-lang="zh" aria-pressed="false" aria-label="中文"><span class="lang-flag" aria-hidden="true">🇨🇳</span> <span class="lang-code">ZH</span></button>
+    </div>
+  </header>
+
+  <div class="seg main-seg" id="mainTabs" role="tablist">
+    <button type="button" data-tab="qr" role="tab" aria-pressed="true"><span aria-hidden="true">📱</span><span data-i18n="tabQr">QR</span></button>
+    <button type="button" data-tab="pwd" role="tab" aria-pressed="false"><span aria-hidden="true">🔐</span><span data-i18n="tabPwd">رمز عبور</span></button>
+    <button type="button" data-tab="clock" role="tab" aria-pressed="false"><span aria-hidden="true">🌍</span><span data-i18n="tabClock">ساعت جهانی</span></button>
+    <button type="button" data-tab="bill" role="tab" aria-pressed="false"><span aria-hidden="true">🧾</span><span data-i18n="tabBill">دنگ‌شمار</span></button>
+  </div>
+
+  <!-- ================= QR Generator ================= -->
+  <section id="panelQr" class="panel" role="tabpanel">
+    <div class="seg seg-sm" id="qrModeSeg" role="tablist">
+      <button type="button" data-qrmode="text" aria-pressed="true" data-i18n="qrModeText">متن / لینک</button>
+      <button type="button" data-qrmode="wifi" aria-pressed="false" data-i18n="qrModeWifi">وای‌فای</button>
+    </div>
+    <div class="card">
+      <div id="qrTextBlock">
+        <div class="field">
+          <label class="lbl" for="qrText" data-i18n="qrTextLabel">متن یا لینک</label>
+          <textarea id="qrText" class="input" rows="3" maxlength="2000" autocomplete="off" data-i18n-ph="qrTextPh" placeholder="example.com"></textarea>
+        </div>
+      </div>
+      <div id="qrWifiBlock" hidden>
+        <div class="field">
+          <label class="lbl" for="wifiSsid" data-i18n="wifiSsid">نام وای‌فای (SSID)</label>
+          <input id="wifiSsid" class="input" type="text" maxlength="120" autocomplete="off" data-i18n-ph="wifiSsidPh" placeholder="MyHomeWiFi">
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label class="lbl" for="wifiPass" data-i18n="wifiPass">رمز وای‌فای</label>
+            <input id="wifiPass" class="input" type="text" maxlength="120" autocomplete="off" dir="ltr">
+          </div>
+          <div class="field">
+            <label class="lbl" for="wifiEnc" data-i18n="wifiEnc">رمزنگاری</label>
+            <select id="wifiEnc" class="input">
+              <option value="WPA" data-i18n="wifiEncWpa">WPA/WPA2</option>
+              <option value="WEP" data-i18n="wifiEncWep">WEP</option>
+              <option value="nopass" data-i18n="wifiEncNone">بدون رمز (باز)</option>
+            </select>
+          </div>
+        </div>
+        <label class="toggle-row">
+          <input type="checkbox" id="wifiHidden">
+          <span class="switch" aria-hidden="true"></span>
+          <span data-i18n="wifiHidden">شبکهٔ مخفی است</span>
+        </label>
+      </div>
+
+      <div class="row2 qr-opt-row">
+        <div class="field">
+          <label class="lbl" for="qrEcc" data-i18n="qrEccLabel">سطح تصحیح خطا</label>
+          <select id="qrEcc" class="input">
+            <option value="L">L (7%)</option>
+            <option value="M" selected>M (15%)</option>
+            <option value="Q">Q (25%)</option>
+            <option value="H">H (30%)</option>
+          </select>
+        </div>
+        <div class="field">
+          <div class="lbl" data-i18n="qrInfoLabel">حجم کد</div>
+          <div class="qr-info" id="qrInfo">…</div>
+        </div>
+      </div>
+      <div class="err" id="qrErr" hidden></div>
+      <div class="qr-stage">
+        <canvas id="qrCanvas" width="320" height="320" role="img" data-i18n-aria="qrCanvasAria" aria-label="کد QR"></canvas>
+        <div class="qr-empty-msg" id="qrEmptyMsg" data-i18n="qrEmpty">متن یا لینک را وارد کن</div>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn" id="qrPngBtn" data-i18n="qrPng">دانلود PNG</button>
+        <button type="button" class="btn" id="qrSvgBtn" data-i18n="qrSvg">دانلود SVG</button>
+      </div>
+      <p class="hint" data-i18n="qrHint">کد QR کاملاً در مرورگر خودت و بدون اینترنت ساخته می‌شود؛ هیچ داده‌ای جایی ارسال نمی‌شود.</p>
+    </div>
+  </section>
+
+  <!-- ================= Password Generator ================= -->
+  <section id="panelPwd" class="panel" role="tabpanel" hidden>
+    <div class="card">
+      <div class="pwd-box">
+        <div class="pwd-value" id="pwdValue" dir="ltr">…</div>
+        <button type="button" class="icon-btn key" id="pwdCopyBtn" data-i18n-aria="pwdCopy" aria-label="کپی رمز">
+          <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+        </button>
+      </div>
+      <div class="strength-row">
+        <div class="strength-bar"><span id="pwdBar"></span></div>
+        <span class="badge" id="pwdStrength">…</span>
+      </div>
+      <div class="hint pwd-bits" id="pwdBits"></div>
+
+      <div class="field pwd-len-field">
+        <label class="lbl" for="pwdLen"><span data-i18n="pwdLength">طول رمز</span>: <b id="pwdLenVal">16</b></label>
+        <input type="range" id="pwdLen" class="range" min="6" max="64" step="1" value="16">
+      </div>
+      <div class="pwd-opts">
+        <label class="toggle-row"><input type="checkbox" id="pwdUpper" checked><span class="switch" aria-hidden="true"></span><span data-i18n="pwdUpper">حروف بزرگ A-Z</span></label>
+        <label class="toggle-row"><input type="checkbox" id="pwdLower" checked><span class="switch" aria-hidden="true"></span><span data-i18n="pwdLower">حروف کوچک a-z</span></label>
+        <label class="toggle-row"><input type="checkbox" id="pwdDigits" checked><span class="switch" aria-hidden="true"></span><span data-i18n="pwdDigits">اعداد 0-9</span></label>
+        <label class="toggle-row"><input type="checkbox" id="pwdSymbols" checked><span class="switch" aria-hidden="true"></span><span data-i18n="pwdSymbols">نمادها (!@#$…)</span></label>
+        <label class="toggle-row"><input type="checkbox" id="pwdNoAmb"><span class="switch" aria-hidden="true"></span><span data-i18n="pwdNoAmb">بدون کاراکترهای مشابه (0/O، 1/l/I)</span></label>
+      </div>
+      <div class="err" id="pwdErr" hidden></div>
+      <div class="actions">
+        <button type="button" class="btn key" id="pwdGenBtn">🎲 <span data-i18n="pwdGenerate">تولید رمز جدید</span></button>
+        <button type="button" class="btn" id="pwdCopyBtn2">
+          <span data-i18n="pwdCopy">کپی رمز</span>
+        </button>
+      </div>
+    </div>
+    <div class="sec-head">
+      <h2 data-i18n="pwdHistoryTitle">تاریخچهٔ این نشست</h2>
+      <button type="button" class="mini-btn" id="pwdHistClear" data-i18n="pwdClearHist">پاک کردن</button>
+    </div>
+    <p class="hint" data-i18n="pwdHistoryNote" style="margin:0 2px 8px">تاریخچه فقط تا بسته‌شدن صفحه می‌ماند و ذخیره نمی‌شود.</p>
+    <div class="list" id="pwdHistory"></div>
+  </section>
+
+  <!-- ================= World Clock ================= -->
+  <section id="panelClock" class="panel" role="tabpanel" hidden>
+    <div class="card clock-top-card">
+      <button type="button" class="btn key block" id="cityAddBtn">
+        <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        <span data-i18n="clockAdd">افزودن شهر</span>
+      </button>
+    </div>
+    <div class="list" id="clockList"></div>
+  </section>
+
+  <!-- ================= Bill Splitter ================= -->
+  <section id="panelBill" class="panel" role="tabpanel" hidden>
+    <div class="card">
+      <div class="seg seg-sm" id="billModeSeg" role="tablist">
+        <button type="button" data-bmode="equal" aria-pressed="true" data-i18n="billEqual">تقسیم مساوی</button>
+        <button type="button" data-bmode="itemized" aria-pressed="false" data-i18n="billItemized">آیتمی</button>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label class="lbl" for="billCurrency" data-i18n="billCurrency">واحد پول</label>
+          <select id="billCurrency" class="input"></select>
+        </div>
+        <div class="field" id="billAmountField">
+          <label class="lbl" for="billAmount" data-i18n="billAmount">مبلغ کل</label>
+          <input id="billAmount" class="input" type="text" inputmode="decimal" autocomplete="off" placeholder="0" dir="ltr">
+        </div>
+        <div class="field">
+          <label class="lbl" for="billPct" data-i18n="billPct">درصد سرویس / مالیات</label>
+          <input id="billPct" class="input" type="text" inputmode="decimal" autocomplete="off" placeholder="0" dir="ltr">
+        </div>
+      </div>
+      <div class="field">
+        <span class="lbl" data-i18n="billPeople">تعداد نفرات</span>
+        <div class="people-stepper">
+          <button type="button" class="step-btn" id="billMinus" aria-label="−">−</button>
+          <span class="step-val" id="billPeopleVal">۲</span>
+          <button type="button" class="step-btn" id="billPlus" aria-label="+">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" id="billItemsCard" hidden>
+      <div class="sec-head" style="margin-top:0">
+        <h2 data-i18n="billItems">آیتم‌ها</h2>
+        <button type="button" class="mini-btn" id="billAddItem">
+          <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          <span data-i18n="billAddItem">افزودن آیتم</span>
+        </button>
+      </div>
+      <div class="list" id="billItems"></div>
+    </div>
+
+    <div class="card bill-result-card">
+      <div class="bill-summary">
+        <div class="bill-total-row"><span data-i18n="billGrand">جمع کل با درصد</span><b id="billGrand">…</b></div>
+        <div class="bill-total-row" id="billEachRow"><span data-i18n="billEach">سهم هر نفر</span><b id="billEach">…</b></div>
+      </div>
+      <div class="list" id="billPeopleResults"></div>
+      <button type="button" class="btn block" id="billCopyBtn" style="margin-top:12px">
+        <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+        <span data-i18n="billCopy">کپی خلاصه</span>
+      </button>
+    </div>
+  </section>
+
+  <footer class="made-by"><a href="https://mehdiaskari.ir" target="_blank" rel="noopener" data-i18n="madeBy">توسعه داده شده توسط مهدی عسکری · @m38d1</a></footer>
+</div>
+
+<!-- Add city sheet -->
+<div class="sheet-backdrop" id="cityBackdrop" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="citySheetTitle">
+    <div class="grab"></div>
+    <h2 class="sheet-title" id="citySheetTitle" data-i18n="clockAddTitle">انتخاب شهر</h2>
+    <div class="field">
+      <input id="citySearch" class="input" type="search" autocomplete="off" data-i18n-ph="clockSearchPh" placeholder="جست‌وجوی شهر…">
+    </div>
+    <div class="city-list" id="cityList"></div>
+  </div>
+</div>
+
+<script src="./core.js"></script>
+<script src="./qr.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>

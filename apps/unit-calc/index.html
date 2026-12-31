@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="ماشین‌حساب با تاریخچه و تبدیل واحدهای طول، وزن، دما، مساحت، حجم، سرعت، داده و زمان — کاملاً آفلاین.">
+<title>ماشین‌حساب و تبدیل واحد</title>
+<script id="ui-theme-boot">(function(){var t=null;try{t=localStorage.getItem("ui:theme")}catch(e){}if(t!=="light"&&t!=="dark"){var d=false;try{d=!!(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)}catch(e){}t=d?"dark":"light"}var r=document.documentElement;r.setAttribute("data-theme",t);r.style.colorScheme=t;})();</script>
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="./icons/icon-192.png">
+<meta name="theme-color" content="#2563EB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0C4A6E" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ماشین‌حساب">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand">
+      <img src="./icons/mark.svg" alt="">
+      <div class="brand-text">
+        <h1 data-i18n="appTitle">ماشین‌حساب و تبدیل واحد</h1>
+        <div class="sub" data-i18n="appSub">حساب سریع و تبدیل واحدها، آفلاین</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button type="button" class="theme-btn" id="themeBtn" aria-label="تغییر حالت روشن/تاریک" title="تغییر حالت روشن/تاریک">🌙</button>
+    </div>
+    <div id="langPill" role="group" aria-label="Language">
+      <button type="button" data-lang="fa" aria-pressed="true" aria-label="فارسی"><span class="lang-flag" aria-hidden="true">🇮🇷</span> <span class="lang-code">FA</span></button>
+      <button type="button" data-lang="en" aria-pressed="false" aria-label="English"><span class="lang-flag" aria-hidden="true">🇬🇧</span> <span class="lang-code">EN</span></button>
+      <button type="button" data-lang="ar" aria-pressed="false" aria-label="العربية"><span class="lang-flag" aria-hidden="true">🇸🇦</span> <span class="lang-code">AR</span></button>
+      <button type="button" data-lang="zh" aria-pressed="false" aria-label="中文"><span class="lang-flag" aria-hidden="true">🇨🇳</span> <span class="lang-code">ZH</span></button>
+    </div>
+  </header>
+
+  <div class="seg" id="mainTabs" role="tablist">
+    <button type="button" data-tab="calc" role="tab" aria-pressed="true"><span aria-hidden="true">🧮</span><span data-i18n="tabCalc">ماشین‌حساب</span></button>
+    <button type="button" data-tab="units" role="tab" aria-pressed="false"><span aria-hidden="true">📏</span><span data-i18n="tabUnits">تبدیل واحد</span></button>
+  </div>
+
+  <!-- ================= Calculator ================= -->
+  <section id="panelCalc" class="panel" role="tabpanel">
+    <div class="card calc-card">
+      <div class="calc-screen" aria-live="polite">
+        <div class="calc-expr" id="calcExpr">&nbsp;</div>
+        <div class="calc-value" id="calcValue">0</div>
+        <div class="calc-hint" id="calcHint"></div>
+      </div>
+      <div class="calc-keys" id="calcKeys">
+        <button type="button" class="ck fn" data-k="(" data-i18n-aria="keyOpen" aria-label="پرانتز باز">(</button>
+        <button type="button" class="ck fn" data-k=")" data-i18n-aria="keyClose" aria-label="پرانتز بسته">)</button>
+        <button type="button" class="ck fn" data-k="sqrt(" data-i18n-aria="keySqrt" aria-label="جذر">√</button>
+        <button type="button" class="ck fn" data-k="^2" data-i18n-aria="keySquare" aria-label="توان دو">x²</button>
+
+        <button type="button" class="ck fn danger" data-k="C" data-i18n-aria="keyClear" aria-label="پاک کردن">C</button>
+        <button type="button" class="ck fn" data-k="BS" data-i18n-aria="keyBack" aria-label="حذف">⌫</button>
+        <button type="button" class="ck fn" data-k="%" data-i18n-aria="keyPercent" aria-label="درصد">%</button>
+        <button type="button" class="ck op" data-k="/" data-i18n-aria="keyDivide" aria-label="تقسیم">÷</button>
+
+        <button type="button" class="ck num" data-k="7">7</button>
+        <button type="button" class="ck num" data-k="8">8</button>
+        <button type="button" class="ck num" data-k="9">9</button>
+        <button type="button" class="ck op" data-k="*" data-i18n-aria="keyMultiply" aria-label="ضرب">×</button>
+
+        <button type="button" class="ck num" data-k="4">4</button>
+        <button type="button" class="ck num" data-k="5">5</button>
+        <button type="button" class="ck num" data-k="6">6</button>
+        <button type="button" class="ck op" data-k="-" data-i18n-aria="keyMinus" aria-label="منها">−</button>
+
+        <button type="button" class="ck num" data-k="1">1</button>
+        <button type="button" class="ck num" data-k="2">2</button>
+        <button type="button" class="ck num" data-k="3">3</button>
+        <button type="button" class="ck op" data-k="+" data-i18n-aria="keyPlus" aria-label="جمع">+</button>
+
+        <button type="button" class="ck fn" data-k="NEG" data-i18n-aria="keySign" aria-label="تغییر علامت">±</button>
+        <button type="button" class="ck num" data-k="0">0</button>
+        <button type="button" class="ck num" data-k="." data-i18n-aria="keyDecimal" aria-label="اعشار">.</button>
+        <button type="button" class="ck eq" data-k="=" data-i18n-aria="keyEquals" aria-label="مساوی">=</button>
+      </div>
+    </div>
+
+    <div class="sec-head">
+      <h2 data-i18n="historyTitle">تاریخچه</h2>
+      <button type="button" class="mini-btn" id="clearHistoryBtn" data-i18n="clearHistory">پاک کردن تاریخچه</button>
+    </div>
+    <div class="list" id="historyList"></div>
+  </section>
+
+  <!-- ================= Unit converter ================= -->
+  <section id="panelUnits" class="panel" role="tabpanel" hidden>
+    <div class="chips" id="catChips" role="tablist"></div>
+    <div class="card conv-card">
+      <div class="conv-grid">
+        <div class="conv-side">
+          <label class="lbl" for="unitFrom" data-i18n="fromLabel">از</label>
+          <select id="unitFrom" class="input"></select>
+          <input id="valFrom" class="input conv-input" type="text" inputmode="decimal" autocomplete="off" dir="ltr" aria-label="مقدار" data-i18n-aria="valueAria">
+        </div>
+        <button type="button" class="icon-btn swap-btn" id="swapBtn" data-i18n-aria="swapAria" aria-label="جابه‌جایی واحدها">
+          <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4l-4 4 4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></svg>
+        </button>
+        <div class="conv-side">
+          <label class="lbl" for="unitTo" data-i18n="toLabel">به</label>
+          <select id="unitTo" class="input"></select>
+          <input id="valTo" class="input conv-input" type="text" inputmode="decimal" autocomplete="off" dir="ltr" aria-label="نتیجه" data-i18n-aria="resultAria">
+        </div>
+      </div>
+      <div class="conv-foot">
+        <div class="conv-line" id="convLine"></div>
+        <button type="button" class="mini-btn" id="copyConvBtn">
+          <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+          <span data-i18n="copy">کپی</span>
+        </button>
+      </div>
+    </div>
+    <p class="hint" data-i18n="convHint">مقدار را در هر کدام از خانه‌ها وارد کن؛ طرف دیگر بلافاصله محاسبه می‌شود.</p>
+  </section>
+
+  <footer class="made-by"><a href="https://mehdiaskari.ir" target="_blank" rel="noopener" data-i18n="madeBy">توسعه داده شده توسط مهدی عسکری · @m38d1</a></footer>
+</div>
+<script src="./core.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>

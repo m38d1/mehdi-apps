@@ -1,0 +1,52 @@
+{
+  "ok": true,
+  "endpoint": "internet-packages",
+  "source": "sample-fallback",
+  "sample": true,
+  "fetchedAt": "2025-01-01T00:00:00.000Z",
+  "notice": "SAMPLE/FALLBACK DATA — illustrative packages and prices only, NOT live offers. Shown only when no upstream is configured or the upstream is unreachable.",
+  "data": {
+    "updatedAt": "2025-01-01T00:00:00.000Z",
+    "currency": "toman",
+    "operators": [
+      { "id": "mci", "name": "Hamrah-e Aval (MCI)", "nameFa": "همراه اول" },
+      { "id": "mtn", "name": "Irancell", "nameFa": "ایرانسل" },
+      { "id": "rightel", "name": "Rightel", "nameFa": "رایتل" }
+    ],
+    "packages": [
+      {
+        "id": "sample-mci-mobile-20gb",
+        "operator": "mci",
+        "title": "20 GB monthly mobile data",
+        "titleFa": "۲۰ گیگابایت اینترنت همراه ماهانه",
+        "type": "mobile",
+        "dataGb": 20,
+        "days": 30,
+        "priceToman": 120000,
+        "pricePerGbToman": 6000
+      },
+      {
+        "id": "sample-mtn-mobile-50gb",
+        "operator": "mtn",
+        "title": "50 GB mobile data (30 days)",
+        "titleFa": "۵۰ گیگابایت اینترنت همراه (۳۰ روزه)",
+        "type": "mobile",
+        "dataGb": 50,
+        "days": 30,
+        "priceToman": 260000,
+        "pricePerGbToman": 5200
+      },
+      {
+        "id": "sample-rightel-tdlte-100gb",
+        "operator": "rightel",
+        "title": "100 GB TD-LTE home internet",
+        "titleFa": "۱۰۰ گیگابایت اینترنت خانگی TD-LTE",
+        "type": "td-lte",
+        "dataGb": 100,
+        "days": 30,
+        "priceToman": 320000,
+        "pricePerGbToman": 3200
+      }
+    ]
+  }
+}

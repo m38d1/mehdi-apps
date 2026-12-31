@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="تقویم شمسی، میلادی و قمری با تبدیل تاریخ، اختلاف تاریخ و محاسبهٔ سن — کاملاً آفلاین.">
+<title>تقویم سه‌گانه و تبدیل تاریخ</title>
+<script id="ui-theme-boot">(function(){var t=null;try{t=localStorage.getItem("ui:theme")}catch(e){}if(t!=="light"&&t!=="dark"){var d=false;try{d=!!(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)}catch(e){}t=d?"dark":"light"}var r=document.documentElement;r.setAttribute("data-theme",t);r.style.colorScheme=t;})();</script>
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="./icons/icon-192.png">
+<meta name="theme-color" content="#6D28D9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#4C1D95" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="تقویم سه‌گانه">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand">
+      <img src="./icons/mark.svg" alt="">
+      <div class="brand-text">
+        <h1 data-i18n="appTitle">تقویم سه‌گانه و تبدیل تاریخ</h1>
+        <div class="sub" data-i18n="appSub">شمسی · میلادی · قمری — آفلاین</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button type="button" class="theme-btn" id="themeBtn" aria-label="تغییر حالت روشن/تاریک" title="تغییر حالت روشن/تاریک">🌙</button>
+    </div>
+    <div id="langPill" role="group" aria-label="Language">
+      <button type="button" data-lang="fa" aria-pressed="true" aria-label="فارسی"><span class="lang-flag" aria-hidden="true">🇮🇷</span> <span class="lang-code">FA</span></button>
+      <button type="button" data-lang="en" aria-pressed="false" aria-label="English"><span class="lang-flag" aria-hidden="true">🇬🇧</span> <span class="lang-code">EN</span></button>
+      <button type="button" data-lang="ar" aria-pressed="false" aria-label="العربية"><span class="lang-flag" aria-hidden="true">🇸🇦</span> <span class="lang-code">AR</span></button>
+      <button type="button" data-lang="zh" aria-pressed="false" aria-label="中文"><span class="lang-flag" aria-hidden="true">🇨🇳</span> <span class="lang-code">ZH</span></button>
+    </div>
+  </header>
+
+  <div class="seg" id="mainTabs" role="tablist">
+    <button type="button" data-tab="calendar" role="tab" aria-pressed="true"><span aria-hidden="true">📅</span><span data-i18n="tabCalendar">تقویم</span></button>
+    <button type="button" data-tab="convert" role="tab" aria-pressed="false"><span aria-hidden="true">🔁</span><span data-i18n="tabConvert">تبدیل تاریخ</span></button>
+    <button type="button" data-tab="tools" role="tab" aria-pressed="false"><span aria-hidden="true">🧮</span><span data-i18n="tabTools">اختلاف و سن</span></button>
+  </div>
+
+  <!-- ================= Calendar ================= -->
+  <section id="panelCalendar" class="panel" role="tabpanel">
+    <div class="hero hero-cal">
+      <div class="h-quiet" data-i18n="todayLabel">امروز</div>
+      <div class="h-big" id="heroJalali">…</div>
+      <div class="hero-dates">
+        <div class="hero-date-row"><span class="hd-tag" data-i18n="calGregorian">میلادی</span><span id="heroGreg" class="hd-val">…</span></div>
+        <div class="hero-date-row"><span class="hd-tag" data-i18n="calHijri">قمری</span><span id="heroHijri" class="hd-val">…</span></div>
+      </div>
+    </div>
+
+    <div class="card cal-card">
+      <div class="cal-top">
+        <div class="cal-nav">
+          <button type="button" class="icon-btn" id="prevBtn" data-i18n-aria="prevMonth" aria-label="ماه قبل">
+            <svg class="glyph chev-r" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+          </button>
+          <div class="cal-title" id="calTitle">…</div>
+          <button type="button" class="icon-btn" id="nextBtn" data-i18n-aria="nextMonth" aria-label="ماه بعد">
+            <svg class="glyph chev-l" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+        <button type="button" class="pill-btn" id="todayBtn" data-i18n="todayBtn">امروز</button>
+      </div>
+      <div class="chips cal-type-chips" id="primaryChips" role="tablist">
+        <button type="button" class="chip" data-cal="jalali" aria-pressed="true" data-i18n="calJalali">شمسی</button>
+        <button type="button" class="chip" data-cal="gregorian" aria-pressed="false" data-i18n="calGregorian">میلادی</button>
+        <button type="button" class="chip" data-cal="hijri" aria-pressed="false" data-i18n="calHijri">قمری</button>
+      </div>
+      <div class="cal-weekdays" id="calWeekdays"></div>
+      <div class="cal-grid" id="calGrid"></div>
+    </div>
+
+    <div class="card detail-card" id="detailCard">
+      <div class="detail-head">
+        <h2 data-i18n="selectedTitle">تاریخ انتخاب‌شده</h2>
+        <span class="badge blue" id="detailRel">…</span>
+      </div>
+      <div class="detail-row"><span class="badge violet" data-i18n="calJalali">شمسی</span><span class="detail-val" id="detailJ">…</span></div>
+      <div class="detail-row"><span class="badge blue" data-i18n="calGregorian">میلادی</span><span class="detail-val" id="detailG">…</span></div>
+      <div class="detail-row"><span class="badge teal" data-i18n="calHijri">قمری</span><span class="detail-val" id="detailH">…</span></div>
+      <button type="button" class="mini-btn" id="copyDatesBtn">
+        <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+        <span data-i18n="copyDates">کپی تاریخ‌ها</span>
+      </button>
+    </div>
+
+    <div class="card adjust-card">
+      <div class="adjust-row">
+        <div class="adjust-text">
+          <div class="lbl" data-i18n="hijriAdjust">تنظیم تاریخ قمری</div>
+          <div class="hint" data-i18n="hijriNote">تاریخ قمری بر پایهٔ تقویم حسابی (جدولی) است و ممکن است با رویت محلی یک روز اختلاف داشته باشد؛ با این دکمه‌ها تنظیمش کن.</div>
+        </div>
+        <div class="stepper" role="group" data-i18n-aria="hijriAdjust" aria-label="تنظیم تاریخ قمری">
+          <button type="button" class="step-btn" id="hijriMinus" aria-label="−۱">−</button>
+          <span class="step-val" id="hijriVal">۰</span>
+          <button type="button" class="step-btn" id="hijriPlus" aria-label="+۱">+</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Convert ================= -->
+  <section id="panelConvert" class="panel" role="tabpanel" hidden>
+    <div class="card">
+      <div class="conv-head">
+        <h2 data-i18n="convertTitle">تبدیل تاریخ بین سه تقویم</h2>
+        <button type="button" class="mini-btn" id="convTodayBtn" data-i18n="todayBtn">امروز</button>
+      </div>
+      <p class="hint" data-i18n="convertHint">هر کدام از تاریخ‌ها را عوض کنی، دو تقویم دیگر بلافاصله به‌روز می‌شوند.</p>
+      <div class="picker-block" data-cal="jalali">
+        <div class="picker-label"><span class="badge violet" data-i18n="calJalali">شمسی</span></div>
+        <div class="picker" id="convPickJ"></div>
+      </div>
+      <div class="picker-block" data-cal="gregorian">
+        <div class="picker-label"><span class="badge blue" data-i18n="calGregorian">میلادی</span></div>
+        <div class="picker" id="convPickG"></div>
+      </div>
+      <div class="picker-block" data-cal="hijri">
+        <div class="picker-label"><span class="badge teal" data-i18n="calHijri">قمری</span></div>
+        <div class="picker" id="convPickH"></div>
+      </div>
+      <div class="summary-line">
+        <span id="convWeekday">…</span>
+        <span class="dot-sep">·</span>
+        <span id="convRel">…</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Tools: difference & age ================= -->
+  <section id="panelTools" class="panel" role="tabpanel" hidden>
+    <div class="card">
+      <h2 class="card-title" data-i18n="diffTitle">اختلاف دو تاریخ</h2>
+      <div class="seg seg-sm" id="diffCalSeg" role="tablist">
+        <button type="button" data-cal="jalali" aria-pressed="true" data-i18n="calJalali">شمسی</button>
+        <button type="button" data-cal="gregorian" aria-pressed="false" data-i18n="calGregorian">میلادی</button>
+        <button type="button" data-cal="hijri" aria-pressed="false" data-i18n="calHijri">قمری</button>
+      </div>
+      <div class="field">
+        <span class="lbl" data-i18n="diffFrom">از تاریخ</span>
+        <div class="picker-row"><div class="picker" id="diffPickFrom"></div><button type="button" class="icon-btn swap-btn2" id="diffSwapBtn" data-i18n-aria="diffSwap" aria-label="جابه‌جایی دو تاریخ"><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4l-4 4 4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></svg></button></div>
+      </div>
+      <div class="field">
+        <span class="lbl" data-i18n="diffTo">تا تاریخ</span>
+        <div class="picker" id="diffPickTo"></div>
+      </div>
+      <div class="result-box">
+        <div class="res-big" id="diffDays">…</div>
+        <div class="res-sub" id="diffBreak">…</div>
+        <div class="res-extra" id="diffExtra">…</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title" data-i18n="ageTitle">محاسبهٔ سن</h2>
+      <div class="seg seg-sm" id="ageCalSeg" role="tablist">
+        <button type="button" data-cal="jalali" aria-pressed="true" data-i18n="calJalali">شمسی</button>
+        <button type="button" data-cal="gregorian" aria-pressed="false" data-i18n="calGregorian">میلادی</button>
+        <button type="button" data-cal="hijri" aria-pressed="false" data-i18n="calHijri">قمری</button>
+      </div>
+      <div class="field">
+        <span class="lbl" data-i18n="birthDate">تاریخ تولد</span>
+        <div class="picker" id="agePickBirth"></div>
+      </div>
+      <div class="field">
+        <span class="lbl" data-i18n="asOfDate">تا تاریخ</span>
+        <div class="picker" id="agePickAsOf"></div>
+      </div>
+      <div class="result-box">
+        <div class="res-big" id="ageBig">…</div>
+        <div class="res-sub" id="ageBreak">…</div>
+        <div class="res-stats">
+          <div class="res-stat"><span class="lbl" data-i18n="totalDaysLbl">کل روزها</span><span class="val" id="ageDays">…</span></div>
+          <div class="res-stat"><span class="lbl" data-i18n="totalHoursLbl">کل ساعت‌ها</span><span class="val" id="ageHours">…</span></div>
+        </div>
+        <div class="res-extra" id="ageNext">…</div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="made-by"><a href="https://mehdiaskari.ir" target="_blank" rel="noopener" data-i18n="madeBy">توسعه داده شده توسط مهدی عسکری · @m38d1</a></footer>
+</div>
+<script src="./core.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>

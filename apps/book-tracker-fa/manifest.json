@@ -1,0 +1,38 @@
+{
+  "id": "./",
+  "name": "ردیاب کتاب و مطالعه",
+  "short_name": "ردیاب کتاب",
+  "description": "پیشرفت کتاب‌های در حال خواندن، تعداد صفحه‌ها و میانگین مطالعه با قفسه‌های خوانده‌شده.",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F6F7F9",
+  "theme_color": "#8B5CF6",
+  "categories": [
+    "productivity",
+    "education"
+  ],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -3,6 +3,20 @@
 All notable changes to **Mehdi Apps** (`mehdi-apps`) are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0] — 2026-12-31
+
+### Added
+
+- Full offline PWA upgrade for the hub and all 22 existing apps: `manifest.json`, four icons (`icon-192`, `icon-512`, `icon-maskable-512`, `apple-touch-icon`), `sw.js` with complete app-shell precache, `<head>` install metadata and Service Worker registration; the hub Service Worker serves only its own shell and leaves `apps/*` to each app's own worker.
+- Five new 4-language offline PWA mini-apps: **Unit Calc & Converter** (`unit-calc`), **Triple Calendar & Date Converter** (`triple-calendar`), **Document & Warranty Reminders** (`doc-reminders`), **Everyday Toolbox** (`everyday-toolbox`) and **Offline PDF Toolkit** (`pdf-toolkit`) — hub now lists **27 apps** (Tools & Productivity 13).
+- **iOS 27 Liquid Glass** design layer across all 22 existing apps (previously only in the hub), and the 4-language flag strip on `expense-ledger-fa`.
+- `worker-api-template/` — zero-dependency Cloudflare Worker caching API template (placeholder-only upstream URLs, sample fallback JSON, optional KV); no secrets or tokens included.
+- README sections for PWA installation and the Worker API template.
+
+### Verified
+
+- Headless Chromium at 390×844 (light & dark): 27 cards, zero console errors, zero horizontal overflow, FA/EN/AR/ZH switching, light/dark toggle, category filters, and Service Worker offline reload for the hub and `unit-calc`.
+
 ## [1.0.0] — 2026-12-31
 
 ### Added

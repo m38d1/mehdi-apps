@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="صفحهٔ راه‌اندازی ۲۲ اپلیکیشن آفلاین مهدی عسکری؛ آموزش، ابزار و بهره‌وری، مالی و روزمره، رسانه و سرگرمی — در چهار زبان و بدون اینترنت.">
-<title>مهدی‌اپس — ۲۲ اپ آفلاین در یک صفحه</title>
+<meta name="description" content="صفحهٔ راه‌اندازی ۲۷ اپلیکیشن آفلاین مهدی عسکری؛ آموزش، ابزار و بهره‌وری، مالی و روزمره، رسانه و سرگرمی — در چهار زبان و بدون اینترنت.">
+<title>مهدی‌اپس — ۲۷ اپ آفلاین در یک صفحه</title>
 <script id="ui-theme-boot">(function(){var t=null;try{t=localStorage.getItem("ui:theme")}catch(e){}if(t!=="light"&&t!=="dark"){var d=false;try{d=!!(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)}catch(e){}t=d?"dark":"light"}var r=document.documentElement;r.setAttribute("data-theme",t);r.style.colorScheme=t;})();</script>
 <style>
 @font-face{font-family:"Vazirmatn";src:url("fonts/Vazirmatn-Regular.ttf") format("truetype");font-weight:400 500;font-display:swap;}
@@ -347,6 +347,302 @@ main.wrap { padding-block: 26px 10px; }
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }
 </style>
+<style id="ios27-liquid-glass">
+/* ==========================================================================
+   iOS 27 · Liquid Glass — minimal, airy, cohesive layer (Batch 1)
+   One pure-CSS overlay: never touches markup, JS, data-lang / data-theme,
+   Vazirmatn, the mehdiaskari.ir footer or any tab names.
+   ========================================================================== */
+:root {
+  --lg-canvas: #F6F7FB;
+  --lg-ink: #101319;
+  --lg-muted: #545C6C;
+  --lg-hair: rgb(15 23 42 / .065);
+  --lg-spec: rgb(255 255 255 / .55);
+  --lg-glass: rgb(246 247 251 / .68);
+  --lg-panel: rgb(255 255 255 / .82);
+  --lg-recess: rgb(15 23 42 / .055);
+  --lg-recess-edge: rgb(15 23 42 / .05);
+  --lg-chip: rgb(255 255 255 / .66);
+  --lg-sheet: rgb(255 255 255 / .90);
+  --lg-seg-on: #FFFFFF;
+  --lg-seg-on-ink: var(--acc1, var(--accent-strong, var(--accent, var(--key, #101319))));
+  --lg-elev: 0 8px 24px -12px rgb(0 0 0 / .10), 0 1px 2px rgb(15 23 42 / .04);
+  --lg-elev-up: 0 16px 36px -18px rgb(0 0 0 / .16), 0 1px 2px rgb(15 23 42 / .05);
+  --lg-ease: cubic-bezier(.22, 1, .36, 1);
+  --lg-accent: var(--accent, var(--accent-1, var(--key, #4F46E5)));
+  --lg-accent-strong: var(--accent-strong, var(--accent, var(--accent-1, var(--key, #4F46E5))));
+  --lg-accent-ink: var(--accent-ink, var(--on-key, #FFFFFF));
+  --lg-accent-ring: var(--accent-ring, rgb(79 70 229 / .34));
+}
+html[data-theme="dark"] {
+  --lg-canvas: #080A10;
+  --lg-ink: #F3F5FA;
+  --lg-muted: #A7AFC0;
+  --lg-hair: rgb(255 255 255 / .07);
+  --lg-spec: rgb(255 255 255 / .12);
+  --lg-glass: rgb(8 10 16 / .68);
+  --lg-panel: rgb(20 24 34 / .78);
+  --lg-recess: rgb(255 255 255 / .055);
+  --lg-recess-edge: rgb(255 255 255 / .05);
+  --lg-chip: rgb(255 255 255 / .065);
+  --lg-sheet: rgb(16 19 28 / .92);
+  --lg-seg-on: rgb(255 255 255 / .14);
+  --lg-seg-on-ink: #FFFFFF;
+  --lg-elev: 0 1px 2px rgb(0 0 0 / .45), 0 10px 28px -14px rgb(0 0 0 / .65);
+  --lg-elev-up: 0 1px 2px rgb(0 0 0 / .5), 0 18px 40px -18px rgb(0 0 0 / .75);
+}
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) {
+    --lg-canvas: #080A10;
+    --lg-ink: #F3F5FA;
+    --lg-muted: #A7AFC0;
+    --lg-hair: rgb(255 255 255 / .07);
+    --lg-spec: rgb(255 255 255 / .12);
+    --lg-glass: rgb(8 10 16 / .68);
+    --lg-panel: rgb(20 24 34 / .78);
+    --lg-recess: rgb(255 255 255 / .055);
+    --lg-recess-edge: rgb(255 255 255 / .05);
+    --lg-chip: rgb(255 255 255 / .065);
+    --lg-sheet: rgb(16 19 28 / .92);
+    --lg-seg-on: rgb(255 255 255 / .14);
+    --lg-seg-on-ink: #FFFFFF;
+    --lg-elev: 0 1px 2px rgb(0 0 0 / .45), 0 10px 28px -14px rgb(0 0 0 / .65);
+    --lg-elev-up: 0 1px 2px rgb(0 0 0 / .5), 0 18px 40px -18px rgb(0 0 0 / .75);
+  }
+}
+
+/* ---------- Calm canvas: crisp off-white / deep obsidian + whisper of accent light ---------- */
+html { background-color: var(--lg-canvas); }
+body {
+  background-color: var(--lg-canvas) !important;
+  background-image:
+    radial-gradient(34rem 24rem at 100% -10%, color-mix(in srgb, var(--lg-accent) 11%, transparent), transparent 64%),
+    radial-gradient(28rem 20rem at -8% 22%, color-mix(in srgb, var(--lg-accent) 6%, transparent), transparent 60%) !important;
+  background-attachment: fixed !important;
+  background-repeat: no-repeat !important;
+  color: var(--lg-ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+html[data-theme="dark"] body {
+  background-image:
+    radial-gradient(34rem 24rem at 100% -10%, color-mix(in srgb, var(--lg-accent) 18%, transparent), transparent 64%),
+    radial-gradient(28rem 20rem at -8% 22%, color-mix(in srgb, var(--lg-accent) 10%, transparent), transparent 60%) !important;
+}
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) body {
+    background-image:
+      radial-gradient(34rem 24rem at 100% -10%, color-mix(in srgb, var(--lg-accent) 18%, transparent), transparent 64%),
+      radial-gradient(28rem 20rem at -8% 22%, color-mix(in srgb, var(--lg-accent) 10%, transparent), transparent 60%) !important;
+  }
+}
+
+/* ---------- Tuned Flag Language Strip: recessed glass capsule + crisp active glass pill ---------- */
+#langPill {
+  gap: 4px !important;
+  margin: 0 !important;
+  padding: 4px !important;
+  background: var(--lg-recess) !important;
+  border-radius: 999px !important;
+  box-shadow: inset 0 1px 2px rgb(15 23 42 / .07), inset 0 0 0 1px var(--lg-recess-edge), 0 1px 0 var(--lg-spec) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+}
+#langPill button {
+  flex: 1 1 0 !important;
+  height: 38px !important;
+  min-height: 38px !important;
+  min-width: 0 !important;
+  padding: 0 6px !important;
+  border-radius: 999px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--lg-muted) !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  letter-spacing: .04em !important;
+  transition: transform 260ms var(--lg-ease), background-color .2s ease, color .2s ease, box-shadow .25s ease !important;
+}
+#langPill button .lang-flag { font-size: 15px !important; }
+#langPill button .lang-code { font-size: 11.5px !important; font-weight: 800 !important; }
+#langPill button:active { transform: scale(.96) !important; }
+#langPill button[aria-pressed="true"] {
+  background-color: var(--lg-accent-strong) !important;
+  background-image: linear-gradient(180deg, rgb(255 255 255 / .26) 0%, rgb(255 255 255 / 0) 40%, rgb(0 0 0 / .05) 100%) !important;
+  color: var(--lg-accent-ink) !important;
+  box-shadow: 0 1px 2px rgb(0 0 0 / .12), 0 6px 16px -8px var(--lg-accent-ring), inset 0 1px 0 rgb(255 255 255 / .42) !important;
+  font-weight: 800 !important;
+}
+@media (hover: hover) {
+  #langPill button[aria-pressed="false"]:hover {
+    color: var(--lg-ink) !important;
+    background: color-mix(in srgb, var(--lg-ink) 6%, transparent) !important;
+  }
+}
+
+/* ---------- Floating glass segmented bars + filter pills ---------- */
+.seg, .status-seg {
+  padding: 4px !important;
+  gap: 4px !important;
+  background: var(--lg-recess) !important;
+  border-radius: 999px !important;
+  box-shadow: inset 0 1px 2px rgb(15 23 42 / .07), inset 0 0 0 1px var(--lg-recess-edge) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(170%);
+  backdrop-filter: blur(18px) saturate(170%);
+}
+.seg button, .status-seg .seg-btn {
+  border-radius: 999px !important;
+  color: var(--lg-muted) !important;
+  transition: transform 260ms var(--lg-ease), background-color .2s ease, color .2s ease, box-shadow .25s ease !important;
+}
+.seg button[aria-selected="true"],
+.seg button[aria-pressed="true"],
+.status-seg .seg-btn[aria-pressed="true"] {
+  background: var(--lg-seg-on) !important;
+  color: var(--lg-seg-on-ink) !important;
+  box-shadow: 0 2px 10px -4px rgb(15 23 42 / .18), inset 0 1px 0 var(--lg-spec), 0 0 0 1px var(--lg-hair) !important;
+  font-weight: 800 !important;
+}
+.pill, .chip {
+  background: var(--lg-chip) !important;
+  color: var(--lg-muted) !important;
+  border-radius: 999px !important;
+  box-shadow: inset 0 1px 0 var(--lg-spec), inset 0 0 0 1px var(--lg-hair), 0 4px 12px -8px rgb(15 23 42 / .18) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  backdrop-filter: blur(16px) saturate(160%);
+  transition: transform 260ms var(--lg-ease), background-color .2s ease, color .2s ease, box-shadow .25s ease !important;
+}
+.pill[aria-pressed="true"], .chip[aria-pressed="true"] {
+  background-color: var(--lg-accent-strong) !important;
+  background-image: linear-gradient(180deg, rgb(255 255 255 / .24) 0%, rgb(255 255 255 / 0) 38%, rgb(0 0 0 / .05) 100%) !important;
+  color: var(--lg-accent-ink) !important;
+  box-shadow: 0 1px 2px rgb(0 0 0 / .10), 0 8px 18px -10px var(--lg-accent-ring), inset 0 1px 0 rgb(255 255 255 / .38) !important;
+  font-weight: 800 !important;
+}
+
+/* ---------- Typography & hierarchy ---------- */
+h1, h2, h3 { letter-spacing: -0.015em; }
+.hero-count, .hero-total, .q-big, .q-big-total, .stat-val, .ch-count, .num, .pill-n, .count, #count {
+  font-variant-numeric: tabular-nums;
+}
+.sig, .made-by { opacity: 1 !important; }
+
+/* ---------- Tactile Liquid feedback ---------- */
+button, .tap, .card, .pill, .chip, .seg button, .status-seg .seg-btn, .btn, .opt,
+.chapter-head, .lesson, .theme-btn, .icon-btn, .pick, .pl-pick {
+  transition-timing-function: var(--lg-ease) !important;
+}
+button:active, .tap:active { transform: scale(.97); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  button:active, .tap:active, .card:active, .pill:active, .chip:active { transform: none !important; }
+}
+
+/* ---------- mehdi-apps hub (مهدی‌اپس) ---------- */
+:root, html[data-theme="light"] {
+  --bg: #F6F7FB;
+  --text: #101319;
+  --quiet: #545C6C;
+  --faint: #646C7E;
+  --line: rgb(15 23 42 / .065);
+  --glass: rgb(246 247 251 / .68);
+  --glass-strong: rgb(246 247 251 / .84);
+  --card: linear-gradient(180deg, rgb(255 255 255 / .88), rgb(255 255 255 / .78));
+  --card-border: rgb(255 255 255 / .85);
+  --card-ring: rgb(15 23 42 / .06);
+  --card-hover: rgb(255 255 255 / .95);
+  --field: rgb(255 255 255 / .66);
+  --field-border: rgb(15 23 42 / .07);
+  --pill: rgb(255 255 255 / .62);
+  --pill-hover: rgb(255 255 255 / .9);
+  --shadow: 0 14px 34px -16px rgb(0 0 0 / .16);
+  --shadow-hover: 0 20px 42px -18px rgb(0 0 0 / .20);
+  --shadow-sm: 0 8px 24px -12px rgb(0 0 0 / .10), 0 1px 2px rgb(15 23 42 / .04);
+  --lg-accent-strong: var(--accent-1);
+  --lg-accent-ink: var(--on-key);
+}
+html[data-theme="dark"] {
+  --bg: #080A10;
+  --text: #F2F4F9;
+  --quiet: #A9B1C2;
+  --faint: #858D9F;
+  --line: rgb(255 255 255 / .07);
+  --glass: rgb(8 10 16 / .68);
+  --glass-strong: rgb(14 17 26 / .86);
+  --card: linear-gradient(180deg, rgb(24 28 40 / .72), rgb(17 20 30 / .66));
+  --card-border: rgb(255 255 255 / .075);
+  --card-ring: rgb(255 255 255 / .06);
+  --card-hover: rgb(34 39 54 / .92);
+  --field: rgb(255 255 255 / .06);
+  --field-border: rgb(255 255 255 / .10);
+  --pill: rgb(255 255 255 / .06);
+  --pill-hover: rgb(255 255 255 / .13);
+  --shadow: 0 14px 38px -16px rgb(0 0 0 / .70);
+  --shadow-hover: 0 22px 46px -20px rgb(0 0 0 / .80);
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / .45), 0 10px 28px -14px rgb(0 0 0 / .65);
+}
+
+.top { box-shadow: inset 0 1px 0 var(--lg-spec); }
+.top-inner { padding-block: 10px 12px; }
+.brand-mark { border-radius: 13px; }
+#langPill {
+  flex: 0 0 auto !important;
+  width: auto !important;
+  padding: 3px !important;
+  gap: 2px !important;
+  overflow: visible !important;
+}
+#langPill button {
+  flex: 0 0 auto !important;
+  height: 30px !important;
+  min-height: 30px !important;
+  padding: 0 6px !important;
+  font-size: 10.5px !important;
+  gap: 2px !important;
+}
+#langPill button .lang-flag { font-size: 12px !important; }
+#langPill button .lang-code { font-size: 10px !important; }
+.icon-btn {
+  background: var(--lg-chip) !important;
+  box-shadow: inset 0 1px 0 var(--lg-spec), inset 0 0 0 1px var(--lg-hair) !important;
+}
+#q {
+  border-radius: 999px !important;
+  background: var(--lg-chip) !important;
+  border-color: var(--lg-hair) !important;
+  box-shadow: inset 0 1px 0 var(--lg-spec), 0 6px 18px -14px rgb(15 23 42 / .35) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  backdrop-filter: blur(16px) saturate(160%);
+  font-size: 13.5px !important;
+}
+#q:focus {
+  border-color: var(--accent-1) !important;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent-1) 18%, transparent), inset 0 1px 0 var(--lg-spec) !important;
+}
+.hero { padding-block: 6px 20px !important; }
+.hero-badge { background: var(--lg-chip) !important; box-shadow: inset 0 1px 0 var(--lg-spec), inset 0 0 0 1px var(--lg-hair) !important; }
+.hero h1 { letter-spacing: -0.02em !important; }
+.hero p { line-height: 1.75 !important; }
+.filters { gap: 10px !important; margin-bottom: 20px !important; }
+.grid { gap: 14px !important; }
+.card { border-radius: 22px !important; box-shadow: var(--shadow-sm), inset 0 1px 0 var(--lg-spec) !important; }
+.card-title { letter-spacing: -0.01em !important; }
+.card-desc { line-height: 1.75 !important; }
+.foot { margin-top: 28px !important; }
+
+</style>
+<!-- PWA: installable, offline app shell -->
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+<meta name="theme-color" content="#4F46E5">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="مهدی‌اپس">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 </head>
 <body>
 
@@ -359,7 +655,7 @@ main.wrap { padding-block: 26px 10px; }
         </span>
         <span class="brand-text">
           <span class="brand-name" data-i18n="ui.brand">مهدی‌اپس</span>
-          <span class="brand-sub" data-i18n="ui.brandSub">۲۲ اپ آفلاین در یک صفحه</span>
+          <span class="brand-sub" data-i18n="ui.brandSub">۲۷ اپ آفلاین در یک صفحه</span>
         </span>
       </div>
       <div class="bar-tools">
@@ -388,19 +684,19 @@ main.wrap { padding-block: 26px 10px; }
 <main class="wrap">
   <section class="hero">
     <div class="hero-badge"><span class="dot" aria-hidden="true"></span><span data-i18n="ui.badge">۱۰۰٪ آفلاین · بدون نصب · چهار زبان</span></div>
-    <h1 data-i18n="ui.heroT">۲۲ اپ کاربردی، همه آفلاین</h1>
+    <h1 data-i18n="ui.heroT">۲۷ اپ کاربردی، همه آفلاین</h1>
     <p data-i18n="ui.heroS">همه در یک صفحه؛ باز کن و استفاده کن — بدون نیاز به اینترنت، نصب یا ثبت‌نام. داده‌هایت فقط در مرورگر خودت می‌ماند.</p>
   </section>
 
   <section class="filters" aria-label="فیلترها">
     <div class="pills" id="pills" role="group" aria-label="فیلتر دسته‌بندی">
-      <button type="button" class="pill" data-cat="all" aria-pressed="true"><span data-i18n="cats.all">همه</span><span class="pill-n" data-count="22">۲۲</span></button>
+      <button type="button" class="pill" data-cat="all" aria-pressed="true"><span data-i18n="cats.all">همه</span><span class="pill-n" data-count="27">۲۷</span></button>
       <button type="button" class="pill" data-cat="edu" aria-pressed="false"><span data-i18n="cats.edu">آموزش</span><span class="pill-n" data-count="7">۷</span></button>
-      <button type="button" class="pill" data-cat="util" aria-pressed="false"><span data-i18n="cats.util">ابزار و بهره‌وری</span><span class="pill-n" data-count="8">۸</span></button>
+      <button type="button" class="pill" data-cat="util" aria-pressed="false"><span data-i18n="cats.util">ابزار و بهره‌وری</span><span class="pill-n" data-count="13">۱۳</span></button>
       <button type="button" class="pill" data-cat="money" aria-pressed="false"><span data-i18n="cats.money">مالی و روزمره</span><span class="pill-n" data-count="4">۴</span></button>
       <button type="button" class="pill" data-cat="media" aria-pressed="false"><span data-i18n="cats.media">رسانه و سرگرمی</span><span class="pill-n" data-count="3">۳</span></button>
     </div>
-    <div class="filter-meta"><span id="count" aria-live="polite">۲۲ اپ از ۲۲</span></div>
+    <div class="filter-meta"><span id="count" aria-live="polite">۲۷ اپ از ۲۷</span></div>
   </section>
 
   <section class="grid" id="grid" aria-label="فهرست اپ‌ها">
@@ -668,6 +964,66 @@ main.wrap { padding-block: 26px 10px; }
         <span class="card-no" aria-hidden="true">22</span>
       </div>
     </a>
+    <a class="card" href="./apps/unit-calc/index.html" data-slug="unit-calc" data-cat="util" style="--g1:#0EA5E9;--g2:#2563EB;--cc:#3B82F6">
+      <div class="card-head">
+        <span class="card-ic" aria-hidden="true"><span>🧮</span></span>
+        <span class="card-chip"><span class="cd" aria-hidden="true"></span><span data-i18n="cats.util">ابزار و بهره‌وری</span></span>
+      </div>
+      <h2 class="card-title" data-i18n="apps.unit-calc.t">ماشین‌حساب و تبدیل واحد</h2>
+      <p class="card-desc" data-i18n="apps.unit-calc.d">ماشین‌حساب با تاریخچه و تبدیل واحدهای طول، وزن، دما، مساحت، حجم، سرعت، داده و زمان — کاملاً آفلاین.</p>
+      <div class="card-foot">
+        <span class="card-open"><span data-i18n="ui.open">باز کردن</span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <span class="card-no" aria-hidden="true">23</span>
+      </div>
+    </a>
+    <a class="card" href="./apps/triple-calendar/index.html" data-slug="triple-calendar" data-cat="util" style="--g1:#7C3AED;--g2:#4F46E5;--cc:#F59E0B">
+      <div class="card-head">
+        <span class="card-ic" aria-hidden="true"><span>📅</span></span>
+        <span class="card-chip"><span class="cd" aria-hidden="true"></span><span data-i18n="cats.util">ابزار و بهره‌وری</span></span>
+      </div>
+      <h2 class="card-title" data-i18n="apps.triple-calendar.t">تقویم سه‌گانه و تبدیل تاریخ</h2>
+      <p class="card-desc" data-i18n="apps.triple-calendar.d">تقویم شمسی، میلادی و قمری با تبدیل تاریخ، اختلاف تاریخ و محاسبهٔ سن — کاملاً آفلاین.</p>
+      <div class="card-foot">
+        <span class="card-open"><span data-i18n="ui.open">باز کردن</span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <span class="card-no" aria-hidden="true">24</span>
+      </div>
+    </a>
+    <a class="card" href="./apps/doc-reminders/index.html" data-slug="doc-reminders" data-cat="util" style="--g1:#F59E0B;--g2:#EA580C;--cc:#F59E0B">
+      <div class="card-head">
+        <span class="card-ic" aria-hidden="true"><span>🗂️</span></span>
+        <span class="card-chip"><span class="cd" aria-hidden="true"></span><span data-i18n="cats.util">ابزار و بهره‌وری</span></span>
+      </div>
+      <h2 class="card-title" data-i18n="apps.doc-reminders.t">یادآور مدارک و گارانتی</h2>
+      <p class="card-desc" data-i18n="apps.doc-reminders.d">مدارک، بیمه‌نامه، کارت خودرو، گارانتی و اشتراک‌ها را با شمارش معکوس انقضا یادآور شو — آفلاین.</p>
+      <div class="card-foot">
+        <span class="card-open"><span data-i18n="ui.open">باز کردن</span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <span class="card-no" aria-hidden="true">25</span>
+      </div>
+    </a>
+    <a class="card" href="./apps/everyday-toolbox/index.html" data-slug="everyday-toolbox" data-cat="util" style="--g1:#F43F5E;--g2:#8B5CF6;--cc:#8B5CF6">
+      <div class="card-head">
+        <span class="card-ic" aria-hidden="true"><span>🧰</span></span>
+        <span class="card-chip"><span class="cd" aria-hidden="true"></span><span data-i18n="cats.util">ابزار و بهره‌وری</span></span>
+      </div>
+      <h2 class="card-title" data-i18n="apps.everyday-toolbox.t">جعبه‌ابزار روزمره</h2>
+      <p class="card-desc" data-i18n="apps.everyday-toolbox.d">سازندهٔ QR، تولید رمز قوی، ساعت جهانی و دنگ‌شمار — چهار ابزار کاربردی، کاملاً آفلاین.</p>
+      <div class="card-foot">
+        <span class="card-open"><span data-i18n="ui.open">باز کردن</span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <span class="card-no" aria-hidden="true">26</span>
+      </div>
+    </a>
+    <a class="card" href="./apps/pdf-toolkit/index.html" data-slug="pdf-toolkit" data-cat="util" style="--g1:#EF4444;--g2:#B91C1C;--cc:#EF4444">
+      <div class="card-head">
+        <span class="card-ic" aria-hidden="true"><span>📄</span></span>
+        <span class="card-chip"><span class="cd" aria-hidden="true"></span><span data-i18n="cats.util">ابزار و بهره‌وری</span></span>
+      </div>
+      <h2 class="card-title" data-i18n="apps.pdf-toolkit.t">جعبه‌ابزار PDF</h2>
+      <p class="card-desc" data-i18n="apps.pdf-toolkit.d">تبدیل تصاویر به PDF، ادغام و استخراج صفحات PDF — همه در مرورگر و کاملاً آفلاین، بدون ارسال فایل به سرور.</p>
+      <div class="card-foot">
+        <span class="card-open"><span data-i18n="ui.open">باز کردن</span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <span class="card-no" aria-hidden="true">27</span>
+      </div>
+    </a>
   </section>
 
   <section class="empty" id="empty" hidden>
@@ -682,7 +1038,7 @@ main.wrap { padding-block: 26px 10px; }
     <div class="foot-links">
       <a href="https://github.com/m38d1/mehdi-apps" target="_blank" rel="noopener" data-i18n="ui.repo">مخزن گیت‌هاب</a>
       <span aria-hidden="true">·</span>
-      <span data-i18n="ui.footNote">۲۲ اپ · ۴ زبان · کاملاً آفلاین</span>
+      <span data-i18n="ui.footNote">۲۷ اپ · ۴ زبان · کاملاً آفلاین</span>
     </div>
   </footer>
 </main>
@@ -690,7 +1046,7 @@ main.wrap { padding-block: 26px 10px; }
 <script>
 (function () {
   'use strict';
-  var DATA = {"ui":{"title":{"fa":"مهدی‌اپس — ۲۲ اپ آفلاین در یک صفحه","en":"Mehdi Apps — 22 offline apps in one page","ar":"تطبيقات مهدي — ٢٢ تطبيقًا دون إنترنت في صفحة واحدة","zh":"Mehdi 应用 — 22 个离线应用，一页集合"},"desc":{"fa":"صفحهٔ راه‌اندازی ۲۲ اپلیکیشن آفلاین مهدی عسکری؛ آموزش، ابزار و بهره‌وری، مالی و روزمره، رسانه و سرگرمی — در چهار زبان و بدون اینترنت.","en":"Offline launchpad of 22 mini-apps by Mehdi Askari: learning, tools & productivity, finance & daily, media & fun — in four languages, no internet needed.","ar":"صفحة انطلاق لـ ٢٢ تطبيقًا دون إنترنت لمهدي عسكري: التعلّم والأدوات والإنتاجية والمالية واليومية والإعلام والترفيه — بأربع لغات ودون إنترنت.","zh":"Mehdi Askari 的 22 个离线小应用启动页：学习、工具与效率、财务与日常、媒体娱乐——四种语言，无需联网。"},"brand":{"fa":"مهدی‌اپس","en":"Mehdi Apps","ar":"تطبيقات مهدي","zh":"Mehdi 应用"},"brandSub":{"fa":"۲۲ اپ آفلاین در یک صفحه","en":"22 offline apps in one page","ar":"٢٢ تطبيقًا دون إنترنت في صفحة واحدة","zh":"22 个离线应用，一页集合"},"badge":{"fa":"۱۰۰٪ آفلاین · بدون نصب · چهار زبان","en":"100% offline · no install · four languages","ar":"١٠٠٪ دون إنترنت · دون تثبيت · أربع لغات","zh":"100% 离线 · 无需安装 · 四种语言"},"heroT":{"fa":"۲۲ اپ کاربردی، همه آفلاین","en":"22 handy apps, all offline","ar":"٢٢ تطبيقًا مفيدًا، كلها دون إنترنت","zh":"22 个实用小应用，全部离线"},"heroS":{"fa":"همه در یک صفحه؛ باز کن و استفاده کن — بدون نیاز به اینترنت، نصب یا ثبت‌نام. داده‌هایت فقط در مرورگر خودت می‌ماند.","en":"All in one page: open and use — no internet, installation or sign-up. Your data stays in your own browser.","ar":"كلها في صفحة واحدة: افتح واستخدم — دون إنترنت أو تثبيت أو تسجيل. بياناتك تبقى في متصفحك فقط.","zh":"一页集合：打开即用，无需联网、安装或注册。数据只保存在你的浏览器中。"},"placeholder":{"fa":"جست‌وجوی اپ‌ها… (مثلاً تمرین، ارز، PDF)","en":"Search apps… (e.g. workout, gold, PDF)","ar":"ابحث في التطبيقات… (مثلًا تمرين، ذهب، PDF)","zh":"搜索应用…（如 健身、黄金、PDF）"},"searchAria":{"fa":"جست‌وجوی اپ‌ها","en":"Search apps","ar":"البحث في التطبيقات","zh":"搜索应用"},"clearAria":{"fa":"پاک کردن جست‌وجو","en":"Clear search","ar":"مسح البحث","zh":"清除搜索"},"filterAria":{"fa":"فیلتر دسته‌بندی","en":"Category filter","ar":"تصفية الفئات","zh":"分类筛选"},"gridAria":{"fa":"فهرست اپ‌ها","en":"App list","ar":"قائمة التطبيقات","zh":"应用列表"},"open":{"fa":"باز کردن","en":"Open","ar":"فتح","zh":"打开"},"count":{"fa":"{n} اپ از {total}","en":"{n} of {total} apps","ar":"{n} من {total} تطبيقًا","zh":"显示 {n} / {total} 个应用"},"emptyT":{"fa":"چیزی پیدا نشد","en":"Nothing found","ar":"لم يُعثر على شيء","zh":"没有找到内容"},"emptyS":{"fa":"عبارت دیگری را امتحان کن یا فیلتر را روی «همه» بگذار.","en":"Try another phrase or set the filter back to “All”.","ar":"جرّب عبارة أخرى أو أعد الفلتر إلى «الكل».","zh":"试试其他关键词，或把筛选恢复为“全部”。"},"clearAll":{"fa":"پاک کردن جست‌وجو و فیلتر","en":"Clear search & filter","ar":"مسح البحث والفلتر","zh":"清除搜索与筛选"},"themeToDark":{"fa":"تغییر به حالت تاریک","en":"Switch to dark mode","ar":"التبديل إلى الوضع الداكن","zh":"切换到深色模式"},"themeToLight":{"fa":"تغییر به حالت روشن","en":"Switch to light mode","ar":"التبديل إلى الوضع الفاتح","zh":"切换到浅色模式"},"credit":{"fa":"توسعه داده شده توسط مهدی عسکری · @m38d1","en":"Developed by Mehdi Askari · @m38d1","ar":"تم التطوير بواسطة مهدي عسكري · @m38d1","zh":"由 Mehdi Askari 开发 · @m38d1"},"repo":{"fa":"مخزن گیت‌هاب","en":"GitHub repository","ar":"مستودع GitHub","zh":"GitHub 仓库"},"footNote":{"fa":"۲۲ اپ · ۴ زبان · کاملاً آفلاین","en":"22 apps · 4 languages · 100% offline","ar":"٢٢ تطبيقًا · ٤ لغات · دون إنترنت بالكامل","zh":"22 个应用 · 4 种语言 · 完全离线"}},"cats":{"all":{"fa":"همه","en":"All","ar":"الكل","zh":"全部"},"edu":{"fa":"آموزش","en":"Learning","ar":"تعلّم","zh":"学习"},"util":{"fa":"ابزار و بهره‌وری","en":"Tools & Productivity","ar":"أدوات وإنتاجية","zh":"工具与效率"},"money":{"fa":"مالی و روزمره","en":"Finance & Daily","ar":"مالية ويومية","zh":"财务与日常"},"media":{"fa":"رسانه و سرگرمی","en":"Media & Fun","ar":"إعلام وترفيه","zh":"媒体娱乐"}},"apps":{"chat-topics-fa":{"t":{"fa":"موضوعات گفتگو","en":"Chat Topics","ar":"مواضيع المحادثة","zh":"话题整理"},"d":{"fa":"موضوع‌های گفت‌وگو و یادداشت‌های ریز را دسته‌بندی کن، پین کن و وضعیت هر کدام را پیگیری کن.","en":"Organize conversation topics and notes, pin the important ones and track their status.","ar":"نظّم مواضيع المحادثات والملاحظات، ثبّت المهم منها وتابع حالتها.","zh":"整理对话主题与笔记，置顶重要事项并跟踪进度。"}},"learn-excel-fa":{"t":{"fa":"آموزش اکسل","en":"Learn Excel","ar":"تعلّم Excel","zh":"学习 Excel"},"d":{"fa":"دورهٔ کوتاه و کاربردی اکسل در ۲۴ درس: فرمول‌ها، توابع، جدول محوری و نمودارها — آفلاین.","en":"A practical 24-lesson Excel course: formulas, functions, pivot tables and charts — offline.","ar":"دورة عملية قصيرة في Excel من ٢٤ درسًا: الصيغ والدوال والجداول المحورية والمخططات — دون إنترنت.","zh":"24 节实用 Excel 课程：公式、函数、数据透视表与图表，离线可用。"}},"learn-word-fa":{"t":{"fa":"آموزش ورد","en":"Learn Word","ar":"تعلّم Word","zh":"学习 Word"},"d":{"fa":"قالب‌بندی، استایل، فهرست خودکار و صفحه‌آرایی حرفه‌ای اسناد در ۲۴ درس آفلاین.","en":"Formatting, styles, automatic table of contents and professional document layout in 24 offline lessons.","ar":"التنسيق والأنماط وفهرس المحتويات التلقائي وتنسيق المستندات الاحترافي في ٢٤ درسًا دون إنترنت.","zh":"24 节离线课程：排版、样式、自动目录与专业文档设计。"}},"learn-ppt-fa":{"t":{"fa":"آموزش پاورپوینت","en":"Learn PowerPoint","ar":"تعلّم PowerPoint","zh":"学习 PowerPoint"},"d":{"fa":"طراحی اسلاید، انیمیشن، مستر و ارائهٔ حرفه‌ای در ۲۴ درس آفلاین.","en":"Slide design, animation, slide masters and professional delivery in 24 offline lessons.","ar":"تصميم الشرائح والحركات وشرائح الأساس والعرض الاحترافي في ٢٤ درسًا دون إنترنت.","zh":"24 节离线课程：幻灯片设计、动画、母版与专业演示。"}},"learn-python-fa":{"t":{"fa":"آموزش پایتون","en":"Learn Python","ar":"تعلّم Python","zh":"学习 Python"},"d":{"fa":"مبانی برنامه‌نویسی پایتون، از متغیر و حلقه تا تابع و فایل در ۲۴ درس.","en":"Python programming basics, from variables and loops to functions and files in 24 lessons.","ar":"أساسيات برمجة Python من المتغيرات والحلقات إلى الدوال والملفات في ٢٤ درسًا.","zh":"24 节课程：从变量、循环到函数与文件，掌握 Python 编程基础。"}},"learn-network-fa":{"t":{"fa":"آموزش شبکه","en":"Learn Networking","ar":"تعلّم الشبكات","zh":"学习网络"},"d":{"fa":"از مدل OSI و TCP/IP تا آدرس‌دهی IP، DNS و امنیت شبکه در ۲۴ درس آفلاین.","en":"From OSI and TCP/IP models to IP addressing, DNS and network security in 24 offline lessons.","ar":"من نموذجَي OSI وTCP/IP إلى عنونة IP وDNS وأمن الشبكات في ٢٤ درسًا دون إنترنت.","zh":"24 节离线课程：从 OSI 与 TCP/IP 模型到 IP 地址、DNS 与网络安全。"}},"learn-english-fa":{"t":{"fa":"آموزش زبان انگلیسی","en":"Learn English","ar":"تعلّم الإنجليزية","zh":"学习英语"},"d":{"fa":"واژگان، گرامر و جمله‌های کاربردی انگلیسی در ۲۴ درس با مثال‌های روزمره.","en":"English vocabulary, grammar and useful phrases in 24 lessons with everyday examples.","ar":"مفردات وقواعد وعبارات إنجليزية مفيدة في ٢٤ درسًا مع أمثلة يومية.","zh":"24 节课程：英语词汇、语法与实用句型，配有日常例句。"}},"doc-scanner-fa":{"t":{"fa":"اسکنر اسناد و PDF","en":"Document Scanner","ar":"ماسح المستندات","zh":"文档扫描"},"d":{"fa":"اسکن تمیز، برش هوشمند لبه‌ها و خروجی PDF چندصفحه‌ای — همه در مرورگر و آفلاین.","en":"Clean scans, smart edge cropping and multi-page PDF export — all in your browser, offline.","ar":"مسح نظيف وقصّ ذكي للحواف وتصدير PDF متعدد الصفحات — كله في المتصفح ودون إنترنت.","zh":"清晰扫描、智能边缘裁剪与多页 PDF 导出——全部在浏览器中离线完成。"}},"currency-gold-fa":{"t":{"fa":"حسابگر ارز و طلا","en":"Currency & Gold Calculator","ar":"حاسبة العملات والذهب","zh":"汇率与黄金计算器"},"d":{"fa":"مبدل ارز، طلا، سکه و رمزارز با نرخ دلخواه و پیگیری ارزش و سود دارایی‌ها.","en":"Convert currency, gold, coins and crypto with your own rates, and track portfolio value and profit.","ar":"حوّل العملات والذهب والسبائك والعملات الرقمية بأسعارك، وتابع قيمة أصولك وأرباحها.","zh":"按自定义汇率换算货币、黄金、金币与加密货币，并跟踪资产总值与盈亏。"}},"movies-list-fa":{"t":{"fa":"فیلم و سریال","en":"Movies & Series","ar":"أفلام ومسلسلات","zh":"影视清单"},"d":{"fa":"لیست تماشای شخصی: در حال تماشا، صف تماشا و دیده‌شده با پوستر و اطلاعات هر اثر.","en":"Your personal watchlist: watching, queued and watched, with a poster and details for each title.","ar":"قائمة مشاهدتك الخاصة: قيد المشاهدة وفي الانتظار ومُشاهد، مع ملصق وتفاصيل لكل عمل.","zh":"个人观影清单：在看、待看与已看，附每部作品的海报与信息。"}},"music-board-fa":{"t":{"fa":"حال‌وهوای موزیک","en":"Music Mood Board","ar":"لوحة الموسيقى","zh":"音乐心情板"},"d":{"fa":"پیشنهاد موسیقی بر اساس حال‌وهوا، پلی‌لیست شخصی و پخش آفلاین — بدون اینترنت.","en":"Mood-based music suggestions, personal playlists and offline playback — no internet needed.","ar":"اقتراحات موسيقية حسب المزاج وقوائم تشغيل شخصية وتشغيل دون إنترنت.","zh":"按心情推荐音乐、个人播放列表与离线播放——无需联网。"}},"football-predict-fa":{"t":{"fa":"پیش‌بینی فوتبال","en":"Football Predictions","ar":"توقعات كرة القدم","zh":"足球预测"},"d":{"fa":"لیگ‌های اروپایی، مسابقه‌های پیش‌رو، ثبت پیش‌بینی نتیجه و جدول امتیاز.","en":"European leagues, upcoming fixtures, score predictions and a points table.","ar":"الدوريات الأوروبية والمباريات القادمة وتسجيل توقعات النتائج وجدول النقاط.","zh":"欧洲联赛赛程、比分预测与积分排行榜。"}},"iran-internet-fa":{"t":{"fa":"مقایسه بسته‌های اینترنت","en":"Iran Internet Plans","ar":"مقارنة باقات الإنترنت","zh":"伊朗流量套餐比较"},"d":{"fa":"مقایسهٔ ۱۲ اپراتور و بسته‌های موبایل، TD-LTE و ADSL بر اساس تومان به ازای هر گیگ.","en":"Compare 12 Iranian operators: mobile (4G/5G), TD-LTE and ADSL plans by price per gigabyte.","ar":"قارن ١٢ مشغّلًا وباقات الهاتف وTD-LTE وADSL حسب السعر لكل جيجابايت.","zh":"比较 12 家运营商：移动 (4G/5G)、TD-LTE 与 ADSL 套餐，按每 GB 价格排序。"}},"expense-ledger-fa":{"t":{"fa":"دخل‌وخرج ماهانه","en":"Monthly Expense Ledger","ar":"سجل المصروفات الشهري","zh":"每月收支账本"},"d":{"fa":"ثبت درآمد و هزینه، بودجه، حساب‌ها، دسته‌بندی‌ها و نمودار روند شش‌ماهه.","en":"Record income and expenses, budgets, accounts, categories and a 6-month trend chart.","ar":"سجّل الدخل والمصروفات والميزانية والحسابات والفئات ومخطط الاتجاه لستة أشهر.","zh":"记录收入与支出、预算、账户、分类，以及六个月趋势图。"}},"workout-log-fa":{"t":{"fa":"لاگ تمرین و باشگاه","en":"Gym & Workout Log","ar":"سجل التمرين والجيم","zh":"健身训练日志"},"d":{"fa":"پرسشنامهٔ هوشمند و برنامهٔ تمرین شخصی، ثبت ست‌ها و رکوردها، نقشهٔ عضلات و ریکاوری.","en":"Smart questionnaire and personalized program, set and record logging, muscle map and recovery.","ar":"استبيان ذكي وبرنامج تمرين مخصص وتسجيل المجموعات والأرقام القياسية وخريطة العضلات والتعافي.","zh":"智能问卷与个性化训练计划、组数与纪录记录、肌肉恢复地图。"}},"daily-habits-fa":{"t":{"fa":"عادت‌ها و کارهای امروز","en":"Daily Habits & Tasks","ar":"العادات ومهام اليوم","zh":"每日习惯与待办"},"d":{"fa":"عادت‌های روزانه و کارهای امروز با اولویت، نقشهٔ هفته و قالب‌های آماده.","en":"Daily habits and today's tasks with priorities, a weekly map and ready-made templates.","ar":"العادات اليومية ومهام اليوم مع الأولويات وخريطة الأسبوع وقوالب جاهزة.","zh":"每日习惯与今日待办，支持优先级、每周打卡地图与现成模板。"}},"pomodoro-fa":{"t":{"fa":"تایمر تمرکز","en":"Focus Timer","ar":"مؤقّت التركيز","zh":"番茄专注计时器"},"d":{"fa":"تایمر تمرکز، استراحت کوتاه و استراحت بلند با ثبت جلسه‌ها و آمار هفتگی.","en":"Focus, short break and long break timers with session logging and weekly stats.","ar":"مؤقتات التركيز والاستراحة القصيرة والطويلة مع تسجيل الجلسات وإحصاءات أسبوعية.","zh":"专注、短休与长休计时器，记录专注场次与每周统计。"}},"book-tracker-fa":{"t":{"fa":"ردیاب کتاب و مطالعه","en":"Book Reading Tracker","ar":"متتبّع القراءة","zh":"阅读进度追踪"},"d":{"fa":"پیشرفت کتاب‌های در حال خواندن، تعداد صفحه‌ها و میانگین مطالعه با قفسه‌های خوانده‌شده.","en":"Track progress of books you are reading, pages read and average progress across shelves.","ar":"تابع تقدّم الكتب التي تقرؤها وعدد الصفحات ومتوسط التقدّم عبر الرفوف.","zh":"跟踪在读图书的进度、页数与平均完成度，分书架管理。"}},"meal-plan-fa":{"t":{"fa":"برنامه غذایی هفته","en":"Weekly Meal Plan","ar":"خطة الوجبات الأسبوعية","zh":"每周餐食计划"},"d":{"fa":"برنامهٔ ۱۴ وعدهٔ هفته، لیست خرید خودکار و تیک‌زدن اقلام.","en":"A 14-meal weekly plan, an automatic shopping list and tick-off items.","ar":"خطة أسبوعية من ١٤ وجبة وقائمة تسوق تلقائية وتحديد العناصر.","zh":"每周 14 餐计划、自动生成购物清单并可勾选条目。"}},"car-log-fa":{"t":{"fa":"سرویس و خرج ماشین","en":"Car Service & Expense Log","ar":"سجل صيانة السيارة","zh":"汽车养护与开销"},"d":{"fa":"کیلومترشمار، سرویس‌های دوره‌ای، یادآورها، مصرف سوخت و دفترچهٔ خرج ماهانه.","en":"Odometer, periodic services, reminders, fuel consumption and a monthly expense log.","ar":"عداد المسافات والصيانة الدورية والتذكيرات واستهلاك الوقود وسجل المصروفات الشهري.","zh":"里程表、周期保养、提醒、油耗与每月开销账本。"}},"study-score-fa":{"t":{"fa":"درصدگیر و تراز آزمون","en":"Exam Score Calculator","ar":"حاسبة نسبة الاختبار","zh":"考试百分比与排名"},"d":{"fa":"محاسبهٔ درصد وزنی هر درس با نمرهٔ منفی، تخمین تراز و نمودار درصد درس‌ها.","en":"Weighted percentage per subject with negative marking, estimated scaled score and subject chart.","ar":"حساب النسبة الموزونة لكل مادة مع الخصم وقيمة تقديرية ومخطط للنسب.","zh":"计算各科目加权百分比（含倒扣分）、估算标准分并绘制科目图表。"}},"polls-fa":{"t":{"fa":"نظرسنجی و رأی‌گیری","en":"Polls & Voting","ar":"استطلاعات وتصويت","zh":"投票与问卷"},"d":{"fa":"ساخت نظرسنجی، رأی‌گیری سریع و مشاهدهٔ نتایج به‌صورت نمودار — آفلاین.","en":"Create polls, vote quickly and see live bar results — offline.","ar":"أنشئ استطلاعات وصوّت بسرعة وشاهد النتائج كمخطط — دون إنترنت.","zh":"创建投票、快速投票并以图表查看结果——离线可用。"}}}};
+  var DATA = {"ui":{"title":{"fa":"مهدی‌اپس — ۲۷ اپ آفلاین در یک صفحه","en":"Mehdi Apps — 27 offline apps in one page","ar":"تطبيقات مهدي — ٢٧ تطبيقًا دون إنترنت في صفحة واحدة","zh":"Mehdi 应用 — 27 个离线应用，一页集合"},"desc":{"fa":"صفحهٔ راه‌اندازی ۲۷ اپلیکیشن آفلاین مهدی عسکری؛ آموزش، ابزار و بهره‌وری، مالی و روزمره، رسانه و سرگرمی — در چهار زبان و بدون اینترنت.","en":"Offline launchpad of 27 mini-apps by Mehdi Askari: learning, tools & productivity, finance & daily, media & fun — in four languages, no internet needed.","ar":"صفحة انطلاق لـ ٢٧ تطبيقًا دون إنترنت لمهدي عسكري: التعلّم والأدوات والإنتاجية والمالية واليومية والإعلام والترفيه — بأربع لغات ودون إنترنت.","zh":"Mehdi Askari 的 27 个离线小应用启动页：学习、工具与效率、财务与日常、媒体娱乐——四种语言，无需联网。"},"brand":{"fa":"مهدی‌اپس","en":"Mehdi Apps","ar":"تطبيقات مهدي","zh":"Mehdi 应用"},"brandSub":{"fa":"۲۷ اپ آفلاین در یک صفحه","en":"27 offline apps in one page","ar":"٢٧ تطبيقًا دون إنترنت في صفحة واحدة","zh":"27 个离线应用，一页集合"},"badge":{"fa":"۱۰۰٪ آفلاین · بدون نصب · چهار زبان","en":"100% offline · no install · four languages","ar":"١٠٠٪ دون إنترنت · دون تثبيت · أربع لغات","zh":"100% 离线 · 无需安装 · 四种语言"},"heroT":{"fa":"۲۷ اپ کاربردی، همه آفلاین","en":"27 handy apps, all offline","ar":"٢٧ تطبيقًا مفيدًا، كلها دون إنترنت","zh":"27 个实用小应用，全部离线"},"heroS":{"fa":"همه در یک صفحه؛ باز کن و استفاده کن — بدون نیاز به اینترنت، نصب یا ثبت‌نام. داده‌هایت فقط در مرورگر خودت می‌ماند.","en":"All in one page: open and use — no internet, installation or sign-up. Your data stays in your own browser.","ar":"كلها في صفحة واحدة: افتح واستخدم — دون إنترنت أو تثبيت أو تسجيل. بياناتك تبقى في متصفحك فقط.","zh":"一页集合：打开即用，无需联网、安装或注册。数据只保存在你的浏览器中。"},"placeholder":{"fa":"جست‌وجوی اپ‌ها… (مثلاً تمرین، ارز، PDF)","en":"Search apps… (e.g. workout, gold, PDF)","ar":"ابحث في التطبيقات… (مثلًا تمرين، ذهب، PDF)","zh":"搜索应用…（如 健身、黄金、PDF）"},"searchAria":{"fa":"جست‌وجوی اپ‌ها","en":"Search apps","ar":"البحث في التطبيقات","zh":"搜索应用"},"clearAria":{"fa":"پاک کردن جست‌وجو","en":"Clear search","ar":"مسح البحث","zh":"清除搜索"},"filterAria":{"fa":"فیلتر دسته‌بندی","en":"Category filter","ar":"تصفية الفئات","zh":"分类筛选"},"gridAria":{"fa":"فهرست اپ‌ها","en":"App list","ar":"قائمة التطبيقات","zh":"应用列表"},"open":{"fa":"باز کردن","en":"Open","ar":"فتح","zh":"打开"},"count":{"fa":"{n} اپ از {total}","en":"{n} of {total} apps","ar":"{n} من {total} تطبيقًا","zh":"显示 {n} / {total} 个应用"},"emptyT":{"fa":"چیزی پیدا نشد","en":"Nothing found","ar":"لم يُعثر على شيء","zh":"没有找到内容"},"emptyS":{"fa":"عبارت دیگری را امتحان کن یا فیلتر را روی «همه» بگذار.","en":"Try another phrase or set the filter back to “All”.","ar":"جرّب عبارة أخرى أو أعد الفلتر إلى «الكل».","zh":"试试其他关键词，或把筛选恢复为“全部”。"},"clearAll":{"fa":"پاک کردن جست‌وجو و فیلتر","en":"Clear search & filter","ar":"مسح البحث والفلتر","zh":"清除搜索与筛选"},"themeToDark":{"fa":"تغییر به حالت تاریک","en":"Switch to dark mode","ar":"التبديل إلى الوضع الداكن","zh":"切换到深色模式"},"themeToLight":{"fa":"تغییر به حالت روشن","en":"Switch to light mode","ar":"التبديل إلى الوضع الفاتح","zh":"切换到浅色模式"},"credit":{"fa":"توسعه داده شده توسط مهدی عسکری · @m38d1","en":"Developed by Mehdi Askari · @m38d1","ar":"تم التطوير بواسطة مهدي عسكري · @m38d1","zh":"由 Mehdi Askari 开发 · @m38d1"},"repo":{"fa":"مخزن گیت‌هاب","en":"GitHub repository","ar":"مستودع GitHub","zh":"GitHub 仓库"},"footNote":{"fa":"۲۷ اپ · ۴ زبان · کاملاً آفلاین","en":"27 apps · 4 languages · 100% offline","ar":"٢٧ تطبيقًا · ٤ لغات · دون إنترنت بالكامل","zh":"27 个应用 · 4 种语言 · 完全离线"}},"cats":{"all":{"fa":"همه","en":"All","ar":"الكل","zh":"全部"},"edu":{"fa":"آموزش","en":"Learning","ar":"تعلّم","zh":"学习"},"util":{"fa":"ابزار و بهره‌وری","en":"Tools & Productivity","ar":"أدوات وإنتاجية","zh":"工具与效率"},"money":{"fa":"مالی و روزمره","en":"Finance & Daily","ar":"مالية ويومية","zh":"财务与日常"},"media":{"fa":"رسانه و سرگرمی","en":"Media & Fun","ar":"إعلام وترفيه","zh":"媒体娱乐"}},"apps":{"chat-topics-fa":{"t":{"fa":"موضوعات گفتگو","en":"Chat Topics","ar":"مواضيع المحادثة","zh":"话题整理"},"d":{"fa":"موضوع‌های گفت‌وگو و یادداشت‌های ریز را دسته‌بندی کن، پین کن و وضعیت هر کدام را پیگیری کن.","en":"Organize conversation topics and notes, pin the important ones and track their status.","ar":"نظّم مواضيع المحادثات والملاحظات، ثبّت المهم منها وتابع حالتها.","zh":"整理对话主题与笔记，置顶重要事项并跟踪进度。"}},"learn-excel-fa":{"t":{"fa":"آموزش اکسل","en":"Learn Excel","ar":"تعلّم Excel","zh":"学习 Excel"},"d":{"fa":"دورهٔ کوتاه و کاربردی اکسل در ۲۴ درس: فرمول‌ها، توابع، جدول محوری و نمودارها — آفلاین.","en":"A practical 24-lesson Excel course: formulas, functions, pivot tables and charts — offline.","ar":"دورة عملية قصيرة في Excel من ٢٤ درسًا: الصيغ والدوال والجداول المحورية والمخططات — دون إنترنت.","zh":"24 节实用 Excel 课程：公式、函数、数据透视表与图表，离线可用。"}},"learn-word-fa":{"t":{"fa":"آموزش ورد","en":"Learn Word","ar":"تعلّم Word","zh":"学习 Word"},"d":{"fa":"قالب‌بندی، استایل، فهرست خودکار و صفحه‌آرایی حرفه‌ای اسناد در ۲۴ درس آفلاین.","en":"Formatting, styles, automatic table of contents and professional document layout in 24 offline lessons.","ar":"التنسيق والأنماط وفهرس المحتويات التلقائي وتنسيق المستندات الاحترافي في ٢٤ درسًا دون إنترنت.","zh":"24 节离线课程：排版、样式、自动目录与专业文档设计。"}},"learn-ppt-fa":{"t":{"fa":"آموزش پاورپوینت","en":"Learn PowerPoint","ar":"تعلّم PowerPoint","zh":"学习 PowerPoint"},"d":{"fa":"طراحی اسلاید، انیمیشن، مستر و ارائهٔ حرفه‌ای در ۲۴ درس آفلاین.","en":"Slide design, animation, slide masters and professional delivery in 24 offline lessons.","ar":"تصميم الشرائح والحركات وشرائح الأساس والعرض الاحترافي في ٢٤ درسًا دون إنترنت.","zh":"24 节离线课程：幻灯片设计、动画、母版与专业演示。"}},"learn-python-fa":{"t":{"fa":"آموزش پایتون","en":"Learn Python","ar":"تعلّم Python","zh":"学习 Python"},"d":{"fa":"مبانی برنامه‌نویسی پایتون، از متغیر و حلقه تا تابع و فایل در ۲۴ درس.","en":"Python programming basics, from variables and loops to functions and files in 24 lessons.","ar":"أساسيات برمجة Python من المتغيرات والحلقات إلى الدوال والملفات في ٢٤ درسًا.","zh":"24 节课程：从变量、循环到函数与文件，掌握 Python 编程基础。"}},"learn-network-fa":{"t":{"fa":"آموزش شبکه","en":"Learn Networking","ar":"تعلّم الشبكات","zh":"学习网络"},"d":{"fa":"از مدل OSI و TCP/IP تا آدرس‌دهی IP، DNS و امنیت شبکه در ۲۴ درس آفلاین.","en":"From OSI and TCP/IP models to IP addressing, DNS and network security in 24 offline lessons.","ar":"من نموذجَي OSI وTCP/IP إلى عنونة IP وDNS وأمن الشبكات في ٢٤ درسًا دون إنترنت.","zh":"24 节离线课程：从 OSI 与 TCP/IP 模型到 IP 地址、DNS 与网络安全。"}},"learn-english-fa":{"t":{"fa":"آموزش زبان انگلیسی","en":"Learn English","ar":"تعلّم الإنجليزية","zh":"学习英语"},"d":{"fa":"واژگان، گرامر و جمله‌های کاربردی انگلیسی در ۲۴ درس با مثال‌های روزمره.","en":"English vocabulary, grammar and useful phrases in 24 lessons with everyday examples.","ar":"مفردات وقواعد وعبارات إنجليزية مفيدة في ٢٤ درسًا مع أمثلة يومية.","zh":"24 节课程：英语词汇、语法与实用句型，配有日常例句。"}},"doc-scanner-fa":{"t":{"fa":"اسکنر اسناد و PDF","en":"Document Scanner","ar":"ماسح المستندات","zh":"文档扫描"},"d":{"fa":"اسکن تمیز، برش هوشمند لبه‌ها و خروجی PDF چندصفحه‌ای — همه در مرورگر و آفلاین.","en":"Clean scans, smart edge cropping and multi-page PDF export — all in your browser, offline.","ar":"مسح نظيف وقصّ ذكي للحواف وتصدير PDF متعدد الصفحات — كله في المتصفح ودون إنترنت.","zh":"清晰扫描、智能边缘裁剪与多页 PDF 导出——全部在浏览器中离线完成。"}},"currency-gold-fa":{"t":{"fa":"حسابگر ارز و طلا","en":"Currency & Gold Calculator","ar":"حاسبة العملات والذهب","zh":"汇率与黄金计算器"},"d":{"fa":"مبدل ارز، طلا، سکه و رمزارز با نرخ دلخواه و پیگیری ارزش و سود دارایی‌ها.","en":"Convert currency, gold, coins and crypto with your own rates, and track portfolio value and profit.","ar":"حوّل العملات والذهب والسبائك والعملات الرقمية بأسعارك، وتابع قيمة أصولك وأرباحها.","zh":"按自定义汇率换算货币、黄金、金币与加密货币，并跟踪资产总值与盈亏。"}},"movies-list-fa":{"t":{"fa":"فیلم و سریال","en":"Movies & Series","ar":"أفلام ومسلسلات","zh":"影视清单"},"d":{"fa":"لیست تماشای شخصی: در حال تماشا، صف تماشا و دیده‌شده با پوستر و اطلاعات هر اثر.","en":"Your personal watchlist: watching, queued and watched, with a poster and details for each title.","ar":"قائمة مشاهدتك الخاصة: قيد المشاهدة وفي الانتظار ومُشاهد، مع ملصق وتفاصيل لكل عمل.","zh":"个人观影清单：在看、待看与已看，附每部作品的海报与信息。"}},"music-board-fa":{"t":{"fa":"حال‌وهوای موزیک","en":"Music Mood Board","ar":"لوحة الموسيقى","zh":"音乐心情板"},"d":{"fa":"پیشنهاد موسیقی بر اساس حال‌وهوا، پلی‌لیست شخصی و پخش آفلاین — بدون اینترنت.","en":"Mood-based music suggestions, personal playlists and offline playback — no internet needed.","ar":"اقتراحات موسيقية حسب المزاج وقوائم تشغيل شخصية وتشغيل دون إنترنت.","zh":"按心情推荐音乐、个人播放列表与离线播放——无需联网。"}},"football-predict-fa":{"t":{"fa":"پیش‌بینی فوتبال","en":"Football Predictions","ar":"توقعات كرة القدم","zh":"足球预测"},"d":{"fa":"لیگ‌های اروپایی، مسابقه‌های پیش‌رو، ثبت پیش‌بینی نتیجه و جدول امتیاز.","en":"European leagues, upcoming fixtures, score predictions and a points table.","ar":"الدوريات الأوروبية والمباريات القادمة وتسجيل توقعات النتائج وجدول النقاط.","zh":"欧洲联赛赛程、比分预测与积分排行榜。"}},"iran-internet-fa":{"t":{"fa":"مقایسه بسته‌های اینترنت","en":"Iran Internet Plans","ar":"مقارنة باقات الإنترنت","zh":"伊朗流量套餐比较"},"d":{"fa":"مقایسهٔ ۱۲ اپراتور و بسته‌های موبایل، TD-LTE و ADSL بر اساس تومان به ازای هر گیگ.","en":"Compare 12 Iranian operators: mobile (4G/5G), TD-LTE and ADSL plans by price per gigabyte.","ar":"قارن ١٢ مشغّلًا وباقات الهاتف وTD-LTE وADSL حسب السعر لكل جيجابايت.","zh":"比较 12 家运营商：移动 (4G/5G)、TD-LTE 与 ADSL 套餐，按每 GB 价格排序。"}},"expense-ledger-fa":{"t":{"fa":"دخل‌وخرج ماهانه","en":"Monthly Expense Ledger","ar":"سجل المصروفات الشهري","zh":"每月收支账本"},"d":{"fa":"ثبت درآمد و هزینه، بودجه، حساب‌ها، دسته‌بندی‌ها و نمودار روند شش‌ماهه.","en":"Record income and expenses, budgets, accounts, categories and a 6-month trend chart.","ar":"سجّل الدخل والمصروفات والميزانية والحسابات والفئات ومخطط الاتجاه لستة أشهر.","zh":"记录收入与支出、预算、账户、分类，以及六个月趋势图。"}},"workout-log-fa":{"t":{"fa":"لاگ تمرین و باشگاه","en":"Gym & Workout Log","ar":"سجل التمرين والجيم","zh":"健身训练日志"},"d":{"fa":"پرسشنامهٔ هوشمند و برنامهٔ تمرین شخصی، ثبت ست‌ها و رکوردها، نقشهٔ عضلات و ریکاوری.","en":"Smart questionnaire and personalized program, set and record logging, muscle map and recovery.","ar":"استبيان ذكي وبرنامج تمرين مخصص وتسجيل المجموعات والأرقام القياسية وخريطة العضلات والتعافي.","zh":"智能问卷与个性化训练计划、组数与纪录记录、肌肉恢复地图。"}},"daily-habits-fa":{"t":{"fa":"عادت‌ها و کارهای امروز","en":"Daily Habits & Tasks","ar":"العادات ومهام اليوم","zh":"每日习惯与待办"},"d":{"fa":"عادت‌های روزانه و کارهای امروز با اولویت، نقشهٔ هفته و قالب‌های آماده.","en":"Daily habits and today's tasks with priorities, a weekly map and ready-made templates.","ar":"العادات اليومية ومهام اليوم مع الأولويات وخريطة الأسبوع وقوالب جاهزة.","zh":"每日习惯与今日待办，支持优先级、每周打卡地图与现成模板。"}},"pomodoro-fa":{"t":{"fa":"تایمر تمرکز","en":"Focus Timer","ar":"مؤقّت التركيز","zh":"番茄专注计时器"},"d":{"fa":"تایمر تمرکز، استراحت کوتاه و استراحت بلند با ثبت جلسه‌ها و آمار هفتگی.","en":"Focus, short break and long break timers with session logging and weekly stats.","ar":"مؤقتات التركيز والاستراحة القصيرة والطويلة مع تسجيل الجلسات وإحصاءات أسبوعية.","zh":"专注、短休与长休计时器，记录专注场次与每周统计。"}},"book-tracker-fa":{"t":{"fa":"ردیاب کتاب و مطالعه","en":"Book Reading Tracker","ar":"متتبّع القراءة","zh":"阅读进度追踪"},"d":{"fa":"پیشرفت کتاب‌های در حال خواندن، تعداد صفحه‌ها و میانگین مطالعه با قفسه‌های خوانده‌شده.","en":"Track progress of books you are reading, pages read and average progress across shelves.","ar":"تابع تقدّم الكتب التي تقرؤها وعدد الصفحات ومتوسط التقدّم عبر الرفوف.","zh":"跟踪在读图书的进度、页数与平均完成度，分书架管理。"}},"meal-plan-fa":{"t":{"fa":"برنامه غذایی هفته","en":"Weekly Meal Plan","ar":"خطة الوجبات الأسبوعية","zh":"每周餐食计划"},"d":{"fa":"برنامهٔ ۱۴ وعدهٔ هفته، لیست خرید خودکار و تیک‌زدن اقلام.","en":"A 14-meal weekly plan, an automatic shopping list and tick-off items.","ar":"خطة أسبوعية من ١٤ وجبة وقائمة تسوق تلقائية وتحديد العناصر.","zh":"每周 14 餐计划、自动生成购物清单并可勾选条目。"}},"car-log-fa":{"t":{"fa":"سرویس و خرج ماشین","en":"Car Service & Expense Log","ar":"سجل صيانة السيارة","zh":"汽车养护与开销"},"d":{"fa":"کیلومترشمار، سرویس‌های دوره‌ای، یادآورها، مصرف سوخت و دفترچهٔ خرج ماهانه.","en":"Odometer, periodic services, reminders, fuel consumption and a monthly expense log.","ar":"عداد المسافات والصيانة الدورية والتذكيرات واستهلاك الوقود وسجل المصروفات الشهري.","zh":"里程表、周期保养、提醒、油耗与每月开销账本。"}},"study-score-fa":{"t":{"fa":"درصدگیر و تراز آزمون","en":"Exam Score Calculator","ar":"حاسبة نسبة الاختبار","zh":"考试百分比与排名"},"d":{"fa":"محاسبهٔ درصد وزنی هر درس با نمرهٔ منفی، تخمین تراز و نمودار درصد درس‌ها.","en":"Weighted percentage per subject with negative marking, estimated scaled score and subject chart.","ar":"حساب النسبة الموزونة لكل مادة مع الخصم وقيمة تقديرية ومخطط للنسب.","zh":"计算各科目加权百分比（含倒扣分）、估算标准分并绘制科目图表。"}},"polls-fa":{"t":{"fa":"نظرسنجی و رأی‌گیری","en":"Polls & Voting","ar":"استطلاعات وتصويت","zh":"投票与问卷"},"d":{"fa":"ساخت نظرسنجی، رأی‌گیری سریع و مشاهدهٔ نتایج به‌صورت نمودار — آفلاین.","en":"Create polls, vote quickly and see live bar results — offline.","ar":"أنشئ استطلاعات وصوّت بسرعة وشاهد النتائج كمخطط — دون إنترنت.","zh":"创建投票、快速投票并以图表查看结果——离线可用。"}},"unit-calc":{"t":{"fa":"ماشین‌حساب و تبدیل واحد","en":"Unit Calc & Converter","ar":"الحاسبة ومحوّل الوحدات","zh":"计算器与单位换算"},"d":{"fa":"ماشین‌حساب با تاریخچه و تبدیل واحدهای طول، وزن، دما، مساحت، حجم، سرعت، داده و زمان — کاملاً آفلاین.","en":"Calculator with history and converters for length, weight, temperature, area, volume, speed, data and time — fully offline.","ar":"حاسبة مع سجل وتحويل وحدات الطول والوزن والحرارة والمساحة والحجم والسرعة والبيانات والزمن — دون إنترنت بالكامل.","zh":"带历史记录的计算器，以及长度、重量、温度、面积、体积、速度、数据与时间单位换算——完全离线。"}},"triple-calendar":{"t":{"fa":"تقویم سه‌گانه و تبدیل تاریخ","en":"Triple Calendar & Date Converter","ar":"التقويم الثلاثي ومحوّل التواريخ","zh":"三历日历与日期换算"},"d":{"fa":"تقویم شمسی، میلادی و قمری با تبدیل تاریخ، اختلاف تاریخ و محاسبهٔ سن — کاملاً آفلاین.","en":"Jalali, Gregorian and Hijri calendars with date conversion, date difference and age calculator — fully offline.","ar":"تقويم شمسي وميلادي وهجري مع تحويل التواريخ وحساب الفروق والعمر — دون إنترنت بالكامل.","zh":"波斯历、公历与伊斯兰历日历，支持日期换算、日期差与年龄计算——完全离线。"}},"doc-reminders":{"t":{"fa":"یادآور مدارک و گارانتی","en":"Document & Warranty Reminders","ar":"مذكّر المستندات والضمان","zh":"证件与保修到期提醒"},"d":{"fa":"مدارک، بیمه‌نامه، کارت خودرو، گارانتی و اشتراک‌ها را با شمارش معکوس انقضا یادآور شو — آفلاین.","en":"Track ID cards, passports, insurance, car registration, warranties and subscriptions with expiry countdowns — offline.","ar":"تابع المستندات وجوازات السفر والتأمين ورخصة السيارة والضمان والاشتراكات مع عدّاد تنازلي للانتهاء — دون إنترنت.","zh":"跟踪证件、护照、保险、车辆登记证、保修与订阅的到期倒计时——离线可用。"}},"everyday-toolbox":{"t":{"fa":"جعبه‌ابزار روزمره","en":"Everyday Toolbox","ar":"صندوق الأدوات اليومية","zh":"日常工具箱"},"d":{"fa":"سازندهٔ QR، تولید رمز قوی، ساعت جهانی و دنگ‌شمار — چهار ابزار کاربردی، کاملاً آفلاین.","en":"QR code generator, strong password generator, world clock and bill splitter — four handy tools, fully offline.","ar":"منشئ رموز QR ومولّد كلمات مرور قوية والساعة العالمية وتقسيم الفاتورة — أربع أدوات مفيدة دون إنترنت.","zh":"二维码生成、强密码生成、世界时钟与分摊账单——四个实用工具，完全离线。"}},"pdf-toolkit":{"t":{"fa":"جعبه‌ابزار PDF","en":"Offline PDF Toolkit","ar":"صندوق أدوات PDF","zh":"PDF 工具箱"},"d":{"fa":"تبدیل تصاویر به PDF، ادغام و استخراج صفحات PDF — همه در مرورگر و کاملاً آفلاین، بدون ارسال فایل به سرور.","en":"Convert images to PDF, merge PDFs and extract pages — all in your browser, fully offline, no server uploads.","ar":"تحويل الصور إلى PDF ودمج ملفات PDF واستخراج الصفحات — كله في المتصفح ودون إنترنت، دون رفع أي ملف.","zh":"图片转 PDF、合并 PDF 与提取页面——全部在浏览器中离线完成，不上传任何文件。"}}}};
   var LANGS = ['fa', 'en', 'ar', 'zh'];
   var RTL = { fa: true, ar: true };
   var root = document.documentElement;
@@ -847,6 +1203,15 @@ main.wrap { padding-block: 26px 10px; }
   try { savedLang = localStorage.getItem('ui:lang'); } catch (e) {}
   updateThemeBtn();
   applyLang(savedLang && LANGS.indexOf(savedLang) !== -1 ? savedLang : 'fa');
+})();
+</script>
+<!-- PWA: service worker registration (offline-first) -->
+<script id="pwa-sw-register">
+(function () {
+  if (!('serviceWorker' in navigator)) return;
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function () {});
+  });
 })();
 </script>
 </body>
