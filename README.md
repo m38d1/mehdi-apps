@@ -24,6 +24,8 @@
 
 می‌توانید این پوشه را روی فلش، موبایل یا هر کامپیوتر بدون اینترنت کپی کنید؛ همه‌چیز همراه آن است.
 
+> 🌐 **سازگار با GitHub Pages:** فایل `.nojekyll` در ریشه قرار دارد تا GitHub Pages همهٔ فایل‌های همراه (فونت‌ها و پوشهٔ `apps/`) را بدون پردازش Jekyll مستقیم سرو کند. با فعال‌کردن Pages روی شاخهٔ `main`، همین صفحه از `https://m38d1.github.io/mehdi-apps/` هم در دسترس خواهد بود — هرچند برای اجرای آفلاین همان `index.html` محلی کافی است.
+
 ### 📦 فهرست ۲۲ اپ
 
 ### آموزش (7 اپ)
@@ -74,6 +76,8 @@ relative paths (`./apps/<slug>/index.html`) inside this repository, with no inte
 3. (Optional) Serve locally: `python3 -m http.server 8000`, then open `http://localhost:8000`.
 
 Copy the folder to a USB drive, phone or any offline computer; everything is bundled.
+
+> 🌐 **GitHub Pages ready:** A `.nojekyll` file at the repository root lets GitHub Pages serve all bundled files (fonts and the `apps/` folder) directly without Jekyll processing. Enabling Pages on the `main` branch makes this same page available at `https://m38d1.github.io/mehdi-apps/` — the local `index.html` remains the offline way to run everything.
 
 ### 📦 The 22 apps
 
