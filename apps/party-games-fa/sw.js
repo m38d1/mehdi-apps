@@ -9,7 +9,7 @@
 'use strict';
 
 const SLUG = 'party-games-fa';
-const VERSION = 'v2';
+const VERSION = 'v2.1';
 const CACHE_PREFIX = 'mehdi-apps-' + SLUG + '-';
 const CACHE_NAME = CACHE_PREFIX + VERSION;
 const SCOPE = new URL(self.registration.scope);
@@ -18,6 +18,7 @@ const SCOPE = new URL(self.registration.scope);
 const PRECACHE = [
   './',
   './index.html',
+  "./datahub-optional.js",
   './manifest.json',
   './fonts/Vazirmatn-Regular.ttf',
   './fonts/Vazirmatn-Bold.ttf',
@@ -29,12 +30,19 @@ const PRECACHE = [
 ];
 
 const SHELL_PATHS = new Set(PRECACHE.map(function (p) { return new URL(p, SCOPE).pathname; }));
+const SHARED_FILES = [
+  "../../assets/mehdi-shell.css",
+  "../../assets/mehdi-shell.js",
+  "../../assets/app-icons/party-games-fa.webp",
+  "../../assets/datahub-optional.js"
+];
+SHARED_FILES.forEach(function (p) { SHELL_PATHS.add(new URL(p, SCOPE).pathname); });
 
 /* ---------- install: precache the whole shell ---------- */
 self.addEventListener('install', function (event) {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then(function (cache) { return cache.addAll(PRECACHE); })
+      .then(function (cache) { return cache.addAll(PRECACHE.concat(SHARED_FILES)); })
       .then(function () { return self.skipWaiting(); })
   );
 });

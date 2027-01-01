@@ -1,0 +1,646 @@
+/* ==========================================================================
+   mehdi-shell.css — نوار بالای یکدست «مهدی‌اپس» برای هاب و هر ۳۲ اپ
+   --------------------------------------------------------------------------
+   زبان طراحی: Swiss Paper (روشن) · Obsidian Calm (تیره) — همان توکن‌های
+   tokens.css ریشه، این‌جا با پیشوند --ms- تا داخل هیچ اپ دیگری تداخل نکند.
+   همهٔ قواعد فقط روی نوار پوسته (header.mshell-bar / #mshellRow / .mshell-*)
+   اعمال می‌شوند و به بدنهٔ خود اپ‌ها کاری ندارند.
+   ========================================================================== */
+
+html[data-mshell] {
+  /* Swiss Paper */
+  --ms-paper: #FAF9F6;
+  --ms-surface: #FFFFFF;
+  --ms-ink: #141413;
+  --ms-soft: #3F3F3A;
+  --ms-muted: #6B6B66;
+  --ms-line: #E8E5DE;
+  --ms-line-strong: #D9D5CC;
+  --ms-seg: #F0EDE6;
+  --ms-bar-bg: rgba(250, 249, 246, .86);
+  --ms-hover: rgba(20, 20, 19, .06);
+  --ms-accent: #141413;
+  --ms-on-accent: #FFFFFF;
+  --ms-focus: rgba(20, 20, 19, .28);
+  --ms-shadow: 0 1px 2px rgba(0, 0, 0, .05), 0 12px 30px -24px rgba(0, 0, 0, .35);
+  --ms-bar-h: 54px;
+  --ms-radius: 17px;
+  --ms-ctl: 34px;
+  color-scheme: light;
+}
+
+html[data-mshell][data-theme="dark"] {
+  /* Obsidian Calm */
+  --ms-paper: #0B0D10;
+  --ms-surface: #171C24;
+  --ms-ink: #F2F4F7;
+  --ms-soft: #C7D0DC;
+  --ms-muted: #8A94A6;
+  --ms-line: rgba(255, 255, 255, .10);
+  --ms-line-strong: rgba(255, 255, 255, .18);
+  --ms-seg: #171C24;
+  --ms-bar-bg: rgba(11, 13, 16, .80);
+  --ms-hover: rgba(255, 255, 255, .07);
+  --ms-accent: #10B981;
+  --ms-on-accent: #052E16;
+  --ms-focus: rgba(16, 185, 129, .45);
+  --ms-shadow: 0 1px 0 rgba(255, 255, 255, .04) inset, 0 14px 34px -26px rgba(0, 0, 0, .9);
+  color-scheme: dark;
+}
+
+/* بدون data-theme (اپ‌هایی که هنوز بوت نشده‌اند) → ترجیح سیستم */
+@media (prefers-color-scheme: dark) {
+  html[data-mshell]:not([data-theme="light"]):not([data-theme="dark"]) {
+    --ms-paper: #0B0D10;
+    --ms-surface: #171C24;
+    --ms-ink: #F2F4F7;
+    --ms-soft: #C7D0DC;
+    --ms-muted: #8A94A6;
+    --ms-line: rgba(255, 255, 255, .10);
+    --ms-line-strong: rgba(255, 255, 255, .18);
+    --ms-seg: #171C24;
+    --ms-bar-bg: rgba(11, 13, 16, .80);
+    --ms-hover: rgba(255, 255, 255, .07);
+    --ms-accent: #10B981;
+    --ms-on-accent: #052E16;
+    --ms-focus: rgba(16, 185, 129, .45);
+    --ms-shadow: 0 1px 0 rgba(255, 255, 255, .04) inset, 0 14px 34px -26px rgba(0, 0, 0, .9);
+    color-scheme: dark;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   حلقهٔ فوکوس یکدست برای کنترل‌های صفحه (بدون دست‌کاری بقیهٔ استایل‌ها)
+   -------------------------------------------------------------------------- */
+html[data-mshell] :is(a, button, [role="button"], input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--ms-accent);
+  outline-offset: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   نوار بالا
+   -------------------------------------------------------------------------- */
+header.mshell-bar.mshell-bar {
+  position: -webkit-sticky !important;
+  position: sticky !important;
+  top: calc(6px + env(safe-area-inset-top, 0px)) !important;
+  z-index: 80 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  flex-wrap: nowrap !important;
+  gap: 0 !important;
+  box-sizing: border-box !important;
+  inline-size: auto !important;
+  width: auto !important;
+  min-inline-size: 0 !important;
+  max-inline-size: none !important;
+  min-block-size: var(--ms-bar-h) !important;
+  block-size: auto !important;
+  height: auto !important;
+  margin: 0 0 14px !important;
+  padding: 0 !important;
+  border: 1px solid var(--ms-line) !important;
+  border-radius: var(--ms-radius) !important;
+  background: var(--ms-bar-bg) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(1.6) !important;
+  backdrop-filter: blur(20px) saturate(1.6) !important;
+  box-shadow: var(--ms-shadow) !important;
+  color: var(--ms-ink) !important;
+  font-family: "Vazirmatn", "Segoe UI", Tahoma, system-ui, sans-serif !important;
+  text-align: start !important;
+  overflow: visible !important;
+  transform: none !important;
+}
+
+/* هدرهایی که مستقیم زیر body می‌نشینند (هاب، بازی‌های دورهمی، فاکتور، جعبۀ نجات):
+   هم‌عرض ستون محتوا و وسط‌چین — تا روی نمایشگر پهن کشیده نشوند */
+header.mshell-bar.mshell-bar.mshell-bar-body,
+html[data-mshell-hub] header.mshell-bar.mshell-bar {
+  inline-size: calc(100% - 24px) !important;
+  width: calc(100% - 24px) !important;
+  max-inline-size: 1120px !important;
+  max-width: 1120px !important;
+  margin: calc(10px + env(safe-area-inset-top, 0px)) auto 4px !important;
+}
+
+/* اپ «دخل‌وخرج» هدر داخلی‌اش را با innerHTML می‌سازد؛ نوار پوسته بیرون از #app می‌نشیند */
+html[data-mshell-slug="expense-ledger-fa"] .ltop { display: none !important; }
+html[data-mshell-slug="expense-ledger-fa"] header.mshell-bar.mshell-bar {
+  inline-size: calc(100% - 32px) !important;
+  width: calc(100% - 32px) !important;
+  max-inline-size: 568px !important;
+  max-width: 568px !important;
+  margin: calc(12px + env(safe-area-inset-top, 0px)) auto 2px !important;
+}
+
+/* در چاپ، نوار پوسته پنهان شود */
+@media print {
+  header.mshell-bar.mshell-bar { display: none !important; }
+}
+
+/* ترتیب اقلام را همیشه خود پوسته تعیین می‌کند، نه media queryهای اپ‌ها (order:10 و …) */
+#mshellRow > *,
+#mshellRow .mshell-actions > * { order: 0 !important; }
+
+/* ردیف اصلی */
+header.mshell-bar > #mshellRow {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  flex-wrap: nowrap !important;
+  inline-size: 100% !important;
+  width: 100% !important;
+  min-inline-size: 0 !important;
+  min-block-size: var(--ms-bar-h) !important;
+  box-sizing: border-box !important;
+  padding: 8px 9px !important;
+  direction: inherit;
+}
+
+/* دکمهٔ بازگشت به هاب */
+#mshellRow > .mshell-back {
+  flex: 0 0 auto !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  inline-size: var(--ms-ctl) !important;
+  width: var(--ms-ctl) !important;
+  block-size: var(--ms-ctl) !important;
+  height: var(--ms-ctl) !important;
+  min-inline-size: var(--ms-ctl) !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 1px solid transparent !important;
+  border-radius: 11px !important;
+  background: transparent !important;
+  color: var(--ms-ink) !important;
+  text-decoration: none !important;
+  box-shadow: none !important;
+  transition: background-color .16s ease, transform .16s ease !important;
+}
+#mshellRow > .mshell-back:hover { background: var(--ms-hover) !important; }
+#mshellRow > .mshell-back:active { transform: scale(.94) !important; }
+#mshellRow > .mshell-back svg {
+  inline-size: 19px !important; block-size: 19px !important;
+  width: 19px !important; height: 19px !important;
+  display: block !important;
+  color: var(--ms-ink) !important;
+}
+
+/* برند: آیکن + عنوان */
+#mshellRow > .brand {
+  flex: 1 1 auto !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 9px !important;
+  min-inline-size: 0 !important;
+  min-width: 0 !important;
+  min-block-size: 0 !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  block-size: auto !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 2px !important;
+  border: 0 !important;
+  background: none !important;
+  color: var(--ms-ink) !important;
+  text-decoration: none !important;
+  overflow: hidden !important;
+  box-shadow: none !important;
+  text-align: start !important;
+}
+#mshellRow > .brand > .mshell-icon {
+  flex: 0 0 auto !important;
+  display: block !important;
+  inline-size: 30px !important;
+  width: 30px !important;
+  block-size: 30px !important;
+  height: 30px !important;
+  border-radius: 9px !important;
+  object-fit: cover !important;
+  background: var(--ms-seg) !important;
+  box-shadow: 0 0 0 1px var(--ms-line) !important;
+}
+/* آیکن قدیمی هر اپ در حالت اپ جای‌گزین می‌شود تا همه یک آیکن داشته باشند */
+html[data-mshell]:not([data-mshell-hub]) #mshellRow > .brand > :not(.mshell-icon):not(.brand-text):not(h1):not(.brand-name):not(.brand-title):not(#mshellTitle) {
+  display: none !important;
+}
+#mshellRow > .brand > .brand-text {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  flex: 1 1 auto !important;
+  min-inline-size: 0 !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
+  gap: 0 !important;
+}
+#mshellRow > .brand h1,
+#mshellRow > .brand .brand-name,
+#mshellRow > .brand .brand-title,
+#mshellRow > .brand #mshellTitle {
+  display: block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: none !important;
+  font-family: inherit !important;
+  font-size: 16px !important;
+  font-weight: 800 !important;
+  line-height: 1.35 !important;
+  letter-spacing: -0.01em !important;
+  color: var(--ms-ink) !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  text-align: start !important;
+  max-inline-size: 100% !important;
+  text-shadow: none !important;
+  transform: none !important;
+}
+/* زیرعنوان‌ها در نوار یکدست نمایش داده نمی‌شوند (فقط عنوان اپ) */
+#mshellRow > .brand .sub,
+#mshellRow > .brand .subtitle,
+#mshellRow > .brand .brand-sub,
+#mshellRow > .brand #appSub,
+#mshellRow > .brand #subSummary,
+#mshellRow > .brand #todayChip {
+  display: none !important;
+}
+
+/* هاب: نشان خودش را نگه می‌دارد */
+html[data-mshell-hub] #mshellRow > .brand > .brand-mark {
+  flex: 0 0 auto !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  inline-size: 30px !important;
+  block-size: 30px !important;
+  border-radius: 9px !important;
+  background: transparent !important;
+  overflow: hidden !important;
+}
+html[data-mshell-hub] #mshellRow > .brand > .brand-mark img {
+  inline-size: 30px !important;
+  block-size: 30px !important;
+  border-radius: 9px !important;
+  display: block !important;
+}
+
+/* سبد کنش‌ها */
+#mshellRow > .mshell-actions {
+  flex: 0 0 auto !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  margin: 0 0 0 auto !important;
+  padding: 0 !important;
+  min-inline-size: 0 !important;
+  min-width: 0 !important;
+  flex-wrap: nowrap !important;
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+html[dir="rtl"] #mshellRow > .mshell-actions { margin: 0 auto 0 0 !important; }
+
+/* دکمه‌های اختصاصی خود اپ (افزودن، چاپ، جست‌وجو، ...) — همه یک‌شکل */
+#mshellRow .mshell-extra {
+  flex: 0 0 auto !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  inline-size: auto !important;
+  min-inline-size: var(--ms-ctl) !important;
+  min-width: var(--ms-ctl) !important;
+  min-block-size: 0 !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  block-size: var(--ms-ctl) !important;
+  height: var(--ms-ctl) !important;
+  padding: 0 7px !important;
+  margin: 0 !important;
+  border: 1px solid transparent !important;
+  border-radius: 11px !important;
+  background: transparent !important;
+  color: var(--ms-ink) !important;
+  font-family: inherit !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  text-decoration: none !important;
+  box-shadow: none !important;
+  white-space: nowrap !important;
+  cursor: pointer !important;
+  transition: background-color .16s ease, transform .16s ease !important;
+}
+#mshellRow .mshell-extra:hover { background: var(--ms-hover) !important; }
+#mshellRow .mshell-extra:active { transform: scale(.94) !important; }
+#mshellRow .mshell-extra svg,
+#mshellRow .mshell-extra .glyph {
+  inline-size: 18px !important;
+  block-size: 18px !important;
+  width: 18px !important;
+  height: 18px !important;
+  display: block !important;
+  color: currentColor !important;
+  flex: 0 0 auto !important;
+}
+#mshellRow .mshell-extra > span {
+  display: inline-block !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+  color: currentColor !important;
+  white-space: nowrap !important;
+  background: none !important;
+}
+/* چیپ‌های وضعیت (مثل 🔥 ۰ و 🗂 ۰ در اپ‌های آموزشی) */
+#mshellRow .mshell-extra.mshell-chip {
+  min-inline-size: 0 !important;
+  padding: 0 8px !important;
+  border: 1px solid var(--ms-line) !important;
+  border-radius: 999px !important;
+  background: var(--ms-seg) !important;
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  color: var(--ms-soft) !important;
+}
+
+/* کلید زبان: قرص یکدست 🇮🇷 FA · 🇬🇧 EN · 🇸🇦 AR · 🇨🇳 ZH */
+#mshellRow .mshell-lang {
+  flex: 0 0 auto !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 1px !important;
+  inline-size: auto !important;
+  width: auto !important;
+  block-size: var(--ms-ctl) !important;
+  height: var(--ms-ctl) !important;
+  min-block-size: 0 !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  min-inline-size: 0 !important;
+  padding: 2px !important;
+  margin: 0 !important;
+  border: 1px solid var(--ms-line) !important;
+  border-radius: 11px !important;
+  background: var(--ms-seg) !important;
+  box-shadow: none !important;
+  overflow: hidden !important;
+  flex-wrap: nowrap !important;
+  gap: 1px !important;
+  direction: ltr !important;
+}
+#mshellRow .mshell-lang button {
+  flex: 0 0 auto !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 3px !important;
+  inline-size: auto !important;
+  width: auto !important;
+  min-inline-size: 28px !important;
+  min-width: 28px !important;
+  min-block-size: 0 !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  block-size: 28px !important;
+  height: 28px !important;
+  padding: 0 6px !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 8px !important;
+  background: transparent !important;
+  color: var(--ms-muted) !important;
+  font-family: inherit !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  line-height: 1 !important;
+  letter-spacing: .02em !important;
+  text-transform: none !important;
+  box-shadow: none !important;
+  opacity: 1 !important;
+  cursor: pointer !important;
+  transform: none !important;
+  transition: background-color .16s ease, color .16s ease !important;
+}
+#mshellRow .mshell-lang button:hover { color: var(--ms-ink) !important; }
+#mshellRow .mshell-lang button[aria-pressed="true"] {
+  background: var(--ms-surface) !important;
+  color: var(--ms-ink) !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .10) !important;
+}
+html[data-mshell][data-theme="dark"] #mshellRow .mshell-lang button[aria-pressed="true"] {
+  background: #222933 !important;
+  color: #F2F4F7 !important;
+  box-shadow: none !important;
+}
+/* پرچم‌ها به‌صورت SVG کوچک — روی هر مرورگری (از جمله ویندوز/لینوکس که ایموجی پرچم را حرف نشان می‌دهند) یکسان دیده می‌شوند */
+#mshellRow .mshell-lang .lang-flag {
+  display: inline-block !important;
+  flex: 0 0 auto !important;
+  inline-size: 16px !important;
+  width: 16px !important;
+  block-size: 11px !important;
+  height: 11px !important;
+  font-size: 0 !important;
+  line-height: 0 !important;
+  color: transparent !important;
+  border-radius: 3px !important;
+  background: center / cover no-repeat !important;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, .10) !important;
+  overflow: hidden !important;
+  transform: none !important;
+  vertical-align: middle !important;
+}
+#mshellRow .mshell-lang [data-lang="fa"] .lang-flag,
+#mshellRow .mshell-lang.mshell-lang-single .lang-flag {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16'%3E%3Crect width='24' height='5.4' fill='%23239f40'/%3E%3Crect y='5.3' width='24' height='5.4' fill='%23fff'/%3E%3Crect y='10.6' width='24' height='5.4' fill='%23da0000'/%3E%3Cpath d='M12 5.9l1 1.9-1 1.4-1-1.4z' fill='%23da0000'/%3E%3C/svg%3E") !important;
+}
+#mshellRow .mshell-lang [data-lang="en"] .lang-flag {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16'%3E%3Crect width='24' height='16' fill='%23012169'/%3E%3Cpath d='M0 0l24 16M24 0L0 16' stroke='%23fff' stroke-width='3.4'/%3E%3Cpath d='M0 0l24 16M24 0L0 16' stroke='%23C8102E' stroke-width='1.3'/%3E%3Cpath d='M12 0v16M0 8h24' stroke='%23fff' stroke-width='5.2'/%3E%3Cpath d='M12 0v16M0 8h24' stroke='%23C8102E' stroke-width='3'/%3E%3C/svg%3E") !important;
+}
+#mshellRow .mshell-lang [data-lang="ar"] .lang-flag {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16'%3E%3Crect width='24' height='16' fill='%2300673a'/%3E%3Cpath d='M5 4.6h14M5 7h11M6.5 9.4h12' stroke='%23fff' stroke-width='1.5' stroke-linecap='round'/%3E%3Cpath d='M8.5 12.2h7' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") !important;
+}
+#mshellRow .mshell-lang [data-lang="zh"] .lang-flag {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16'%3E%3Crect width='24' height='16' fill='%23DE2910'/%3E%3Cpath d='M5.5 3.4l1.1 2.3 2.4.3-1.8 1.6.5 2.4-2.2-1.3-2.2 1.3.5-2.4L2 6l2.4-.3z' fill='%23FFDE00'/%3E%3Ccircle cx='10.2' cy='2.3' r='.7' fill='%23FFDE00'/%3E%3Ccircle cx='11.8' cy='3.8' r='.7' fill='%23FFDE00'/%3E%3Ccircle cx='11.8' cy='5.8' r='.7' fill='%23FFDE00'/%3E%3Ccircle cx='10.2' cy='7.3' r='.7' fill='%23FFDE00'/%3E%3C/svg%3E") !important;
+}
+#mshellRow .mshell-lang button .lang-code {
+  display: inline-block !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  line-height: 1 !important;
+  letter-spacing: .02em !important;
+  transform: none !important;
+}
+/* اپ‌های تک‌زبانه: نشان آرام «🇮🇷 FA» با همان ریتم */
+#mshellRow .mshell-lang.mshell-lang-single {
+  gap: 4px !important;
+  padding: 0 9px !important;
+  color: var(--ms-muted) !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  letter-spacing: .02em !important;
+  line-height: 1 !important;
+  cursor: default !important;
+  user-select: none !important;
+}
+#mshellRow .mshell-lang.mshell-lang-single .lang-flag { font-size: 13px !important; line-height: 1 !important; }
+#mshellRow .mshell-lang.mshell-lang-single .lang-code { font-size: 11px !important; font-weight: 800 !important; }
+
+/* کلید پوسته (روشن / تیره) — آیکن یکدست، مستقل از محتوای دکمهٔ خود اپ */
+#mshellRow .mshell-theme {
+  flex: 0 0 auto !important;
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  inline-size: var(--ms-ctl) !important;
+  width: var(--ms-ctl) !important;
+  min-inline-size: var(--ms-ctl) !important;
+  min-width: var(--ms-ctl) !important;
+  block-size: var(--ms-ctl) !important;
+  height: var(--ms-ctl) !important;
+  min-block-size: 0 !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 1px solid transparent !important;
+  border-radius: 11px !important;
+  background: transparent !important;
+  color: var(--ms-ink) !important;
+  font-size: 0 !important;
+  line-height: 0 !important;
+  box-shadow: none !important;
+  overflow: hidden !important;
+  cursor: pointer !important;
+  transition: background-color .16s ease, transform .16s ease !important;
+}
+#mshellRow .mshell-theme:hover { background: var(--ms-hover) !important; }
+#mshellRow .mshell-theme:active { transform: scale(.94) !important; }
+#mshellRow .mshell-theme > * { display: none !important; }
+#mshellRow .mshell-theme::after {
+  content: "" !important;
+  display: block !important;
+  inline-size: 18px !important;
+  block-size: 18px !important;
+  background: center / 18px 18px no-repeat !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23141413' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20.6 14.2A8.6 8.6 0 0 1 9.8 3.4 8.6 8.6 0 1 0 20.6 14.2Z'/%3E%3C/svg%3E") !important;
+}
+html[data-mshell][data-theme="dark"] #mshellRow .mshell-theme::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F2F4F7' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Cpath d='M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M18.8 5.2l-1.4 1.4M6.6 17.4l-1.4 1.4'/%3E%3C/svg%3E") !important;
+}
+@media (prefers-color-scheme: dark) {
+  html[data-mshell]:not([data-theme="light"]):not([data-theme="dark"]) #mshellRow .mshell-theme::after {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F2F4F7' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Cpath d='M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M18.8 5.2l-1.4 1.4M6.6 17.4l-1.4 1.4'/%3E%3C/svg%3E") !important;
+  }
+}
+
+/* لنگرهای بخش‌ها (جعبۀ نجات) — فقط روی نمایشگر پهن، داخل همان ردیف */
+#mshellRow > .mshell-nav {
+  flex: 0 1 auto !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 2px !important;
+  flex-wrap: nowrap !important;
+  min-inline-size: 0 !important;
+  min-height: 0 !important;
+  height: auto !important;
+  margin: 0 4px !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+#mshellRow > .mshell-nav a,
+#mshellRow > .mshell-nav .nav-link {
+  display: inline-flex !important;
+  align-items: center !important;
+  height: 30px !important;
+  min-height: 0 !important;
+  padding: 0 8px !important;
+  border: 0 !important;
+  border-radius: 9px !important;
+  background: transparent !important;
+  color: var(--ms-muted) !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+  text-decoration: none !important;
+  white-space: nowrap !important;
+  box-shadow: none !important;
+}
+#mshellRow > .mshell-nav a:hover { background: var(--ms-hover) !important; color: var(--ms-ink) !important; }
+@media (max-width: 980px) {
+  #mshellRow > .mshell-nav { display: none !important; }
+}
+
+/* ردیف دوم: نوار جست‌وجوی اپ بازی‌ها */
+header.mshell-bar > .mshell-extra-row {
+  display: block !important;
+  min-inline-size: 0 !important;
+  max-inline-size: 100% !important;
+  padding: 0 9px 9px !important;
+  box-sizing: border-box !important;
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+  scrollbar-width: none !important;
+}
+header.mshell-bar > .mshell-extra-row::-webkit-scrollbar { display: none !important; }
+header.mshell-bar > .mshell-extra-row:not(:has(> :not([hidden]))) { display: none !important; }
+
+/* عناصر قدیمی هدر که باید در DOM بمانند ولی دیده نشوند (عنوان صفحه، سوییچ سه‌حالته و …) */
+header.mshell-bar > .mshell-stash,
+.mshell-stash {
+  display: none !important;
+}
+
+/* ریزتنظیم‌های موبایل ۳۹۰px */
+@media (max-width: 560px) {
+  #mshellRow { gap: 6px !important; padding: 7px 8px !important; }
+  #mshellRow .mshell-lang button .lang-code { display: none !important; }
+  #mshellRow .mshell-lang button { min-inline-size: 26px !important; min-width: 26px !important; padding: 0 4px !important; }
+  #mshellRow .mshell-extra > span { display: none !important; }
+  #mshellRow .mshell-extra { padding: 0 !important; }
+  #mshellRow .mshell-extra.mshell-chip { display: none !important; }
+  #mshellRow .mshell-lang.mshell-lang-single .lang-code { display: none !important; }
+  #mshellRow .mshell-lang.mshell-lang-single { padding: 0 7px !important; }
+  #mshellRow > .brand h1,
+  #mshellRow > .brand .brand-name,
+  #mshellRow > .brand .brand-title { font-size: 15px !important; }
+  #mshellRow > .brand > .mshell-icon { inline-size: 28px !important; width: 28px !important; block-size: 28px !important; height: 28px !important; }
+}
+@media (max-width: 380px) {
+  #mshellRow { gap: 4px !important; padding: 6px !important; }
+  #mshellRow > .mshell-actions { gap: 4px !important; }
+  #mshellRow > .brand { gap: 7px !important; }
+}
+
+/* احترام به کاهش حرکت */
+@media (prefers-reduced-motion: reduce) {
+  #mshellRow * { transition: none !important; }
+}
+
+/* نشان «دادهٔ زنده» روی کارت اپ‌هایی که در /v1/catalog endpoint زنده دارند */
+html[data-hub-catalog="live"] .app-tile[data-hub-live="true"] .app-tile__badge::after {
+  content: "" !important;
+  display: inline-block !important;
+  inline-size: 6px !important;
+  block-size: 6px !important;
+  border-radius: 50% !important;
+  margin-inline-start: 5px !important;
+  vertical-align: middle !important;
+  background: #10B981 !important;
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, .18) !important;
+}

@@ -221,6 +221,9 @@
 
   /* ---------- آیکون‌های برداری کوچک رابط (بدون درخواست خارجی) ---------- */
   var STAR_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3.2l2.75 5.57 6.15.9-4.45 4.33 1.05 6.12L12 17.23 6.5 20.12l1.05-6.12L3.1 9.67l6.15-.9L12 3.2z"/></svg>';
+  /* دادهٔ زندهٔ اختیاری: کاتالوگ /v1/catalog فقط برای نشان‌دادن اپ‌های دارای دادهٔ زنده */
+  var dataLiveMap = null;
+
   var ARROW_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>';
   var SUN_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>';
   var MOON_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
@@ -585,6 +588,7 @@
     els.resultCount.textContent = has ? t('appsCount', { n: num(list.length) }) : t('noResult');
 
     if (!has) setEmptyCopy();
+    decorateDataLive();
 
     if (focusPinSlug) {
       var btn = els.grid.querySelector('.app-tile__pin[data-pin="' + focusPinSlug + '"]');
@@ -1030,6 +1034,42 @@
     });
   }
 
+  /* ---------- دادهٔ زندهٔ اختیاری (data.mehdiaskari.ir/v1/catalog) ---------- */
+  function decorateDataLive() {
+    if (!dataLiveMap) return;
+    var tiles = document.querySelectorAll('#grid .app-tile[data-slug]');
+    for (var i = 0; i < tiles.length; i++) {
+      var slug = tiles[i].getAttribute('data-slug');
+      if (slug && dataLiveMap[slug]) tiles[i].setAttribute('data-hub-live', 'true');
+    }
+  }
+
+  function setupDataHub() {
+    try {
+      var DH = window.MehdiDataHub;
+      if (!DH || typeof DH.getJSON !== 'function') return;
+      setTimeout(function () {
+        DH.getJSON('/v1/catalog', { timeoutMs: 6000 }).then(function (payload) {
+          if (!payload || payload.ok !== true || payload.sample === true) return;
+          var apps = (payload.data && payload.data.apps) || [];
+          var map = {};
+          var n = 0;
+          for (var i = 0; i < apps.length; i++) {
+            var a = apps[i];
+            if (a && a.slug && Object.prototype.toString.call(a.dataEndpoints) === '[object Array]' && a.dataEndpoints.length) {
+              map[a.slug] = a.dataEndpoints.slice();
+              n += 1;
+            }
+          }
+          if (!n) return;
+          dataLiveMap = map;
+          document.documentElement.setAttribute('data-hub-catalog', 'live');
+          decorateDataLive();
+        }, function () { /* آفلاین/خطا: هیچ تغییری در هاب داده نمی‌شود */ });
+      }, 900);
+    } catch (e) { /* هرگز رندر هاب را نمی‌شکند */ }
+  }
+
   /* ---------- راه‌اندازی ---------- */
   function init() {
     var footerLink = document.querySelector('.site-footer__link');
@@ -1041,6 +1081,7 @@
     setupPWA();
     applyLang(state.lang);
     syncFeaturedVisibility();
+    setupDataHub();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

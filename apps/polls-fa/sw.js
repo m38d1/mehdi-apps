@@ -10,7 +10,7 @@
 
 const SLUG = 'polls-fa';
 const IS_HUB = false;
-const VERSION = 'v1';
+const VERSION = 'v1.1';
 const CACHE_PREFIX = 'mehdi-apps-' + SLUG + '-';
 const CACHE_NAME = CACHE_PREFIX + VERSION;
 const SCOPE = new URL(self.registration.scope);
@@ -31,12 +31,18 @@ const PRECACHE = [
 ];
 
 const SHELL_PATHS = new Set(PRECACHE.map(function (p) { return new URL(p, SCOPE).pathname; }));
+const SHARED_FILES = [
+  "../../assets/mehdi-shell.css",
+  "../../assets/mehdi-shell.js",
+  "../../assets/app-icons/polls-fa.webp"
+];
+SHARED_FILES.forEach(function (p) { SHELL_PATHS.add(new URL(p, SCOPE).pathname); });
 
 /* ---------- install: precache the whole shell ---------- */
 self.addEventListener('install', function (event) {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then(function (cache) { return cache.addAll(PRECACHE); })
+      .then(function (cache) { return cache.addAll(PRECACHE.concat(SHARED_FILES)); })
       .then(function () { return self.skipWaiting(); })
   );
 });
@@ -66,7 +72,7 @@ self.addEventListener('fetch', function (event) {
   let url;
   try { url = new URL(request.url); } catch (e) { return; }
   if (url.origin !== self.location.origin) return;      // cross-origin: leave to the network
-  if (url.pathname.indexOf(SCOPE.pathname) !== 0) return; // outside our scope
+  if (url.pathname.indexOf(SCOPE.pathname) !== 0 && !SHELL_PATHS.has(url.pathname)) return; // outside our scope
 
   // The hub shares its origin with the 22 mini-apps; leave /apps/* to their own SWs.
   if (IS_HUB && !isShellPath(url.pathname)) return;

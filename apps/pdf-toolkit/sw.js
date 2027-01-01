@@ -1,5 +1,5 @@
 /* Offline-first Service Worker for Offline PDF Toolkit — no external requests. */
-const CACHE = "pdf-toolkit-v1";
+const CACHE = "pdf-toolkit-v2";
 const ASSETS = [
   "./",
   "./index.html",
@@ -16,10 +16,15 @@ const ASSETS = [
   "./fonts/Vazirmatn-Bold.ttf",
   "./README.md"
 ];
+const SHARED_FILES = [
+  "../../assets/mehdi-shell.css",
+  "../../assets/mehdi-shell.js",
+  "../../assets/app-icons/pdf-toolkit.webp"
+];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE).then((cache) => cache.addAll(ASSETS)).then(() => self.skipWaiting())
+    caches.open(CACHE).then((cache) => cache.addAll(ASSETS.concat(SHARED_FILES))).then(() => self.skipWaiting())
   );
 });
 

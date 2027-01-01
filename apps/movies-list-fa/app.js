@@ -18,6 +18,9 @@
   var PREFIX = "movie:";
   var REM_KEY = "movies_v2_reminders";
   var ONLINE_KEY = "movies_v2_online";
+  /* اتصال پیش‌فرض به مرکز دادهٔ مهدی‌اپس — «کشف آنلاین» بدون هیچ تنظیمی وصل است؛
+     اگر کاربر کلید TMDB یا آدرس Worker خودش را در تنظیمات ذخیره کند، همان اولویت دارد. */
+  var DEFAULT_ONLINE = { mode: "worker", value: "https://data.mehdiaskari.ir" };
   var LANG_LIST = ["fa", "en", "ar", "zh"];
   var LOCALES = { fa: "fa-IR", en: "en-US", ar: "ar-EG", zh: "zh-CN" };
   var TMDB_LANG = { fa: "fa-IR", en: "en-US", ar: "ar-SA", zh: "zh-CN" };
@@ -115,6 +118,7 @@
     noTitle: ["بدون عنوان", "Untitled", "بلا عنوان", "无标题"],
 
     onlineTitle: ["کشف آنلاین", "Online discovery", "الاستكشاف عبر الإنترنت", "在线发现"],
+    onlineTrending: ["داغ‌های این هفته (زنده)", "Trending this week (live)", "الأكثر رواجاً هذا الأسبوع (مباشر)", "本周热门（实时）"],
     onlineOpen: ["باز کردن", "Open", "فتح", "打开"],
     onlineClose: ["بستن", "Close", "إغلاق", "收起"],
     onlineTip: ["برای جست‌وجوی میلیون‌ها فیلم و سریال، کلید رایگان TMDB یا آدرس پروکسی Cloudflare Worker را در «آمار و تنظیمات» وصل کن.", "To search millions of titles live, connect your free TMDB API key or a Cloudflare Worker proxy URL in Stats & settings.", "للبحث في ملايين الأفلام والمسلسلات، اربط مفتاح TMDB المجاني أو رابط وسيط Cloudflare Worker في «الإحصاءات والإعدادات».", "想在线搜索数百万部影视，请在“统计与设置”里填入免费的 TMDB 密钥或 Cloudflare Worker 代理地址。"],
@@ -392,6 +396,9 @@
   var onlineOpen = false;
   var onlineSavedMsg = "";
   var onlineSavedKind = "";
+  var onlineResultsKind = "";
+  var onlineTrendingBusy = false;
+  var onlineTrendingDone = false;
 
   function loadStore() {
     store = {};
@@ -447,11 +454,11 @@
       var raw = localStorage.getItem(ONLINE_KEY);
       var o = raw ? JSON.parse(raw) : null;
       if (o && (o.mode === "tmdb" || o.mode === "worker") && typeof o.value === "string") onlineCfg = o;
-      else onlineCfg = null;
-    } catch (e) { onlineCfg = null; }
+      else onlineCfg = { mode: DEFAULT_ONLINE.mode, value: DEFAULT_ONLINE.value };
+    } catch (e) { onlineCfg = { mode: DEFAULT_ONLINE.mode, value: DEFAULT_ONLINE.value }; }
     onlineDraft = {
-      mode: onlineCfg ? onlineCfg.mode : "worker",
-      value: onlineCfg ? onlineCfg.value : ""
+      mode: onlineCfg ? onlineCfg.mode : DEFAULT_ONLINE.mode,
+      value: onlineCfg ? onlineCfg.value : DEFAULT_ONLINE.value
     };
   }
   function normStatus(s) {
@@ -1369,7 +1376,9 @@
   function renderOnlineResults() {
     if (onlineStatus) return '<div class="online-status" role="status">' + escapeHtml(onlineStatus) + "</div>";
     if (!onlineResults.length) return "";
-    return '<div class="online-results">' + onlineResults.map(function (r, i) {
+    var trendHead = onlineResultsKind === "trending"
+      ? '<div class="online-trend-head" role="status">' + escapeHtml(t("onlineTrending")) + "</div>" : "";
+    return trendHead + '<div class="online-results">' + onlineResults.map(function (r, i) {
       var title = r.media_type === "tv" ? (r.name || r.original_name || "") : (r.title || r.original_title || "");
       var orig = r.media_type === "tv" ? (r.original_name || "") : (r.original_title || "");
       var y = (r.release_date || r.first_air_date || "").slice(0, 4);
@@ -2174,17 +2183,55 @@
     if (!q) { onlineStatus = t("onlineEmptyQuery"); onlineResults = []; render(); return; }
     onlineStatus = t("onlineSearching");
     onlineResults = [];
+    onlineResultsKind = "search";
     render();
     onlineFetch("search/multi", { query: q, language: TMDB_LANG[LANG] || "en-US", page: 1, include_adult: "false" }).then(function (data) {
       var list = (data && (data.results || (Array.isArray(data) ? data : []))) || [];
       onlineResults = list.filter(function (r) { return r && (r.media_type === "movie" || r.media_type === "tv" || (!r.media_type && (r.title || r.name))); }).slice(0, 10);
+      onlineResultsKind = "search";
       onlineStatus = onlineResults.length ? "" : t("onlineNoResults");
       if (TAB === "discover") render();
     }).catch(function () {
       onlineResults = [];
+      onlineResultsKind = "";
       onlineStatus = t("onlineError");
       if (TAB === "discover") render();
     });
+  }
+  /* داغ‌های هفته از /v1/movies مرکز داده (فقط وقتی پروکسی Worker فعال است و پاسخ زنده/sample:false باشد) */
+  function onlinePosterPath(full) {
+    var m = String(full || "").match(/\/t\/p\/w\d+(\/[^"?#]+)$/);
+    return m ? m[1] : "";
+  }
+  function onlineTrendingLoad() {
+    var cfg = onlineCfg;
+    if (!cfg || cfg.mode !== "worker" || onlineTrendingBusy || onlineTrendingDone) return;
+    var transport = window.MoviesOnlineTransport;
+    if (!transport || typeof transport.getJSON !== "function") return;
+    onlineTrendingBusy = true;
+    transport.getJSON(onlineBase(cfg) + "/v1/movies").then(function (payload) {
+      onlineTrendingBusy = false;
+      onlineTrendingDone = true;
+      if (!payload || payload.sample === true) return; // دادهٔ نمونه هرگز جای محتوای واقعی را نمی‌گیرد
+      var d = payload.data || {};
+      var list = (d.trending || []).concat(d.upcoming || []);
+      var res = [];
+      var seen = {};
+      list.forEach(function (it) {
+        if (!it || !it.id || seen[it.id]) return;
+        seen[it.id] = true;
+        res.push({
+          id: it.id, media_type: "movie", title: it.title || it.originalTitle || "", original_title: it.originalTitle || it.title || "",
+          release_date: it.releaseDate || "", overview: it.overview || "", vote_average: it.voteAverage || 0,
+          poster_path: onlinePosterPath(it.posterUrl)
+        });
+      });
+      if (res.length && !onlineQuery && !onlineResults.length && !onlineStatus) {
+        onlineResults = res.slice(0, 12);
+        onlineResultsKind = "trending";
+        if (onlineOpen && TAB === "discover") render();
+      }
+    }).catch(function () { onlineTrendingBusy = false; });
   }
   function onlineImport(idx) {
     var r = onlineResults[Number(idx)];
@@ -2226,7 +2273,7 @@
   }
   function onlineToggle() {
     onlineOpen = !onlineOpen;
-    if (onlineOpen) { onlineStatus = ""; }
+    if (onlineOpen) { onlineStatus = ""; onlineTrendingLoad(); }
     render();
   }
   function onlineMode(mode) {
@@ -2239,9 +2286,12 @@
     onlineDraft.value = val;
     onlineSavedMsg = "";
     if (!val) {
-      onlineCfg = null;
+      /* پاک‌کردن تنظیم شخصی → برگشت به اتصال پیش‌فرض data.mehdiaskari.ir */
+      onlineCfg = { mode: DEFAULT_ONLINE.mode, value: DEFAULT_ONLINE.value };
+      onlineDraft = { mode: DEFAULT_ONLINE.mode, value: DEFAULT_ONLINE.value };
       try { localStorage.removeItem(ONLINE_KEY); } catch (e) {}
       onlineSavedKind = "cleared";
+      onlineSavedMsg = "";
       toast(t("onlineCleared"));
       render();
       return;
@@ -2262,11 +2312,12 @@
     });
   }
   function onlineClearSettings() {
-    onlineCfg = null;
-    onlineDraft.value = "";
+    onlineCfg = { mode: DEFAULT_ONLINE.mode, value: DEFAULT_ONLINE.value };
+    onlineDraft = { mode: DEFAULT_ONLINE.mode, value: DEFAULT_ONLINE.value };
     onlineSavedMsg = "";
     try { localStorage.removeItem(ONLINE_KEY); } catch (e) {}
     onlineResults = [];
+    onlineResultsKind = "";
     onlineStatus = "";
     toast(t("onlineCleared"));
     render();

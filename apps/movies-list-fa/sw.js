@@ -12,7 +12,7 @@
 
 const SLUG = 'movies-list-fa';
 const IS_HUB = false;
-const VERSION = 'v3.2';
+const VERSION = 'v3.3';
 const NETWORK_TIMEOUT_MS = 3000;
 const CACHE_PREFIX = 'mehdi-apps-' + SLUG + '-';
 const CACHE_NAME = CACHE_PREFIX + VERSION;
@@ -47,6 +47,12 @@ const PRECACHE = [
   './icons/icon-512.png',
   './icons/icon-maskable-512.png'
 ];
+const SHARED_FILES = [
+  "../../assets/mehdi-shell.css",
+  "../../assets/mehdi-shell.js",
+  "../../assets/app-icons/movies-list-fa.webp"
+];
+const SHELL_SET = new Set(SHARED_FILES.map(function (p) { return new URL(p, SCOPE).pathname; }));
 
 const NETWORK_FIRST_EXT = /\.(?:html?|js|mjs|css|json|webmanifest)$/i;
 const INDEX_URL = new URL('./index.html', SCOPE).href;
@@ -63,7 +69,7 @@ function isNetworkFirst(request, url) {
 self.addEventListener('install', function (event) {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then(function (cache) { return cache.addAll(PRECACHE); })
+      .then(function (cache) { return cache.addAll(PRECACHE.concat(SHARED_FILES)); })
       .then(function () { return self.skipWaiting(); })
   );
 });
@@ -171,7 +177,7 @@ self.addEventListener('fetch', function (event) {
   let url;
   try { url = new URL(request.url); } catch (e) { return; }
   if (url.origin !== self.location.origin) return;      // leave TMDB / external links to the network
-  if (url.pathname.indexOf(SCOPE.pathname) !== 0) return; // outside our scope
+  if (url.pathname.indexOf(SCOPE.pathname) !== 0 && !SHELL_SET.has(url.pathname)) return; // outside our scope (shared shell assets allowed)
   if (IS_HUB && url.pathname !== new URL('./', SCOPE).pathname && !PRECACHE.some(function (p) {
     try { return new URL(p, SCOPE).pathname === url.pathname; } catch (e) { return false; }
   })) return;

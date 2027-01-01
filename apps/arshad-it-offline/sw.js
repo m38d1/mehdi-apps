@@ -13,7 +13,7 @@
 'use strict';
 
 var SLUG = 'arshad-it-offline';
-var VERSION = 'v3.0.0';
+var VERSION = 'v3.1.0';
 var CACHE_PREFIX = SLUG + '-';
 var CACHE_NAME = CACHE_PREFIX + VERSION;
 var SCOPE = new URL(self.registration.scope);
@@ -36,12 +36,18 @@ var PRECACHE = [
 ];
 
 var SHELL_PATHS = new Set(PRECACHE.map(function (p) { return new URL(p, SCOPE).pathname; }));
+const SHARED_FILES = [
+  "../../assets/mehdi-shell.css",
+  "../../assets/mehdi-shell.js",
+  "../../assets/app-icons/arshad-it-offline.webp"
+];
+SHARED_FILES.forEach(function (p) { SHELL_PATHS.add(new URL(p, SCOPE).pathname); });
 
 /* ---------- install: precache the whole shell ---------- */
 self.addEventListener('install', function (event) {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then(function (cache) { return cache.addAll(PRECACHE); })
+      .then(function (cache) { return cache.addAll(PRECACHE.concat(SHARED_FILES)); })
       .then(function () { return self.skipWaiting(); })
   );
 });
@@ -72,7 +78,7 @@ self.addEventListener('fetch', function (event) {
   try { url = new URL(request.url); } catch (e) { return; }
   if (url.origin !== self.location.origin) return;      // cross-origin: leave to the network
   if (url.protocol !== 'http:' && url.protocol !== 'https:') return;
-  if (url.pathname.indexOf(SCOPE.pathname) !== 0) return; // outside our scope
+  if (url.pathname.indexOf(SCOPE.pathname) !== 0 && !SHELL_PATHS.has(url.pathname)) return; // outside our scope
 
   event.respondWith(respond(request, url));
 });

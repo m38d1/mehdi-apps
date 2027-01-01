@@ -729,6 +729,11 @@ details[open] > summary .chev { transform: rotate(180deg); }
 }
 
 </style>
+  <!-- mehdi-shell: نوار یکدست هدر · زبان · پوسته (assets/mehdi-shell.*) -->
+  <link rel="stylesheet" href="../../assets/mehdi-shell.css">
+  <script src="../../assets/mehdi-shell.js" defer></script>
+  <script src="../../assets/datahub-optional.js" defer></script>
+  <script src="./datahub-optional.js" defer></script>
 </head>
 <body>
 
@@ -1775,6 +1780,43 @@ details[open] > summary .chev { transform: rotate(180deg); }
     { w: 'چمدان گم‌شده', d: 3 }, { w: 'مصاحبهٔ استخدامی', d: 3 }, { w: 'پخش زندهٔ فوتبال', d: 3 }, { w: 'توقف در پمپ بنزین', d: 3 },
     { w: 'خرید آنلاین عید', d: 3 }, { w: 'گم‌شدن در شهر', d: 3 }, { w: 'اسکی روی یخ', d: 3 }, { w: 'خواستگاری رسمی', d: 3 }
   ];
+  /* قلاب دادهٔ اختیاری (datahub-optional.js): افزودن مکان‌ها/کلمه‌های تازه بدون تکرار */
+  window.PartyGamesData = {
+    addLocations: function (list) {
+      var addedNames = [];
+      (list || []).forEach(function (name) {
+        name = String(name || '').trim();
+        if (name && LOCATIONS.indexOf(name) < 0) { LOCATIONS.push(name); addedNames.push(name); }
+      });
+      if (addedNames.length) {
+        try {
+          var wrap = $('spy-locations-list');
+          if (wrap) {
+            addedNames.forEach(function (loc) {
+              var s = document.createElement('span');
+              s.className = 'chip';
+              s.textContent = loc;
+              wrap.appendChild(s);
+            });
+          }
+          var ttl = $('spy-locations-title');
+          if (ttl) ttl.textContent = 'مرور ' + fa(LOCATIONS.length) + ' مکان بازی';
+        } catch (e) {}
+      }
+      return addedNames.length;
+    },
+    addPantoWords: function (list) {
+      var added = 0;
+      (list || []).forEach(function (w) {
+        w = String(w || '').trim();
+        if (!w) return;
+        if (PANTO_WORDS.some(function (x) { return x.w === w; })) return;
+        PANTO_WORDS.push({ w: w, d: 2 });
+        added++;
+      });
+      return added;
+    }
+  };
   var DIFF_NAMES = { 1: 'آسان', 2: 'متوسط', 3: 'سخت' };
 
   var ESM_CATS = [

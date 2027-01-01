@@ -1,5 +1,5 @@
 /* Offline-first Service Worker for Document & Warranty Reminders — no external requests. */
-const CACHE = "doc-reminders-v1";
+const CACHE = "doc-reminders-v2";
 const ASSETS = [
   "./",
   "./index.html",
@@ -14,10 +14,15 @@ const ASSETS = [
   "./fonts/Vazirmatn-Regular.ttf",
   "./fonts/Vazirmatn-Bold.ttf"
 ];
+const SHARED_FILES = [
+  "../../assets/mehdi-shell.css",
+  "../../assets/mehdi-shell.js",
+  "../../assets/app-icons/doc-reminders.webp"
+];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE).then((cache) => cache.addAll(ASSETS)).then(() => self.skipWaiting())
+    caches.open(CACHE).then((cache) => cache.addAll(ASSETS.concat(SHARED_FILES))).then(() => self.skipWaiting())
   );
 });
 

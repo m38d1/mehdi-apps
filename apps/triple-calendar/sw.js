@@ -1,5 +1,5 @@
 /* Offline-first Service Worker for Triple Calendar & Date Converter — no external requests. */
-const CACHE = "triple-calendar-v1";
+const CACHE = "triple-calendar-v2";
 const ASSETS = [
   "./",
   "./index.html",
@@ -14,10 +14,15 @@ const ASSETS = [
   "./fonts/Vazirmatn-Regular.ttf",
   "./fonts/Vazirmatn-Bold.ttf"
 ];
+const SHARED_FILES = [
+  "../../assets/mehdi-shell.css",
+  "../../assets/mehdi-shell.js",
+  "../../assets/app-icons/triple-calendar.webp"
+];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE).then((cache) => cache.addAll(ASSETS)).then(() => self.skipWaiting())
+    caches.open(CACHE).then((cache) => cache.addAll(ASSETS.concat(SHARED_FILES))).then(() => self.skipWaiting())
   );
 });
 

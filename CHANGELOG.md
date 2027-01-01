@@ -8,6 +8,26 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ---
 
+## [3.2.0] — 2027-01-01 · Unified shell (header · language · theme) + default `data.mehdiaskari.ir` wiring
+
+### Added
+- **Unified top bar for the hub + all 32 apps** — `assets/mehdi-shell.css` + `assets/mehdi-shell.js` (loaded with safe relative paths: `../../assets/…` from apps, `./assets/…` from the hub). Every app now shares the same sticky translucent **Swiss Paper / Obsidian Calm** bar: Back-to-Hub button (`../../`), app icon (`assets/app-icons/<slug>.webp`) + single-line title, consistent EXTRA action buttons (add / print / search / chips), one pill-style language switcher (crisp inline-SVG flags + `FA · EN · AR · ZH`; single-language apps keep a subtle `🇮🇷 FA` badge), and one light/dark toggle (sun/moon). Existing controls are *moved* (not re-created) so every app listener, translation table and `localStorage` data stays intact.
+- **Shared theme + language keys** — `ui:theme` / `ui:lang` are now mirrored to the legacy keys (`panel_theme`, `arshad-it-offline:theme`, `pg_theme`, `st:theme`, `hub_lang_v3`, `lang`) and reconciled through each app's own control; switching theme or language in any app carries over to the hub and the other apps. Single-language apps (`arshad-it-offline`, `fa-invoice`, `offline-survival-kit`, `party-games-fa`, `pmbok8-offline`) never touch the shared language key.
+- **Default data-hub connection (optional, offline-first)** — `assets/datahub-optional.js` (public `https://data.mehdiaskari.ir`, no keys, CORS for `m38d1.github.io`) with per-app helpers:
+  - `movies-list-fa` — `https://data.mehdiaskari.ir` is now the **built-in default** Worker proxy (no setup needed for «کشف آنلاین»; user’s own TMDB key / Worker URL still overrides, clearing restores the default) + live «داغ‌های این هفته» from `/v1/movies`.
+  - `currency-gold-fa` — `/v1/rates` (8 rates derived from fx/gold/crypto; currently `sample:true` → clearly labelled «نمونهٔ آفلاین — نرخ زنده نیست» and never written over existing rates).
+  - `football-predict-fa` — `/v1/football` (fixtures; currently `sample:true` → labelled sample only when the list is empty; live responses merge without touching user predictions/votes).
+  - `party-games-fa` — `/v1/games` (live `embedded-default`; +3 Spyfall locations and extra pantomime words, cached locally, additive only).
+  - Hub — `/v1/catalog` (live; marks the 4 data-backed tiles with a small green dot).
+  - All other apps have no matching endpoint and were left untouched (no fake calls).
+- **Service workers** — every app `sw.js` bumped + precaches the shared shell files (`../../assets/mehdi-shell.*`, its app icon, transport where used); the hub `sw.js` bumps to `v3.2` and precaches `./assets/mehdi-shell.*` + `./assets/datahub-optional.js`. Shared shell assets still load and render offline after the first visit.
+
+### Verified
+- `node scripts/offline-audit.mjs`: **34 units · 32 apps · 0 errors · 0 warnings**.
+- Playwright (desktop 1280×800 + mobile 390×844, light & dark, all 33 targets = 132 checks): 0 console errors, 0 page errors, 0 HTTP≥400 on local assets, 0 horizontal overflow, bar height 56 px everywhere.
+- Theme toggle + language switch + back link verified on all 33 targets; cross-app persistence (theme + language) verified; app action buttons (add / search / print / sidebar) verified on the apps that have them; SW offline reload verified.
+- `movies-list-fa` «کشف آنلاین» returns live TMDB results with zero configuration (trending 12 items, search 10 results, import saves to library).
+
 ## [3.1.1] — 2027-01-01 · Companion assets, tooling & merge fixes
 
 Applied on top of the `ready-to-push-v3` overlay when merging the day's companion packs into the repository.

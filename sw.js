@@ -23,7 +23,7 @@
 'use strict';
 
 const SLUG = 'hub';
-const VERSION = 'v3.1';
+const VERSION = 'v3.2';
 const CACHE_PREFIX = 'mehdi-apps-' + SLUG + '-';
 const CACHE_NAME = CACHE_PREFIX + VERSION;
 const SCOPE = new URL(self.registration.scope);
@@ -38,6 +38,9 @@ const PRECACHE = [
   './components.css',
   './hub.css',
   './rtl-utils.js',
+  './assets/mehdi-shell.css',
+  './assets/mehdi-shell.js',
+  './assets/datahub-optional.js',
   './hub.js',
   './data/apps.js',
   './fonts/Vazirmatn-Regular.ttf',
