@@ -22,7 +22,7 @@ Applied on top of the `ready-to-push-v3` overlay when merging the day's companio
 - **Unified sleek icon pack** applied to 26 apps (icon.svg added, `icon-maskable-512.png` added where the manifest already referenced it and the file was missing). The five apps that ship their own newer custom icon set in the v3 overlay (`arshad-it-offline`, `fa-invoice`, `movies-list-fa`, `offline-survival-kit`, `pmbok8-offline`) keep their bundled icons; hub icons were already identical.
 
 ### Fixed
-- **`<meta name="mobile-web-app-capable" content="yes">`** added to the five shared apps that lacked it (`doc-reminders`, `everyday-toolbox`, `pdf-toolkit`, `triple-calendar`, `unit-calc`) and, for consistency, to `party-games-fa` and `offline-survival-kit`.
+- **`<meta name="mobile-web-app-capable" content="yes">`** added to the five shared apps that lacked it (`doc-reminders`, `everyday-toolbox`, `pdf-toolkit`, `triple-calendar`, `unit-calc`) and, for consistency, to `party-games-fa`, `offline-survival-kit` and `fa-invoice` (now 32/32 apps carry it).
 - **`apps/pmbok8-offline`** — Edition 7 no longer shows «فرآیند ۴۹» in the ۶ ← ۷ ← ۸ timeline: the card now reads «فرآیند — · اصل ۱۲ · حوزه ۸» with the footnote «۴۹ فرآیند · راهنمای جدا» and an explanatory note below the diagram stating that PMBOK 7 itself has no processes and the 49 processes belong to the separate *Process Groups: A Practice Guide* (reduced to 40 in Edition 8). The SVG aria-label and README were updated to match.
 - **`docs/covers/hero-covers-demo.html`** — category pill for `movies-list-fa` corrected from «بازی و سرگرمی» to «رسانه و سرگرمی» (matching the hub's `media` category); `party-games-fa` keeps «بازی و سرگرمی».
 
