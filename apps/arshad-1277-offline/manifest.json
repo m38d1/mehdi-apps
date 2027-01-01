@@ -1,0 +1,35 @@
+{
+  "id": "./",
+  "name": "معلم آفلاین ارشد کامپیوتر (کد ۱۲۷۷)",
+  "short_name": "ارشد ۱۲۷۷",
+  "description": "دورهٔ ۱۸ هفته‌ای کنکور ارشد مهندسی و علم کامپیوتر (کد ۱۲۷۷)، ۱۴ ساعت در هفته و ۲۵۲ ساعت: ۷ درس تخصصی ضریب ۴ + زبان انگلیسی ضریب ۱؛ فلش‌کارت لایتنر، آزمون، بانک غلط‌ها، ردیاب اطمینان، تگ‌های پرتکرار سنجش و دیاگرام‌های SVG درسی — ۱۰۰٪ آفلاین.",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F5F6F8",
+  "theme_color": "#4F46E5",
+  "categories": ["education", "productivity"],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

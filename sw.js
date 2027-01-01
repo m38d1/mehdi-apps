@@ -23,7 +23,7 @@
 'use strict';
 
 const SLUG = 'hub';
-const VERSION = 'v3.2';
+const VERSION = 'v3.3';
 const CACHE_PREFIX = 'mehdi-apps-' + SLUG + '-';
 const CACHE_NAME = CACHE_PREFIX + VERSION;
 const SCOPE = new URL(self.registration.scope);
@@ -51,6 +51,7 @@ const PRECACHE = [
   './icons/icon-maskable-512.png',
   './icons/apple-touch-icon.png',
   './assets/app-icons/arshad-it-offline.webp',
+  './assets/app-icons/arshad-1277-offline.webp',
   './assets/app-icons/book-tracker-fa.webp',
   './assets/app-icons/car-log-fa.webp',
   './assets/app-icons/chat-topics-fa.webp',

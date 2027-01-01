@@ -43,7 +43,7 @@
     ],
 
     /* ردیف بنتوی «منتخب» — ۵ اپ پرچم‌دار (اولی کارت بزرگ است) */
-    featured: ['arshad-it-offline', 'pmbok8-offline', 'expense-ledger-fa', 'movies-list-fa', 'offline-survival-kit'],
+    featured: ['arshad-1277-offline', 'pmbok8-offline', 'expense-ledger-fa', 'movies-list-fa', 'offline-survival-kit'],
 
     /* دسته‌بندی‌ها: برچسب کوتاه یک‌کلمه‌ای در ۴ زبان */
     categories: [
@@ -270,6 +270,18 @@
         pwa: true,
         isNew: true,
         keywords: ['کنکور', 'ارشد', 'آزمون', 'معلم', 'ارشد it', '1276', '۱۲۷۶', 'آموزش', 'study']
+      },
+      {
+        slug: 'arshad-1277-offline',
+        short: { fa: 'ارشد کامپیوتر', en: 'Arshad CS', ar: 'أرشد الحاسوب', zh: '计算机考研' },
+        title: 'معلم آفلاین ارشد کامپیوتر (۱۲۷۷)',
+        desc: 'دورهٔ ۱۸ هفته‌ای کنکور ارشد مهندسی و علم کامپیوتر (کد ۱۲۷۷): ۸ درس، فلش‌کارت لایتنر، آزمون و ۱۰۰٪ آفلاین.',
+        category: 'learn',
+        accent: 'learn',
+        icon: 'graduationCap',
+        pwa: true,
+        isNew: true,
+        keywords: ['کنکور', 'ارشد', 'آزمون', 'معلم', 'ارشد کامپیوتر', 'مهندسی کامپیوتر', '1277', '۱۲۷۷', 'آموزش', 'study', 'computer', 'cs']
       },
       {
         slug: 'pmbok8-offline',
