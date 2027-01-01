@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" role="img" aria-label="جعبه‌ابزار PDF">
+  <defs>
+    <linearGradient id="g" x1="20" y1="4" x2="82" y2="98" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2563EB"/>
+      <stop offset="0.5" stop-color="#2250BE"/>
+      <stop offset="1" stop-color="#1E3A8A"/>
+    </linearGradient>
+    <radialGradient id="s" cx="30%" cy="18%" r="72%">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.12"/>
+      <stop offset="0.55" stop-color="#FFFFFF" stop-opacity="0.025"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="0" y="0" width="100" height="100" rx="23%" fill="url(#g)"/>
+  <rect x="0" y="0" width="100" height="100" rx="23%" fill="url(#s)"/>
+  <rect x="0.65" y="0.65" width="98.7" height="98.7" rx="22.35%" fill="none" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1.1"/>
+  <g fill="none" stroke="#FFFFFF" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 36 27 H 56.5 L 67 37.5 V 69 A 4 4 0 0 1 63 73 H 36 A 4 4 0 0 1 32 69 V 31 A 4 4 0 0 1 36 27 Z"/><path d="M 56.5 27 V 37.5 H 67"/><path d="M 49.5 45 V 63"/><path d="M 43.5 57 L 49.5 63 L 55.5 57"/>
+  </g>
+</svg>

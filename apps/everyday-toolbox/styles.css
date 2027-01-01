@@ -550,3 +550,9 @@ html[dir="rtl"] .pwd-box { padding: 8px 14px 8px 8px; }
 .pr-adj-input { width: 84px; height: 36px; font-size: 12.5px; padding: 0 8px; text-align: center; direction: ltr; }
 .bill-result-card .hint { margin-top: 8px; }
 #billCopyBtn .glyph { width: 18px; height: 18px; }
+
+/* QA fix: on narrow phones the 4 main tabs do not fit in one row — lay them out as a 2×2 grid */
+@media (max-width: 480px) {
+  .main-seg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); overflow-x: visible; }
+  .main-seg button { padding: 0 8px; min-width: 0; }
+}

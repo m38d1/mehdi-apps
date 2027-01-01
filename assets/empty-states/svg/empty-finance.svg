@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" width="240" height="160" fill="none" role="img" aria-label="هنوز تراکنش یا قلم فاکتوری ثبت نشده">
+  <title>هیچ تراکنشی ثبت نشده</title>
+  <!-- shared orbit ring -->
+  <circle cx="120" cy="80" r="62" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="2 7" style="stroke:var(--es-dot,#E8E5DE)"/>
+  <!-- banknote behind (secondary accent) -->
+  <g stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--es-accent-2,#2563EB)">
+    <rect x="64" y="42" width="52" height="32" rx="7" style="fill:var(--es-surface,#FFFFFF)"/>
+    <circle cx="90" cy="58" r="6"/>
+    <path d="M72 50h6M102 66h6" stroke-width="1.8" style="stroke:var(--es-accent-2,#2563EB);opacity:.55"/>
+  </g>
+  <!-- receipt -->
+  <g stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--es-line,#141413)">
+    <path d="M100 41a9 9 0 0 1 9-9h40a9 9 0 0 1 9 9v86l-7.25-6-7.25 6-7.25-6-7.25 6-7.25-6-7.25 6-7.25-6-7.25 6z" style="fill:var(--es-surface,#FFFFFF)"/>
+  </g>
+  <g stroke-width="2.2" stroke-linecap="round" style="stroke:var(--es-line-2,#6B6B66)">
+    <path d="M111 50h38" stroke-width="2.6" style="stroke:var(--es-line,#141413);opacity:.85"/>
+    <path d="M111 64h38" stroke-dasharray="3 6"/>
+    <path d="M111 76h26" stroke-dasharray="3 6"/>
+  </g>
+  <g stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--es-accent,#059669)">
+    <path d="M111 91h38" stroke-width="2.6" style="stroke:var(--es-accent,#059669)"/>
+  </g>
+  <!-- add-coin overlapping the receipt corner -->
+  <circle cx="86" cy="113" r="20" style="fill:var(--es-surface,#FFFFFF)"/>
+  <g stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--es-accent,#059669)">
+    <circle cx="86" cy="113" r="16.5" style="fill:var(--es-accent-soft,rgba(5,150,105,.12))"/>
+    <path d="M86 105v16M78 113h16" stroke-width="2.6"/>
+  </g>
+</svg>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- پوستهٔ تیره «Obsidian Calm» — رنگ‌های ویجت pmbok8-offline (هم‌راستا با tokens.css) -->
+    <color name="widget_surface">#12161C</color>
+    <color name="widget_stroke">#14FFFFFF</color>
+    <color name="widget_ink">#F2F4F7</color>
+    <color name="widget_ink_soft">#C7D0DC</color>
+    <color name="widget_muted">#8A94A6</color>
+    <color name="widget_track">#14FFFFFF</color>
+    <color name="widget_divider">#0FFFFFFF</color>
+    <color name="widget_danger">#FF8F87</color>
+    <!-- لهجهٔ دستهٔ learn — [data-accent] تیره -->
+    <color name="widget_accent">#818CF8</color>
+    <color name="widget_accent_text">#A5B4FC</color>
+    <color name="widget_accent_soft">#252A41</color>
+    <color name="widget_on_accent">#1E1B4B</color>
+</resources>

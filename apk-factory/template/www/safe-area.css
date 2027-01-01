@@ -1,0 +1,43 @@
+/* ==========================================================================
+   safe-area.css — حاشیهٔ امن (Safe Area) برای WebView کپسیتور با edge-to-edge
+   --------------------------------------------------------------------------
+   Capacitor 8 (SystemBars insetsHandling=css) این متغیرها را روی <html> می‌گذارد:
+     --safe-area-inset-top / right / bottom / left
+   و وقتی WebView جدید باشد env(safe-area-inset-*) هم مقدار درست دارد.
+   این فایل هر دو را با max() ترکیب می‌کند تا روی همهٔ نسخه‌های WebView درست کار کند.
+   ========================================================================== */
+:root {
+  --mehdi-safe-top: max(env(safe-area-inset-top, 0px), var(--safe-area-inset-top, 0px));
+  --mehdi-safe-right: max(env(safe-area-inset-right, 0px), var(--safe-area-inset-right, 0px));
+  --mehdi-safe-bottom: max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px));
+  --mehdi-safe-left: max(env(safe-area-inset-left, 0px), var(--safe-area-inset-left, 0px));
+}
+
+/* اپ‌هایی که خودشان از env(safe-area-inset-*) استفاده نمی‌کنند:
+   prepare-app پرچم data-mehdi-safe-auto="1" را روی <html> می‌گذارد و اینجا
+   به بدنه padding امن می‌دهیم تا محتوا زیر نوار وضعیت / نوار ژست پنهان نشود. */
+html[data-mehdi-safe-auto="1"] {
+  box-sizing: border-box;
+}
+html[data-mehdi-safe-auto="1"] body {
+  box-sizing: border-box;
+  padding-top: var(--mehdi-safe-top);
+  padding-right: var(--mehdi-safe-right);
+  padding-bottom: var(--mehdi-safe-bottom);
+  padding-left: var(--mehdi-safe-left);
+}
+html[data-mehdi-safe-auto="1"] body > header:first-child,
+html[data-mehdi-safe-auto="1"] body > .topbar:first-child,
+html[data-mehdi-safe-auto="1"] body > .header:first-child {
+  /* جبران padding بدنه برای هدرهای sticky که خودشان چسبیده‌اند */
+  margin-top: calc(var(--mehdi-safe-top) * -1);
+  padding-top: calc(var(--mehdi-safe-top) + 8px);
+}
+
+/* کلاس‌های کمکی برای استفادهٔ دستی در اپ‌ها */
+.mehdi-safe-top { padding-top: var(--mehdi-safe-top); }
+.mehdi-safe-bottom { padding-bottom: var(--mehdi-safe-bottom); }
+.mehdi-safe-x { padding-left: var(--mehdi-safe-left); padding-right: var(--mehdi-safe-right); }
+
+/* جلوگیری از کشیده‌شدن افقی صفحه هنگام edge-to-edge */
+html, body { max-width: 100%; }

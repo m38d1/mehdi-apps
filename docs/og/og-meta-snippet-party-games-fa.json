@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2027-01-01",
+  "siteName": "مهدی‌اپس",
+  "note": "قطعه‌کد OG/Twitter اپ ۳۲ام (party-games-fa) با همان طرح ۱۵ تگی og-meta-snippets.json؛ تصویر را از og/ به assets/og/ مخزن کپی کنید.",
+  "imageSpec": {
+    "width": 1200,
+    "height": 630,
+    "format": "PNG",
+    "ratio": "1.91:1"
+  },
+  "urlPattern": {
+    "site": "https://m38d1.github.io/mehdi-apps/",
+    "app": "https://m38d1.github.io/mehdi-apps/apps/<slug>/",
+    "image": "https://m38d1.github.io/mehdi-apps/assets/og/<slug>.png"
+  },
+  "sharedMeta": [
+    "<meta property=\"og:type\" content=\"website\" />",
+    "<meta property=\"og:site_name\" content=\"مهدی‌اپس\" />",
+    "<meta property=\"og:locale\" content=\"fa_IR\" />",
+    "<meta name=\"twitter:card\" content=\"summary_large_image\" />"
+  ],
+  "install": {
+    "copyImages": "cp og/party-games-fa.png <repo>/assets/og/party-games-fa.png",
+    "appHead": "apps/party-games-fa/index.html → بلوک items[0].html",
+    "githubSocialPreview": "GitHub repo → Settings → General → Social preview → Edit → Upload an image → og/party-games-fa.png"
+  },
+  "count": 1,
+  "items": [
+    {
+      "slug": "party-games-fa",
+      "kind": "app",
+      "titleFa": "بازی‌های دورهمی",
+      "category": "play",
+      "categoryFa": "بازی و سرگرمی",
+      "accentHex": "#9333EA",
+      "ogTitle": "بازی‌های دورهمی — مهدی‌اپس",
+      "ogDescription": "راهنمای تصویری ۶ بازی جمعی با کارت‌های نقش سه‌بعدی، تایمر و امتیازشمار.",
+      "ogUrl": "https://m38d1.github.io/mehdi-apps/apps/party-games-fa/",
+      "ogImage": "https://m38d1.github.io/mehdi-apps/assets/og/party-games-fa.png",
+      "ogImageAlt": "بازی‌های دورهمی — ۶ بازی آفلاین شب‌های دورهمی با کارت‌های نقش",
+      "relativeImagePath": "assets/og/party-games-fa.png",
+      "imageFile": "og/party-games-fa.png",
+      "html": "<!-- OG / Twitter — party-games-fa (بازی‌های دورهمی) -->\n<meta property=\"og:type\" content=\"website\" />\n<meta property=\"og:site_name\" content=\"مهدی‌اپس\" />\n<meta property=\"og:locale\" content=\"fa_IR\" />\n<meta property=\"og:title\" content=\"بازی‌های دورهمی — مهدی‌اپس\" />\n<meta property=\"og:description\" content=\"راهنمای تصویری ۶ بازی جمعی با کارت‌های نقش سه‌بعدی، تایمر و امتیازشمار.\" />\n<meta property=\"og:url\" content=\"https://m38d1.github.io/mehdi-apps/apps/party-games-fa/\" />\n<meta property=\"og:image\" content=\"https://m38d1.github.io/mehdi-apps/assets/og/party-games-fa.png\" />\n<meta property=\"og:image:type\" content=\"image/png\" />\n<meta property=\"og:image:width\" content=\"1200\" />\n<meta property=\"og:image:height\" content=\"630\" />\n<meta property=\"og:image:alt\" content=\"بازی‌های دورهمی — ۶ بازی آفلاین شب‌های دورهمی با کارت‌های نقش\" />\n<meta name=\"twitter:card\" content=\"summary_large_image\" />\n<meta name=\"twitter:title\" content=\"بازی‌های دورهمی — مهدی‌اپس\" />\n<meta name=\"twitter:description\" content=\"راهنمای تصویری ۶ بازی جمعی با کارت‌های نقش سه‌بعدی، تایمر و امتیازشمار.\" />\n<meta name=\"twitter:image\" content=\"https://m38d1.github.io/mehdi-apps/assets/og/party-games-fa.png\" />\n<meta name=\"twitter:image:alt\" content=\"بازی‌های دورهمی — ۶ بازی آفلاین شب‌های دورهمی با کارت‌های نقش\" />"
+    }
+  ]
+}

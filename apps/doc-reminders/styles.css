@@ -485,3 +485,9 @@ html[dir="rtl"] select.input { background-position: left 10px center; }
 .confirm-sheet .actions { margin-top: 14px; }
 #fShamsiHint { margin-top: -4px; margin-bottom: 10px; min-height: 16px; }
 #fDelete[hidden] { display: none; }
+
+/* QA fix: on narrow phones the 3 action buttons were clipped in the scroller — wrap them so all stay visible */
+@media (max-width: 480px) {
+  .io-row { flex-wrap: wrap; overflow-x: visible; }
+  .io-row .mini-btn { flex: 1 1 auto; justify-content: center; }
+}

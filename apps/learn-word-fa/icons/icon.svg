@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" role="img" aria-label="آموزش ورد">
+  <defs>
+    <linearGradient id="g" x1="20" y1="4" x2="82" y2="98" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4F46E5"/>
+      <stop offset="0.5" stop-color="#413BB7"/>
+      <stop offset="1" stop-color="#312E81"/>
+    </linearGradient>
+    <radialGradient id="s" cx="30%" cy="18%" r="72%">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.12"/>
+      <stop offset="0.55" stop-color="#FFFFFF" stop-opacity="0.025"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="0" y="0" width="100" height="100" rx="23%" fill="url(#g)"/>
+  <rect x="0" y="0" width="100" height="100" rx="23%" fill="url(#s)"/>
+  <rect x="0.65" y="0.65" width="98.7" height="98.7" rx="22.35%" fill="none" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1.1"/>
+  <g fill="none" stroke="#FFFFFF" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 35 26 H 56 L 65 35 V 68 A 4 4 0 0 1 61 72 H 35 A 4 4 0 0 1 31 68 V 30 A 4 4 0 0 1 35 26 Z"/><path d="M 56 26 V 35 H 65"/><path d="M 40 43 H 56"/><path d="M 40 51 H 50"/><path d="M 54 63.5 L 68 49.5 L 71 52.5 L 57 66.5 L 52.5 67.5 Z"/>
+  </g>
+</svg>

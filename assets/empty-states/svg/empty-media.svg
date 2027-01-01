@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" width="240" height="160" fill="none" role="img" aria-label="لیست تماشا خالی است یا نتیجه‌ای پیدا نشد">
+  <title>لیست تماشا خالی است</title>
+  <circle cx="120" cy="80" r="62" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="2 7" style="stroke:var(--es-dot,#E8E5DE)"/>
+  <!-- back poster card -->
+  <g stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--es-line-2,#6B6B66);opacity:.75">
+    <rect x="84" y="38" width="86" height="56" rx="11" style="fill:var(--es-surface,#FFFFFF)"/>
+  </g>
+  <!-- front card with play badge -->
+  <g stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--es-line,#141413)">
+    <rect x="70" y="48" width="88" height="58" rx="11" style="fill:var(--es-surface,#FFFFFF)"/>
+  </g>
+  <g stroke-linejoin="round" style="stroke:var(--es-accent,#9333EA)">
+    <circle cx="114" cy="77" r="14" stroke-width="2.2" style="fill:var(--es-accent-soft,rgba(147,51,234,.12))"/>
+    <path d="M110 70.5l10.5 6.5-10.5 6.5z" stroke-width="1.6" style="fill:var(--es-accent,#9333EA);stroke:var(--es-accent,#9333EA)"/>
+  </g>
+  <!-- search: no match -->
+  <circle cx="172" cy="110" r="17" style="fill:var(--es-surface,#FFFFFF)"/>
+  <g stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--es-accent,#9333EA)">
+    <circle cx="172" cy="110" r="14" style="fill:var(--es-accent-soft,rgba(147,51,234,.12))"/>
+    <path d="M182.2 120.2l9.3 9.3" stroke-width="2.8"/>
+    <path d="M165.5 110h13" stroke-width="2.4"/>
+  </g>
+</svg>

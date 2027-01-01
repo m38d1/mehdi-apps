@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" width="240" height="160" fill="none" role="img" aria-label="تاریخچه خالی است یا موردی سنجاق نشده">
+  <title>تاریخچه خالی است</title>
+  <circle cx="120" cy="80" r="62" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="2 7" style="stroke:var(--es-dot,#E8E5DE)"/>
+  <!-- dashed history orbit -->
+  <circle cx="102" cy="80" r="48" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 8" style="stroke:var(--es-line-2,#6B6B66);opacity:.7"/>
+  <!-- clock -->
+  <g stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--es-accent,#2563EB)">
+    <circle cx="102" cy="80" r="34" style="fill:var(--es-accent-soft,rgba(37,99,235,.10))"/>
+    <path d="M102 80V62" stroke-width="2.8"/>
+    <path d="M102 80l15 8" stroke-width="2.8"/>
+  </g>
+  <circle cx="102" cy="80" r="2.8" style="fill:var(--es-accent,#2563EB)"/>
+  <!-- empty list rows -->
+  <circle cx="154" cy="64" r="3.4" style="fill:var(--es-accent,#2563EB)"/>
+  <g stroke-width="3" stroke-linecap="round">
+    <path d="M166 64h30" style="stroke:var(--es-accent,#2563EB)"/>
+    <path d="M166 82h36" style="stroke:var(--es-line-2,#6B6B66);opacity:.65"/>
+    <path d="M166 100h24" style="stroke:var(--es-line-2,#6B6B66);opacity:.65"/>
+  </g>
+  <g stroke-width="2" style="stroke:var(--es-line-2,#6B6B66);opacity:.65">
+    <circle cx="154" cy="82" r="3.4"/>
+    <circle cx="154" cy="100" r="3.4"/>
+  </g>
+</svg>

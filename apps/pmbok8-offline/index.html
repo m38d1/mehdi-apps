@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>راهنمای تعاملی آفلاین PMBOK® ویرایش هشتم</title>
+  <meta name="description" content="راهنمای تعاملی و ۱۰۰٪ آفلاین PMBOK® ویرایش هشتم: ۶ اصل کلیدی، ۵ حوزهٔ تمرکز، ۷ حوزهٔ عملکرد و ۴۰ فرآیند در ماتریس تعاملی، فلش‌کارت لایتنر، آزمون، بانک غلط‌ها، کتابخانه و نمای چاپ.">
+  <meta name="theme-color" content="#4F46E5">
+  <meta name="color-scheme" content="light dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="PMBOK 8 آفلاین">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="./icons/icon-512.png">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="./tokens.css">
+  <link rel="stylesheet" href="./components.css">
+  <link rel="stylesheet" href="./styles.css">
+  <script>
+    /* اعمال پوستهٔ ذخیره‌شده (panel_theme) پیش از رسم صفحه تا پرش رنگ رخ ندهد */
+    (function () {
+      try {
+        var m = null;
+        try { m = localStorage.getItem('panel_theme'); } catch (e) {}
+        if (!m || ['light', 'dark', 'system'].indexOf(m) === -1) m = 'system';
+        var dark = m === 'dark' || (m === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        var r = document.documentElement;
+        r.setAttribute('data-theme', dark ? 'dark' : 'light');
+        r.style.colorScheme = dark ? 'dark' : 'light';
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#view">پرش به محتوای اصلی</a>
+
+  <div id="sidebar-overlay" class="sidebar-overlay" data-action="close-sidebar" aria-hidden="true"></div>
+
+  <aside id="sidebar" class="sidebar" aria-label="ناوبری راهنما">
+    <div class="brand sb-brand">
+      <img class="brand-mark" src="./icons/icon-192.png" alt="" width="44" height="44">
+      <div class="brand-text">
+        <strong>PMBOK® 8 آفلاین</strong>
+        <span class="brand-sub">۶ اصل · ۷ حوزهٔ عملکرد · ۴۰ فرآیند</span>
+      </div>
+      <button class="icon-btn sb-close" type="button" data-action="close-sidebar" aria-label="بستن منو">✕</button>
+    </div>
+
+    <div id="sb-progress" class="sb-block"></div>
+
+    <nav id="sb-nav" class="sb-block sb-nav" aria-label="بخش‌های اصلی"></nav>
+
+    <div class="sb-block sb-library">
+      <h2 class="sb-heading"><span aria-hidden="true">📚</span> کتابخانه و جست‌وجو</h2>
+      <label class="sb-search-wrap">
+        <span class="sr-only">جست‌وجوی آفلاین در همهٔ محتوا</span>
+        <input id="sb-search" class="input sb-search" type="search" placeholder="جست‌وجوی آفلاین…" autocomplete="off" spellcheck="false">
+      </label>
+      <nav id="sb-articles" class="sb-articles" aria-label="دانش‌نامه"></nav>
+    </div>
+
+    <div id="sb-tools" class="sb-block sb-tools">
+      <h2 class="sb-heading"><span aria-hidden="true">🎨</span> پوسته</h2>
+      <div class="segmented" id="theme-switch" role="group" aria-label="انتخاب پوسته">
+        <button type="button" class="segmented__btn" data-theme-mode="light" aria-pressed="false">روشن</button>
+        <button type="button" class="segmented__btn" data-theme-mode="dark" aria-pressed="false">تیره</button>
+        <button type="button" class="segmented__btn" data-theme-mode="system" aria-pressed="true">سیستم</button>
+      </div>
+      <p class="sb-note">کلید <kbd>L</kbd> پوسته را عوض می‌کند · <kbd>Esc</kbd> پنجره‌ها را می‌بندد</p>
+    </div>
+
+    <div class="sb-foot">
+      <span>راهنمای تعاملی آفلاین PMBOK® ویرایش هشتم</span>
+      <span class="sb-foot-note">نسخهٔ ۲٫۰ · ۱۰۰٪ آفلاین · بدون درخواست اینترنتی</span>
+    </div>
+  </aside>
+
+  <div class="app-main" id="app-main">
+    <header class="topbar no-print">
+      <button class="icon-btn menu-btn" type="button" data-action="open-sidebar" aria-label="باز کردن منو">☰</button>
+      <div class="topbar-title" id="tb-title">داشبورد</div>
+      <div class="topbar-actions">
+        <span class="chip topbar-chip" id="tb-streak" title="روزهای پیوستهٔ مطالعه">🔥 ۰</span>
+        <span class="chip topbar-chip" id="tb-due" title="فلش‌کارت‌های سررسید">🗂 ۰</span>
+        <button class="icon-btn" type="button" data-action="toggle-theme" id="tb-theme" aria-label="تغییر پوستهٔ روشن/تیره" title="تغییر پوسته (L)">🌙</button>
+        <button class="icon-btn" type="button" data-action="print-handbook" id="tb-print" aria-label="نمای چاپ راهنما" title="نمای چاپ">🖨</button>
+      </div>
+    </header>
+
+    <main id="view" class="view" tabindex="-1"></main>
+
+    <footer class="app-footer no-print">
+      <span>راهنمای تعاملی آفلاین PMBOK® ویرایش هشتم — ۱۰۰٪ آفلاین</span>
+      <span class="dot">·</span>
+      <a href="https://mehdiaskari.ir" target="_blank" rel="noopener">mehdiaskari.ir</a>
+      <span class="dot">·</span>
+      <span class="footer-muted">اثر مستقل آموزشی؛ وابسته به PMI نیست · بخشی از محتوا با الهام از مخزن MIT پَکت</span>
+    </footer>
+  </div>
+
+  <div id="shortcut-bar" class="shortcut-bar no-print" aria-label="راهنمای کلیدهای میانبر"></div>
+  <div id="modal-root"></div>
+
+  <noscript>
+    <div class="noscript">برای استفاده از این برنامه لازم است جاوااسکریپت مرورگر روشن باشد. برنامه به اینترنت نیازی ندارد.</div>
+  </noscript>
+
+  <script src="./rtl-utils.js"></script>
+  <script src="./data/pmbok8.js"></script>
+  <script src="./app.js"></script>
+  <script>
+    (function () {
+      if (!('serviceWorker' in navigator)) return;
+      if (location.protocol !== 'http:' && location.protocol !== 'https:') return; /* file:// → بدون ثبت SW */
+      window.addEventListener('load', function () {
+        try { navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function () {}); } catch (e) {}
+      });
+    })();
+  </script>
+</body>
+</html>

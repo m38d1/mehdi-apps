@@ -1,0 +1,196 @@
+name: Build standalone APK
+
+# ساخت APK مستقل (Capacitor) برای هر یک از ۳۱ مینی‌اپ mehdi-apps یا batch-top6
+# ---------------------------------------------------------------------------
+# • app ها از پوشهٔ apps/<slug>/ همین ریپو خوانده می‌شوند (کارخانه در apk-factory/)
+# • خروجی به‌صورت GitHub Actions Artifact آپلود می‌شود (APK + SHA-256 + متادیتا)
+# • امضای release فقط با GitHub Secrets انجام می‌شود:
+#     ANDROID_KEYSTORE_BASE64 / ANDROID_KEYSTORE_PASSWORD / ANDROID_KEY_ALIAS / ANDROID_KEY_PASSWORD
+#   اگر تنظیم نشده باشند، به‌صورت امن یک APK دیباگ قابل نصب با هشدار ساخته می‌شود.
+# • هیچ کلید یا رمزی در این فایل نیست.
+#
+# نکتهٔ ابزارها: Capacitor 8 (که minSdk 24 و targetSdk 35 را پشتیبانی می‌کند)
+# به Node 22 و JDK 21 نیاز دارد؛ بنابراین JDK 21 نصب می‌شود (JDK 17 برای
+# sourceCompatibility=21 کتابخانهٔ Capacitor کافی نیست).
+
+on:
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: "اپ هدف: یک اسلاگ یا batch-top6 (شش اپ آمادهٔ انتشار)"
+        required: true
+        default: "expense-ledger-fa"
+        type: choice
+        options:
+          - batch-top6
+          - expense-ledger-fa
+          - movies-list-fa
+          - pmbok8-offline
+          - arshad-it-offline
+          - fa-invoice
+          - triple-calendar
+          - currency-gold-fa
+          - car-log-fa
+          - doc-reminders
+          - book-tracker-fa
+          - learn-excel-fa
+          - learn-word-fa
+          - learn-ppt-fa
+          - learn-python-fa
+          - learn-network-fa
+          - learn-english-fa
+          - study-score-fa
+          - unit-calc
+          - everyday-toolbox
+          - pdf-toolkit
+          - doc-scanner-fa
+          - polls-fa
+          - chat-topics-fa
+          - offline-survival-kit
+          - iran-internet-fa
+          - daily-habits-fa
+          - pomodoro-fa
+          - meal-plan-fa
+          - workout-log-fa
+          - music-board-fa
+          - football-predict-fa
+      build_type:
+        description: "نوع بیلد: release (امضای واقعی با Secrets) یا debug"
+        required: true
+        default: "release"
+        type: choice
+        options:
+          - release
+          - debug
+
+permissions:
+  contents: read
+
+concurrency:
+  group: apk-${{ github.ref_name }}-${{ inputs.slug }}-${{ inputs.build_type }}
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    name: Plan targets & validate factory
+    runs-on: ubuntu-latest
+    outputs:
+      slugs: ${{ steps.plan.outputs.slugs }}
+      count: ${{ steps.plan.outputs.count }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Locate factory and validate config
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -f apk-factory/scripts/plan-slugs.mjs ]; then
+            FACTORY_DIR="apk-factory"
+          elif [ -f scripts/plan-slugs.mjs ]; then
+            FACTORY_DIR="."
+          else
+            echo "::error::پوشهٔ apk-factory پیدا نشد. محتوای کارخانه را در apk-factory/ ریشهٔ ریپو بگذارید."
+            exit 1
+          fi
+          echo "FACTORY_DIR=$FACTORY_DIR" >> "$GITHUB_ENV"
+          node "$FACTORY_DIR/scripts/validate-factory.mjs"
+
+      - name: Resolve target slugs
+        id: plan
+        shell: bash
+        run: |
+          set -euo pipefail
+          node "$FACTORY_DIR/scripts/plan-slugs.mjs" --slug "${{ inputs.slug }}" --github-output
+
+  build:
+    name: "${{ matrix.slug }} (${{ inputs.build_type }})"
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        slug: ${{ fromJSON(needs.plan.outputs.slugs) }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Setup JDK 21 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android platform 36 & build-tools 36.0.0
+        shell: bash
+        run: |
+          set -euo pipefail
+          sdkmanager --install "platforms;android-36" "build-tools;36.0.0" > /dev/null
+          yes | sdkmanager --licenses > /dev/null 2>&1 || true
+          echo "$ANDROID_HOME/build-tools/36.0.0" >> "$GITHUB_PATH"
+          echo "ANDROID_HOME=$ANDROID_HOME" >> "$GITHUB_ENV"
+
+      - name: Locate factory directory
+        shell: bash
+        run: |
+          if [ -f apk-factory/scripts/prepare-app.mjs ]; then
+            echo "FACTORY_DIR=apk-factory" >> "$GITHUB_ENV"
+          elif [ -f scripts/prepare-app.mjs ]; then
+            echo "FACTORY_DIR=." >> "$GITHUB_ENV"
+          else
+            echo "::error::apk-factory پیدا نشد."
+            exit 1
+          fi
+
+      - name: Prepare app (www + sleek icons + android overlay)
+        shell: bash
+        run: |
+          set -euo pipefail
+          node "$FACTORY_DIR/scripts/prepare-app.mjs" --slug "${{ matrix.slug }}"
+
+      - name: Build APK
+        id: build
+        shell: bash
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          node "$FACTORY_DIR/scripts/build-android.mjs" --slug "${{ matrix.slug }}" --build-type "${{ inputs.build_type }}"
+
+      - name: Write job summary
+        if: always()
+        shell: bash
+        run: |
+          node "$FACTORY_DIR/scripts/write-summary.mjs" "$FACTORY_DIR/build/${{ matrix.slug }}/dist" "${{ matrix.slug }}" "${{ inputs.build_type }}" "${{ job.status }}" || true
+
+      - name: Upload APK artifact (+ SHA-256 + metadata)
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: apk-${{ matrix.slug }}-${{ inputs.build_type }}
+          # هر دو حالت پشتیبانی می‌شود: کارخانه در apk-factory/ یا در ریشهٔ ریپو
+          path: |
+            apk-factory/build/${{ matrix.slug }}/dist/
+            apk-factory/build/${{ matrix.slug }}/build-info.json
+            build/${{ matrix.slug }}/dist/
+            build/${{ matrix.slug }}/build-info.json
+          if-no-files-found: error
+          retention-days: 30

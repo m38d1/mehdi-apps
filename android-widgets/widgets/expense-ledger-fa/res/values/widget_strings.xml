@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_exp_title">دخل‌وخرج ماهانه</string>
+    <string name="widget_exp_badge">د</string>
+    <string name="widget_exp_today">امروز</string>
+    <string name="widget_exp_unit">تومان</string>
+    <string name="widget_exp_remaining">باقی‌مانده</string>
+    <string name="widget_exp_over_budget">بیش از بودجه</string>
+    <string name="widget_exp_no_budget">بدون بودجه</string>
+    <string name="widget_exp_no_budget_long">بودجه‌ای برای این ماه ثبت نشده</string>
+    <string name="widget_exp_add">+ ثبت هزینه</string>
+    <string name="widget_exp_used_fmt">٪%1$s از بودجهٔ ماه مصرف شده</string>
+    <string name="widget_exp_desc">خرج امروز و بودجهٔ باقی‌ماندهٔ ماه</string>
+    <string name="widget_empty">—</string>
+</resources>

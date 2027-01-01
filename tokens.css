@@ -1,0 +1,506 @@
+/* ==========================================================================
+   سیستم طراحی مینیمال فارسی — توکن‌ها (tokens.css)
+   Minimal Persian/RTL Design System · Tokens · v2.0.0
+   --------------------------------------------------------------------------
+   زبان طراحی نسخهٔ ۲٫۰:
+     • پوستهٔ روشن  = «Swiss Paper»   — کاغذ گرم، جوهر تیره، خطوط مویی
+     • پوستهٔ تیره   = «Obsidian Calm» — مشکی مات، سبز زمردی آرام، بدون سایهٔ سنگین
+   ساختار سه‌لایه‌ای با الهام از DTCG:
+     لایه ۱ — پالت خام (Primitive)      : --p-*
+     لایه ۲ — توکن‌های معنایی (Semantic) : --surface-* / --text-* / --accent ...
+     لایه ۳ — مقیاس‌های سیستمی (System)  : فاصله، تایپوگرافی، گردی، سایه، حرکت
+   قانون: کامپوننت‌ها فقط از توکن‌های لایه ۲ و ۳ استفاده می‌کنند، هرگز از --p-*.
+   پوسته: پیش‌فرض روشن · [data-theme="dark"] تیره · [data-theme="system"] با
+   اسکریپت بوت به light/dark حل می‌شود؛ بلوک رسانه‌ای انتهای فایل جایگزین
+   بدون‌جاوااسکریپت است.
+   «[data-theme-preview="light|dark"]» برای نمایش زندهٔ هر دو پوسته در یک صفحه
+   است (مثلاً دو پیش‌نمایش کنار هم در index.html) و مقدارها را روی همان ظرف
+   بازنویسی می‌کند؛ هیچ وابستگی به جاوااسکریپت ندارد.
+   ========================================================================== */
+
+/* ---------- لایه ۰ — فونت محلی وزیرمتن (بدون درخواست خارجی) ---------- */
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("fonts/Vazirmatn-Regular.ttf") format("truetype");
+  font-weight: 400 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("fonts/Vazirmatn-Bold.ttf") format("truetype");
+  font-weight: 600 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ==========================================================================
+   لایه ۱ — پالت خام (Primitive palette)
+   مقادیر خام؛ مستقیماً در کامپوننت‌ها استفاده نشوند.
+   ========================================================================== */
+:root {
+  /* کاغذ و جوهر (Swiss Paper) */
+  --p-white: #FFFFFF;
+  --p-black: #000000;
+  --p-paper: #FAF9F6;
+  --p-paper-sunken: #F3F1EB;
+  --p-paper-seg: #F0EDE6;
+  --p-ink: #141413;
+  --p-ink-soft: #3F3F3A;
+  --p-ink-muted: #6B6B66;
+  --p-line: #E8E5DE;
+  --p-line-soft: #ECE9E2;
+  --p-line-strong: #D9D5CC;
+  --p-track: #EAE7E0;
+
+  /* ابسیدین و مه (Obsidian Calm) */
+  --p-obsidian: #0B0D10;
+  --p-obsidian-surface: #12161C;
+  --p-obsidian-raised: #171C24;
+  --p-obsidian-sunken: #0F1318;
+  --p-obsidian-active: #222933;
+  --p-fog: #F2F4F7;
+  --p-fog-soft: #C7D0DC;
+  --p-mist: #8A94A6;
+  --p-mist-faint: #838E9F;
+
+  /* زمرد آرام و وضعیت‌ها */
+  --p-emerald: #10B981;
+  --p-emerald-bright: #34D399;
+  --p-emerald-deep: #0F766E;
+  --p-emerald-ink: #052E16;
+  --p-emerald-soft: #E1F1EE;
+  --p-emerald-soft-dark: #0E2A22;
+
+  --p-amber: #8A4F09;
+  --p-amber-text: #7E4806;
+  --p-amber-bright: #F6C57B;
+  --p-amber-soft: #FCF2E0;
+  --p-amber-soft-dark: #2C2415;
+
+  --p-red: #B42318;
+  --p-red-hover: #9C1D14;
+  --p-red-bright: #FF8F87;
+  --p-red-solid-dark: #C93F3A;
+  --p-red-soft: #FDEEEC;
+  --p-red-soft-dark: #301A1C;
+
+  --p-sky: #1B5AA0;
+  --p-sky-bright: #8CC4F7;
+  --p-sky-soft: #E9F2FC;
+  --p-sky-soft-dark: #132539;
+}
+
+/* ==========================================================================
+   لایه ۲ — توکن‌های معنایی · پوسته روشن «Swiss Paper» (پیش‌فرض)
+   فقط این توکن‌ها در کامپوننت‌ها به‌کار می‌روند.
+   ========================================================================== */
+:root,
+:root[data-theme="light"],
+[data-theme-preview="light"] {
+  color-scheme: light;
+
+  /* سطوح */
+  --surface-canvas: var(--p-paper);
+  --surface: var(--p-white);
+  --surface-raised: var(--p-white);
+  --surface-sunken: var(--p-paper-sunken);
+  --surface-hover: rgba(20, 20, 19, .04);
+  --surface-active: rgba(20, 20, 19, .08);
+  --surface-inverse: var(--p-ink);
+  --surface-overlay: rgba(20, 20, 19, .38);
+  --surface-header: var(--p-paper);
+  --surface-input: var(--p-white);
+
+  /* متن */
+  --text: var(--p-ink);
+  --text-secondary: var(--p-ink-soft);
+  --text-muted: var(--p-ink-muted);
+  --text-faint: var(--p-ink-muted);
+  --text-inverse: var(--p-white);
+  --text-link: var(--p-ink);
+  --text-on-accent: var(--p-white);
+
+  /* مرزها و فوکوس */
+  --border-subtle: var(--p-line-soft);
+  --border: var(--p-line);
+  --border-strong: var(--p-line-strong);
+  --border-field: #8A867C;
+  --border-field-hover: var(--p-ink-muted);
+  --focus-outline: var(--p-ink);
+  --focus-ring: 0 0 0 3px rgba(20, 20, 19, .22);
+
+  /* اکسنت — تک‌رنگِ جوهر با متن سفید */
+  --accent: var(--p-ink);
+  --accent-hover: #2B2B28;
+  --accent-active: var(--p-black);
+  --accent-soft: #EFECE5;
+  --accent-soft-strong: #E3DFD5;
+  --accent-text: var(--p-ink);
+
+  /* وضعیت‌ها */
+  --positive: var(--p-emerald-deep);
+  --positive-soft: var(--p-emerald-soft);
+  --success: var(--p-emerald-deep);
+  --success-soft: var(--p-emerald-soft);
+  --success-text: var(--p-emerald-deep);
+  --warning: var(--p-amber);
+  --warning-soft: var(--p-amber-soft);
+  --warning-text: var(--p-amber-text);
+  --danger: var(--p-red);
+  --danger-solid: var(--p-red);
+  --danger-hover: var(--p-red-hover);
+  --danger-soft: var(--p-red-soft);
+  --danger-text: var(--p-red);
+  --on-danger: var(--p-white);
+  --info: var(--p-sky);
+  --info-soft: var(--p-sky-soft);
+  --info-text: var(--p-sky);
+
+  /* بازخورد (توست) */
+  --toast-bg: var(--p-ink);
+  --toast-fg: var(--p-white);
+  --toast-border: rgba(255, 255, 255, .08);
+  --toast-icon-success: #34D399;
+  --toast-icon-danger: #FF8F87;
+  --toast-icon-warning: #F6C57B;
+  --toast-icon-info: #8CC4F7;
+
+  /* اسکلتون */
+  --skeleton-base: var(--p-track);
+  --skeleton-highlight: #F5F3EE;
+
+  /* مسیر و کلید بخش‌بندی‌شده */
+  --track: var(--p-track);
+  --segmented-bg: var(--p-paper-seg);
+  --segmented-border: transparent;
+  --segmented-active-bg: var(--p-white);
+  --segmented-active-text: var(--p-ink);
+
+  /* گردی معنایی — ۱۴px کارت · ۱۰px دکمه */
+  --radius-card: 14px;
+  --radius-control: 10px;
+  --radius-field: 10px;
+  --radius-modal: 14px;
+  --radius-segmented: 10px;
+  --radius-segmented-item: 8px;
+
+  /* سایه‌های مویی؛ فقط همان سایهٔ ملایم کلید فعال */
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, .06);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, .06);
+  --shadow-md: 0 2px 6px rgba(0, 0, 0, .06);
+  --shadow-lg: 0 12px 32px rgba(0, 0, 0, .12), 0 1px 2px rgba(0, 0, 0, .06);
+  --shadow-card: none;
+  --shadow-toast: 0 8px 24px rgba(0, 0, 0, .14), 0 1px 2px rgba(0, 0, 0, .06);
+  --shadow-segmented: 0 1px 2px rgba(0, 0, 0, .06);
+}
+
+/* ==========================================================================
+   لایه ۲ — توکن‌های معنایی · پوسته تیره «Obsidian Calm»
+   ========================================================================== */
+/* <dark-theme> */
+:root[data-theme="dark"],
+[data-theme-preview="dark"] {
+  color-scheme: dark;
+
+  /* سطوح */
+  --surface-canvas: var(--p-obsidian);
+  --surface: var(--p-obsidian-surface);
+  --surface-raised: var(--p-obsidian-raised);
+  --surface-sunken: var(--p-obsidian-sunken);
+  --surface-hover: rgba(255, 255, 255, .05);
+  --surface-active: rgba(255, 255, 255, .09);
+  --surface-inverse: var(--p-fog);
+  --surface-overlay: rgba(0, 0, 0, .68);
+  --surface-header: var(--p-obsidian);
+  --surface-input: var(--p-obsidian-surface);
+
+  /* متن */
+  --text: var(--p-fog);
+  --text-secondary: var(--p-fog-soft);
+  --text-muted: var(--p-mist);
+  --text-faint: var(--p-mist-faint);
+  --text-inverse: var(--p-obsidian);
+  --text-link: var(--p-emerald-bright);
+  --text-on-accent: var(--p-emerald-ink);
+
+  /* مرزها و فوکوس */
+  --border-subtle: rgba(255, 255, 255, .06);
+  --border: rgba(255, 255, 255, .08);
+  --border-strong: rgba(255, 255, 255, .16);
+  --border-field: #5E6979;
+  --border-field-hover: #7C8798;
+  --focus-outline: var(--p-emerald-bright);
+  --focus-ring: 0 0 0 3px rgba(16, 185, 129, .35);
+
+  /* اکسنت — تک‌رنگ زمردی آرام با جوهر سبز تیره */
+  --accent: var(--p-emerald);
+  --accent-hover: var(--p-emerald-bright);
+  --accent-active: #0EA371;
+  --accent-soft: rgba(16, 185, 129, .12);
+  --accent-soft-strong: rgba(16, 185, 129, .22);
+  --accent-text: var(--p-emerald-bright);
+
+  /* وضعیت‌ها */
+  --positive: var(--p-emerald-bright);
+  --positive-soft: var(--p-emerald-soft-dark);
+  --success: var(--p-emerald-bright);
+  --success-soft: var(--p-emerald-soft-dark);
+  --success-text: var(--p-emerald-bright);
+  --warning: var(--p-amber-bright);
+  --warning-soft: var(--p-amber-soft-dark);
+  --warning-text: var(--p-amber-bright);
+  --danger: var(--p-red-bright);
+  --danger-solid: var(--p-red-solid-dark);
+  --danger-hover: var(--p-red);
+  --danger-soft: var(--p-red-soft-dark);
+  --danger-text: var(--p-red-bright);
+  --on-danger: var(--p-white);
+  --info: var(--p-sky-bright);
+  --info-soft: var(--p-sky-soft-dark);
+  --info-text: var(--p-sky-bright);
+
+  /* بازخورد (توست) */
+  --toast-bg: #1B222C;
+  --toast-fg: var(--p-fog);
+  --toast-border: rgba(255, 255, 255, .10);
+  --toast-icon-success: #34D399;
+  --toast-icon-danger: #FF8F87;
+  --toast-icon-warning: #F6C57B;
+  --toast-icon-info: #8CC4F7;
+
+  /* اسکلتون */
+  --skeleton-base: #161B22;
+  --skeleton-highlight: #1F2732;
+
+  /* مسیر و کلید بخش‌بندی‌شده */
+  --track: rgba(255, 255, 255, .08);
+  --segmented-bg: var(--p-obsidian-surface);
+  --segmented-border: rgba(255, 255, 255, .07);
+  --segmented-active-bg: var(--p-obsidian-active);
+  --segmented-active-text: var(--p-fog);
+
+  /* گردی معنایی — ۱۸px کارت · ۱۴px دکمه */
+  --radius-card: 18px;
+  --radius-control: 14px;
+  --radius-field: 14px;
+  --radius-modal: 18px;
+  --radius-segmented: 12px;
+  --radius-segmented-item: 9px;
+
+  /* بدون سایهٔ سنگین — فقط خطوط مویی */
+  --shadow-xs: none;
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-lg: none;
+  --shadow-card: none;
+  --shadow-toast: none;
+  --shadow-segmented: none;
+}
+/* </dark-theme> */
+
+/* جایگزین بدون‌جاوااسکریپت: اگر data-theme تنظیم نشده باشد، ترجیح سیستم اعمال می‌شود */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+
+    /* سطوح */
+    --surface-canvas: var(--p-obsidian);
+    --surface: var(--p-obsidian-surface);
+    --surface-raised: var(--p-obsidian-raised);
+    --surface-sunken: var(--p-obsidian-sunken);
+    --surface-hover: rgba(255, 255, 255, .05);
+    --surface-active: rgba(255, 255, 255, .09);
+    --surface-inverse: var(--p-fog);
+    --surface-overlay: rgba(0, 0, 0, .68);
+    --surface-header: var(--p-obsidian);
+    --surface-input: var(--p-obsidian-surface);
+
+    /* متن */
+    --text: var(--p-fog);
+    --text-secondary: var(--p-fog-soft);
+    --text-muted: var(--p-mist);
+    --text-faint: var(--p-mist-faint);
+    --text-inverse: var(--p-obsidian);
+    --text-link: var(--p-emerald-bright);
+    --text-on-accent: var(--p-emerald-ink);
+
+    /* مرزها و فوکوس */
+    --border-subtle: rgba(255, 255, 255, .06);
+    --border: rgba(255, 255, 255, .08);
+    --border-strong: rgba(255, 255, 255, .16);
+    --border-field: #5E6979;
+    --border-field-hover: #7C8798;
+    --focus-outline: var(--p-emerald-bright);
+    --focus-ring: 0 0 0 3px rgba(16, 185, 129, .35);
+
+    /* اکسنت */
+    --accent: var(--p-emerald);
+    --accent-hover: var(--p-emerald-bright);
+    --accent-active: #0EA371;
+    --accent-soft: rgba(16, 185, 129, .12);
+    --accent-soft-strong: rgba(16, 185, 129, .22);
+    --accent-text: var(--p-emerald-bright);
+
+    /* وضعیت‌ها */
+    --positive: var(--p-emerald-bright);
+    --positive-soft: var(--p-emerald-soft-dark);
+    --success: var(--p-emerald-bright);
+    --success-soft: var(--p-emerald-soft-dark);
+    --success-text: var(--p-emerald-bright);
+    --warning: var(--p-amber-bright);
+    --warning-soft: var(--p-amber-soft-dark);
+    --warning-text: var(--p-amber-bright);
+    --danger: var(--p-red-bright);
+    --danger-solid: var(--p-red-solid-dark);
+    --danger-hover: var(--p-red);
+    --danger-soft: var(--p-red-soft-dark);
+    --danger-text: var(--p-red-bright);
+    --on-danger: var(--p-white);
+    --info: var(--p-sky-bright);
+    --info-soft: var(--p-sky-soft-dark);
+    --info-text: var(--p-sky-bright);
+
+    /* بازخورد (توست) */
+    --toast-bg: #1B222C;
+    --toast-fg: var(--p-fog);
+    --toast-border: rgba(255, 255, 255, .10);
+    --toast-icon-success: #34D399;
+    --toast-icon-danger: #FF8F87;
+    --toast-icon-warning: #F6C57B;
+    --toast-icon-info: #8CC4F7;
+
+    /* اسکلتون */
+    --skeleton-base: #161B22;
+    --skeleton-highlight: #1F2732;
+
+    /* مسیر و کلید بخش‌بندی‌شده */
+    --track: rgba(255, 255, 255, .08);
+    --segmented-bg: var(--p-obsidian-surface);
+    --segmented-border: rgba(255, 255, 255, .07);
+    --segmented-active-bg: var(--p-obsidian-active);
+    --segmented-active-text: var(--p-fog);
+
+    /* گردی معنایی */
+    --radius-card: 18px;
+    --radius-control: 14px;
+    --radius-field: 14px;
+    --radius-modal: 18px;
+    --radius-segmented: 12px;
+    --radius-segmented-item: 9px;
+
+    /* سایه‌ها */
+    --shadow-xs: none;
+    --shadow-sm: none;
+    --shadow-md: none;
+    --shadow-lg: none;
+    --shadow-card: none;
+    --shadow-toast: none;
+    --shadow-segmented: none;
+  }
+}
+
+/* ==========================================================================
+   لایه ۳ — مقیاس‌های سیستمی (مشترک بین پوسته‌ها)
+   ========================================================================== */
+:root {
+  /* خانواده‌های فونت — فقط فونت محلی */
+  --font-sans: "Vazirmatn", "Segoe UI", Tahoma, "Noto Sans Arabic", "Iranian Sans", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", Consolas, "Liberation Mono", Menlo, monospace;
+
+  /* اندازه‌های متن (rem، پایه ۱۶px) */
+  --fs-xs: .75rem;      /* 12px */
+  --fs-sm: .8125rem;    /* 13px */
+  --fs-base: .9375rem;  /* 15px — متن اصلی فارسی */
+  --fs-md: 1.0625rem;   /* 17px */
+  --fs-lg: 1.25rem;     /* 20px */
+  --fs-xl: 1.5rem;      /* 24px */
+  --fs-2xl: 1.875rem;   /* 30px */
+  --fs-3xl: 2.25rem;    /* 36px */
+  --fs-display: clamp(2rem, 1.35rem + 2.4vw, 3rem);
+
+  /* ارتفاع خط — فارسی فضای عمودی بیشتری می‌خواهد */
+  --lh-tight: 1.25;
+  --lh-heading: 1.45;
+  --lh-snug: 1.6;
+  --lh-body: 1.85;
+
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-bold: 700;
+
+  /* فاصلهٔ حروف برای فارسی همیشه صفر است */
+  --tracking-normal: 0;
+  --tracking-heading: 0;
+
+  /* فاصله‌گذاری (پایه ۴px) */
+  --space-0: 0;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+
+  /* گردی پایه (گردی معنایی هر پوسته در لایه ۲ است) */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-full: 999px;
+
+  /* حرکت — مینیمال ۲۰۲۶: فنر نرم و ورود آرام با linear()، فقط transform/scale/opacity */
+  --dur-fast: 120ms;
+  --dur-base: 200ms;
+  --dur-slow: 320ms;
+  --ease-standard: cubic-bezier(.2, .7, .2, 1);
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --ease-in: cubic-bezier(.4, 0, 1, 1);
+  --ease-spring: linear(0, 0.18 10%, 0.52 22%, 0.84 34%, 1.03 46%, 1.06 58%, 1.02 72%, 0.995 86%, 1 100%);
+  --ease-soft: linear(0, 0.08 14%, 0.24 28%, 0.46 42%, 0.68 56%, 0.85 70%, 0.96 84%, 1 100%);
+  --press-scale: 0.97;
+
+  /* چیدمان */
+  --container-max: 1120px;
+  --container-pad: clamp(16px, 4vw, 32px);
+  --control-sm: 32px;
+  --control-md: 40px;
+  --control-lg: 48px;
+  --header-height: 64px;
+
+  /* لایه‌بندی z-index */
+  --z-header: 100;
+  --z-dropdown: 200;
+  --z-modal: 400;
+  --z-toast: 500;
+
+  /* بدون بلور شیشه‌ای — سربرگ مات و تمیز است (سازگاری با نسخهٔ ۱) */
+  --blur-header: 0px;
+}
+
+/* ==========================================================================
+   ترجیحات کاربر
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 1ms;
+    --dur-base: 1ms;
+    --dur-slow: 1ms;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root,
+  :root[data-theme="light"],
+  :root[data-theme="dark"],
+  :root:not([data-theme]) {
+    --blur-header: 0px;
+    --surface-header: var(--surface-canvas);
+  }
+}

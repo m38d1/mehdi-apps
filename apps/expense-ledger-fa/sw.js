@@ -1,16 +1,16 @@
 /*
- * Service Worker — دخل‌وخرج ماهانه (expense-ledger-fa)
+ * Service Worker — دخل‌وخرج ماهانه (expense-ledger-fa) — v5.2
  * Offline-first app-shell caching for a static, dependency-free PWA.
- *
- * Every path below is relative ("./"), so the exact same file works both under
- * https://m38d1.github.io/mehdi-apps/apps/expense-ledger-fa/ and when this folder is
- * deployed standalone at the root of its own repository.
+ * Strategy: network-first with cache fallback (fresh files when online, full
+ * app when offline). Every path below is relative ("./"), so the exact same
+ * file works both under https://m38d1.github.io/mehdi-apps/apps/expense-ledger-fa/
+ * and when this folder is deployed standalone at the root of its own repository.
  */
 'use strict';
 
 const SLUG = 'expense-ledger-fa';
 const IS_HUB = false;
-const VERSION = 'v1';
+const VERSION = 'v5.2';
 const CACHE_PREFIX = 'mehdi-apps-' + SLUG + '-';
 const CACHE_NAME = CACHE_PREFIX + VERSION;
 const SCOPE = new URL(self.registration.scope);
@@ -52,7 +52,7 @@ self.addEventListener('activate', function (event) {
   );
 });
 
-/* ---------- fetch: cache-first, network fallback ---------- */
+/* ---------- fetch: network-first, cache fallback ---------- */
 function isShellPath(pathname) {
   return pathname === SCOPE.pathname || SHELL_PATHS.has(pathname);
 }
@@ -72,38 +72,50 @@ self.addEventListener('fetch', function (event) {
   event.respondWith(respond(request, url));
 });
 
+function offlineFallback(isNavigation, indexKey) {
+  if (isNavigation) {
+    return caches.open(CACHE_NAME).then(function (cache) {
+      return cache.match(indexKey).then(function (hit) {
+        if (hit) return hit;
+        return cache.match('./').then(function (rootHit) {
+          if (rootHit) return rootHit;
+          return new Response(
+            '<!doctype html><meta charset="utf-8"><title>Offline</title><p>Offline</p>',
+            { status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8' } }
+          );
+        });
+      });
+    });
+  }
+  return Promise.resolve(new Response('Offline', {
+    status: 503, statusText: 'Offline',
+    headers: { 'Content-Type': 'text/plain; charset=utf-8' }
+  }));
+}
+
 function respond(request, url) {
   const isNavigation = request.mode === 'navigate' || request.destination === 'document';
   const indexKey = new URL('./index.html', SCOPE).href;
   const cacheKey = isNavigation ? indexKey : request;
 
-  return caches.open(CACHE_NAME).then(function (cache) {
-    const lookup = isNavigation
-      ? cache.match(indexKey).then(function (hit) { return hit || cache.match('./'); })
-      : cache.match(request, { ignoreSearch: true });
-
-    return lookup.then(function (cached) {
-      if (cached) return cached;                          // cache-first
-      return fetch(request).then(function (response) {
-        if (response && response.ok && (response.type === 'basic' || response.type === 'default')) {
-          const copy = response.clone();
-          cache.put(cacheKey, copy).catch(function () {});
-        }
-        return response;
-      }).catch(function () {
-        if (isNavigation) {
-          return cache.match(indexKey).then(function (hit) {
-            if (hit) return hit;
-            return new Response(
-              '<!doctype html><meta charset="utf-8"><title>Offline</title><p>Offline</p>',
-              { status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8' } }
-            );
-          });
-        }
-        return new Response('Offline', {
-          status: 503, statusText: 'Offline',
-          headers: { 'Content-Type': 'text/plain; charset=utf-8' }
-        });
+  // Network-first: always try the live file so updates show up immediately.
+  return fetch(request).then(function (response) {
+    if (response && response.ok && (response.type === 'basic' || response.type === 'default')) {
+      const copy = response.clone();
+      caches.open(CACHE_NAME).then(function (cache) {
+        return cache.put(cacheKey, copy);
+      }).catch(function () {});
+    }
+    return response;
+  }).catch(function () {
+    // Offline (or network failure): serve the cached app shell / asset.
+    return caches.open(CACHE_NAME).then(function (cache) {
+      const lookup = isNavigation
+        ? cache.match(indexKey)
+        : cache.match(request, { ignoreSearch: true });
+      return lookup.then(function (cached) {
+        if (cached) return cached;
+        return offlineFallback(isNavigation, indexKey);
       });
     });
   });

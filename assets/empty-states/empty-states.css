@@ -1,0 +1,247 @@
+/* ==========================================================================
+   empty-states.css — پک مینیمال Empty State برای mehdi-apps
+   --------------------------------------------------------------------------
+   • روشن: Swiss Paper  (کاغذ گرم #FAF9F6 · جوهر #141413 · سطح #FFFFFF)
+   • تیره : Obsidian Calm (ابسیدین #0B0D10 · سطح #12161C · مه #F2F4F7)
+   • ۶ پالت امضای تأییدشده با [data-accent] (همان مقادیر hub.css v3):
+       finance · life · learn · tools · health · play
+   • SVGها ۲۴۰×۱۶۰ و فقط با ارجاع به CSS variableها رنگ می‌گیرند؛
+     برای استفادهٔ درون‌خطی (inline) یا دموی همین پک.
+   • همهٔ فاصله‌ها با خصوصیت‌های منطقی (inline/block) → RTL/LTR-safe.
+   • بدون هیچ فونت/منبع خارجی؛ فونت Vazirmatn محلی است.
+   ========================================================================== */
+
+/* ---------------------------------------------------------------- 1) توکن‌های پوسته */
+:root,
+[data-theme="light"],
+[data-theme-preview="light"] {
+  color-scheme: light;
+
+  /* سطوح و متن — Swiss Paper */
+  --es-bg: #FAF9F6;
+  --es-surface: #FFFFFF;
+  --es-surface-2: #F3F1EB;
+  --es-border: #E8E5DE;
+  --es-border-strong: #D9D5CC;
+  --es-ink: #141413;
+  --es-ink-2: #3F3F3A;
+  --es-muted: #6B6B66;
+
+  /* قلم SVG */
+  --es-line: #141413;
+  --es-line-2: #6B6B66;
+  --es-dot: #E8E5DE;
+
+  /* پالت امضای دسته‌ها — روشن */
+  --es-finance: #059669;  --es-finance-rgb: 5, 150, 105;    --es-finance-ink: #047857;
+  --es-life: #D97706;     --es-life-rgb: 217, 119, 6;      --es-life-ink: #97570A;
+  --es-learn: #4F46E5;    --es-learn-rgb: 79, 70, 229;     --es-learn-ink: #4338CA;
+  --es-tools: #2563EB;    --es-tools-rgb: 37, 99, 235;     --es-tools-ink: #1D4ED8;
+  --es-health: #0D9488;   --es-health-rgb: 13, 148, 136;   --es-health-ink: #0F766E;
+  --es-play: #9333EA;     --es-play-rgb: 147, 51, 234;     --es-play-ink: #7E22CE;
+
+  /* اکسنت دوم فقط برای مالی (اسکناس آبی) */
+  --es-finance-2: #2563EB; --es-finance-2-rgb: 37, 99, 235;
+
+  --es-accent-soft-a: .12;
+  --es-shadow-card: 0 1px 2px rgba(20, 20, 19, .04), 0 10px 26px -18px rgba(20, 20, 19, .18);
+}
+
+:root[data-theme="dark"],
+[data-theme="dark"],
+[data-theme-preview="dark"] {
+  color-scheme: dark;
+
+  /* سطوح و متن — Obsidian Calm */
+  --es-bg: #0B0D10;
+  --es-surface: #12161C;
+  --es-surface-2: #171C24;
+  --es-border: rgba(255, 255, 255, .09);
+  --es-border-strong: rgba(255, 255, 255, .16);
+  --es-ink: #F2F4F7;
+  --es-ink-2: #C7D0DC;
+  --es-muted: #8A94A6;
+
+  /* قلم SVG */
+  --es-line: #F2F4F7;
+  --es-line-2: #8A94A6;
+  --es-dot: rgba(255, 255, 255, .10);
+
+  /* پالت امضای دسته‌ها — تیره (همان hub.css v3) */
+  --es-finance: #34D399;  --es-finance-rgb: 52, 211, 153;  --es-finance-ink: #6EE7B7;
+  --es-life: #F6C57B;     --es-life-rgb: 246, 197, 123;    --es-life-ink: #F6C57B;
+  --es-learn: #A5B4FC;    --es-learn-rgb: 165, 180, 252;   --es-learn-ink: #C7D2FE;
+  --es-tools: #93C5FD;    --es-tools-rgb: 147, 197, 253;   --es-tools-ink: #BFDBFE;
+  --es-health: #5EEAD4;   --es-health-rgb: 94, 234, 212;   --es-health-ink: #99F6E4;
+  --es-play: #D8B4FE;     --es-play-rgb: 216, 180, 254;    --es-play-ink: #E9D5FF;
+
+  --es-finance-2: #93C5FD; --es-finance-2-rgb: 147, 197, 253;
+
+  --es-accent-soft-a: .16;
+  --es-shadow-card: none;
+}
+
+/* جایگزین بدون‌جاوااسکریپت: اگر data-theme تنظیم نشده بود، ترجیح سیستم */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --es-bg: #0B0D10;
+    --es-surface: #12161C;
+    --es-surface-2: #171C24;
+    --es-border: rgba(255, 255, 255, .09);
+    --es-border-strong: rgba(255, 255, 255, .16);
+    --es-ink: #F2F4F7;
+    --es-ink-2: #C7D0DC;
+    --es-muted: #8A94A6;
+    --es-line: #F2F4F7;
+    --es-line-2: #8A94A6;
+    --es-dot: rgba(255, 255, 255, .10);
+    --es-finance: #34D399;  --es-finance-rgb: 52, 211, 153;  --es-finance-ink: #6EE7B7;
+    --es-life: #F6C57B;     --es-life-rgb: 246, 197, 123;    --es-life-ink: #F6C57B;
+    --es-learn: #A5B4FC;    --es-learn-rgb: 165, 180, 252;   --es-learn-ink: #C7D2FE;
+    --es-tools: #93C5FD;    --es-tools-rgb: 147, 197, 253;   --es-tools-ink: #BFDBFE;
+    --es-health: #5EEAD4;   --es-health-rgb: 94, 234, 212;   --es-health-ink: #99F6E4;
+    --es-play: #D8B4FE;     --es-play-rgb: 216, 180, 254;    --es-play-ink: #E9D5FF;
+    --es-finance-2: #93C5FD; --es-finance-2-rgb: 147, 197, 253;
+    --es-accent-soft-a: .16;
+    --es-shadow-card: none;
+  }
+}
+
+/* ---------------------------------------------------------------- 2) نگاشت [data-accent] */
+[data-accent="finance"] { --es-accent: var(--es-finance); --es-accent-rgb: var(--es-finance-rgb); --es-accent-text: var(--es-finance-ink); --es-accent-2: var(--es-finance-2); }
+[data-accent="life"]    { --es-accent: var(--es-life);    --es-accent-rgb: var(--es-life-rgb);    --es-accent-text: var(--es-life-ink);    --es-accent-2: var(--es-life); }
+[data-accent="learn"]   { --es-accent: var(--es-learn);   --es-accent-rgb: var(--es-learn-rgb);   --es-accent-text: var(--es-learn-ink);   --es-accent-2: var(--es-learn); }
+[data-accent="tools"]   { --es-accent: var(--es-tools);   --es-accent-rgb: var(--es-tools-rgb);   --es-accent-text: var(--es-tools-ink);   --es-accent-2: var(--es-tools); }
+[data-accent="health"]  { --es-accent: var(--es-health);  --es-accent-rgb: var(--es-health-rgb);  --es-accent-text: var(--es-health-ink);  --es-accent-2: var(--es-health); }
+[data-accent="play"]    { --es-accent: var(--es-play);    --es-accent-rgb: var(--es-play-rgb);    --es-accent-text: var(--es-play-ink);    --es-accent-2: var(--es-play); }
+
+[data-accent] {
+  --es-accent-soft: rgba(var(--es-accent-rgb), var(--es-accent-soft-a));
+  --es-accent-soft-strong: rgba(var(--es-accent-rgb), calc(var(--es-accent-soft-a) * 1.9));
+  --es-accent-line: rgba(var(--es-accent-rgb), .30);
+}
+
+/* ---------------------------------------------------------------- 3) فونت محلی (اختیاری — اگر app خودش Vazirmatn دارد لازم نیست) */
+@font-face {
+  font-family: "Vazirmatn ES";
+  src: url("fonts/Vazirmatn-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Vazirmatn ES";
+  src: url("fonts/Vazirmatn-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---------------------------------------------------------------- 4) کامپوننت Empty State */
+.es-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding-block: 34px 30px;
+  padding-inline: 22px;
+  color: var(--es-ink);
+  font-family: "Vazirmatn", "Vazirmatn ES", system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.es-empty__art,
+svg.es-empty__art {
+  display: block;
+  inline-size: 240px;
+  max-inline-size: 100%;
+  block-size: auto;
+  margin-block-end: 12px;
+}
+
+.es-empty__title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.65;
+  color: var(--es-ink);
+  text-wrap: balance;
+}
+
+.es-empty__desc {
+  margin: 4px 0 0;
+  max-inline-size: 32ch;
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--es-muted);
+}
+
+/* دکمهٔ اصلی: کپسول اکسنت نرم — کنتراست AA در هر ۱۲ حالت (روشن/تیره × ۶ دسته) */
+.es-empty__action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-block-start: 16px;
+  padding: 8px 20px 9px;
+  border: 1px solid var(--es-accent-line, var(--es-border));
+  border-radius: 999px;
+  background: var(--es-accent-soft, var(--es-surface-2));
+  color: var(--es-accent-text, var(--es-ink));
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.5;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color .16s ease, border-color .16s ease, transform .12s ease;
+}
+.es-empty__action:hover { background: var(--es-accent-soft-strong, var(--es-surface-2)); border-color: var(--es-accent, var(--es-border-strong)); }
+.es-empty__action:active { transform: translateY(1px); }
+.es-empty__action:focus-visible { outline: 2px solid var(--es-accent, var(--es-ink)); outline-offset: 2px; }
+
+/* دکمهٔ کم‌رنگ متنی (اختیاری) */
+.es-empty__action--quiet {
+  background: transparent;
+  border-color: transparent;
+  color: var(--es-muted);
+  padding-inline: 10px;
+}
+.es-empty__action--quiet:hover { background: var(--es-surface-2); border-color: transparent; color: var(--es-ink); }
+
+/* کارتِ نمایشی برای دمو/پوستر */
+.es-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 22px;
+  border: 1px solid var(--es-border);
+  background: var(--es-surface);
+  box-shadow: var(--es-shadow-card);
+  overflow: hidden;
+}
+.es-card .es-empty { flex: 1; }
+
+/* صفحهٔ دمو */
+html, body { margin: 0; }
+html.es-page, body.es-page {
+  background: var(--es-bg);
+  color: var(--es-ink);
+  font-family: "Vazirmatn", "Vazirmatn ES", system-ui, sans-serif;
+}
+.es-shell { max-inline-size: 1160px; margin-inline: auto; padding: 28px 24px 48px; }
+.es-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-block-end: 22px; }
+.es-head h1 { margin: 0; font-size: 22px; font-weight: 700; line-height: 1.5; }
+.es-head p { margin: 4px 0 0; font-size: 13px; color: var(--es-muted); line-height: 1.8; }
+.es-seg { display: inline-flex; padding: 3px; border-radius: 999px; border: 1px solid var(--es-border); background: var(--es-surface); gap: 2px; }
+.es-seg button {
+  border: 0; background: transparent; color: var(--es-muted); cursor: pointer;
+  font: inherit; font-size: 12.5px; font-weight: 700; line-height: 1.5;
+  padding: 6px 14px; border-radius: 999px;
+}
+.es-seg button[aria-pressed="true"] { background: var(--es-surface-2); color: var(--es-ink); }
+.es-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; }
+.es-note { margin-block-start: 26px; font-size: 12.5px; color: var(--es-muted); line-height: 1.9; }
+.es-note code { direction: ltr; unicode-bidi: isolate; font-size: 12px; background: var(--es-surface-2); padding: 1px 6px; border-radius: 6px; }

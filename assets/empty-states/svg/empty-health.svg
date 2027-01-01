@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" width="240" height="160" fill="none" role="img" aria-label="تمرین یا عادتی برای امروز ثبت نشده">
+  <title>امروز هنوز تمرینی ثبت نشده</title>
+  <circle cx="120" cy="80" r="62" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="2 7" style="stroke:var(--es-dot,#E8E5DE)"/>
+  <!-- heart -->
+  <g stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--es-line,#141413)">
+    <path d="M120 116C96 98 74 84 74 62c0-15 11-26 25-26 9 0 17 5 21 14 4-9 12-14 21-14 14 0 25 11 25 26 0 22-22 36-46 54z" style="fill:var(--es-accent-soft,rgba(13,148,136,.11))"/>
+  </g>
+  <!-- pulse -->
+  <g stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--es-accent,#0D9488)">
+    <path d="M64 80h28l10-18 14 36 12-28 10 10h38"/>
+  </g>
+</svg>

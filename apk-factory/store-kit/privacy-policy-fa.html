@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="سیاست حفظ حریم خصوصی اپلیکیشن‌های آفلاین مهدی‌اپس — بدون جمع‌آوری داده، بدون سرور توسعه‌دهنده.">
+<title>سیاست حفظ حریم خصوصی — مهدی‌اپس</title>
+<style>
+  :root {
+    --paper: #F5F6F8;
+    --sheet: #FFFFFF;
+    --ink: #0B0D10;
+    --mute: #5B6472;
+    --line: rgba(11, 13, 16, 0.10);
+    --accent: #059669;
+    --accent-soft: rgba(5, 150, 105, 0.10);
+    --radius: 18px;
+    --shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 12px 32px -18px rgba(16, 24, 40, 0.18);
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #0B0D10;
+      --sheet: #14171C;
+      --ink: #F2F4F7;
+      --mute: #9AA3B2;
+      --line: rgba(255, 255, 255, 0.10);
+      --accent: #34D399;
+      --accent-soft: rgba(52, 211, 153, 0.12);
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 16px 40px -20px rgba(0, 0, 0, 0.7);
+      color-scheme: dark;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Vazirmatn", "SF Pro Arabic", "Segoe UI", Tahoma, system-ui, -apple-system, sans-serif;
+    font-size: 16px;
+    line-height: 1.95;
+    padding: env(safe-area-inset-top) max(16px, env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  }
+  .wrap { max-width: 760px; margin: 0 auto; }
+  header.hero { padding: 44px 4px 26px; }
+  .brand {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 13px; font-weight: 700; letter-spacing: 0.02em;
+    color: var(--accent); background: var(--accent-soft);
+    padding: 6px 12px; border-radius: 999px;
+  }
+  .brand .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+  h1 { font-size: clamp(26px, 5vw, 36px); line-height: 1.35; margin: 18px 0 10px; font-weight: 800; letter-spacing: -0.01em; }
+  .lead { color: var(--mute); font-size: 16px; margin: 0; max-width: 58ch; }
+  .meta { margin-top: 18px; font-size: 13px; color: var(--mute); display: flex; flex-wrap: wrap; gap: 8px 18px; }
+  .meta span { display: inline-flex; align-items: center; gap: 6px; }
+  .meta b { color: var(--ink); font-weight: 700; }
+  .card {
+    background: var(--sheet); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 22px 22px; margin: 14px 0; box-shadow: var(--shadow);
+  }
+  .card h2 { font-size: 18px; margin: 0 0 8px; font-weight: 800; display: flex; align-items: center; gap: 10px; }
+  .card h2 .num {
+    flex: none; width: 28px; height: 28px; border-radius: 9px; display: inline-grid; place-items: center;
+    background: var(--accent-soft); color: var(--accent); font-size: 13px; font-weight: 800;
+  }
+  .card p { margin: 0 0 8px; }
+  .card p:last-child { margin-bottom: 0; }
+  .card ul { margin: 6px 0 4px; padding: 0; list-style: none; }
+  .card li { position: relative; padding-inline-start: 22px; margin: 6px 0; }
+  .card li::before {
+    content: ""; position: absolute; inset-inline-start: 4px; top: 0.82em;
+    width: 7px; height: 7px; border-radius: 2px; background: var(--accent); transform: translateY(-50%) rotate(45deg);
+  }
+  .highlight {
+    background: var(--accent-soft); border: 1px solid transparent; border-radius: var(--radius);
+    padding: 18px 20px; margin: 18px 0; font-weight: 700; font-size: 17px;
+  }
+  .muted { color: var(--mute); font-size: 14px; }
+  a { color: var(--accent); text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--accent) 40%, transparent); }
+  a:hover { border-bottom-color: var(--accent); }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9em; direction: ltr; unicode-bidi: embed; background: var(--accent-soft); padding: 1px 6px; border-radius: 6px; }
+  footer { padding: 28px 4px 0; color: var(--mute); font-size: 13px; text-align: center; }
+  footer .rule { height: 1px; background: var(--line); margin-bottom: 18px; }
+  @media print {
+    body { background: #fff; color: #000; padding: 0; }
+    .card { box-shadow: none; break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <span class="brand"><span class="dot"></span> مهدی‌اپس · mehdi-apps</span>
+    <h1>سیاست حفظ حریم خصوصی</h1>
+    <p class="lead">این سیاست برای همهٔ اپلیکیشن‌های اندرویدی مجموعهٔ «مهدی‌اپس» (mehdi-apps) است؛ اپ‌هایی مانند دخل‌وخرج ماهانه، فیلم و سریال، راهنمای PMBOK ویرایش هشتم، معلم آفلاین ارشد IT، فاکتور و پیش‌فاکتور، تقویم سه‌گانه و سایر ابزارهای آفلاین این مجموعه.</p>
+    <div class="meta">
+      <span>آخرین به‌روزرسانی: <b>۱۱ دی ۱۴۰۵ (۱ ژانویه ۲۰۲۷)</b></span>
+      <span>وبگاه: <b><a href="https://mehdiaskari.ir" rel="noopener">mehdiaskari.ir</a></b></span>
+    </div>
+  </header>
+
+  <div class="highlight">
+    خلاصهٔ یک‌خطی: اپ‌های ما ۱۰۰٪ آفلاین‌اند؛ هیچ داده‌ای به سرور توسعه‌دهنده ارسال نمی‌شود و هیچ اطلاعاتی از شما جمع‌آوری، ردیابی یا به هیچ سروری منتقل نمی‌شود.
+  </div>
+
+  <section class="card">
+    <h2><span class="num">۱</span> چه اطلاعاتی جمع‌آوری می‌کنیم؟</h2>
+    <p><strong>هیچ.</strong> اپ‌های این مجموعه هیچ حساب کاربری، ثبت‌نام، شناسهٔ تبلیغاتی، ابزار تحلیلی (Analytics)، کرش‌ریپورت آنلاین یا SDK ردیابی ندارند. ما نام، شمارهٔ تماس، ایمیل، موقعیت مکانی، مخاطبین یا فایل‌های شما را دریافت نمی‌کنیم.</p>
+    <p>اپ‌ها برای کارکرد خود به هیچ اتصال اینترنتی نیاز ندارند و نسخه‌های پیش‌فرض حتی مجوز <code>INTERNET</code> هم درخواست نمی‌کنند.</p>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">۲</span> داده‌های شما کجا ذخیره می‌شود؟</h2>
+    <p>هر چیزی که در اپ وارد یا ثبت می‌کنید (مثل تراکنش‌های مالی، لیست فیلم‌ها، یادداشت‌ها یا پیش‌نویس فاکتورها) فقط روی همان دستگاه شما و در فضای ذخیره‌سازی محلی اپ (IndexedDB یا localStorage) نگهداری می‌شود و هیچ نسخه‌ای از آن نزد ما یا شخص دیگری نیست.</p>
+    <ul>
+      <li>حذف اپ توسط شما = حذف کامل داده‌های محلی همان اپ.</li>
+      <li>اگر پشتیبان‌گیری سیستم‌عامل اندروید فعال باشد، سیستم می‌تواند از دادهٔ محلی اپ در حساب پشتیبان خودِ دستگاه شما نسخه بگیرد؛ این پشتیبان در کنترل خود شما و سیستم‌عامل است و ما به آن دسترسی نداریم.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">۳</span> مجوزهای دستگاه</h2>
+    <p>اپ‌های آفلاین این مجموعه هیچ مجوز حساسی (مکان، دوربین، میکروفون، مخاطبین، حافظه) یا مجوز اینترنت درخواست نمی‌کنند. اگر اپی در آینده برای یک قابلیت مشخص به مجوزی نیاز داشته باشد، پیش از استفاده از آن قابلیت، توضیح داده می‌شود و فقط با انتخاب شما فعال می‌شود.</p>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">۴</span> همگام‌سازی اختیاری (WebDAV شخصی یا فایل دستی)</h2>
+    <p>در برخی اپ‌ها ممکن است قابلیت همگام‌سازی اختیاری وجود داشته باشد. این قابلیت <strong>به‌صورت پیش‌فرض خاموش است</strong> و تا وقتی خودتان آن را فعال نکنید هیچ درخواست شبکه‌ای انجام نمی‌شود.</p>
+    <ul>
+      <li>اگر آن را فعال کنید، داده‌ها فقط بین دستگاه شما و <strong>سرور شخصی خود شما</strong> (مثلاً Nextcloud/ownCloud شخصی‌تان) یا فایلی که خودتان در Google Drive خودتان ذخیره می‌کنید جابه‌جا می‌شود.</li>
+      <li>آدرس سرور، نام کاربری و رمز را خودتان وارد می‌کنید؛ این اطلاعات فقط در حافظهٔ همان دستگاه می‌ماند و برای ما ارسال یا ذخیره نمی‌شود.</li>
+      <li>توسعه‌دهنده هیچ سروری برای همگام‌سازی ندارد و به داده‌های شما دسترسی ندارد.</li>
+      <li>برای استفاده از این قابلیت، اپ باید نسخه‌ای باشد که مجوز اینترنت دارد؛ در غیر این صورت همگام‌سازی غیرفعال می‌ماند.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">۵</span> تبلیغات و اشتراک‌گذاری با اشخاص ثالث</h2>
+    <p>هیچ تبلیغاتی در اپ‌ها نمایش داده نمی‌شود و هیچ داده‌ای با شرکت‌های ثالث، شبکه‌های تبلیغاتی یا کارگزاران داده به اشتراک گذاشته نمی‌شود. تنها لینک‌های خارجی موجود در اپ‌ها (مثل پیوند به وبگاه <a href="https://mehdiaskari.ir" rel="noopener">mehdiaskari.ir</a>) زمانی باز می‌شوند که خودتان روی آن‌ها بزنید و در مرورگر دستگاه باز می‌شوند.</p>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">۶</span> امنیت و نگهداری داده</h2>
+    <p>چون داده‌ای از دستگاه خارج نمی‌شود، سطح حملهٔ آنلاین وجود ندارد. داده‌های محلی در محدودهٔ امن خود اپ روی دستگاه ذخیره می‌شوند. شما می‌توانید هر زمان با پاک‌کردن دادهٔ اپ در تنظیمات اندروید یا حذف اپ، همهٔ اطلاعات محلی را پاک کنید. برای داده‌های مهم (مثل حساب‌های مالی) توصیه می‌کنیم از قابلیت پشتیبان‌گیری/خروجی فایل خود اپ یا پشتیبان‌گیری سیستم‌عامل استفاده کنید.</p>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">۷</span> کودکان</h2>
+    <p>اپ‌های این مجموعه محتوای نامناسب ندارند و هیچ اطلاعاتی از هیچ کاربری، از جمله کودکان زیر ۱۳ سال، جمع‌آوری نمی‌کنند.</p>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">۸</span> تغییرات این سیاست</h2>
+    <p>اگر در آینده ویژگی‌ای اضافه شود که به این سیاست مربوط باشد، متن این صفحه پیش از انتشار آن ویژگی به‌روزرسانی می‌شود و تاریخ «آخرین به‌روزرسانی» در بالای صفحه تغییر می‌کند. نسخهٔ فعلی همواره در همین آدرس در دسترس است.</p>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">۹</span> تماس با ما</h2>
+    <p>برای هر پرسش یا پیشنهادی دربارهٔ حریم خصوصی، از راه وبگاه <a href="https://mehdiaskari.ir" rel="noopener">mehdiaskari.ir</a> با ما در ارتباط باشید. چون هیچ داده‌ای جمع‌آوری نمی‌کنیم، حذف داده‌های شما نیز در اختیار خودتان است و نیازی به درخواست از ما ندارد.</p>
+  </section>
+
+  <footer>
+    <div class="rule"></div>
+    <p>© ۱۴۰۵ مهدی‌اپس · ساخته‌شده برای کار در دنیای آفلاین · <a href="https://mehdiaskari.ir" rel="noopener">mehdiaskari.ir</a></p>
+  </footer>
+</div>
+</body>
+</html>

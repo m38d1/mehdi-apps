@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_ars_title">معلم آفلاین ارشد IT</string>
+    <string name="widget_ars_badge">IT</string>
+    <string name="widget_ars_due_label">کارت سررسید لایتنر</string>
+    <string name="widget_ars_streak_fmt">%1$s روز پیوسته</string>
+    <string name="widget_ars_week_label">پیشرفت هفته</string>
+    <string name="widget_ars_week_value_fmt">%1$s٪</string>
+    <string name="widget_ars_week_sub_fmt">%1$s از %2$s روز</string>
+    <string name="widget_ars_quick">شروع ۱۰ دقیقه‌ای</string>
+    <string name="widget_ars_desc">کارت‌های سررسید لایتنر و پیشرفت مطالعهٔ هفته</string>
+    <string name="widget_empty">—</string>
+</resources>

@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F5F6F8">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="description" content="جعبۀ نجات آفلاین — داشبورد آمادگی برای قطعی اینترنت: چک‌لیست، سرویس‌های شبکهٔ محلی، راهنمای سریع قطعی و OpenWrt، اپ‌های آفلاین و برگهٔ اضطراری چاپی. ۱۰۰٪ آفلاین.">
+  <title>جعبۀ نجات آفلاین | آمادگی برای قطعی اینترنت</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234458BE'/%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='4' stroke-linecap='round'%3E%3Cpath d='M32 34v16'/%3E%3Cpath d='M24 50h16'/%3E%3Ccircle cx='32' cy='30' r='4'/%3E%3Cpath d='M22 22a13 13 0 0 0 0 16'/%3E%3Cpath d='M42 22a13 13 0 0 1 0 16'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <script id="theme-boot">
+    (function () {
+      try {
+        var m = null;
+        try { m = localStorage.getItem('panel_theme'); } catch (e) {}
+        if (!m || ['light', 'dark', 'system'].indexOf(m) === -1) m = 'system';
+        var dark = m === 'dark' || (m === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+        var r = document.documentElement;
+        r.setAttribute('data-theme', dark ? 'dark' : 'light');
+        r.style.colorScheme = dark ? 'dark' : 'light';
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="components.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <symbol id="i-tower" viewBox="0 0 24 24"><path d="M12 12v8.5"/><path d="M8.5 20.5h7"/><circle cx="12" cy="10.5" r="2"/><path d="M8.4 6.4a5.8 5.8 0 0 0 0 8.2"/><path d="M15.6 6.4a5.8 5.8 0 0 1 0 8.2"/><path d="M5.3 3.4a10.4 10.4 0 0 0 0 14.2"/><path d="M18.7 3.4a10.4 10.4 0 0 1 0 14.2"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2.5"/><path d="M15.5 8.5V6.5A2.5 2.5 0 0 0 13 4H6.5A2.5 2.5 0 0 0 4 6.5V13A2.5 2.5 0 0 0 6.5 15.5h2"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L18.5 9.5a2.1 2.1 0 0 0-3-3L5 17v3Z"/><path d="M13.5 6.5l3 3"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M9.5 7V4.5h5V7"/><path d="M6.5 7l.9 12.5h9.2L17.5 7"/><path d="M10 11v5M14 11v5"/></symbol>
+  <symbol id="i-printer" viewBox="0 0 24 24"><path d="M7 8V4h10v4"/><rect x="4" y="8" width="16" height="8.5" rx="2"/><path d="M8 16.5h8V20H8z"/></symbol>
+  <symbol id="i-open" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 13.5V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4.5"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5"/><path d="M4 4.5v4h4"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/><path d="M5 19.5h14"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15.5V5"/><path d="m7.5 9.5 4.5-4.5 4.5 4.5"/><path d="M5 19.5h14"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2.1M12 19.1v2.1M4.9 4.9l1.5 1.5M17.6 17.6l1.5 1.5M2.8 12h2.1M19.1 12h2.1M4.9 19.1l1.5-1.5M17.6 6.4l1.5-1.5"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.3A8.2 8.2 0 1 1 9.7 4a6.6 6.6 0 0 0 10.3 10.3Z"/></symbol>
+  <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12" rx="2.5"/><path d="M8.5 20h7M12 16.5V20"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.2 12h17.6"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18Z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.2c0 4.6-3.1 8.2-7.5 9.8-4.4-1.6-7.5-5.2-7.5-9.8V6L12 3Z"/><path d="m8.8 12 2.2 2.2 4.2-4.4"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 4 3.5 19.5h17L12 4Z"/><path d="M12 10v4.5"/><path d="M12 17.2v.2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3 5.5 13.5h5L11 21l7.5-10.5h-5L13 3Z"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10.5 13.5a4 4 0 0 0 5.6 0l2.8-2.8a4 4 0 0 0-5.6-5.6l-1.3 1.3"/><path d="M13.5 10.5a4 4 0 0 0-5.6 0l-2.8 2.8a4 4 0 0 0 5.6 5.6l1.3-1.3"/></symbol>
+</svg>
+
+<a class="skip-link" href="#main">پرش به محتوای اصلی</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="#top" aria-label="جعبۀ نجات آفلاین — بالای صفحه">
+      <span class="brand-mark" aria-hidden="true"><svg class="icon" focusable="false"><use href="#i-tower"/></svg></span>
+      <span class="brand-text">
+        <span class="brand-title">جعبۀ نجات آفلاین</span>
+        <span class="brand-sub">آمادگی برای قطعی اینترنت</span>
+      </span>
+    </a>
+
+    <nav class="site-nav" aria-label="بخش‌های داشبورد">
+      <a class="nav-link" href="#readiness">آمادگی</a>
+      <a class="nav-link" href="#services">سرویس‌های محلی</a>
+      <a class="nav-link" href="#playbook">راهنمای بحران</a>
+      <a class="nav-link" href="#apps">اپ‌های آفلاین</a>
+    </nav>
+
+    <div class="header-actions">
+      <button type="button" class="btn btn--secondary btn--sm" id="printBtn" aria-label="چاپ برگهٔ اضطراری" title="چاپ برگهٔ اضطراری">
+        <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-printer"/></svg>
+        <span class="print-btn-label">چاپ</span>
+      </button>
+      <div class="segmented" id="theme-switch" role="group" aria-label="انتخاب پوسته">
+        <button type="button" class="segmented__btn" data-theme-mode="light" aria-pressed="false">روشن</button>
+        <button type="button" class="segmented__btn" data-theme-mode="dark" aria-pressed="false">تیره</button>
+        <button type="button" class="segmented__btn" data-theme-mode="system" aria-pressed="true">سیستم</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="container" tabindex="-1">
+
+  <!-- ۱) وضعیت سریع و امتیاز آمادگی -->
+  <section class="page-section" id="readiness" aria-labelledby="readiness-title">
+    <div class="section-head">
+      <p class="section-kicker">وضعیت سریع</p>
+      <h2 class="section-title" id="readiness-title">چقدر برای قطعی اینترنت آماده‌ای؟</h2>
+      <p class="section-desc">موارد انجام‌شده را تیک بزن؛ امتیاز آمادگی، وضعیت و برگهٔ اضطراری چاپی خودکار به‌روز می‌شوند. همه‌چیز فقط در همین مرورگر ذخیره می‌شود.</p>
+    </div>
+
+    <div class="readiness-grid">
+      <article class="card score-card" aria-labelledby="score-label">
+        <div class="score-card__head">
+          <div>
+            <p class="score-card__label" id="score-label">امتیاز آمادگی</p>
+            <p class="score" aria-hidden="true"><span id="scoreValue" class="tnum">۰</span><span class="score__unit">٪</span></p>
+          </div>
+          <span class="badge badge--warning" id="scoreBadge"><span class="badge__dot"></span><span id="scoreBadgeText">نیازمند اقدام</span></span>
+        </div>
+        <div class="progress" id="scoreProgress" role="progressbar" aria-label="امتیاز آمادگی" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="۰٪">
+          <div class="progress__bar" id="scoreBar"></div>
+        </div>
+        <p class="score-card__summary" id="scoreSummary" aria-live="polite">۰ از ۵ مورد انجام شده</p>
+        <p class="score-card__date muted" id="todayLabel"></p>
+      </article>
+
+      <article class="card checklist-card" aria-labelledby="checklist-title">
+        <div class="card__header">
+          <div>
+            <h3 class="card__title" id="checklist-title">چک‌لیست آمادگی</h3>
+            <p class="card__desc">هر مورد را که انجام دادی تیک بزن. می‌توانی مورد دلخواه هم اضافه کنی.</p>
+          </div>
+        </div>
+        <ul class="checklist" id="checklist"></ul>
+        <form class="add-row" id="addChecklistForm" novalidate>
+          <label class="sr-only" for="newCheckText">مورد جدید چک‌لیست</label>
+          <input class="input" id="newCheckText" type="text" maxlength="90" placeholder="افزودن مورد دلخواه…" autocomplete="off">
+          <button class="btn btn--secondary" type="submit">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg>
+            افزودن
+          </button>
+        </form>
+      </article>
+    </div>
+
+    <article class="card backup-card" aria-labelledby="backup-title">
+      <div class="backup-card__text">
+        <h3 class="card__title" id="backup-title">پشتیبان‌گیری و بازیابی</h3>
+        <p class="card__desc">چک‌لیست، سرویس‌ها و مسیر اپ‌ها را در یک فایل JSON نگه دار و روی همین دستگاه یا دستگاه دیگر بازیابی کن.</p>
+      </div>
+      <div class="cluster backup-card__actions">
+        <button type="button" class="btn btn--secondary" id="exportBtn">
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-download"/></svg>
+          خروجی JSON
+        </button>
+        <button type="button" class="btn btn--secondary" id="importBtn">
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-upload"/></svg>
+          بازیابی از فایل
+        </button>
+        <button type="button" class="btn btn--ghost" id="resetAllBtn">
+          <svg class="icon icon--directional" aria-hidden="true" focusable="false"><use href="#i-reset"/></svg>
+          بازنشانی به پیش‌فرض
+        </button>
+      </div>
+      <input type="file" id="importFile" accept=".json,application/json" hidden>
+    </article>
+  </section>
+
+  <!-- ۲) سرویس‌ها و لینک‌های شبکهٔ محلی -->
+  <section class="page-section" id="services" aria-labelledby="services-title">
+    <div class="section-head section-head--row">
+      <div>
+        <p class="section-kicker">شبکهٔ محلی</p>
+        <h2 class="section-title" id="services-title">سرویس‌ها و لینک‌های محلی</h2>
+        <p class="section-desc">نشانی‌های پیش‌فرض فقط نمونه‌اند؛ با «ویرایش» نشانی واقعی شبکهٔ خانه‌ات را بگذار. همه در همین مرورگر ذخیره می‌شوند.</p>
+      </div>
+      <button type="button" class="btn btn--primary" id="addServiceBtn">
+        <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg>
+        افزودن سرویس
+      </button>
+    </div>
+    <div class="cards-grid" id="servicesGrid"></div>
+    <div class="empty" id="servicesEmpty" hidden>
+      <span class="empty__icon" aria-hidden="true"><svg class="icon" focusable="false"><use href="#i-globe"/></svg></span>
+      <h4 class="empty__title">هنوز سرویسی ثبت نشده</h4>
+      <p class="empty__text">اولین نشانی محلی مثل پنل روتر یا فایل‌سرور را اضافه کن.</p>
+      <button type="button" class="btn btn--secondary btn--sm" id="servicesEmptyAddBtn">افزودن سرویس</button>
+    </div>
+  </section>
+
+  <!-- ۳) راهنمای سریع قطعی و OpenWrt -->
+  <section class="page-section" id="playbook" aria-labelledby="playbook-title">
+    <div class="section-head">
+      <p class="section-kicker">راهنمای بحران</p>
+      <h2 class="section-title" id="playbook-title">راهنمای سریع قطعی و OpenWrt</h2>
+      <p class="section-desc">قدم‌های کوتاه و عملی برای پنج دقیقهٔ اول قطعی، کار ایمن با OpenWrt و ادامهٔ زندگی روی شبکهٔ محلی. دستورها را با یک کلیک کپی کن.</p>
+    </div>
+    <div class="card playbook-card">
+      <div class="tabs" id="playbookTabs">
+        <div class="tabs__list" role="tablist" aria-label="راهنماهای بحران" id="playbookTablist"></div>
+        <div id="playbookPanels"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ۴) اپ‌های آفلاین -->
+  <section class="page-section" id="apps" aria-labelledby="apps-title">
+    <div class="section-head section-head--row">
+      <div>
+        <p class="section-kicker">اپ‌های آفلاین</p>
+        <h2 class="section-title" id="apps-title">اپ‌های آفلاین همراه</h2>
+        <p class="section-desc">مسیرها نسبی‌اند؛ اگر پوشه‌ها را جابه‌جا کردی از «ویرایش مسیرها» اصلاحشان کن.</p>
+      </div>
+      <button type="button" class="btn btn--secondary" id="editAppsBtn">
+        <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-edit"/></svg>
+        ویرایش مسیرها
+      </button>
+    </div>
+    <div class="cards-grid" id="appsGrid"></div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container site-footer__inner">
+    <p>ساخته‌شده برای روزهای بی‌اینترنت · ۱۰۰٪ آفلاین · بدون هیچ درخواست خارجی</p>
+    <p class="site-footer__link">
+      <a href="https://mehdiaskari.ir" target="_blank" rel="noopener noreferrer"><bdi dir="ltr">mehdiaskari.ir</bdi></a>
+    </p>
+  </div>
+</footer>
+
+<!-- برگهٔ اضطراری چاپی (فقط در حالت چاپ دیده می‌شود) -->
+<div class="print-sheet" id="printSheet" aria-hidden="true"></div>
+
+<!-- دیالوگ افزودن / ویرایش سرویس -->
+<dialog class="modal" id="serviceDialog" aria-labelledby="serviceDialogTitle">
+  <form id="serviceForm" novalidate>
+    <div class="modal__header">
+      <div>
+        <h2 class="modal__title" id="serviceDialogTitle">افزودن سرویس</h2>
+        <p class="modal__desc" id="serviceDialogDesc">نشانی محلی سرویس را وارد کن.</p>
+      </div>
+      <button type="button" class="modal__close" data-close aria-label="بستن">
+        <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-x"/></svg>
+      </button>
+    </div>
+    <div class="modal__body stack">
+      <div class="field">
+        <label class="label" for="svcName">نام سرویس</label>
+        <input class="input" id="svcName" type="text" maxlength="60" autocomplete="off" placeholder="مثلاً NAS / فایل‌سرور" aria-describedby="svcNameErr">
+        <p class="error-text" id="svcNameErr" hidden>نام سرویس را بنویس.</p>
+      </div>
+      <div class="field">
+        <label class="label" for="svcUrl">نشانی (URL)</label>
+        <input class="input input--ltr" id="svcUrl" type="text" maxlength="300" autocomplete="off" spellcheck="false" placeholder="http://192.168.1.1" aria-describedby="svcUrlHelp svcUrlErr">
+        <p class="help-text" id="svcUrlHelp">اگر فقط IP بنویسی، <bdi dir="ltr">http://</bdi> خودکار اضافه می‌شود.</p>
+        <p class="error-text" id="svcUrlErr" hidden>نشانی معتبر نیست؛ نمونه: <bdi dir="ltr">http://192.168.1.10</bdi></p>
+      </div>
+      <div class="field">
+        <label class="label" for="svcNote">توضیح <span class="label__optional">(اختیاری)</span></label>
+        <textarea class="textarea" id="svcNote" rows="2" maxlength="160" placeholder="یادداشت کوتاه دربارهٔ این سرویس"></textarea>
+      </div>
+    </div>
+    <div class="modal__footer">
+      <button type="button" class="btn btn--secondary" data-close>انصراف</button>
+      <button type="submit" class="btn btn--primary" id="serviceSubmitBtn">ذخیره</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- دیالوگ تأیید عمومی -->
+<dialog class="modal" id="confirmDialog" aria-labelledby="confirmTitle">
+  <div class="modal__header">
+    <div>
+      <h2 class="modal__title" id="confirmTitle">تأیید</h2>
+      <p class="modal__desc" id="confirmDesc"></p>
+    </div>
+    <button type="button" class="modal__close" data-close aria-label="بستن">
+      <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-x"/></svg>
+    </button>
+  </div>
+  <div class="modal__body">
+    <p id="confirmText"></p>
+  </div>
+  <div class="modal__footer">
+    <button type="button" class="btn btn--secondary" data-close>انصراف</button>
+    <button type="button" class="btn btn--danger" id="confirmOkBtn">تأیید</button>
+  </div>
+</dialog>
+
+<!-- دیالوگ ویرایش مسیر اپ‌های آفلاین -->
+<dialog class="modal modal--wide" id="appsDialog" aria-labelledby="appsDialogTitle">
+  <form id="appsForm" novalidate>
+    <div class="modal__header">
+      <div>
+        <h2 class="modal__title" id="appsDialogTitle">ویرایش مسیر اپ‌های آفلاین</h2>
+        <p class="modal__desc">مسیر نسبی یا مطلق صفحهٔ هر اپ را وارد کن.</p>
+      </div>
+      <button type="button" class="modal__close" data-close aria-label="بستن">
+        <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-x"/></svg>
+      </button>
+    </div>
+    <div class="modal__body">
+      <div class="stack" id="appsFormRows"></div>
+    </div>
+    <div class="modal__footer modal__footer--split">
+      <button type="button" class="btn btn--ghost" id="appsResetBtn">
+        <svg class="icon icon--directional" aria-hidden="true" focusable="false"><use href="#i-reset"/></svg>
+        بازگشت به مسیرهای پیش‌فرض
+      </button>
+      <span class="modal__footer-actions">
+        <button type="button" class="btn btn--secondary" data-close>انصراف</button>
+        <button type="submit" class="btn btn--primary">ذخیره</button>
+      </span>
+    </div>
+  </form>
+</dialog>
+
+<noscript>
+  <div class="container noscript-note">برای نمایش چک‌لیست و ذخیرهٔ تغییرات، جاوااسکریپت را فعال کن.</div>
+</noscript>
+
+<script src="rtl-utils.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+# خروجی ساخت — هرگز کامیت نشود
+build/
+dist/
+node_modules/
+
+# کلیدها و رمزها — هرگز کامیت نشود
+*.jks
+*.keystore
+*.b64
+keystore.properties
+.signing/
+.env
+.env.*
+
+# سیستم‌عامل / ادیتور
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

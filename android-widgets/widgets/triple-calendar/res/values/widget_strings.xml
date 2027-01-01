@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_cal_title">تقویم سه‌گانه</string>
+    <string name="widget_cal_badge">ت</string>
+    <string name="widget_cal_greg_label">میلادی</string>
+    <string name="widget_cal_hijri_label">قمری</string>
+    <string name="widget_cal_desc">امروز به شمسی، میلادی و قمری + رویداد پیش‌رو</string>
+    <string name="widget_empty">—</string>
+</resources>

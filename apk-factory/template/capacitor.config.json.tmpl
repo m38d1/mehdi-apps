@@ -1,0 +1,36 @@
+{
+  "appId": "{{APP_ID}}",
+  "appName": "{{APP_NAME_FA_JSON}}",
+  "webDir": "www",
+  "backgroundColor": "{{SPLASH_BG_LIGHT}}",
+  "loggingBehavior": "none",
+  "zoomEnabled": false,
+  "initialFocus": true,
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": false,
+    "webContentsDebuggingEnabled": false,
+    "loggingBehavior": "none",
+    "backgroundColor": "{{SPLASH_BG_LIGHT}}"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 350,
+      "launchAutoHide": true,
+      "launchFadeOutDuration": 150,
+      "backgroundColor": "{{SPLASH_BG_LIGHT}}",
+      "androidScaleType": "CENTER_CROP",
+      "showSpinner": false,
+      "splashFullScreen": true,
+      "splashImmersive": false
+    },
+    "SystemBars": {
+      "insetsHandling": "css",
+      "initialViewportFitValueHint": "cover",
+      "style": "DEFAULT"
+    }
+  }
+}

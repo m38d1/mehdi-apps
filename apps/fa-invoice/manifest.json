@@ -1,0 +1,35 @@
+{
+  "id": "./",
+  "name": "فاکتور آفلاین فارسی — فاکتور و پیش‌فاکتور",
+  "short_name": "فاکتور آفلاین",
+  "description": "ساخت فاکتور فروش و پیش‌فاکتور فارسی، ۱۰۰٪ آفلاین: محاسبهٔ خودکار مبلغ، تخفیف و مالیات، مبلغ به حروف، لینک پرداخت و خروجی چاپ A4.",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f5f6f8",
+  "theme_color": "#4458be",
+  "categories": ["business", "productivity", "finance"],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

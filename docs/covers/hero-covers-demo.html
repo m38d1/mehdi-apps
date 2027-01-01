@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>کاورهای ۳بعدی مات — ۷ اپ اصلی mehdi-apps</title>
+<link rel="stylesheet" href="../../assets/hero-card.css">
+<style>
+:root{
+  --page-bg:#0B0E13; --page-fg:#F3F5F8; --page-muted:#94A3B8;
+  --page-line:rgba(255,255,255,0.08); --page-foot:#64748B;
+}
+[data-theme="light"]{
+  --page-bg:#F6F4EE; --page-fg:#12161F; --page-muted:#5B6474;
+  --page-line:rgba(15,23,42,0.10); --page-foot:#7A8494;
+}
+*{box-sizing:border-box;}
+html{background:var(--page-bg);}
+body{
+  font-family:Vazirmatn,"Segoe UI",Tahoma,sans-serif;
+  background:var(--page-bg); color:var(--page-fg);
+  margin:0; padding:40px; width:1080px;
+  display:flex; flex-direction:column; gap:24px;
+  transition:background .25s ease,color .25s ease;
+}
+.page-head{
+  display:flex; justify-content:space-between; align-items:center; gap:16px;
+  padding-bottom:14px; border-bottom:1px solid var(--page-line);
+}
+.page-head h1{font-size:26px; font-weight:700; margin:0; letter-spacing:-.3px;}
+.page-head .kicker{font-size:14px; color:var(--page-muted); direction:ltr; white-space:nowrap;}
+.page-head .tools{display:flex; align-items:center; gap:10px;}
+.theme-toggle{
+  font-family:inherit; font-size:13px; font-weight:700; cursor:pointer;
+  color:var(--page-fg); background:transparent; border:1px solid var(--page-line);
+  padding:7px 14px; border-radius:999px; white-space:nowrap;
+}
+.theme-toggle:hover{background:color-mix(in srgb,var(--page-fg) 8%,transparent);}
+.stack{display:flex; flex-direction:column; gap:24px;}
+.page-foot{font-size:13px; color:var(--page-foot); text-align:center; padding-top:6px; line-height:1.8;}
+.page-foot b{font-weight:700;}
+@media (max-width:900px){
+  body{width:auto; max-width:1080px; margin:0 auto; padding:22px 16px 28px;}
+  .page-head{flex-direction:column; align-items:flex-start;}
+  .page-head h1{font-size:21px;}
+}
+</style>
+</head>
+<body>
+  <header class="page-head">
+    <h1>پیش‌نمایش کاورهای ۳بعدی مات برای ۷ اپ اصلی</h1>
+    <span class="tools"><button class="theme-toggle" type="button" id="themeToggle" onclick="var h=document.documentElement;var l=h.getAttribute('data-theme')==='light';h.setAttribute('data-theme', l?'dark':'light');this.textContent=l?'تم: Obsidian Calm (تیره)':'تم: Swiss Paper (روشن)';this.setAttribute('aria-pressed', String(!l));">تم: Obsidian Calm (تیره)</button><span class="kicker">Editorial Hero Cards</span></span>
+  </header>
+  <main class="stack">
+    <article class="hero-card" style="--acc:#059669;--acc2:#2563EB">
+      <img class="hero-card__bg" src="../../assets/covers/expense-ledger-fa.webp" alt="دخل‌وخرج ماهانه" width="1280" height="720" loading="lazy" decoding="async">
+      <div class="hero-card__scrim" aria-hidden="true"></div>
+      <div class="hero-card__content">
+        <span class="hero-card__pill">مالی و حسابداری</span>
+        <h2 class="hero-card__title">دخل‌وخرج ماهانه</h2>
+        <p class="hero-card__sub">موجودی، دونات رنگی و بودجه‌ی ماه — کاملاً آفلاین</p>
+        <a class="hero-card__cta" href="#expense-ledger-fa">باز کردن دفتر <span aria-hidden="true">←</span></a>
+      </div>
+    </article>
+    <article class="hero-card" style="--acc:#9333EA">
+      <img class="hero-card__bg" src="../../assets/covers/movies-list-fa.webp" alt="فیلم و سریال" width="1280" height="720" loading="lazy" decoding="async">
+      <div class="hero-card__scrim" aria-hidden="true"></div>
+      <div class="hero-card__content">
+        <span class="hero-card__pill">رسانه و سرگرمی</span>
+        <h2 class="hero-card__title">فیلم و سریال</h2>
+        <p class="hero-card__sub">صف تماشا، تقویم پخش و پوسترهای سینمایی آفلاین</p>
+        <a class="hero-card__cta" href="#movies-list-fa">ادامه‌ی تماشا <span aria-hidden="true">←</span></a>
+      </div>
+    </article>
+    <article class="hero-card" style="--acc:#4F46E5">
+      <img class="hero-card__bg" src="../../assets/covers/pmbok8-offline.webp" alt="راهنمای PMBOK ویرایش هشتم" width="1280" height="720" loading="lazy" decoding="async">
+      <div class="hero-card__scrim" aria-hidden="true"></div>
+      <div class="hero-card__content">
+        <span class="hero-card__pill">آموزش و مطالعه</span>
+        <h2 class="hero-card__title">راهنمای PMBOK ویرایش هشتم</h2>
+        <p class="hero-card__sub">۴۰ فرآیند، ۶ اصل، فلش‌کارت و آزمون سریع</p>
+        <a class="hero-card__cta" href="#pmbok8-offline">شروع مطالعه <span aria-hidden="true">←</span></a>
+      </div>
+    </article>
+    <article class="hero-card" style="--acc:#4F46E5;--acc2:#22D3EE">
+      <img class="hero-card__bg" src="../../assets/covers/arshad-it-offline.webp" alt="معلم آفلاین ارشد IT" width="1280" height="720" loading="lazy" decoding="async">
+      <div class="hero-card__scrim" aria-hidden="true"></div>
+      <div class="hero-card__content">
+        <span class="hero-card__pill">آموزش و مطالعه</span>
+        <h2 class="hero-card__title">معلم آفلاین ارشد IT</h2>
+        <p class="hero-card__sub">دورهٔ ۱۸ هفته‌ای کنکور ۱۲۷۶، بدون ریاضی، با فلش‌کارت</p>
+        <a class="hero-card__cta" href="#arshad-it-offline">شروع دوره <span aria-hidden="true">←</span></a>
+      </div>
+    </article>
+    <article class="hero-card" style="--acc:#059669;--acc2:#2563EB">
+      <img class="hero-card__bg" src="../../assets/covers/fa-invoice.webp" alt="فاکتور و پیش‌فاکتور" width="1280" height="720" loading="lazy" decoding="async">
+      <div class="hero-card__scrim" aria-hidden="true"></div>
+      <div class="hero-card__content">
+        <span class="hero-card__pill">مالی و حسابداری</span>
+        <h2 class="hero-card__title">فاکتور و پیش‌فاکتور</h2>
+        <p class="hero-card__sub">فاکتور فارسی با محاسبهٔ خودکار، مبلغ به حروف و خروجی A4</p>
+        <a class="hero-card__cta" href="#fa-invoice">ساخت فاکتور <span aria-hidden="true">←</span></a>
+      </div>
+    </article>
+    <article class="hero-card" style="--acc:#D97706;--acc2:#B45309">
+      <img class="hero-card__bg" src="../../assets/covers/triple-calendar.webp" alt="تقویم سه‌گانه" width="1280" height="720" loading="lazy" decoding="async">
+      <div class="hero-card__scrim" aria-hidden="true"></div>
+      <div class="hero-card__content">
+        <span class="hero-card__pill">زمان و برنامه</span>
+        <h2 class="hero-card__title">تقویم سه‌گانه</h2>
+        <p class="hero-card__sub">شمسی، میلادی و قمری با تبدیل تاریخ و محاسبهٔ سن</p>
+        <a class="hero-card__cta" href="#triple-calendar">باز کردن تقویم <span aria-hidden="true">←</span></a>
+      </div>
+    </article>
+    <article class="hero-card" style="--acc:#9333EA;--acc2:#C084FC">
+      <img class="hero-card__bg" src="../../assets/covers/party-games-fa.webp" alt="بازی‌های دورهمی" width="1280" height="720" loading="lazy" decoding="async">
+      <div class="hero-card__scrim" aria-hidden="true"></div>
+      <div class="hero-card__content">
+        <span class="hero-card__pill">بازی و سرگرمی</span>
+        <h2 class="hero-card__title">بازی‌های دورهمی</h2>
+        <p class="hero-card__sub">۶ بازی جمعی با کارت نقش، تایمر و امتیازشمار</p>
+        <a class="hero-card__cta" href="#party-games-fa">شروع بازی <span aria-hidden="true">←</span></a>
+      </div>
+    </article>
+  </main>
+  <footer class="page-foot">یک استایل بصری واحد برای هر ۷ اپ اصلی — بدون شلوغی، بدون متن داخل تصویر · PNG ‎1344×756‎ + WebP ‎1280×720‎</footer>
+</body>
+</html>

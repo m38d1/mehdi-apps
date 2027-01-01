@@ -2,15 +2,15 @@
   "id": "./",
   "name": "دخل‌وخرج ماهانه",
   "short_name": "دخل‌وخرج",
-  "description": "ثبت درآمد و هزینه، بودجه، حساب‌ها، دسته‌بندی‌ها و نمودار روند شش‌ماهه.",
+  "description": "ثبت درآمد و هزینه، نمودار دونات هزینه‌ها بر اساس دسته، بودجه، حساب‌ها، دسته‌بندی‌ها و نمودار روند شش‌ماهه.",
   "lang": "fa",
   "dir": "rtl",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#f2f2f7",
-  "theme_color": "#059669",
+  "background_color": "#FAF9F6",
+  "theme_color": "#2563EB",
   "categories": [
     "finance",
     "productivity"

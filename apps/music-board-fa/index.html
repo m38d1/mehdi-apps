@@ -445,6 +445,18 @@ textarea.input { height: auto; min-height: 82px; padding: 10px 12px; resize: ver
   text-decoration: underline; text-underline-offset: 2px;
   white-space: nowrap;
 }
+/* حالتی که پس از لمس ترک بدون فایل آفلاین، لینک Apple Music برجسته می‌شود */
+.apple-link.hot {
+  display: inline-flex; align-items: center; min-height: 24px;
+  padding: 2px 9px; border-radius: 999px;
+  background: var(--key); color: var(--on-key);
+  text-decoration: none; font-weight: 700;
+  animation: apple-pulse 1.1s ease-in-out 2;
+}
+@keyframes apple-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgb(10 132 255 / 0); }
+  50% { box-shadow: 0 0 0 5px rgb(10 132 255 / .28); }
+}
 
 /* Row actions */
 .row-actions { display: flex; flex-direction: column; gap: 2px; flex-shrink: 0; }
@@ -540,6 +552,14 @@ textarea.input { height: auto; min-height: 82px; padding: 10px 12px; resize: ver
   padding: 6px 14px 0; max-width: 720px; margin: 0 auto;
 }
 .player-foot .apple-link { font-size: 11.5px; }
+/* ترک فقط-لینک (بدون فایل آفلاین): نوار پیشرفت خاموش و لینک Apple Music برجسته */
+.player.is-na .player-progress { opacity: .32; pointer-events: none; }
+.player.is-na .player-foot .apple-link {
+  display: inline-flex; align-items: center; min-height: 30px;
+  padding: 4px 12px; border-radius: 999px;
+  background: var(--key); color: var(--on-key);
+  text-decoration: none; font-weight: 700;
+}
 .itunes-credit {
   display: block; text-align: center; font-size: 10.5px; color: var(--faint);
   padding: 2px 14px 0; max-width: 720px; margin: 0 auto; direction: ltr;
@@ -1314,10 +1334,15 @@ const I18N = {
   noPlaylistsYet: ["هنوز پلی‌لیستی نساختی", "No playlists yet", "لم تُنشئ قوائم بعد", "还没有播放列表"],
   trackCount: ["{n} ترانه", "{n} tracks", "{n} أغنية", "{n} 首"],
   heroMetaOffline: ["{n} ترانه · پخش کامل و آفلاین", "{n} tracks · full offline playback", "{n} أغنية · تشغيل كامل دون اتصال", "{n} 首 · 完整离线播放"],
-  heroMetaMix: ["{n} ترانه · ۱۲ پیش‌نمایش + ۴ کامل آفلاین", "{n} tracks · 12 previews + 4 offline full", "{n} أغنية · 12 معاينة + 4 كاملة دون اتصال", "{n} 首 · 12 首试听 + 4 首完整离线"],
+  heroMetaMix: ["{n} ترانه · ۴ کامل آفلاین + بقیه با لینک Apple Music", "{n} tracks · 4 offline full + Apple Music links", "{n} أغنية · 4 كاملة دون اتصال + روابط Apple Music", "{n} 首 · 4 首完整离线 + Apple Music 链接"],
   preview30: ["پیش‌نمایش ۳۰ ثانیه‌ای", "30-second preview", "معاينة 30 ثانية", "30 秒试听"],
   preview30Aria: ["پیش‌نمایش ۳۰ ثانیه‌ای {title}", "30-second preview of {title}", "معاينة 30 ثانية لـ {title}", "{title} 的 30 秒试听"],
   listenApple: ["گوش‌دادن در Apple Music", "Listen on Apple Music", "الاستماع في Apple Music", "在 Apple Music 收听"],
+  listenAppleAria: ["گوش‌دادن به «{title}» در Apple Music", "Listen to “{title}” on Apple Music", "الاستماع إلى «{title}» في Apple Music", "在 Apple Music 收听《{title}》"],
+  appleOnly: ["لینک Apple Music · آنلاین", "Apple Music link · online", "رابط Apple Music · عبر الإنترنت", "Apple Music 链接 · 在线"],
+  previewUnavailable: ["پیش‌نمایش آفلاین در دسترس نیست — از لینک Apple Music باز کنید", "Offline preview isn’t available — open the Apple Music link", "معاينة دون اتصال غير متاحة — افتح رابط Apple Music", "离线试听不可用——请打开 Apple Music 链接"],
+  previewUnavailableAria: ["پیش‌نمایش آفلاین «{title}» در دسترس نیست — لینک Apple Music", "No offline preview for “{title}” — Apple Music link", "لا توجد معاينة دون اتصال لـ «{title}» — رابط Apple Music", "《{title}》无离线试听——Apple Music 链接"],
+  playerNoPreview: ["پیش‌نمایش آفلاین نیست", "No offline preview", "لا معاينة دون اتصال", "无离线试听"],
   fullOffline: ["پخش کامل · آفلاین", "Full track · offline", "أغنية كاملة · دون اتصال", "完整播放 · 离线"],
   favAria: ["موردعلاقه", "Favorite", "المفضلة", "收藏"],
   rmPlAria: ["حذف از پلی‌لیست", "Remove from playlist", "إزالة من قائمة التشغيل", "从播放列表移除"],
@@ -1980,7 +2005,7 @@ function armDelete(btn, onConfirm) {
     const icon = cur && playing ? PAUSE_SVG : PLAY_SVG;
     return `
       <div class="item song-row${cur ? " current" : ""}" data-row="${escapeHtml(track.id)}" role="button" tabindex="0">
-        <button class="cover-btn" type="button" data-act="play" data-id="${escapeHtml(track.id)}" aria-label="${escapeHtml(t("preview30Aria", { title: track.title }))}">
+        <button class="cover-btn" type="button" data-act="play" data-id="${escapeHtml(track.id)}" aria-label="${escapeHtml(track.offline ? t("preview30Aria", { title: track.title }) : t("previewUnavailableAria", { title: track.title }))}">
           <img class="cover" src="${escapeHtml(track.cover)}" alt="" loading="lazy" decoding="async" onerror="this.classList.add('err')">
           <span class="cover-fallback" aria-hidden="true">${NOTE_SVG}</span>
           <span class="cover-play" aria-hidden="true">${icon}</span>
@@ -1994,7 +2019,7 @@ function armDelete(btn, onConfirm) {
           <div class="track-foot">
             ${track.offline
               ? `<span class="preview-tag" style="color:var(--green,#059669);font-weight:700">${escapeHtml(t("fullOffline"))}</span><span class="meta" style="font-size:11px">CC BY 4.0</span>`
-              : `<span class="preview-tag">${escapeHtml(t("preview30"))}</span><a class="apple-link" href="${escapeHtml(track.trackViewUrl)}" target="_blank" rel="noopener">${escapeHtml(t("listenApple"))}</a>`}
+              : `<span class="preview-tag">${escapeHtml(t("appleOnly"))}</span><a class="apple-link" href="${escapeHtml(track.trackViewUrl)}" target="_blank" rel="noopener" aria-label="${escapeHtml(t("listenAppleAria", { title: track.title }))}">${escapeHtml(t("listenApple"))}</a>`}
           </div>
         </div>
         <div class="row-actions">
@@ -2075,8 +2100,10 @@ function armDelete(btn, onConfirm) {
       document.body.classList.remove("has-player");
       return;
     }
+    const playable = !!s.offline;
     player.hidden = false;
     document.body.classList.add("has-player");
+    player.classList.toggle("is-na", !playable);
     if (playerCover.dataset.id !== s.id) {
       playerCover.dataset.id = s.id;
       playerCover.classList.remove("err");
@@ -2085,6 +2112,11 @@ function armDelete(btn, onConfirm) {
     playerTitle.textContent = s.title;
     playerArtist.textContent = s.artist;
     playerLink.href = s.trackViewUrl || "#";
+    const pill = player.querySelector(".preview-pill");
+    if (pill) pill.textContent = playable ? t("fullOffline") : t("playerNoPreview");
+    const credit = player.querySelector(".itunes-credit");
+    if (credit) credit.hidden = !playable;
+    playBtn.hidden = !playable;
     playBtn.innerHTML = playing ? PAUSE_SVG : PLAY_SVG;
     playBtn.setAttribute("aria-label", playing ? t("pausePreviewAria") : t("playPreviewAria"));
   }
@@ -2097,9 +2129,35 @@ function armDelete(btn, onConfirm) {
     renderPlayer();
   }
 
-  /* ---------- Audio playback (preview names are answered by the app) ---------- */
-  function previewSrc(trackId) {
-    return "preview/apple/us/" + encodeURIComponent(String(trackId)) + ".m4a";
+  /* ---------- Audio playback (only the 4 bundled .mp3 tracks are playable offline) ----------
+     The other 12 catalog entries are Apple Music links only: their preview files are NOT bundled,
+     so the player never points <audio> at a missing local .m4a (which would 404). Instead the
+     player shows the title with a friendly hint and pulses the external Apple Music link. */
+  let applePulseTimer = null;
+  function pulseAppleLink(id) {
+    document.querySelectorAll(".apple-link.hot").forEach(a => a.classList.remove("hot"));
+    if (id) {
+      let row = null;
+      try { row = document.querySelector('.song-row[data-row="' + (window.CSS && CSS.escape ? CSS.escape(id) : id) + '"] .apple-link'); } catch (_) {}
+      if (row) row.classList.add("hot");
+    }
+    if (playerLink) playerLink.classList.add("hot");
+    clearTimeout(applePulseTimer);
+    applePulseTimer = setTimeout(() => {
+      document.querySelectorAll(".apple-link.hot").forEach(a => a.classList.remove("hot"));
+    }, 2600);
+  }
+  function previewUnavailable(id) {
+    try { audio.pause(); } catch (_) {}
+    audio.removeAttribute("src");
+    try { audio.load(); } catch (_) {}
+    nowPlaying = id;
+    writeSong(id);
+    playing = false;
+    resetProgress();
+    renderAll();
+    toast(t("previewUnavailable"));
+    pulseAppleLink(id);
   }
   function resetProgress() {
     playerFill.style.width = "0%";
@@ -2108,10 +2166,11 @@ function armDelete(btn, onConfirm) {
   function startTrack(id) {
     const s = getSong(id);
     if (!s) return;
+    if (!s.offline) { previewUnavailable(id); return; }
     nowPlaying = id;
     writeSong(id);
     try { audio.pause(); } catch (_) {}
-    audio.src = s.offline ? s.audioFile : previewSrc(s.trackId);
+    audio.src = s.audioFile;
     resetProgress();
     playing = true;
     const p = audio.play();
@@ -2120,6 +2179,8 @@ function armDelete(btn, onConfirm) {
   }
   function toggleAudio() {
     if (!nowPlaying) return;
+    const s = getSong(nowPlaying);
+    if (!s || !s.offline) { if (s) { toast(t("previewUnavailable")); pulseAppleLink(nowPlaying); } return; }
     if (audio.paused) {
       const p = audio.play();
       if (p && p.catch) p.catch(() => { playing = false; renderAll(); });
@@ -2128,7 +2189,11 @@ function armDelete(btn, onConfirm) {
     }
   }
   function playSong(id, q) {
-    if (nowPlaying === id) { toggleAudio(); return; }
+    if (nowPlaying === id) {
+      const s = getSong(id);
+      if (s && !s.offline) { toast(t("previewUnavailable")); pulseAppleLink(id); return; }
+      toggleAudio(); return;
+    }
     if (Array.isArray(q) && q.length) queue = q.slice();
     else if (!queue.includes(id)) queue = queue.concat([id]);
     startTrack(id);
@@ -2137,8 +2202,15 @@ function armDelete(btn, onConfirm) {
     if (!queue.length) { if (nowPlaying) queue = [nowPlaying]; else return; }
     let i = queue.indexOf(nowPlaying);
     if (i < 0) i = 0;
-    const nextId = queue[(i + dir + queue.length) % queue.length];
-    startTrack(nextId);
+    const n = queue.length;
+    /* prefer the next track that has a bundled offline audio file */
+    for (let k = 1; k <= n; k++) {
+      const id = queue[((i + dir * k) % n + n) % n];
+      const s = getSong(id);
+      if (s && s.offline) { startTrack(id); return; }
+    }
+    const nextId = queue[((i + dir) % n + n) % n];
+    if (nextId && nextId !== nowPlaying) startTrack(nextId);
   }
   function onTime() {
     const d = audio.duration;

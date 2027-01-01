@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" role="img" aria-label="بازی‌های دورهمی">
+  <defs>
+    <linearGradient id="g" x1="20" y1="4" x2="82" y2="98" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#9333EA"/>
+      <stop offset="0.5" stop-color="#7828BC"/>
+      <stop offset="1" stop-color="#581C87"/>
+    </linearGradient>
+    <radialGradient id="s" cx="30%" cy="18%" r="72%">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.12"/>
+      <stop offset="0.55" stop-color="#FFFFFF" stop-opacity="0.025"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="0" y="0" width="100" height="100" rx="23%" fill="url(#g)"/>
+  <rect x="0" y="0" width="100" height="100" rx="23%" fill="url(#s)"/>
+  <rect x="0.65" y="0.65" width="98.7" height="98.7" rx="22.35%" fill="none" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1.1"/>
+  <g fill="none" stroke="#FFFFFF" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="27" y="30" width="29" height="42" rx="5" transform="rotate(-13 41.5 51)"/>
+    <rect x="43" y="24" width="32" height="47" rx="5.5"/>
+    <path d="M59 35.5 L66 47.5 L59 59.5 L52 47.5 Z" fill="#FFFFFF" stroke="none"/>
+    <path d="M52.5 65 H 65.5" stroke-opacity="0.95"/>
+  </g>
+</svg>

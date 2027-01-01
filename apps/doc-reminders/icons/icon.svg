@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" role="img" aria-label="یادآور مدارک و گارانتی">
+  <defs>
+    <linearGradient id="g" x1="20" y1="4" x2="82" y2="98" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#D97706"/>
+      <stop offset="0.5" stop-color="#B85E0A"/>
+      <stop offset="1" stop-color="#92400E"/>
+    </linearGradient>
+    <radialGradient id="s" cx="30%" cy="18%" r="72%">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.12"/>
+      <stop offset="0.55" stop-color="#FFFFFF" stop-opacity="0.025"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="0" y="0" width="100" height="100" rx="23%" fill="url(#g)"/>
+  <rect x="0" y="0" width="100" height="100" rx="23%" fill="url(#s)"/>
+  <rect x="0.65" y="0.65" width="98.7" height="98.7" rx="22.35%" fill="none" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1.1"/>
+  <g fill="none" stroke="#FFFFFF" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 50 28 C 42.5 28 37.5 34 37.5 42 V 52 L 33 59.5 H 67 L 62.5 52 V 42 C 62.5 34 57.5 28 50 28 Z"/><path d="M 50 28 V 24.5"/><path d="M 46.5 63.5 A 3.6 3.6 0 0 0 53.5 63.5"/>
+  </g>
+</svg>

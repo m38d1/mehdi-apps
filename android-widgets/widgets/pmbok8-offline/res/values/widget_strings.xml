@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_pmb_title">رهنمای PMBOK ویرایش هشتم</string>
+    <string name="widget_pmb_badge">P</string>
+    <string name="widget_pmb_percent_label">پیشرفت مطالعه</string>
+    <string name="widget_pmb_proc_label">فرآیند خوانده‌شده</string>
+    <string name="widget_pmb_streak_label">زنجیرهٔ مطالعه</string>
+    <string name="widget_pmb_percent_fmt">%1$s٪</string>
+    <string name="widget_pmb_proc_fmt">%1$s از %2$s</string>
+    <string name="widget_pmb_streak_fmt">%1$s روز</string>
+    <string name="widget_pmb_continue">ادامه مطالعه</string>
+    <string name="widget_pmb_desc">پیشرفت مطالعه، فرآیندهای خوانده‌شده و زنجیرهٔ روزانه</string>
+    <string name="widget_empty">—</string>
+</resources>

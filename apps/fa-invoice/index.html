@@ -1,0 +1,844 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#4458be">
+  <meta name="description" content="ساخت فاکتور فروش و پیش‌فاکتور فارسی، ۱۰۰٪ آفلاین؛ با محاسبهٔ خودکار مبلغ، مالیات، تخفیف، مبلغ به حروف، لینک پرداخت و خروجی چاپ A4.">
+  <title>فاکتور آفلاین فارسی — فاکتور و پیش‌فاکتور</title>
+
+  <script id="theme-boot">
+    (function () {
+      try {
+        var m = null;
+        try { m = localStorage.getItem('panel_theme'); } catch (e) {}
+        if (!m || ['light', 'dark', 'system'].indexOf(m) === -1) m = 'system';
+        var dark = m === 'dark' || (m === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+        var r = document.documentElement;
+        r.setAttribute('data-theme', dark ? 'dark' : 'light');
+        r.style.colorScheme = dark ? 'dark' : 'light';
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" href="./icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="./tokens.css">
+  <link rel="stylesheet" href="./components.css">
+  <link rel="stylesheet" href="./styles.css">
+  <style id="invoice-visual-v2">
+/* ==========================================================================
+   لایهٔ تصویری v2 — پیش‌نمایش مینیاتوری A4، کارت‌های خلاصه آیکون‌دار، مهر وضعیت
+   ========================================================================== */
+
+/* ---------- برچسب‌های مهر وضعیت ---------- */
+.stamp-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.stamp {
+  display: inline-flex; align-items: center; min-block-size: 26px; padding: 1px 10px;
+  border: 1.5px solid currentColor; border-radius: 8px;
+  font-size: 11.5px; font-weight: 800; letter-spacing: .01em; line-height: 1.5;
+  transform: rotate(-2deg); white-space: nowrap;
+}
+.stamp--type { color: var(--accent-text); background: var(--accent-soft); }
+.stamp--paid { color: var(--success-text); background: var(--success-soft); }
+
+/* ---------- کارت پیش‌نمایش زندهٔ مینیاتوری ---------- */
+.mini-preview-card { padding: var(--space-5); }
+.mini-preview-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.mini-preview-body {
+  display: grid; grid-template-columns: minmax(150px, 208px) minmax(0, 1fr);
+  gap: var(--space-4); align-items: stretch;
+}
+.mini-paper-link { position: relative; display: block; border-radius: 8px; color: inherit; text-decoration: none; }
+.mini-paper-frame {
+  position: relative; display: block; inline-size: 100%; aspect-ratio: 210 / 297;
+  overflow: hidden; border-radius: 6px; background: #fff;
+  border: 1px solid rgba(15, 23, 42, .14);
+  box-shadow: 0 12px 26px -16px rgba(15, 23, 42, .45), 0 1px 3px rgba(15, 23, 42, .1);
+}
+.mini-paper-scaler {
+  position: absolute; left: 0; top: 0; inline-size: 794px; block-size: 1122px;
+  transform-origin: top left; pointer-events: none;
+}
+.mini-paper-zoom {
+  display: flex; align-items: center; justify-content: center; gap: 4px; margin-block-start: 6px;
+  min-block-size: 24px; padding: 2px 8px; border-radius: 99px;
+  background: var(--accent-soft); color: var(--accent-text);
+  font-size: 10.5px; font-weight: 700; line-height: 1.6; pointer-events: none;
+}
+.mini-paper-zoom svg { inline-size: 12px; block-size: 12px; }
+.mini-paper-link:hover .mini-paper-frame { border-color: var(--accent); }
+.mini-paper-link:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+
+/* ---------- کارت‌های خلاصهٔ آیکون‌دار ---------- */
+.sum-cards { display: grid; grid-template-columns: minmax(0, 1fr); grid-auto-rows: 1fr; gap: 8px; align-content: stretch; }
+.sum-card {
+  display: flex; align-items: center; gap: 8px; min-inline-size: 0;
+  padding: 9px 10px; border: 1px solid var(--border-subtle); border-radius: 12px; background: var(--surface);
+}
+.sum-icon { inline-size: 30px; block-size: 30px; flex: none; display: grid; place-items: center; border-radius: 9px; }
+.sum-icon svg { inline-size: 17px; block-size: 17px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.sum-meta { min-inline-size: 0; }
+.sum-meta small {
+  display: block; font-size: 11px; font-weight: 500; color: var(--text-muted); line-height: 1.5;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.sum-meta b {
+  display: flex; align-items: baseline; gap: 3px; font-size: 14px; font-weight: 800; color: var(--text);
+  font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.sum-meta b i { font-style: normal; font-size: 10px; font-weight: 500; color: var(--text-muted); }
+.sum-card--sub .sum-icon { background: var(--accent-soft); color: var(--accent-text); }
+.sum-card--disc .sum-icon { background: var(--danger-soft); color: var(--danger-text); }
+.sum-card--tax .sum-icon { background: var(--warning-soft); color: var(--warning-text); }
+.sum-card--total { background: var(--accent-soft); border-color: var(--accent-soft-strong); }
+.sum-card--total .sum-icon { background: var(--accent); color: var(--text-on-accent); }
+.sum-card--total .sum-meta b { font-size: 17px; }
+.sum-card--total .sum-meta b i { color: var(--accent-text); }
+
+/* ---------- سند مینیاتوری A4 (طراحی‌شده روی ۲۱۰mm × ۲۹۷mm = ۷۹۴×۱۱۲۲px) ---------- */
+.mp-doc {
+  box-sizing: border-box; inline-size: 794px; block-size: 1122px; padding: 64px 68px 56px;
+  background: #FFFFFF; color: #0B1220; font-family: var(--font-sans, 'Vazirmatn', sans-serif);
+  display: flex; flex-direction: column; line-height: 1.6; text-align: start; overflow: hidden;
+}
+.mp-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; }
+.mp-issuer { display: flex; align-items: center; gap: 18px; min-inline-size: 0; }
+.mp-logo {
+  inline-size: 78px; block-size: 56px; border: 2px solid #D7DDE5; border-radius: 8px;
+  display: grid; place-items: center; overflow: hidden; flex: none;
+}
+.mp-logo img { max-inline-size: 100%; max-block-size: 100%; object-fit: contain; }
+.mp-issuer b { display: block; font-size: 34px; font-weight: 800; line-height: 1.3; }
+.mp-issuer small { display: block; font-size: 20px; color: #475569; direction: ltr; text-align: start; }
+.mp-title { text-align: end; flex: none; }
+.mp-title strong { display: block; font-size: 54px; font-weight: 800; line-height: 1.2; color: #0B1220; }
+.mp-title span { display: inline-block; margin-top: 6px; font-size: 24px; color: #475569; direction: ltr; font-variant-numeric: tabular-nums; }
+.mp-title em { display: block; margin-top: 4px; font-style: normal; font-size: 19px; color: #64748B; }
+.mp-rule { block-size: 3px; background: #0B1220; border-radius: 2px; margin-block: 26px 24px; }
+.mp-parties { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-block-end: 26px; }
+.mp-party small { display: block; font-size: 19px; color: #64748B; font-weight: 600; }
+.mp-party b { display: block; font-size: 27px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mp-table { border: 2px solid #CBD5E1; border-radius: 10px; overflow: hidden; }
+.mp-tr {
+  display: grid; grid-template-columns: 46px minmax(0, 1fr) 74px 132px 156px; align-items: center; gap: 8px;
+  padding: 10px 16px; font-size: 21px; border-block-end: 1.5px solid #E2E8F0; color: #0B1220;
+}
+.mp-tr:last-child { border-block-end: 0; }
+.mp-tr.mp-thead { background: #F1F5F9; font-size: 18px; font-weight: 700; color: #334155; }
+.mp-tr span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mp-tr .mp-num { text-align: end; direction: ltr; font-variant-numeric: tabular-nums; }
+.mp-more { font-size: 18px; color: #64748B; padding: 8px 16px; }
+.mp-total {
+  margin-block-start: auto; display: flex; align-items: center; justify-content: space-between; gap: 20px;
+  padding: 20px 26px; border-radius: 14px; background: #EEF1FD; border: 2px solid #C3CEF7;
+}
+.mp-total small { display: block; font-size: 20px; color: #36479D; font-weight: 600; }
+.mp-total b { font-size: 48px; font-weight: 800; color: #1B2440; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.mp-total b i { font-style: normal; font-size: 22px; font-weight: 500; color: #36479D; margin-inline-start: 8px; }
+.mp-total > small { flex: none; font-size: 20px; font-weight: 600; color: #36479D; text-align: end; }
+.mp-foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-block-start: 38px; }
+.mp-sign { display: flex; gap: 24px; flex: 1; }
+.mp-sign span { flex: 1; border-block-start: 2px dashed #CBD5E1; padding-block-start: 8px; font-size: 18px; color: #64748B; text-align: center; }
+.mp-stamp {
+  flex: none; min-inline-size: 150px; text-align: center; padding: 6px 16px;
+  border: 4px solid currentColor; border-radius: 12px; font-size: 30px; font-weight: 800;
+  letter-spacing: .02em; transform: rotate(-4deg);
+}
+.mp-stamp--type { color: #36479D; }
+.mp-stamp--paid { color: #0A7350; }
+
+/* ---------- مهر وضعیت روی برگهٔ اصلی (و چاپ) ---------- */
+.inv-stamps { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-block-end: 7px; }
+.inv-stamp {
+  display: inline-flex; align-items: center; padding: 1px 9px; border: 1.5px solid currentColor; border-radius: 6px;
+  font-size: 11px; font-weight: 800; letter-spacing: .02em; line-height: 1.7; transform: rotate(-2deg);
+}
+.inv-stamp--type { color: #36479D; }
+.inv-stamp--paid { color: #0A7350; }
+
+/* ---------- چیپ‌های ردیف کالا ---------- */
+.item-row__num {
+  display: inline-flex; align-items: center; gap: 6px; min-block-size: 24px; padding: 1px 10px;
+  border-radius: 99px; background: var(--accent-soft); color: var(--accent-text);
+  font-size: 11.5px; font-weight: 800; line-height: 1.6;
+}
+.item-row__num::before { content: ""; inline-size: 6px; block-size: 6px; border-radius: 50%; background: currentColor; flex: none; }
+.item-total__box {
+  border-style: solid; border-color: var(--accent-soft-strong); background: var(--accent-soft);
+  color: var(--accent-text); border-radius: 10px; padding-inline: 6px; gap: 3px;
+}
+.item-total__value { font-size: 12px; font-weight: 800; }
+.item-total__box .item-total__unit { font-size: 9px; color: inherit; opacity: .85; }
+
+/* ---------- کلید وضعیت تسویه در مشخصات سند ---------- */
+.meta-settled { grid-column: 1 / -1; }
+.settled-toggle {
+  display: flex; inline-size: 100%; justify-content: space-between; min-block-size: 44px;
+  padding: 6px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface);
+  color: var(--text);
+}
+.settled-toggle:has(input:checked) { border-color: var(--success); background: var(--success-soft); color: var(--success-text); }
+
+/* ---------- واکنش‌گرایی کارت پیش‌نمایش ---------- */
+#invoice-paper { scroll-margin-top: 88px; }
+@media (max-width: 480px) {
+  .mini-preview-card { padding: var(--space-4); }
+  .mini-preview-body { grid-template-columns: 128px minmax(0, 1fr); gap: 10px; }
+  .sum-cards { gap: 6px; }
+  .sum-card { padding: 5px 8px; gap: 6px; border-radius: 10px; }
+  .sum-icon { inline-size: 24px; block-size: 24px; border-radius: 7px; }
+  .sum-icon svg { inline-size: 14px; block-size: 14px; }
+  .sum-meta small { font-size: 10px; }
+  .sum-meta b { font-size: 13px; }
+  .sum-card--total .sum-meta b { font-size: 13.5px; }
+}
+@media (max-width: 360px) {
+  .mini-preview-body { grid-template-columns: 104px minmax(0, 1fr); gap: 8px; }
+  .sum-card { padding: 4px 6px; gap: 5px; }
+  .sum-icon { inline-size: 20px; block-size: 20px; }
+  .sum-icon svg { inline-size: 12px; block-size: 12px; }
+  .sum-meta b { font-size: 12px; }
+  .sum-card--total .sum-meta b { font-size: 12.5px; }
+  .sum-card--total .sum-meta b i { display: none; }
+}
+
+/* ---------- چاپ: مهرها خوانا و کمرنگ‌نشده ---------- */
+@media print {
+  .inv-stamp { font-size: 10.5px !important; border-width: 1.5px !important; padding: 0 7px !important; }
+  .inv-stamps { margin-block-end: 4px !important; }
+}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">پرش به محتوای اصلی</a>
+
+  <header class="site-header app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 3.5h7.5L19 8v12.5H7z"></path>
+            <path d="M14.5 3.5V8H19M10 12h6M10 15.5h6M10 19h3.5"></path>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">فاکتور آفلاین</span>
+          <span class="brand-sub">فاکتور و پیش‌فاکتور فارسی</span>
+        </span>
+      </div>
+
+      <div class="segmented" id="theme-switch" role="group" aria-label="انتخاب پوسته">
+        <button type="button" class="segmented__btn" data-theme-mode="light" aria-pressed="false">روشن</button>
+        <button type="button" class="segmented__btn" data-theme-mode="dark" aria-pressed="false">تیره</button>
+        <button type="button" class="segmented__btn" data-theme-mode="system" aria-pressed="true">سیستم</button>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" id="drafts-btn" class="btn btn--secondary" aria-haspopup="dialog" aria-controls="drafts-dialog">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 7.5h6l1.6 2H20v9.5H4z"></path>
+            <path d="M4 7.5V5h5.5l1.5 2"></path>
+          </svg>
+          <span>پیش‌نویس‌ها</span>
+          <span class="count-badge" id="drafts-count">۰</span>
+        </button>
+        <button type="button" id="save-btn" class="btn btn--secondary">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 4h11l3 3v13H5z"></path>
+            <path d="M8 4v5h7V4M8 20v-6h8v6"></path>
+          </svg>
+          <span>ذخیره</span>
+        </button>
+        <button type="button" id="print-btn" class="btn btn--primary">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 9V4h10v5"></path>
+            <rect x="4" y="9" width="16" height="8" rx="2"></rect>
+            <path d="M7 14h10v6H7z"></path>
+          </svg>
+          <span>چاپ / PDF</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="app-main">
+    <h1 class="sr-only">ساخت فاکتور و پیش‌فاکتور فارسی</h1>
+
+    <div class="workspace">
+      <div class="editor-col">
+
+        <!-- پیش‌نمایش زندهٔ تصویری: برگهٔ مینیاتوری A4 + کارت‌های خلاصه -->
+        <section class="card editor-card mini-preview-card" aria-labelledby="mini-preview-title">
+          <div class="card__header mini-preview-head">
+            <div>
+              <h2 class="card__title" id="mini-preview-title">پیش‌نمایش تصویری سند</h2>
+              <p class="card__desc">همین‌که تایپ می‌کنید، برگهٔ واقعی سند اینجا به‌روز می‌شود.</p>
+            </div>
+            <div class="stamp-row" id="stamp-row" aria-label="برچسب وضعیت سند">
+              <span class="stamp stamp--type" id="stamp-type">رسمی</span>
+              <span class="stamp stamp--paid" id="stamp-paid" hidden>تسویه‌شده</span>
+            </div>
+          </div>
+
+          <div class="mini-preview-body">
+            <a class="mini-paper-link" id="mini-paper-link" href="#invoice-paper" aria-label="نمایش برگهٔ کامل سند">
+              <span class="mini-paper-frame" id="mini-paper-frame" aria-hidden="true"><span class="mini-paper-scaler" id="mini-paper-scaler"></span></span>
+              <span class="mini-paper-zoom" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"></circle><path d="M20 20l-4.2-4.2"></path></svg>
+                نمای کامل
+              </span>
+            </a>
+
+            <div class="sum-cards">
+              <div class="sum-card sum-card--sub">
+                <span class="sum-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 6h14M5 12h14M5 18h8"></path></svg></span>
+                <span class="sum-meta"><small>جمع اقلام</small><b><bdi dir="ltr" id="sum-subtotal">۰</bdi></b></span>
+              </div>
+              <div class="sum-card sum-card--disc">
+                <span class="sum-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12l8-8h8v8l-8 8z"></path><circle cx="16" cy="8" r="1.4"></circle></svg></span>
+                <span class="sum-meta"><small>تخفیف</small><b><bdi dir="ltr" id="sum-discount">۰</bdi></b></span>
+              </div>
+              <div class="sum-card sum-card--tax">
+                <span class="sum-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7"></path><circle cx="8" cy="8" r="2"></circle><circle cx="16" cy="16" r="2"></circle></svg></span>
+                <span class="sum-meta"><small>مالیات</small><b><bdi dir="ltr" id="sum-tax">۰</bdi></b></span>
+              </div>
+              <div class="sum-card sum-card--total">
+                <span class="sum-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"></rect><path d="M3 10.5h18M16 15h2"></path></svg></span>
+                <span class="sum-meta"><small>مبلغ نهایی</small><b><bdi dir="ltr" id="sum-total">۰</bdi><i>تومان</i></b></span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- مشخصات سند -->
+        <section class="card editor-card" aria-labelledby="meta-title">
+          <div class="card__header">
+            <div>
+              <h2 class="card__title" id="meta-title">مشخصات سند</h2>
+              <p class="card__desc">نوع سند، شماره و تاریخ‌های آن را تعیین کنید.</p>
+            </div>
+          </div>
+
+          <div class="meta-grid">
+            <div class="field meta-type">
+              <span class="label" id="doc-type-label">نوع سند</span>
+              <div class="segmented doc-type-switch" role="group" aria-labelledby="doc-type-label">
+                <button type="button" class="segmented__btn" data-doc-type="invoice" aria-pressed="true">فاکتور فروش</button>
+                <button type="button" class="segmented__btn" data-doc-type="proforma" aria-pressed="false">پیش‌فاکتور</button>
+              </div>
+            </div>
+
+            <div class="field meta-number">
+              <label class="label" for="doc-number">شماره سند</label>
+              <input class="input input--ltr tnum" id="doc-number" type="text" maxlength="40" autocomplete="off" spellcheck="false">
+            </div>
+
+            <div class="field">
+              <label class="label" for="issue-date">تاریخ صدور</label>
+              <input class="input input--date tnum" id="issue-date" type="text" inputmode="numeric" maxlength="10" placeholder="۱۴۰۵/۱۰/۱۰" autocomplete="off" aria-describedby="issue-date-error">
+              <p class="error-text" id="issue-date-error" hidden>تاریخ را مانند ۱۴۰۵/۱۰/۱۰ وارد کنید.</p>
+            </div>
+
+            <div class="field">
+              <label class="label" for="due-date">تاریخ سررسید</label>
+              <input class="input input--date tnum" id="due-date" type="text" inputmode="numeric" maxlength="10" placeholder="۱۴۰۵/۱۰/۱۷" autocomplete="off" aria-describedby="due-date-error">
+              <p class="error-text" id="due-date-error" hidden>تاریخ را مانند ۱۴۰۵/۱۰/۱۷ وارد کنید.</p>
+            </div>
+
+            <div class="field meta-settled">
+              <span class="label" id="settled-label">وضعیت تسویه</span>
+              <label class="check-label settled-toggle" for="settled-enabled">
+                <span>تسویه‌شده است (مهر «تسویه‌شده» روی سند)</span>
+                <input type="checkbox" id="settled-enabled">
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <!-- فروشنده و خریدار -->
+        <section class="card editor-card" aria-labelledby="parties-title">
+          <div class="card__header">
+            <div>
+              <h2 class="card__title" id="parties-title">فروشنده و خریدار</h2>
+              <p class="card__desc">اطلاعات دو طرف سند، لوگوی فروشنده و پروفایل قابل‌استفادهٔ مجدد.</p>
+            </div>
+          </div>
+
+          <div class="parties-grid">
+            <div class="party-card">
+              <div class="party-head">
+                <h3 class="party-title">فروشنده</h3>
+                <div class="logo-box">
+                  <span class="logo-thumb" id="logo-thumb" hidden><img id="logo-thumb-img" alt="پیش‌نمایش لوگوی فروشنده"></span>
+                  <button type="button" id="logo-upload-btn" class="btn btn--ghost btn--sm">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="3.5" y="5" width="17" height="14" rx="2"></rect>
+                      <circle cx="9" cy="10" r="1.4"></circle>
+                      <path d="m5 17 4.2-4.2 3.1 3.1 2.1-2.1L19 18"></path>
+                    </svg>
+                    <span id="logo-upload-label">افزودن لوگو</span>
+                  </button>
+                  <button type="button" id="logo-remove-btn" class="btn btn--ghost btn--icon btn--sm" aria-label="حذف لوگو" hidden>
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M5 7h14M9 7V5h6v2M7 7l1 13h8l1-13M10 11v5.5M14 11v5.5"></path>
+                    </svg>
+                  </button>
+                  <input type="file" id="seller-logo-input" class="sr-only" accept="image/png,image/jpeg,image/webp" tabindex="-1">
+                </div>
+              </div>
+
+              <div class="party-fields">
+                <div class="field">
+                  <label class="label" for="seller-name">نام کسب‌وکار / فروشگاه</label>
+                  <input class="input" id="seller-name" data-bind="seller.name" type="text" maxlength="120" placeholder="نام کسب‌وکار شما" autocomplete="off">
+                </div>
+                <div class="field-row party-row">
+                  <div class="field">
+                    <label class="label" for="seller-phone">تلفن</label>
+                    <input class="input input--ltr tnum" id="seller-phone" data-bind="seller.phone" type="text" inputmode="tel" maxlength="30" placeholder="شماره تماس" autocomplete="off">
+                  </div>
+                  <div class="field">
+                    <label class="label" for="seller-national-id">شناسه ملی / کد اقتصادی</label>
+                    <input class="input input--ltr tnum" id="seller-national-id" data-bind="seller.nationalId" type="text" maxlength="30" placeholder="اختیاری" autocomplete="off">
+                  </div>
+                </div>
+                <div class="field">
+                  <label class="label" for="seller-email">ایمیل</label>
+                  <input class="input input--ltr" id="seller-email" data-bind="seller.email" type="email" maxlength="120" placeholder="ایمیل" autocomplete="off" spellcheck="false">
+                </div>
+                <div class="field">
+                  <label class="label" for="seller-address">نشانی</label>
+                  <input class="input" id="seller-address" data-bind="seller.address" type="text" maxlength="300" placeholder="نشانی کامل" autocomplete="off">
+                </div>
+              </div>
+
+              <div class="party-foot">
+                <button type="button" id="seller-profile-save" class="btn btn--ghost btn--sm">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M6 4h12v16l-6-3.8L6 20z"></path>
+                  </svg>
+                  <span id="seller-profile-save-label">ذخیرهٔ پروفایل فروشنده</span>
+                </button>
+                <button type="button" id="seller-profile-restore" class="btn btn--ghost btn--sm" hidden>
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 11a8 8 0 1 1 2.3 6M4 5v6h6"></path>
+                  </svg>
+                  <span>بازیابی پروفایل</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="party-card">
+              <div class="party-head">
+                <h3 class="party-title">خریدار</h3>
+              </div>
+
+              <div class="party-fields">
+                <div class="field">
+                  <label class="label" for="buyer-name">نام خریدار / شرکت</label>
+                  <input class="input" id="buyer-name" data-bind="buyer.name" type="text" maxlength="120" placeholder="نام خریدار" autocomplete="off">
+                </div>
+                <div class="field-row party-row">
+                  <div class="field">
+                    <label class="label" for="buyer-phone">تلفن</label>
+                    <input class="input input--ltr tnum" id="buyer-phone" data-bind="buyer.phone" type="text" inputmode="tel" maxlength="30" placeholder="شماره تماس" autocomplete="off">
+                  </div>
+                  <div class="field">
+                    <label class="label" for="buyer-national-id">شناسه ملی / کد ملی</label>
+                    <input class="input input--ltr tnum" id="buyer-national-id" data-bind="buyer.nationalId" type="text" maxlength="30" placeholder="اختیاری" autocomplete="off">
+                  </div>
+                </div>
+                <div class="field">
+                  <label class="label" for="buyer-email">ایمیل</label>
+                  <input class="input input--ltr" id="buyer-email" data-bind="buyer.email" type="email" maxlength="120" placeholder="ایمیل" autocomplete="off" spellcheck="false">
+                </div>
+                <div class="field">
+                  <label class="label" for="buyer-address">نشانی</label>
+                  <input class="input" id="buyer-address" data-bind="buyer.address" type="text" maxlength="300" placeholder="نشانی کامل" autocomplete="off">
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- اقلام سند -->
+        <section class="card editor-card items-card" aria-labelledby="items-title">
+          <div class="card__header">
+            <div>
+              <h2 class="card__title" id="items-title">اقلام سند</h2>
+              <p class="card__desc">ردیف‌ها را اضافه، جابه‌جا یا حذف کنید. مبالغ به تومان است.</p>
+            </div>
+          </div>
+
+          <div class="items-list" id="items-list"></div>
+
+          <button type="button" id="add-item-btn" class="btn add-item-btn">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 5v14M5 12h14"></path>
+            </svg>
+            <span>افزودن ردیف</span>
+          </button>
+        </section>
+
+        <!-- تخفیف، مالیات، لینک پرداخت و توضیحات -->
+        <section class="card editor-card" aria-labelledby="adjust-title">
+          <div class="card__header">
+            <div>
+              <h2 class="card__title" id="adjust-title">تخفیف، مالیات و پرداخت</h2>
+              <p class="card__desc">تنظیمات نهایی مبلغ، پرداخت آنلاین و توضیحات سند.</p>
+            </div>
+          </div>
+
+          <div class="adjust-grid">
+            <div class="field">
+              <span class="label" id="discount-label">تخفیف کلی</span>
+              <div class="discount-control">
+                <div class="segmented" role="group" aria-labelledby="discount-label">
+                  <button type="button" class="segmented__btn" data-discount-mode="amount" aria-pressed="true">مبلغ ثابت</button>
+                  <button type="button" class="segmented__btn" data-discount-mode="percent" aria-pressed="false">درصدی</button>
+                </div>
+                <div class="suffix-input">
+                  <input class="input input--ltr tnum" id="global-discount" type="text" inputmode="decimal" maxlength="15" value="0" autocomplete="off" aria-labelledby="discount-label">
+                  <span class="suffix" id="discount-suffix">تومان</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="label" for="tax-rate">مالیات بر ارزش افزوده</label>
+              <div class="tax-control">
+                <label class="check-label" for="tax-enabled">
+                  <input type="checkbox" id="tax-enabled" checked>
+                  <span>محاسبه شود</span>
+                </label>
+                <div class="suffix-input">
+                  <input class="input input--ltr tnum" id="tax-rate" type="text" inputmode="decimal" maxlength="5" value="10" autocomplete="off">
+                  <span class="suffix">٪</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <details class="payment-details" id="payment-details">
+            <summary>
+              <span class="payment-summary-main">
+                <span class="payment-summary-title">لینک پرداخت آنلاین</span>
+                <span class="payment-summary-desc">ساخت خودکار پیوند پرداخت برای مبلغ نهایی</span>
+              </span>
+              <span class="badge badge--outline" id="payment-status-badge">غیرفعال</span>
+              <svg class="icon payment-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </summary>
+
+            <div class="payment-body">
+              <label class="check-label" for="payment-enabled">
+                <input type="checkbox" id="payment-enabled">
+                <span>نمایش لینک پرداخت در سند</span>
+              </label>
+
+              <div class="field">
+                <label class="label" for="payment-base-url">آدرس پایهٔ درگاه پرداخت</label>
+                <input class="input input--ltr" id="payment-base-url" type="text" inputmode="url" dir="ltr" maxlength="300" placeholder="https://my.itha.ir/pay" spellcheck="false" autocomplete="off" aria-describedby="payment-help payment-url-error">
+                <p class="help-text" id="payment-help">پارامترهای <code>order</code>، <code>amount</code> و <code>desc</code> به‌صورت خودکار و URL-encoded اضافه می‌شوند.</p>
+                <p class="error-text" id="payment-url-error" hidden>آدرس پایه باید یک نشانی معتبر با <code>http://</code> یا <code>https://</code> باشد.</p>
+              </div>
+
+              <div class="pay-link-box" id="pay-link-box" hidden>
+                <span class="label">پیوند آماده</span>
+                <div class="pay-link-row">
+                  <code class="pay-link-code"><bdi id="pay-link-preview" dir="ltr"></bdi></code>
+                  <button type="button" id="copy-payment-link" class="btn btn--secondary btn--sm">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="8" y="8" width="11" height="12" rx="2"></rect>
+                      <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path>
+                    </svg>
+                    <span>کپی پیوند</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <div class="field notes-field">
+            <label class="label" for="notes">توضیحات و شرایط</label>
+            <textarea class="textarea" id="notes" data-bind="notes" maxlength="1200" placeholder="شرایط پرداخت، نحوهٔ تحویل یا هر توضیح دیگر…"></textarea>
+          </div>
+        </section>
+      </div>
+
+      <!-- پیش‌نمایش زنده -->
+      <aside class="preview-col" aria-label="پیش‌نمایش زندهٔ سند">
+        <div class="preview-head">
+          <div class="preview-head__title">
+            <h2 class="preview-title">پیش‌نمایش زنده</h2>
+            <span class="save-state" id="save-state" role="status" aria-live="polite">ذخیره‌نشده</span>
+          </div>
+          <span class="badge badge--outline">A4</span>
+        </div>
+
+        <div class="paper-wrap">
+          <article class="invoice-paper" id="invoice-paper" aria-label="پیش‌نمایش سند">
+            <header class="inv-head">
+              <div class="inv-issuer">
+                <div class="inv-logo" id="inv-logo" hidden><img id="inv-logo-img" alt="لوگوی فروشنده"></div>
+                <div class="inv-issuer__text">
+                  <p class="inv-issuer__name" id="inv-seller-name">نام فروشنده</p>
+                  <p class="inv-issuer__meta" id="inv-seller-contact" hidden>
+                    <bdi dir="ltr" id="inv-seller-contact-phone"></bdi>
+                    <span class="inv-contact-dot" id="inv-seller-contact-dot" hidden>·</span>
+                    <bdi dir="ltr" id="inv-seller-contact-email"></bdi>
+                  </p>
+                </div>
+              </div>
+
+              <div class="inv-title-block">
+                <div class="inv-stamps">
+                  <span class="inv-stamp inv-stamp--type" id="inv-stamp-type">رسمی</span>
+                  <span class="inv-stamp inv-stamp--paid" id="inv-stamp-paid" hidden>تسویه‌شده</span>
+                </div>
+                <h2 class="inv-title" id="inv-type-title">فاکتور فروش</h2>
+                <dl class="inv-meta-list">
+                  <div class="inv-meta-row"><dt>شماره سند</dt><dd><bdi dir="ltr" id="inv-number">INV-1001</bdi></dd></div>
+                  <div class="inv-meta-row"><dt>تاریخ صدور</dt><dd id="inv-issue-date">—</dd></div>
+                  <div class="inv-meta-row"><dt>سررسید</dt><dd id="inv-due-date">—</dd></div>
+                </dl>
+              </div>
+            </header>
+
+            <div class="inv-rule" aria-hidden="true"></div>
+
+            <section class="inv-parties" aria-label="مشخصات فروشنده و خریدار">
+              <div class="inv-party">
+                <h3 class="inv-party__role">فروشنده</h3>
+                <p class="inv-party__name" id="inv-seller-party-name">نام فروشنده</p>
+                <p class="inv-party__line" id="inv-seller-address-line" hidden><span class="inv-party__tag">نشانی:</span> <span id="inv-seller-address"></span></p>
+                <p class="inv-party__line" id="inv-seller-phone-line" hidden><span class="inv-party__tag">تلفن:</span> <bdi dir="ltr" id="inv-seller-phone"></bdi></p>
+                <p class="inv-party__line" id="inv-seller-email-line" hidden><span class="inv-party__tag">ایمیل:</span> <bdi dir="ltr" id="inv-seller-email"></bdi></p>
+                <p class="inv-party__line" id="inv-seller-id-line" hidden><span class="inv-party__tag">شناسه ملی / کد اقتصادی:</span> <bdi dir="ltr" id="inv-seller-id"></bdi></p>
+                <p class="inv-party__empty" id="inv-seller-empty" hidden>اطلاعات فروشنده تکمیل نشده است.</p>
+              </div>
+
+              <div class="inv-party">
+                <h3 class="inv-party__role">خریدار</h3>
+                <p class="inv-party__name" id="inv-buyer-party-name">نام خریدار</p>
+                <p class="inv-party__line" id="inv-buyer-address-line" hidden><span class="inv-party__tag">نشانی:</span> <span id="inv-buyer-address"></span></p>
+                <p class="inv-party__line" id="inv-buyer-phone-line" hidden><span class="inv-party__tag">تلفن:</span> <bdi dir="ltr" id="inv-buyer-phone"></bdi></p>
+                <p class="inv-party__line" id="inv-buyer-email-line" hidden><span class="inv-party__tag">ایمیل:</span> <bdi dir="ltr" id="inv-buyer-email"></bdi></p>
+                <p class="inv-party__line" id="inv-buyer-id-line" hidden><span class="inv-party__tag">شناسه ملی / کد ملی:</span> <bdi dir="ltr" id="inv-buyer-id"></bdi></p>
+                <p class="inv-party__empty" id="inv-buyer-empty" hidden>اطلاعات خریدار تکمیل نشده است.</p>
+              </div>
+            </section>
+
+            <section class="inv-items" aria-label="اقلام سند">
+              <table class="inv-table">
+                <colgroup>
+                  <col class="inv-col-index">
+                  <col class="inv-col-desc">
+                  <col class="inv-col-qty">
+                  <col class="inv-col-unit">
+                  <col class="inv-col-price">
+                  <col class="inv-col-discount">
+                  <col class="inv-col-total">
+                </colgroup>
+                <thead>
+                  <tr>
+                    <th scope="col" class="inv-td-index">#</th>
+                    <th scope="col" class="inv-th-desc">شرح کالا یا خدمت</th>
+                    <th scope="col" class="inv-th-num">تعداد</th>
+                    <th scope="col">واحد</th>
+                    <th scope="col" class="inv-th-num">قیمت واحد<br>(تومان)</th>
+                    <th scope="col" class="inv-th-num">تخفیف<br>(تومان)</th>
+                    <th scope="col" class="inv-th-num">مبلغ<br>(تومان)</th>
+                  </tr>
+                </thead>
+                <tbody id="inv-items-body"></tbody>
+              </table>
+            </section>
+
+            <section class="inv-after" aria-label="جمع‌بندی مبلغ">
+              <div class="inv-side">
+                <div class="inv-wordsbox">
+                  <p class="inv-label">مبلغ به حروف</p>
+                  <p class="inv-words" id="inv-words">صفر تومان</p>
+                </div>
+                <div class="inv-payment" id="inv-payment" hidden>
+                  <p class="inv-label">پرداخت آنلاین</p>
+                  <a class="inv-payment__link" id="inv-payment-link" href="#" target="_blank" rel="noopener"><bdi dir="ltr" id="inv-payment-url"></bdi></a>
+                </div>
+              </div>
+
+              <div class="inv-totals">
+                <div class="inv-total-row">
+                  <span>جمع اقلام</span>
+                  <span><bdi dir="ltr" id="inv-subtotal">۰</bdi> <span class="inv-unit">تومان</span></span>
+                </div>
+                <div class="inv-total-row" id="inv-global-discount-row" hidden>
+                  <span>تخفیف کلی</span>
+                  <span><bdi dir="ltr" id="inv-global-discount">۰</bdi> <span class="inv-unit">تومان</span></span>
+                </div>
+                <div class="inv-total-row" id="inv-tax-row">
+                  <span id="inv-tax-label">مالیات بر ارزش افزوده (۱۰٪)</span>
+                  <span><bdi dir="ltr" id="inv-tax-amount">۰</bdi> <span class="inv-unit">تومان</span></span>
+                </div>
+                <div class="inv-total-final">
+                  <div class="inv-total-final__label">مبلغ قابل پرداخت</div>
+                  <div class="inv-total-final__value"><bdi dir="ltr" id="inv-total-toman">۰</bdi><span class="inv-total-final__currency">تومان</span></div>
+                  <div class="inv-total-rial">معادل <bdi dir="ltr" id="inv-total-rial">۰</bdi> ریال</div>
+                </div>
+              </div>
+            </section>
+
+            <section class="inv-end">
+              <div class="inv-notes" id="inv-notes-wrap" hidden>
+                <h2 class="inv-label">توضیحات</h2>
+                <p class="inv-notes-text" id="inv-notes-text"></p>
+              </div>
+              <div class="inv-signatures">
+                <div class="inv-signature">
+                  <span class="inv-signature__line" aria-hidden="true"></span>
+                  <span>مهر و امضای فروشنده</span>
+                </div>
+                <div class="inv-signature">
+                  <span class="inv-signature__line" aria-hidden="true"></span>
+                  <span>مهر و امضای خریدار</span>
+                </div>
+              </div>
+            </section>
+          </article>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="app-footer">
+    <div class="footer-inner">
+      <p>ابزار آفلاین فارسی؛ داده‌ها فقط روی همین دستگاه می‌مانند.</p>
+      <a href="https://mehdiaskari.ir" target="_blank" rel="noopener">mehdiaskari.ir</a>
+    </div>
+  </footer>
+
+  <!-- قالب ردیف کالا -->
+  <template id="item-template">
+    <div class="item-row" data-index="0">
+      <div class="item-row__head">
+        <span class="item-row__num" data-row-label>ردیف ۱</span>
+        <div class="item-row__actions">
+          <button type="button" class="btn btn--ghost btn--icon btn--sm" data-item-action="up" aria-label="انتقال به بالا">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"></path></svg>
+          </button>
+          <button type="button" class="btn btn--ghost btn--icon btn--sm" data-item-action="down" aria-label="انتقال به پایین">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5.5 12.5 12 19l6.5-6.5"></path></svg>
+          </button>
+          <button type="button" class="btn btn--ghost btn--icon btn--sm item-remove" data-item-action="remove" aria-label="حذف ردیف">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14M9 7V5h6v2M7 7l1 13h8l1-13M10 11v5.5M14 11v5.5"></path></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="field item-desc">
+        <label class="label" for="item-0-desc">شرح کالا یا خدمت</label>
+        <input class="input" id="item-0-desc" data-item-field="description" type="text" maxlength="200" placeholder="شرح کالا یا خدمت" autocomplete="off">
+      </div>
+
+      <div class="item-row__grid">
+        <div class="field">
+          <label class="label" for="item-0-qty">تعداد</label>
+          <input class="input input--ltr tnum" id="item-0-qty" data-item-field="quantity" type="text" inputmode="decimal" maxlength="12" autocomplete="off">
+        </div>
+        <div class="field">
+          <label class="label" for="item-0-unit">واحد</label>
+          <input class="input" id="item-0-unit" data-item-field="unit" type="text" maxlength="30" placeholder="واحد" autocomplete="off">
+        </div>
+        <div class="field">
+          <label class="label" for="item-0-price">قیمت واحد</label>
+          <input class="input input--ltr tnum" id="item-0-price" data-item-field="unitPrice" type="text" inputmode="decimal" maxlength="18" autocomplete="off">
+        </div>
+        <div class="field">
+          <label class="label" for="item-0-discount">تخفیف ردیف</label>
+          <input class="input input--ltr tnum" id="item-0-discount" data-item-field="discount" type="text" inputmode="decimal" maxlength="18" autocomplete="off">
+        </div>
+        <div class="item-total">
+          <span class="label">جمع ردیف</span>
+          <div class="item-total__box">
+            <bdi dir="ltr" class="item-total__value" data-row-total>۰</bdi>
+            <span class="item-total__unit">تومان</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <!-- گفتگوی پیش‌نویس‌ها -->
+  <dialog class="modal modal--wide" id="drafts-dialog" aria-labelledby="drafts-title">
+    <div class="modal__header">
+      <div>
+        <h2 class="modal__title" id="drafts-title">پیش‌نویس‌های ذخیره‌شده</h2>
+        <p class="modal__desc">پیش‌نویس‌ها فقط روی همین مرورگر نگه‌داری می‌شوند.</p>
+      </div>
+      <button type="button" class="modal__close" data-close-dialog aria-label="بستن">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+      </button>
+    </div>
+
+    <div class="modal__body">
+      <ul class="draft-list" id="drafts-list" aria-live="polite"></ul>
+
+      <div class="empty drafts-empty" id="drafts-empty" hidden>
+        <span class="empty__icon" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.5h6l1.6 2H20v9.5H4z"></path><path d="M4 7.5V5h5.5l1.5 2"></path></svg>
+        </span>
+        <h4 class="empty__title">هنوز پیش‌نویسی ذخیره نشده است</h4>
+        <p class="empty__text">پس از تنظیم سند، دکمهٔ «ذخیره» در بالای صفحه را بزنید تا اینجا نگه‌داری شود.</p>
+      </div>
+    </div>
+
+    <div class="modal__footer drafts-footer">
+      <div class="cluster">
+        <button type="button" id="export-btn" class="btn btn--ghost btn--sm">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 11.5 12 16l4.5-4.5M5 19.5h14"></path></svg>
+          <span>خروجی JSON</span>
+        </button>
+        <button type="button" id="import-btn" class="btn btn--ghost btn--sm">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V5M7.5 9.5 12 5l4.5 4.5M5 19.5h14"></path></svg>
+          <span>ورود از پشتیبان</span>
+        </button>
+        <input type="file" id="import-file" class="sr-only" accept="application/json,.json" tabindex="-1">
+      </div>
+      <div class="cluster">
+        <button type="button" id="new-doc-btn" class="btn btn--secondary btn--sm">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+          <span>سند جدید</span>
+        </button>
+        <button type="button" id="drafts-close-btn" class="btn btn--primary btn--sm" data-close-dialog>بستن</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- گفتگوی تأیید -->
+  <dialog class="modal modal--sm" id="confirm-dialog" aria-labelledby="confirm-title" aria-describedby="confirm-message">
+    <div class="modal__header">
+      <div>
+        <h2 class="modal__title" id="confirm-title">تأیید</h2>
+      </div>
+      <button type="button" class="modal__close" data-close-dialog aria-label="بستن">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+      </button>
+    </div>
+    <div class="modal__body">
+      <p id="confirm-message"></p>
+    </div>
+    <div class="modal__footer">
+      <button type="button" id="confirm-cancel" class="btn btn--secondary" data-close-dialog>انصراف</button>
+      <button type="button" id="confirm-ok" class="btn btn--danger">تأیید</button>
+    </div>
+  </dialog>
+
+  <script src="./rtl-utils.js"></script>
+  <script src="./persian-number-words.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

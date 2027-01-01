@@ -1,0 +1,35 @@
+{
+  "id": "./",
+  "name": "جعبۀ نجات آفلاین — آمادگی برای قطعی اینترنت",
+  "short_name": "جعبۀ نجات آفلاین",
+  "description": "داشبورد سبک و ۱۰۰٪ آفلاین آمادگی برای قطعی اینترنت: امتیاز آمادگی و چک‌لیست، فهرست سرویس‌های شبکهٔ محلی، راهنمای سریع قطعی و OpenWrt، اپ‌های آفلاین و برگهٔ اضطراری چاپی.",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F5F6F8",
+  "theme_color": "#4458BE",
+  "categories": ["utilities", "productivity"],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

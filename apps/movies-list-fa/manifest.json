@@ -1,20 +1,27 @@
 {
   "id": "./",
-  "name": "فیلم و سریال",
+  "name": "فیلم و سریال · واچ‌لیست",
   "short_name": "فیلم و سریال",
-  "description": "لیست تماشای شخصی: در حال تماشا، صف تماشا و دیده‌شده با پوستر و اطلاعات هر اثر.",
+  "description": "واچ‌لیست شخصی سینمایی به سبک Letterboxd / Apple TV: کارت ویژهٔ «ادامهٔ تماشا»، نمایش پوستری و لیستی، ۵۷ فیلم و سریال ایرانی و خارجی، تقویم پخش، آمار و آرشیو آفلاین.",
   "lang": "fa",
   "dir": "rtl",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#F6F7F9",
-  "theme_color": "#7C3AED",
+  "background_color": "#FAF9F6",
+  "theme_color": "#140F22",
   "categories": [
-    "entertainment"
+    "entertainment",
+    "lifestyle"
   ],
   "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
     {
       "src": "./icons/icon-192.png",
       "sizes": "192x192",

@@ -1,0 +1,5 @@
+# --- mehdi-apps-apk-factory (این سه خط از apps-config.json ساخته و به gradle.properties اضافه می‌شوند) ---
+# برای تغییر SDK فقط همین‌ها را عوض کنید (یا در apps-config.json) و دوباره بیلد بگیرید.
+mehdiApp.minSdk={{MIN_SDK}}
+mehdiApp.targetSdk={{TARGET_SDK}}
+mehdiApp.compileSdk={{COMPILE_SDK}}

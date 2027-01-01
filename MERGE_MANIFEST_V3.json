@@ -1,0 +1,1350 @@
+{
+  "package": "mehdi-apps-ready-to-push-v3",
+  "format": 2,
+  "generated_at": "2027-01-01T15:25:31+03:30",
+  "target_repo": "https://github.com/m38d1/mehdi-apps",
+  "deploy_site": "https://m38d1.github.io/mehdi-apps/",
+  "base": {
+    "branch": "main",
+    "commit": "2b02359d956b9c4fd58a616166f322ec84ebfbca",
+    "snapshot_taken": "2027-01-01 (Asia/Tehran) from GitHub codeload tarball",
+    "source": "https://github.com/m38d1/mehdi-apps"
+  },
+  "layout": "overlay-zip whose root maps 1:1 to the repository root; contains ONLY files added or changed relative to base.commit (+ MERGE_MANIFEST_V3.json); extract over an up-to-date clone of m38d1/mehdi-apps @ 2b02359d956b9c4fd58a616166f322ec84ebfbca; supersedes mehdi-apps-ready-to-push-v2.zip",
+  "supersedes": "mehdi-apps-ready-to-push-v2.zip",
+  "hash_method": "sha256 for files; group sha256 = sha256 over sorted '<sha256>  <path>\\n' lines",
+  "v2_to_v3_delta": {
+    "compared_against": "mehdi-apps-ready-to-push-v2.zip (work_ready_to_push_v2/final_tree)",
+    "added": [
+      {
+        "path": "PUSH_GUIDE_V3.md",
+        "kind": "added",
+        "size_bytes": 21776,
+        "sha256": "7cebfda07f0d9b13155eb8c51a4d30c613732955f51ce1a84998e309f6983a93"
+      },
+      {
+        "path": "apps/movies-list-fa/tmdb-optional.js",
+        "kind": "added",
+        "size_bytes": 2294,
+        "sha256": "043b54bef53a16d504680aded02109495a210cc9987fa0e4f8b70eacd085a242"
+      }
+    ],
+    "changed": [
+      {
+        "path": "CHANGELOG.md",
+        "kind": "changed",
+        "size_bytes": 18664,
+        "sha256": "289e36e27b46fa84d692c2c4bdf74c8ab813cac5d6ee6e6ca7ecd5d3c48e7981"
+      },
+      {
+        "path": "HUB_V3_BENTO.md",
+        "kind": "changed",
+        "size_bytes": 6267,
+        "sha256": "8be6cecbc837abd28ba2234f1b951bc5aa019d5c72aa23283d932c6d2d8f3de6"
+      },
+      {
+        "path": "README.md",
+        "kind": "changed",
+        "size_bytes": 32569,
+        "sha256": "5fcff16945810702e72db801fddf1df32e1b061ae6e558980a7be461037e833d"
+      },
+      {
+        "path": "apps/arshad-it-offline/README.md",
+        "kind": "changed",
+        "size_bytes": 9465,
+        "sha256": "aa2b4c40e84cfbff9df880e79e0e9d1665cda12af476575629c660bd52555d90"
+      },
+      {
+        "path": "apps/arshad-it-offline/app.js",
+        "kind": "changed",
+        "size_bytes": 174618,
+        "sha256": "f3e1a1e5946d98fc804646c4c6da8c439e7c9069fcfe09ed5ef5bc647dd36763"
+      },
+      {
+        "path": "apps/arshad-it-offline/index.html",
+        "kind": "changed",
+        "size_bytes": 6411,
+        "sha256": "5664b7a4f0c0d3a2874e08636e57ab1bf41ad6271b6abd39970fc4d00abf2066"
+      },
+      {
+        "path": "apps/arshad-it-offline/manifest.json",
+        "kind": "changed",
+        "size_bytes": 1181,
+        "sha256": "f33fab2b13dcd1ff374dd9ade3033b8b4e9f2a38b12c2fdf30b0f66a802ab7e0"
+      },
+      {
+        "path": "apps/arshad-it-offline/styles.css",
+        "kind": "changed",
+        "size_bytes": 64089,
+        "sha256": "02c427196ca81f0652e98697f9434612007860c02aaf00b0871810519a1fa28e"
+      },
+      {
+        "path": "apps/arshad-it-offline/sw.js",
+        "kind": "changed",
+        "size_bytes": 3973,
+        "sha256": "aa5a61743f6a27a976f3b1012b6daa4faeab66846b9559ce2a8483822884770a"
+      },
+      {
+        "path": "apps/expense-ledger-fa/index.html",
+        "kind": "changed",
+        "size_bytes": 199344,
+        "sha256": "9deb3bd9ad7f470717d7f2691670dffdf32b28f8ac6d30375a785be927c6f6e7"
+      },
+      {
+        "path": "apps/expense-ledger-fa/sw.js",
+        "kind": "changed",
+        "size_bytes": 4491,
+        "sha256": "3edb0657a035fbf2b3b86d3e7a28f09324bcfdc463f02431ee46f0568ed4d7c4"
+      },
+      {
+        "path": "apps/movies-list-fa/README.md",
+        "kind": "changed",
+        "size_bytes": 14287,
+        "sha256": "02730316da41a992669fb5aef14d53421848daa9b78e22c5fa8b0392474ec313"
+      },
+      {
+        "path": "apps/movies-list-fa/app.js",
+        "kind": "changed",
+        "size_bytes": 146127,
+        "sha256": "a325bb8e0101ebeba16ca0892a00b00a9c8cd1267675d23ddde40ecf04e4e9ec"
+      },
+      {
+        "path": "apps/movies-list-fa/index.html",
+        "kind": "changed",
+        "size_bytes": 5008,
+        "sha256": "6dd04288b60d4bdb9ffe8b8fd906226326ac7b47a8823b9ae507145510951af1"
+      },
+      {
+        "path": "apps/movies-list-fa/styles.css",
+        "kind": "changed",
+        "size_bytes": 49612,
+        "sha256": "18c77ef11c9d99bfe02553519ccbb082a8c7863d54a3b0c3ab4c4e7cb6e4d7bf"
+      },
+      {
+        "path": "apps/movies-list-fa/sw.js",
+        "kind": "changed",
+        "size_bytes": 6495,
+        "sha256": "6cba0936dfe8e1258572c444fa92600e6e89b06f993cb06a9afd9b81b47f67a7"
+      },
+      {
+        "path": "apps/music-board-fa/index.html",
+        "kind": "changed",
+        "size_bytes": 108677,
+        "sha256": "e6f3da2aeb0e336e4a898ed68231084f93cffbdb52eb3ce2838cff0dd8f8cfd0"
+      },
+      {
+        "path": "apps/music-board-fa/sw.js",
+        "kind": "changed",
+        "size_bytes": 4631,
+        "sha256": "b866a6f3462a9a1f1157fd4d6b0340862a7f5b0c49113095fa768e5a74ad840a"
+      },
+      {
+        "path": "apps/pmbok8-offline/README.md",
+        "kind": "changed",
+        "size_bytes": 14402,
+        "sha256": "5f606207c4a7f4049b67497b551920f5101aa7afc41b64d499c06c192848dff8"
+      },
+      {
+        "path": "apps/pmbok8-offline/app.js",
+        "kind": "changed",
+        "size_bytes": 108701,
+        "sha256": "5f8d93fd8d445862fca948bd99d68ec0a4ef3b894e09f049a14e4dc9d1fa7314"
+      },
+      {
+        "path": "apps/pmbok8-offline/index.html",
+        "kind": "changed",
+        "size_bytes": 7006,
+        "sha256": "47a14d3725ea1fb25affce1bdaff964205ba2e14f87a8c6adc922e5358ff7549"
+      },
+      {
+        "path": "apps/pmbok8-offline/manifest.json",
+        "kind": "changed",
+        "size_bytes": 1300,
+        "sha256": "6b86bc526cb9d99944c9586bf5d86b9213308b549121eab8a5cf778cac25b6b2"
+      },
+      {
+        "path": "apps/pmbok8-offline/styles.css",
+        "kind": "changed",
+        "size_bytes": 56161,
+        "sha256": "71b02eedeef201d62aa4f89ecee322f4b3c551458268597b05bc11784357e8f2"
+      },
+      {
+        "path": "apps/pmbok8-offline/sw.js",
+        "kind": "changed",
+        "size_bytes": 4049,
+        "sha256": "683396c85c33b3a837ade3e5e4218a1a5153521d4518841248825835d073027b"
+      },
+      {
+        "path": "apps/pmbok8-offline/tokens.css",
+        "kind": "changed",
+        "size_bytes": 14843,
+        "sha256": "703210592b3125c59e3437bf409bcce6b9f842dfae0a6292783cee9de2639f29"
+      },
+      {
+        "path": "hub.css",
+        "kind": "changed",
+        "size_bytes": 23818,
+        "sha256": "a217b7e2b5905281adaa8888a1d9051a01c368ffe7d34175cf3bfbaf442367e5"
+      },
+      {
+        "path": "hub.js",
+        "kind": "changed",
+        "size_bytes": 43183,
+        "sha256": "9744a10aaba714deeca3941588ae99aebc03b07df6753d22326de4cdd8cbeee5"
+      },
+      {
+        "path": "scripts/offline-audit.mjs",
+        "kind": "changed",
+        "size_bytes": 34928,
+        "sha256": "aaacdc2dac029b5732e23d9fd0237fea9e27a3f6b0938dc346d5f8efb16bbf30"
+      },
+      {
+        "path": "sw.js",
+        "kind": "changed",
+        "size_bytes": 9448,
+        "sha256": "a3f4364774fd094da879a7a8c8749708a97d71b0f393cfc29104a926bf3de309"
+      }
+    ],
+    "removed": [
+      {
+        "path": "MERGE_MANIFEST_V2.json"
+      },
+      {
+        "path": "PUSH_GUIDE_V2.md"
+      }
+    ],
+    "note": "MERGE_MANIFEST_V3.json itself is also new (not listed above to stay stable). If v2 was already applied, extract this ZIP over the repo and delete PUSH_GUIDE_V2.md + MERGE_MANIFEST_V2.json."
+  },
+  "hub": {
+    "name": "mehdi-apps-hub-v3-bento",
+    "entry": "index.html",
+    "version": "Bento Visual Grid hub-v3.1 (sw VERSION v3.1, cache mehdi-apps-hub-v3.1)",
+    "source_zip": "mehdi-apps-hub-v3-bento.zip",
+    "source_zip_sha256": "277c79f326c2966949dc0a32a5f66bf34d900928addbd621b7e9ce733331eec9",
+    "patches_applied": [
+      "data/apps.js: 32 apps incl. party-games-fa (from ready-to-push-v2, unchanged in v3)",
+      "hub.css: #pills edge fade mask via mask-image (theme-agnostic), .is-fade-left/.is-fade-right at 24px, gap 7px, .pill padding-inline 12px, overscroll-behavior-x: contain; desktop >=880px keeps wrap with mask disabled",
+      "hub.js: syncPillsFade() measures real pill positions (direction-agnostic) and toggles is-fade-left/is-fade-right on scroll/resize/load/fonts.ready/category/lang change; wires listeners in bindEvents",
+      "sw.js: VERSION v3 -> v3.1 (cache mehdi-apps-hub-v3.1)"
+    ],
+    "file_count": 47,
+    "size_bytes": 790670,
+    "sha256": "748cddc16955c3274e823dddcdbd702f63ff4b6d5c95d8a1e56311a22234feb8",
+    "files": [
+      {
+        "path": "HUB_V3_BENTO.md",
+        "size_bytes": 6267,
+        "sha256": "8be6cecbc837abd28ba2234f1b951bc5aa019d5c72aa23283d932c6d2d8f3de6"
+      },
+      {
+        "path": "assets/app-icons/arshad-it-offline.webp",
+        "size_bytes": 6268,
+        "sha256": "f93457bfb3052161d3248343f05e7d6bd2a3e0707b97ff8f35a4609c0ff51686"
+      },
+      {
+        "path": "assets/app-icons/book-tracker-fa.webp",
+        "size_bytes": 5886,
+        "sha256": "345d4ffcb54d8e6c5816c6585d37ce16001e20969ae5b6e1c57e40e91e4fafcb"
+      },
+      {
+        "path": "assets/app-icons/car-log-fa.webp",
+        "size_bytes": 6700,
+        "sha256": "0439b6d25d0df0607491ecc996ed6e5e53c2e9b023150e63167ddfaa8d4817a2"
+      },
+      {
+        "path": "assets/app-icons/chat-topics-fa.webp",
+        "size_bytes": 6212,
+        "sha256": "49930029988d06270697c86d0eadb0b074b96bd46e4641143e4a87a560e1a218"
+      },
+      {
+        "path": "assets/app-icons/currency-gold-fa.webp",
+        "size_bytes": 6446,
+        "sha256": "6900b2b5168beefe41ae640b65655f11055db47f97ead320ea980004b086d2cb"
+      },
+      {
+        "path": "assets/app-icons/daily-habits-fa.webp",
+        "size_bytes": 5934,
+        "sha256": "234f02a94594ecae5766f7dafb1cae6ce5b60bec676ef5ffadbcf6cc1dba5a8c"
+      },
+      {
+        "path": "assets/app-icons/doc-reminders.webp",
+        "size_bytes": 5790,
+        "sha256": "83d54e238dae0406cab33674beff88dbb60bdb85276204d369ed48d74867119b"
+      },
+      {
+        "path": "assets/app-icons/doc-scanner-fa.webp",
+        "size_bytes": 5574,
+        "sha256": "b662818d9e514f1870ce127d0c2a3d01dfdd3a7629ffb57be15d25bf7277d2e0"
+      },
+      {
+        "path": "assets/app-icons/everyday-toolbox.webp",
+        "size_bytes": 7220,
+        "sha256": "a3087605e3bea089ba73c02de6c9dba8bfeddc4089a814d70062a800e84577ba"
+      },
+      {
+        "path": "assets/app-icons/expense-ledger-fa.webp",
+        "size_bytes": 5268,
+        "sha256": "1b1ff7b1a9e99ce7dedba1abf7165f164ca3a19010fb950f06483c0b533f4b8f"
+      },
+      {
+        "path": "assets/app-icons/fa-invoice.webp",
+        "size_bytes": 5362,
+        "sha256": "ceeef30e0fbd9abd80930216d8974a0be815819dc1f1c8a70200105de800e6ac"
+      },
+      {
+        "path": "assets/app-icons/football-predict-fa.webp",
+        "size_bytes": 6362,
+        "sha256": "8174aeb80b0e303484531ee85c0dc5f46c8f13a094cb4c0aad1d6573f9b493f9"
+      },
+      {
+        "path": "assets/app-icons/iran-internet-fa.webp",
+        "size_bytes": 5984,
+        "sha256": "9036ee885acf92f8d1614b9807e221790fb9f83a49b363c7723d24b87ff3f916"
+      },
+      {
+        "path": "assets/app-icons/learn-english-fa.webp",
+        "size_bytes": 6632,
+        "sha256": "72b3b775bf71918ecf78aab75f3ae0d7f828fadeb54267680d662c081d44d8bc"
+      },
+      {
+        "path": "assets/app-icons/learn-excel-fa.webp",
+        "size_bytes": 5558,
+        "sha256": "961ffcc030bd761cd9f830609785991e9ac960638e28231f329d55799c13a787"
+      },
+      {
+        "path": "assets/app-icons/learn-network-fa.webp",
+        "size_bytes": 6624,
+        "sha256": "32485e54a16c1b2bddc6597aa2b0841e38769babfd053248c74d6a46b94b1622"
+      },
+      {
+        "path": "assets/app-icons/learn-ppt-fa.webp",
+        "size_bytes": 5728,
+        "sha256": "c84fafbdea86c307b70679bf02215d24dd266e93fe4777aefd4e8303e0cd2389"
+      },
+      {
+        "path": "assets/app-icons/learn-python-fa.webp",
+        "size_bytes": 6188,
+        "sha256": "abd202486023bb362aa66f12868dcbc5dd65ee80b9ed5eb0def924526aa7c364"
+      },
+      {
+        "path": "assets/app-icons/learn-word-fa.webp",
+        "size_bytes": 5960,
+        "sha256": "b4820d84231eee1e755245b4ae20ed50760ba50bc7196a7d0781ecef222a37ec"
+      },
+      {
+        "path": "assets/app-icons/meal-plan-fa.webp",
+        "size_bytes": 5488,
+        "sha256": "af8fc8a0c66225ce77c59a0022d353bc9e99572ce165c14f5f1f02b40deae309"
+      },
+      {
+        "path": "assets/app-icons/movies-list-fa.webp",
+        "size_bytes": 6418,
+        "sha256": "bfe3f97d44838ed851db25743ccd775925ba623a5e4bef5436e025f95dcf5320"
+      },
+      {
+        "path": "assets/app-icons/music-board-fa.webp",
+        "size_bytes": 5836,
+        "sha256": "0aad8dc81e41fe52996a4dc4ca5f70ca21a95df703040d8607c493eb419daf0c"
+      },
+      {
+        "path": "assets/app-icons/offline-survival-kit.webp",
+        "size_bytes": 6904,
+        "sha256": "31a2e9852fca2e6bf8c0c26f25b6c1a7a0971c6767f4569ee62f141e6573cf33"
+      },
+      {
+        "path": "assets/app-icons/party-games-fa.webp",
+        "size_bytes": 7084,
+        "sha256": "236c5d918745c8e18c8000a8babcdaa8b3953fd5e7feb3c9d599730e7d48b0a1"
+      },
+      {
+        "path": "assets/app-icons/pdf-toolkit.webp",
+        "size_bytes": 5844,
+        "sha256": "6d5133511db785860f5ec24d75700eea7589229b0882e1e1fa1be6d828e0679d"
+      },
+      {
+        "path": "assets/app-icons/pmbok8-offline.webp",
+        "size_bytes": 6862,
+        "sha256": "b38372d519e06709894be9d080202d450e475c2b2a24b7e55231dd84c3582e17"
+      },
+      {
+        "path": "assets/app-icons/polls-fa.webp",
+        "size_bytes": 5846,
+        "sha256": "2085d644bec97f18b9533f67a7a3780d8c3adc1b2bccbada9c8286e31fdf7094"
+      },
+      {
+        "path": "assets/app-icons/pomodoro-fa.webp",
+        "size_bytes": 6416,
+        "sha256": "311e72d796f8d3015617b0d2a85394232932c0b49d2d189993f44de21b27309a"
+      },
+      {
+        "path": "assets/app-icons/study-score-fa.webp",
+        "size_bytes": 6832,
+        "sha256": "bcc479b45723d0eb15488ee9b1cbd1a9b020838ba34443d53e087196030d2525"
+      },
+      {
+        "path": "assets/app-icons/triple-calendar.webp",
+        "size_bytes": 6068,
+        "sha256": "272049dbab386f3ae8bcc6a2d96770aa52512d2482d331cf84edcde3fa9bfe5d"
+      },
+      {
+        "path": "assets/app-icons/unit-calc.webp",
+        "size_bytes": 6510,
+        "sha256": "8498137521ca441359c4d02ae1bd41a550d683bf60e6800648bb593fdc7a8a41"
+      },
+      {
+        "path": "assets/app-icons/workout-log-fa.webp",
+        "size_bytes": 4822,
+        "sha256": "22f8ac9283ffb57edd6393e0dc11ab3b9e063b6aaae52702daf0934a3202874a"
+      },
+      {
+        "path": "components.css",
+        "size_bytes": 34411,
+        "sha256": "f6a21e22171d4389b0618ebb7fac5200deebb3961149aa9ca41167f867bfb306"
+      },
+      {
+        "path": "data/apps.js",
+        "size_bytes": 21716,
+        "sha256": "3249311e7d8d4a38993b851b98d2ff993e983fb0eecb8d68a92bbbf3c8ce0030"
+      },
+      {
+        "path": "hub.css",
+        "size_bytes": 23818,
+        "sha256": "a217b7e2b5905281adaa8888a1d9051a01c368ffe7d34175cf3bfbaf442367e5"
+      },
+      {
+        "path": "hub.js",
+        "size_bytes": 43183,
+        "sha256": "9744a10aaba714deeca3941588ae99aebc03b07df6753d22326de4cdd8cbeee5"
+      },
+      {
+        "path": "icons/apple-touch-icon.png",
+        "size_bytes": 28989,
+        "sha256": "36f461c645d7f1e2399a35e069baa713916753560bbca5dcc9b7c69fbfeecd3d"
+      },
+      {
+        "path": "icons/icon-192.png",
+        "size_bytes": 32172,
+        "sha256": "a409c4d717fd961a81119ec32224936259026c5b087f90449c308f27397dc685"
+      },
+      {
+        "path": "icons/icon-512.png",
+        "size_bytes": 184548,
+        "sha256": "e5bd9f6d771a7eedeb0082ebe8a0db060bd50419e04c730d74ea4f4a0cc6c27f"
+      },
+      {
+        "path": "icons/icon-maskable-512.png",
+        "size_bytes": 156494,
+        "sha256": "2b4481a8c8c0374ee3a84ac7985abe1371430f8966045a569f574326e8ecbdd6"
+      },
+      {
+        "path": "icons/icon.svg",
+        "size_bytes": 1376,
+        "sha256": "2fbb6bfa8a0aad4324a6a1ac146966e75ff2cf19385f3de546082762379a48b4"
+      },
+      {
+        "path": "index.html",
+        "size_bytes": 9079,
+        "sha256": "4abf9aeba3eff667a8d7d0b73a88e7cc801c3f4509c2ebf4ddb76ff9bef03f1c"
+      },
+      {
+        "path": "manifest.json",
+        "size_bytes": 1017,
+        "sha256": "5064f58a17a2f2c32f8b5c58e2d8349121ab5727a38fda0fc408b5a38f37d83f"
+      },
+      {
+        "path": "rtl-utils.js",
+        "size_bytes": 23951,
+        "sha256": "c22f9746929a63707e3cfd7c32627979f7b9bebe0241d821e169721fe830e83f"
+      },
+      {
+        "path": "sw.js",
+        "size_bytes": 9448,
+        "sha256": "a3f4364774fd094da879a7a8c8749708a97d71b0f393cfc29104a926bf3de309"
+      },
+      {
+        "path": "tokens.css",
+        "size_bytes": 17575,
+        "sha256": "5116ba116565a473282eafbdc2123cc91f6676a95c75ffd784fd65ad4829ef13"
+      }
+    ]
+  },
+  "apps": [
+    {
+      "slug": "arshad-it-offline",
+      "title_fa": "معلم آفلاین ارشد IT (۱۲۷۶)",
+      "path": "apps/arshad-it-offline/",
+      "entry": "apps/arshad-it-offline/index.html",
+      "status": "new",
+      "version": "visual v3",
+      "source_zip": "arshad-it-offline-visual-v3.zip",
+      "source_zip_sha256": "ceaf2287a0c58c914fca78c0cde1b0570b2ec23c73b3212df72a484fdac76bed",
+      "note": "ارتقای تصویری v3: چرخهٔ ۵مرحله‌ای داشبورد + دیاگرام‌های OSI/TCP-IP (بعد از v2 تحویل شد)",
+      "file_count": 15,
+      "size_bytes": 1698384,
+      "sha256": "e1d607f6cde03aef748dbae212f12dd96f390ecd2679ffbe536cae723855e10f",
+      "files": [
+        {
+          "path": "apps/arshad-it-offline/CONTENT_SCHEMA.md",
+          "size_bytes": 16390,
+          "sha256": "8fa9fac30b4d458a9c76f9393cffcd07307b5af39da6b1add141501e53424ed5"
+        },
+        {
+          "path": "apps/arshad-it-offline/README.md",
+          "size_bytes": 9465,
+          "sha256": "aa2b4c40e84cfbff9df880e79e0e9d1665cda12af476575629c660bd52555d90"
+        },
+        {
+          "path": "apps/arshad-it-offline/app.js",
+          "size_bytes": 174618,
+          "sha256": "f3e1a1e5946d98fc804646c4c6da8c439e7c9069fcfe09ed5ef5bc647dd36763"
+        },
+        {
+          "path": "apps/arshad-it-offline/data/content.js",
+          "size_bytes": 626966,
+          "sha256": "3865ef9d881c392e60c56d510c7822c62b120ea6cbb8278fa8b7e493a7c976ff"
+        },
+        {
+          "path": "apps/arshad-it-offline/data/knowledge.js",
+          "size_bytes": 162524,
+          "sha256": "b0c02cf2faf2dbe7bcd0e7d4beae52735d08ba035061010d06c2934883ddf6bb"
+        },
+        {
+          "path": "apps/arshad-it-offline/fonts/Vazirmatn-Bold.ttf",
+          "size_bytes": 126880,
+          "sha256": "d6594b7993a655a5cb37330bf398aaf3d85d67ff062580cd7122a379d8613adc"
+        },
+        {
+          "path": "apps/arshad-it-offline/fonts/Vazirmatn-Regular.ttf",
+          "size_bytes": 241328,
+          "sha256": "696249a2c74b39ffdef55de4df2809c5b639d3ff80d618d8160a095d2fd49dca"
+        },
+        {
+          "path": "apps/arshad-it-offline/icons/apple-touch-icon.png",
+          "size_bytes": 24084,
+          "sha256": "e3dedd2d679855d17495eef868804513e7face1026732346ae546d099ef5e2ea"
+        },
+        {
+          "path": "apps/arshad-it-offline/icons/icon-192.png",
+          "size_bytes": 26403,
+          "sha256": "53dc7e2f0e9ecf445d038a5c6f1db8a026946c75f7e99c8f2075eddb51a4bf31"
+        },
+        {
+          "path": "apps/arshad-it-offline/icons/icon-512.png",
+          "size_bytes": 107036,
+          "sha256": "8e90af80895f8d505ded1c1ab671d2f073260cbd9a4574eb133fb88e6d270b74"
+        },
+        {
+          "path": "apps/arshad-it-offline/icons/icon-maskable-512.png",
+          "size_bytes": 107036,
+          "sha256": "8e90af80895f8d505ded1c1ab671d2f073260cbd9a4574eb133fb88e6d270b74"
+        },
+        {
+          "path": "apps/arshad-it-offline/index.html",
+          "size_bytes": 6411,
+          "sha256": "5664b7a4f0c0d3a2874e08636e57ab1bf41ad6271b6abd39970fc4d00abf2066"
+        },
+        {
+          "path": "apps/arshad-it-offline/manifest.json",
+          "size_bytes": 1181,
+          "sha256": "f33fab2b13dcd1ff374dd9ade3033b8b4e9f2a38b12c2fdf30b0f66a802ab7e0"
+        },
+        {
+          "path": "apps/arshad-it-offline/styles.css",
+          "size_bytes": 64089,
+          "sha256": "02c427196ca81f0652e98697f9434612007860c02aaf00b0871810519a1fa28e"
+        },
+        {
+          "path": "apps/arshad-it-offline/sw.js",
+          "size_bytes": 3973,
+          "sha256": "aa5a61743f6a27a976f3b1012b6daa4faeab66846b9559ce2a8483822884770a"
+        }
+      ]
+    },
+    {
+      "slug": "doc-reminders",
+      "title_fa": "یادآور مدارک و گارانتی",
+      "path": "apps/doc-reminders/",
+      "entry": "apps/doc-reminders/index.html",
+      "status": "updated",
+      "version": "QA mobile CSS",
+      "source_zip": "mehdi-apps-ready-to-push.zip (v1 overlay)",
+      "source_zip_sha256": null,
+      "note": "اصلاحیهٔ CSS موبایل ۳۹۰px (index.html، styles.css) — بدون تغییر نسبت به v2",
+      "file_count": 2,
+      "size_bytes": 34177,
+      "sha256": "55b541d7677b3ce8d71748e3a08581cab62562905a21873d29171f56430e68d5",
+      "files": [
+        {
+          "path": "apps/doc-reminders/index.html",
+          "size_bytes": 9348,
+          "sha256": "6dcb6f5667dc1d6d8c246bf368baf54643077f129636d89353f344b42171356c"
+        },
+        {
+          "path": "apps/doc-reminders/styles.css",
+          "size_bytes": 24829,
+          "sha256": "6ada1463662ec26740295e7cd461a827564480dff6c5eadf7637724de84583bb"
+        }
+      ]
+    },
+    {
+      "slug": "everyday-toolbox",
+      "title_fa": "جعبه‌ابزار روزمره",
+      "path": "apps/everyday-toolbox/",
+      "entry": "apps/everyday-toolbox/index.html",
+      "status": "updated",
+      "version": "QA mobile CSS",
+      "source_zip": "mehdi-apps-ready-to-push.zip (v1 overlay)",
+      "source_zip_sha256": null,
+      "note": "اصلاحیهٔ CSS موبایل ۳۹۰px (index.html، styles.css) — بدون تغییر نسبت به v2",
+      "file_count": 2,
+      "size_bytes": 44380,
+      "sha256": "f80ec8e05a3638feb5797e13fac18deb85e3bcf32a525a003005dd52fe1ebd92",
+      "files": [
+        {
+          "path": "apps/everyday-toolbox/index.html",
+          "size_bytes": 14491,
+          "sha256": "9599ab0582bbd1a3580f30635b5686b1d644a6368e450700aef3f216aabccc6e"
+        },
+        {
+          "path": "apps/everyday-toolbox/styles.css",
+          "size_bytes": 29889,
+          "sha256": "4658b3ea4f88ffacc7a28c5dfb1029ce12dd9eadc7ed50fdb1de216209c4785a"
+        }
+      ]
+    },
+    {
+      "slug": "expense-ledger-fa",
+      "title_fa": "دخل‌وخرج ماهانه",
+      "path": "apps/expense-ledger-fa/",
+      "entry": "apps/expense-ledger-fa/index.html",
+      "status": "updated",
+      "version": "v5.2",
+      "source_zip": "expense-ledger-fa v5.2 (v3 fixes patch)",
+      "source_zip_sha256": null,
+      "note": "v5.2: حالت خالی زنده با حلقهٔ خط‌چین + «بارگذاری داده نمونه» + بنر/حذف تمیز + sw v5.2",
+      "file_count": 3,
+      "size_bytes": 204802,
+      "sha256": "4c53f16908f3c952f1bba4f3954cc2a0effc408b0a4ecc017af410572ded9ca8",
+      "files": [
+        {
+          "path": "apps/expense-ledger-fa/index.html",
+          "size_bytes": 199344,
+          "sha256": "9deb3bd9ad7f470717d7f2691670dffdf32b28f8ac6d30375a785be927c6f6e7"
+        },
+        {
+          "path": "apps/expense-ledger-fa/manifest.json",
+          "size_bytes": 967,
+          "sha256": "0ce790c06179f27c5e8c447d8582d6edd45b6f9802d63eff371228aca3ea898a"
+        },
+        {
+          "path": "apps/expense-ledger-fa/sw.js",
+          "size_bytes": 4491,
+          "sha256": "3edb0657a035fbf2b3b86d3e7a28f09324bcfdc463f02431ee46f0568ed4d7c4"
+        }
+      ]
+    },
+    {
+      "slug": "fa-invoice",
+      "title_fa": "فاکتور و پیش‌فاکتور",
+      "path": "apps/fa-invoice/",
+      "entry": "apps/fa-invoice/index.html",
+      "status": "new",
+      "version": "visual v2",
+      "source_zip": "fa-invoice-visual-v2.zip",
+      "source_zip_sha256": "a198e7f44500b077be871aa7459a7fe476010929a6d6b00d14fe88a7819cfa03",
+      "note": "نسخهٔ تصویری v2: پیش‌نمایش زندهٔ A4 + مهرها، sw v2 (بدون تغییر نسبت به v2)",
+      "file_count": 17,
+      "size_bytes": 711427,
+      "sha256": "68580a3283f7614062a34bb6221eb6439fb6379fa1147e1c48c2edb6c9379b80",
+      "files": [
+        {
+          "path": "apps/fa-invoice/README.md",
+          "size_bytes": 5691,
+          "sha256": "edf03dcd0a4f44f217e77b1b656c86c862e74a60c06ae3482c1f009bdaf6620b"
+        },
+        {
+          "path": "apps/fa-invoice/app.js",
+          "size_bytes": 62080,
+          "sha256": "81b469afd1d42061c3fdd52dfa9997d5de8e3d1b69dc8fb231827d6c40c0eb01"
+        },
+        {
+          "path": "apps/fa-invoice/components.css",
+          "size_bytes": 31210,
+          "sha256": "67282853ddc78342b21d6de5aee0a5a9ac57fb91e98af5b945009455af2db1f8"
+        },
+        {
+          "path": "apps/fa-invoice/fonts/Vazirmatn-Bold.ttf",
+          "size_bytes": 126880,
+          "sha256": "d6594b7993a655a5cb37330bf398aaf3d85d67ff062580cd7122a379d8613adc"
+        },
+        {
+          "path": "apps/fa-invoice/fonts/Vazirmatn-Regular.ttf",
+          "size_bytes": 241328,
+          "sha256": "696249a2c74b39ffdef55de4df2809c5b639d3ff80d618d8160a095d2fd49dca"
+        },
+        {
+          "path": "apps/fa-invoice/icons/apple-touch-icon.png",
+          "size_bytes": 14878,
+          "sha256": "37f841ed880cf0a8c539ff8367678b8e0da01f11aabdf8957f19a9fd5d63e698"
+        },
+        {
+          "path": "apps/fa-invoice/icons/favicon-32.png",
+          "size_bytes": 1914,
+          "sha256": "6bf1c0c83aee8ca819c906a73a1c810f853acf00ae2c82d8537379a8bd158ca0"
+        },
+        {
+          "path": "apps/fa-invoice/icons/icon-192.png",
+          "size_bytes": 16005,
+          "sha256": "6eb75c475333d1f8e12d871b91f3db89aafe5fba666f0f05b4050612c74c63db"
+        },
+        {
+          "path": "apps/fa-invoice/icons/icon-512.png",
+          "size_bytes": 46458,
+          "sha256": "ed9c58bc25aa66b4affd7b610293d4bd29069efc76a00eed4100efed35b2f607"
+        },
+        {
+          "path": "apps/fa-invoice/icons/icon-maskable-512.png",
+          "size_bytes": 33432,
+          "sha256": "5fe76044e48f15338bef0e9c69392de6090965e48662794a157e853e7b2a024a"
+        },
+        {
+          "path": "apps/fa-invoice/index.html",
+          "size_bytes": 50416,
+          "sha256": "83704aca9ba1b666c4857f5fc482ed03373356c13f4861f022f3b2d015d63dfa"
+        },
+        {
+          "path": "apps/fa-invoice/manifest.json",
+          "size_bytes": 1054,
+          "sha256": "cc790d28d3b8ee533d871215692b4cec543e111b225b1330fde025b9a693f12b"
+        },
+        {
+          "path": "apps/fa-invoice/persian-number-words.js",
+          "size_bytes": 5256,
+          "sha256": "63f6430fe88bf66fa54af0cf95d0a95deba01c6b7bd6cf4425d3d0df6f58b1d1"
+        },
+        {
+          "path": "apps/fa-invoice/rtl-utils.js",
+          "size_bytes": 23951,
+          "sha256": "c22f9746929a63707e3cfd7c32627979f7b9bebe0241d821e169721fe830e83f"
+        },
+        {
+          "path": "apps/fa-invoice/styles.css",
+          "size_bytes": 31835,
+          "sha256": "1920f02eb1b4b5213bf0453a38535b1a7a1b68fc4242b1058b708997cb219efb"
+        },
+        {
+          "path": "apps/fa-invoice/sw.js",
+          "size_bytes": 4196,
+          "sha256": "5f38b30766f81f91aa12c80b167b5c1fd6a5a296f004e24546d795bd42604138"
+        },
+        {
+          "path": "apps/fa-invoice/tokens.css",
+          "size_bytes": 14843,
+          "sha256": "e62984c5614c8422c0345643ab3c731035ba6bc0e455a11b3324880f3b9bac07"
+        }
+      ]
+    },
+    {
+      "slug": "movies-list-fa",
+      "title_fa": "فیلم و سریال",
+      "path": "apps/movies-list-fa/",
+      "entry": "apps/movies-list-fa/index.html",
+      "status": "updated",
+      "version": "v3.2",
+      "source_zip": "movies-list-fa-v3.2 (v3 fixes patch)",
+      "source_zip_sha256": null,
+      "note": "v3.2: نوار فشردهٔ ۵۸px در اجرای اول + جداسازی tmdb-optional.js + sw v3.2",
+      "file_count": 14,
+      "size_bytes": 652221,
+      "sha256": "707501507522074036154a193192f36f21c692236a65a749647d6e0e2f777f98",
+      "files": [
+        {
+          "path": "apps/movies-list-fa/README.md",
+          "size_bytes": 14287,
+          "sha256": "02730316da41a992669fb5aef14d53421848daa9b78e22c5fa8b0392474ec313"
+        },
+        {
+          "path": "apps/movies-list-fa/app.js",
+          "size_bytes": 146127,
+          "sha256": "a325bb8e0101ebeba16ca0892a00b00a9c8cd1267675d23ddde40ecf04e4e9ec"
+        },
+        {
+          "path": "apps/movies-list-fa/assets/pictures/clapperboard.svg",
+          "size_bytes": 1603,
+          "sha256": "5e5456f8c8ba1120818f9939fc78dee67996382a1de7c6b082fea41d2b8accac"
+        },
+        {
+          "path": "apps/movies-list-fa/data.js",
+          "size_bytes": 32599,
+          "sha256": "11636773709a3e87d06b74a9a09a7cbbabc6b0d457bebe0962a151baf7a8154a"
+        },
+        {
+          "path": "apps/movies-list-fa/icons/apple-touch-icon.png",
+          "size_bytes": 24144,
+          "sha256": "18396cd5dd7239830393a5e5ae390e4e917709787c27725bda244e9e224d4fc2"
+        },
+        {
+          "path": "apps/movies-list-fa/icons/icon-192.png",
+          "size_bytes": 30691,
+          "sha256": "c65450e6807d95774a7d1a0ad531867e1d2f6ccdc233d5b3f4cc66e0f4966c51"
+        },
+        {
+          "path": "apps/movies-list-fa/icons/icon-512.png",
+          "size_bytes": 177947,
+          "sha256": "20bfcaf64d6ac765b7fbbae7113554b4628e34e23f8775b14fb308c8a42d5bde"
+        },
+        {
+          "path": "apps/movies-list-fa/icons/icon-maskable-512.png",
+          "size_bytes": 158621,
+          "sha256": "892ab12ddaa3c314da789d652106305984a74c871ebc3638e0883f84af05cfc1"
+        },
+        {
+          "path": "apps/movies-list-fa/icons/icon.svg",
+          "size_bytes": 1603,
+          "sha256": "5e5456f8c8ba1120818f9939fc78dee67996382a1de7c6b082fea41d2b8accac"
+        },
+        {
+          "path": "apps/movies-list-fa/index.html",
+          "size_bytes": 5008,
+          "sha256": "6dd04288b60d4bdb9ffe8b8fd906226326ac7b47a8823b9ae507145510951af1"
+        },
+        {
+          "path": "apps/movies-list-fa/manifest.json",
+          "size_bytes": 1190,
+          "sha256": "19dfaaba4b270a71162912a9f1394e8d3bf62a9f2fba8a06f258743731e7d67b"
+        },
+        {
+          "path": "apps/movies-list-fa/styles.css",
+          "size_bytes": 49612,
+          "sha256": "18c77ef11c9d99bfe02553519ccbb082a8c7863d54a3b0c3ab4c4e7cb6e4d7bf"
+        },
+        {
+          "path": "apps/movies-list-fa/sw.js",
+          "size_bytes": 6495,
+          "sha256": "6cba0936dfe8e1258572c444fa92600e6e89b06f993cb06a9afd9b81b47f67a7"
+        },
+        {
+          "path": "apps/movies-list-fa/tmdb-optional.js",
+          "size_bytes": 2294,
+          "sha256": "043b54bef53a16d504680aded02109495a210cc9987fa0e4f8b70eacd085a242"
+        }
+      ]
+    },
+    {
+      "slug": "music-board-fa",
+      "title_fa": "حال‌وهوای موزیک",
+      "path": "apps/music-board-fa/",
+      "entry": "apps/music-board-fa/index.html",
+      "status": "updated",
+      "version": "v1.1",
+      "source_zip": "music-board-fa v1.1 (v3 fixes patch)",
+      "source_zip_sha256": null,
+      "note": "v1.1: حذف کامل ۴۰۴ پیش‌نمایش‌ها؛ توست + هایلایت لینک Apple Music؛ ۴ ترک آفلاین سالم + sw v1.1",
+      "file_count": 2,
+      "size_bytes": 113308,
+      "sha256": "8dd34a9ba6ee5706b2819c1e1e5cb314e9143b1b16f4e2295f8ec0021fb811b6",
+      "files": [
+        {
+          "path": "apps/music-board-fa/index.html",
+          "size_bytes": 108677,
+          "sha256": "e6f3da2aeb0e336e4a898ed68231084f93cffbdb52eb3ce2838cff0dd8f8cfd0"
+        },
+        {
+          "path": "apps/music-board-fa/sw.js",
+          "size_bytes": 4631,
+          "sha256": "b866a6f3462a9a1f1157fd4d6b0340862a7f5b0c49113095fa768e5a74ad840a"
+        }
+      ]
+    },
+    {
+      "slug": "offline-survival-kit",
+      "title_fa": "کیت بقای آفلاین",
+      "path": "apps/offline-survival-kit/",
+      "entry": "apps/offline-survival-kit/index.html",
+      "status": "new",
+      "version": "1.0",
+      "source_zip": "offline-survival-kit.zip",
+      "source_zip_sha256": "c1fa50e6c01ffc3832849cc65ca661d12113c404e0030dd8a05f1d543b5ecf6f",
+      "note": "پوشهٔ کامل تازه (بدون تغییر نسبت به v2)",
+      "file_count": 15,
+      "size_bytes": 761057,
+      "sha256": "4c1b57093bba6d9c9ae879de5d8ec7d364251cc1c7aa384eb456d64838d644bb",
+      "files": [
+        {
+          "path": "apps/offline-survival-kit/README.md",
+          "size_bytes": 5783,
+          "sha256": "0c93b042fd2d8168f2da536f2ad306ed7eea620a9b2efcf6cff8dfcbd4cf5867"
+        },
+        {
+          "path": "apps/offline-survival-kit/app.css",
+          "size_bytes": 15720,
+          "sha256": "e2688cf36172783d01f56621aff81ecbf6115201a481cc834d46d01857404be4"
+        },
+        {
+          "path": "apps/offline-survival-kit/app.js",
+          "size_bytes": 48377,
+          "sha256": "93037f4589f66bc3f5e1149e45a7d2722821181f9e7bd603699d102972bb1547"
+        },
+        {
+          "path": "apps/offline-survival-kit/components.css",
+          "size_bytes": 31210,
+          "sha256": "67282853ddc78342b21d6de5aee0a5a9ac57fb91e98af5b945009455af2db1f8"
+        },
+        {
+          "path": "apps/offline-survival-kit/fonts/Vazirmatn-Bold.ttf",
+          "size_bytes": 126880,
+          "sha256": "d6594b7993a655a5cb37330bf398aaf3d85d67ff062580cd7122a379d8613adc"
+        },
+        {
+          "path": "apps/offline-survival-kit/fonts/Vazirmatn-Regular.ttf",
+          "size_bytes": 241328,
+          "sha256": "696249a2c74b39ffdef55de4df2809c5b639d3ff80d618d8160a095d2fd49dca"
+        },
+        {
+          "path": "apps/offline-survival-kit/icons/apple-touch-icon.png",
+          "size_bytes": 19495,
+          "sha256": "74881af8e34989c5ad8be5ec5f30d97ec32a710c77177fa37fd3aefd5877bbc3"
+        },
+        {
+          "path": "apps/offline-survival-kit/icons/icon-192.png",
+          "size_bytes": 27636,
+          "sha256": "b31f1de1d89688787711644cdbe1dd093986a9130afb65916311a32beacd3b73"
+        },
+        {
+          "path": "apps/offline-survival-kit/icons/icon-512.png",
+          "size_bytes": 102704,
+          "sha256": "2375fe5004f87b7fe8590aa746f782284a1da6fdfaba0190c25634c39ed3783b"
+        },
+        {
+          "path": "apps/offline-survival-kit/icons/icon-maskable-512.png",
+          "size_bytes": 78752,
+          "sha256": "02e962f58ec746764b7e49bd9aa84996374537fa76748d17c4b9b351c0872b51"
+        },
+        {
+          "path": "apps/offline-survival-kit/index.html",
+          "size_bytes": 19092,
+          "sha256": "adadf132859ff0634b651bf23aab6ffaed8f76f40df5cd20339e46bd5604922c"
+        },
+        {
+          "path": "apps/offline-survival-kit/manifest.json",
+          "size_bytes": 1125,
+          "sha256": "9810f93f5f6a7178d8749ace13871b982a09c3902ca2150503e0f068c0cd8a31"
+        },
+        {
+          "path": "apps/offline-survival-kit/rtl-utils.js",
+          "size_bytes": 23951,
+          "sha256": "c22f9746929a63707e3cfd7c32627979f7b9bebe0241d821e169721fe830e83f"
+        },
+        {
+          "path": "apps/offline-survival-kit/sw.js",
+          "size_bytes": 4161,
+          "sha256": "0e00fd9201a24259675ba7b8615cbf356588a519e0f9a9f575bc97f42fce45e3"
+        },
+        {
+          "path": "apps/offline-survival-kit/tokens.css",
+          "size_bytes": 14843,
+          "sha256": "e62984c5614c8422c0345643ab3c731035ba6bc0e455a11b3324880f3b9bac07"
+        }
+      ]
+    },
+    {
+      "slug": "party-games-fa",
+      "title_fa": "بازی‌های دورهمی",
+      "path": "apps/party-games-fa/",
+      "entry": "apps/party-games-fa/index.html",
+      "status": "new",
+      "version": "visual v2",
+      "source_zip": "party-games-fa-visual-v2.zip",
+      "source_zip_sha256": "33a4b77e6ee4178f69eb083448fc7784d729334e2d1497a4ce51813acf3faf6b",
+      "note": "اپ ۳۲ام — کارت‌های نقش سه‌بعدی، sw v2 (بدون تغییر نسبت به v2)",
+      "file_count": 11,
+      "size_bytes": 940306,
+      "sha256": "b7682f3af45108b83034d5d7f18329b4f21cef17278a9389fec22e70528087e8",
+      "files": [
+        {
+          "path": "apps/party-games-fa/README.md",
+          "size_bytes": 2865,
+          "sha256": "375a3700d33a14b4f6d6afacda513da079e4140609977107f4d9f792d7c250fe"
+        },
+        {
+          "path": "apps/party-games-fa/fonts/Vazirmatn-Bold.ttf",
+          "size_bytes": 126880,
+          "sha256": "d6594b7993a655a5cb37330bf398aaf3d85d67ff062580cd7122a379d8613adc"
+        },
+        {
+          "path": "apps/party-games-fa/fonts/Vazirmatn-Regular.ttf",
+          "size_bytes": 241328,
+          "sha256": "696249a2c74b39ffdef55de4df2809c5b639d3ff80d618d8160a095d2fd49dca"
+        },
+        {
+          "path": "apps/party-games-fa/icons/apple-touch-icon.png",
+          "size_bytes": 28682,
+          "sha256": "3e22d108676db9711dd16b6151c0549a57110ee7ea0e4e4474d0f29e4ec532c2"
+        },
+        {
+          "path": "apps/party-games-fa/icons/icon-192.png",
+          "size_bytes": 32280,
+          "sha256": "59395a04996a288ec4b858b13f1cb3fd544cc78c4c1722980498e5683ee1e25c"
+        },
+        {
+          "path": "apps/party-games-fa/icons/icon-512.png",
+          "size_bytes": 187764,
+          "sha256": "8a53ad81d8bb0f38ad5852633271688373ff8cbfec08286988cfc2845128d5d1"
+        },
+        {
+          "path": "apps/party-games-fa/icons/icon-maskable-512.png",
+          "size_bytes": 158436,
+          "sha256": "de0121cf2e9558fb8f800a446a1e0139d4dcf91b6820ea885db5def89ca066d4"
+        },
+        {
+          "path": "apps/party-games-fa/icons/icon.svg",
+          "size_bytes": 1371,
+          "sha256": "4387fec1f76b2b2261caa140652fada7cfd0d95a9ff9cb2d4c8fdcc2a4ae6651"
+        },
+        {
+          "path": "apps/party-games-fa/index.html",
+          "size_bytes": 155758,
+          "sha256": "2e8ad1058008ac6331e68dd25d0200fc039012813d801dc285a07af8241bd207"
+        },
+        {
+          "path": "apps/party-games-fa/manifest.json",
+          "size_bytes": 933,
+          "sha256": "84a722f96775b1293dd9563c3d367a29c1e1e8834536c89712d843ad5bd71051"
+        },
+        {
+          "path": "apps/party-games-fa/sw.js",
+          "size_bytes": 4009,
+          "sha256": "886038cb1e206dd0f5b49780146bc44aec6e1e2ca337a529cdb7492613f3910f"
+        }
+      ]
+    },
+    {
+      "slug": "pdf-toolkit",
+      "title_fa": "جعبه‌ابزار PDF",
+      "path": "apps/pdf-toolkit/",
+      "entry": "apps/pdf-toolkit/index.html",
+      "status": "updated",
+      "version": "QA mobile CSS",
+      "source_zip": "mehdi-apps-ready-to-push.zip (v1 overlay)",
+      "source_zip_sha256": null,
+      "note": "اصلاحیهٔ CSS موبایل ۳۹۰px (index.html، styles.css) — بدون تغییر نسبت به v2",
+      "file_count": 2,
+      "size_bytes": 33731,
+      "sha256": "fbf0c3f36fec4ad4d3dabe71be7ea9a94c948b4954403c1688a4777b575fd6af",
+      "files": [
+        {
+          "path": "apps/pdf-toolkit/index.html",
+          "size_bytes": 10080,
+          "sha256": "f4564f57d628e74a62dd434ec29c65334183445bc0ccd3563b6e20fe9874561f"
+        },
+        {
+          "path": "apps/pdf-toolkit/styles.css",
+          "size_bytes": 23651,
+          "sha256": "e4f017e16a3a995072d18eb07978722920a9e224fa523ae29808bc9e918030a8"
+        }
+      ]
+    },
+    {
+      "slug": "pmbok8-offline",
+      "title_fa": "راهنمای PMBOK ویرایش هشتم",
+      "path": "apps/pmbok8-offline/",
+      "entry": "apps/pmbok8-offline/index.html",
+      "status": "new",
+      "version": "visual v2",
+      "source_zip": "pmbok8-offline-visual-v2.zip",
+      "source_zip_sha256": "4f5b8aa4c46a5a1f808401b43d5d0108b9eac2d6ea36f046bfcaf7770aeab4e9",
+      "note": "ارتقای تصویری v2: نقشهٔ شش‌ضلعی اصول، هیت‌مپ ماتریس ۷×۵، تایم‌لاین ۶→۷→۸ (بعد از v2 تحویل شد)",
+      "file_count": 16,
+      "size_bytes": 950996,
+      "sha256": "6746f97b9e9bd4a6cdb2d4ada904598492682e6d54eee3c065fddfaaa992f099",
+      "files": [
+        {
+          "path": "apps/pmbok8-offline/README.md",
+          "size_bytes": 14402,
+          "sha256": "5f606207c4a7f4049b67497b551920f5101aa7afc41b64d499c06c192848dff8"
+        },
+        {
+          "path": "apps/pmbok8-offline/app.js",
+          "size_bytes": 108701,
+          "sha256": "5f8d93fd8d445862fca948bd99d68ec0a4ef3b894e09f049a14e4dc9d1fa7314"
+        },
+        {
+          "path": "apps/pmbok8-offline/components.css",
+          "size_bytes": 31210,
+          "sha256": "67282853ddc78342b21d6de5aee0a5a9ac57fb91e98af5b945009455af2db1f8"
+        },
+        {
+          "path": "apps/pmbok8-offline/data/pmbok8.js",
+          "size_bytes": 243659,
+          "sha256": "b933afbe20435ab35371e6464beece652862ff60c573228a58cf9dbb6b9a782b"
+        },
+        {
+          "path": "apps/pmbok8-offline/fonts/Vazirmatn-Bold.ttf",
+          "size_bytes": 126880,
+          "sha256": "d6594b7993a655a5cb37330bf398aaf3d85d67ff062580cd7122a379d8613adc"
+        },
+        {
+          "path": "apps/pmbok8-offline/fonts/Vazirmatn-Regular.ttf",
+          "size_bytes": 241328,
+          "sha256": "696249a2c74b39ffdef55de4df2809c5b639d3ff80d618d8160a095d2fd49dca"
+        },
+        {
+          "path": "apps/pmbok8-offline/icons/apple-touch-icon.png",
+          "size_bytes": 9913,
+          "sha256": "d536e641258ecc5a1bd586f14716f44b5f4c92f2fee28893537e68589391a089"
+        },
+        {
+          "path": "apps/pmbok8-offline/icons/icon-192.png",
+          "size_bytes": 10921,
+          "sha256": "8f198d6ef8d700260c353fca1e67c6b97c153e1356b6bcefa9239d91c6029246"
+        },
+        {
+          "path": "apps/pmbok8-offline/icons/icon-512.png",
+          "size_bytes": 32077,
+          "sha256": "630c6773e783a3837ad7ddf51d55dc1ca514542c8658aa19c7b3b1fe37e57049"
+        },
+        {
+          "path": "apps/pmbok8-offline/icons/icon-maskable-512.png",
+          "size_bytes": 24595,
+          "sha256": "5458ec65d64652da260e7ee12104f04490a2f9627b3eff6dc0991ebcbd9a60dd"
+        },
+        {
+          "path": "apps/pmbok8-offline/index.html",
+          "size_bytes": 7006,
+          "sha256": "47a14d3725ea1fb25affce1bdaff964205ba2e14f87a8c6adc922e5358ff7549"
+        },
+        {
+          "path": "apps/pmbok8-offline/manifest.json",
+          "size_bytes": 1300,
+          "sha256": "6b86bc526cb9d99944c9586bf5d86b9213308b549121eab8a5cf778cac25b6b2"
+        },
+        {
+          "path": "apps/pmbok8-offline/rtl-utils.js",
+          "size_bytes": 23951,
+          "sha256": "c22f9746929a63707e3cfd7c32627979f7b9bebe0241d821e169721fe830e83f"
+        },
+        {
+          "path": "apps/pmbok8-offline/styles.css",
+          "size_bytes": 56161,
+          "sha256": "71b02eedeef201d62aa4f89ecee322f4b3c551458268597b05bc11784357e8f2"
+        },
+        {
+          "path": "apps/pmbok8-offline/sw.js",
+          "size_bytes": 4049,
+          "sha256": "683396c85c33b3a837ade3e5e4218a1a5153521d4518841248825835d073027b"
+        },
+        {
+          "path": "apps/pmbok8-offline/tokens.css",
+          "size_bytes": 14843,
+          "sha256": "703210592b3125c59e3437bf409bcce6b9f842dfae0a6292783cee9de2639f29"
+        }
+      ]
+    },
+    {
+      "slug": "triple-calendar",
+      "title_fa": "تقویم سه‌گانه و تبدیل تاریخ",
+      "path": "apps/triple-calendar/",
+      "entry": "apps/triple-calendar/index.html",
+      "status": "updated",
+      "version": "QA mobile CSS",
+      "source_zip": "mehdi-apps-ready-to-push.zip (v1 overlay)",
+      "source_zip_sha256": null,
+      "note": "اصلاحیهٔ CSS موبایل ۳۹۰px (index.html) — بدون تغییر نسبت به v2",
+      "file_count": 1,
+      "size_bytes": 12197,
+      "sha256": "93cc6689959e93380a2309dc188f272db49e5bc0d55d5347e48ea0b27e5141f9",
+      "files": [
+        {
+          "path": "apps/triple-calendar/index.html",
+          "size_bytes": 12197,
+          "sha256": "bca6c0d2eb2a5ad0b580328759a589ef33045f4d663cef222d12995f2bdf19ef"
+        }
+      ]
+    },
+    {
+      "slug": "unit-calc",
+      "title_fa": "ماشین‌حساب و تبدیل واحد",
+      "path": "apps/unit-calc/",
+      "entry": "apps/unit-calc/index.html",
+      "status": "updated",
+      "version": "QA mobile CSS",
+      "source_zip": "mehdi-apps-ready-to-push.zip (v1 overlay)",
+      "source_zip_sha256": null,
+      "note": "اصلاحیهٔ CSS موبایل ۳۹۰px (index.html) — بدون تغییر نسبت به v2",
+      "file_count": 1,
+      "size_bytes": 8587,
+      "sha256": "d617fed7b4e84190f785d91032c14c845e12594d3a83643364e8d8c6e5b693af",
+      "files": [
+        {
+          "path": "apps/unit-calc/index.html",
+          "size_bytes": 8587,
+          "sha256": "37b720d42e9ba4d892f3485d292ba3ce2eabcb7d6493f9bf6251feebef2062bb"
+        }
+      ]
+    }
+  ],
+  "apps_count": 13,
+  "hub_apps_total": 32,
+  "apps_not_included": [
+    "book-tracker-fa",
+    "car-log-fa",
+    "chat-topics-fa",
+    "currency-gold-fa",
+    "daily-habits-fa",
+    "doc-scanner-fa",
+    "football-predict-fa",
+    "iran-internet-fa",
+    "learn-english-fa",
+    "learn-excel-fa",
+    "learn-network-fa",
+    "learn-ppt-fa",
+    "learn-python-fa",
+    "learn-word-fa",
+    "meal-plan-fa",
+    "polls-fa",
+    "pomodoro-fa",
+    "study-score-fa",
+    "workout-log-fa"
+  ],
+  "docs": {
+    "file_count": 4,
+    "size_bytes": 79276,
+    "sha256": "a7719ba51a1d567f2148df7a180a94869219f56ccc30f192f965f580c296c0f5",
+    "files": [
+      {
+        "path": "CHANGELOG.md",
+        "size_bytes": 18664,
+        "sha256": "289e36e27b46fa84d692c2c4bdf74c8ab813cac5d6ee6e6ca7ecd5d3c48e7981"
+      },
+      {
+        "path": "HUB_V3_BENTO.md",
+        "size_bytes": 6267,
+        "sha256": "8be6cecbc837abd28ba2234f1b951bc5aa019d5c72aa23283d932c6d2d8f3de6"
+      },
+      {
+        "path": "PUSH_GUIDE_V3.md",
+        "size_bytes": 21776,
+        "sha256": "7cebfda07f0d9b13155eb8c51a4d30c613732955f51ce1a84998e309f6983a93"
+      },
+      {
+        "path": "README.md",
+        "size_bytes": 32569,
+        "sha256": "5fcff16945810702e72db801fddf1df32e1b061ae6e558980a7be461037e833d"
+      }
+    ]
+  },
+  "ci": {
+    "file_count": 2,
+    "size_bytes": 35840,
+    "sha256": "6980e6604f9f5550ce19e102ae1fafae41a26f663cce9dd06f14e32ff335ccc8",
+    "files": [
+      {
+        "path": ".github/workflows/offline-audit.yml",
+        "size_bytes": 912,
+        "sha256": "2f103fe6c0687a6f2374072be8d83407b324e90031b2eb824cd12b87dbaf6419"
+      },
+      {
+        "path": "scripts/offline-audit.mjs",
+        "size_bytes": 34928,
+        "sha256": "aaacdc2dac029b5732e23d9fd0237fea9e27a3f6b0938dc346d5f8efb16bbf30"
+      }
+    ]
+  },
+  "companion_zips_sent_separately": [
+    {
+      "name": "mehdi-apps-og-images.zip",
+      "sha256": "321c886752e1c944800ca2fa5d72babb42ba787c027264398611cc78c885ebe8",
+      "bytes": 9183864,
+      "note": "OG covers (32 PNG, 1200x630): copy og/*.png to assets/og/ + og-meta-snippets.json; intentionally NOT in this ZIP (8.2 MB of PNG)"
+    },
+    {
+      "name": "mehdi-apps-apk-factory.zip",
+      "sha256": "17d59c99aefc97c3490d639159f6a14928600329fe4843317adc27cb37d73877",
+      "bytes": 100775,
+      "note": "apk-factory/ (Capacitor Android build factory, 31 apps)"
+    },
+    {
+      "name": "mehdi-apps-android-widgets.zip",
+      "sha256": "aad1405f9c5c87de5b7f098331c92a9a5f07925d626dfcc5429b2da9f094aae3",
+      "bytes": 1559680,
+      "note": "android-widgets/ (home-screen widgets for 4 apps)"
+    },
+    {
+      "name": "mehdi-apps-store-screenshots-top6.zip",
+      "sha256": "0e882f12e1a085c4093a9f25dd1313872497f9f6fda7caf8020ac84c6640261b",
+      "note": "store screenshots 1080x1920 for the 6 storeReady apps"
+    },
+    {
+      "name": "mehdi-apps-sleek-icons.zip",
+      "sha256": "b0b2acc6f7a466de928331601fb5261e14abca12e2250c5b7111a56384ee11a4",
+      "note": "31 app hub icons are already embedded in hub v3 assets/app-icons/"
+    },
+    {
+      "name": "my-itha-pay.zip",
+      "sha256": "eb5b171abe422310322000f50b6bc9801b02b3f6f3c8edb29de09507d8d81d8d",
+      "note": "standalone payment page linked from fa-invoice; not a hub app"
+    }
+  ],
+  "notes": [
+    "Only new/changed files vs base.commit are in the ZIP; nothing is deleted; the 19 untouched app folders stay exactly as they are on main.",
+    "fonts/Vazirmatn-*.ttf, .nojekyll and worker-api-template/ are unchanged vs base.commit and therefore not included.",
+    "v3 supersedes v2 docs: PUSH_GUIDE_V2.md and MERGE_MANIFEST_V2.json are not included; PUSH_GUIDE_V3.md / MERGE_MANIFEST_V3.json replace them.",
+    "music-board-fa v1.1: non-offline tracks never set audio.src (no 404 / audio.error 4); friendly localized toast + pulsing Apple Music link; 4 bundled .mp3 tracks play (readyState=4); sw v1.1.",
+    "expense-ledger-fa v5.2: first-run dashed empty donut SVG + «اولین هزینه را ثبت کن» (opens the existing + sheet) + «بارگذاری داده نمونه» (9 sample tx + 6 budget caps in the viewed month, tracked in st:sample) + 🧪 banner with one-tap «حذف داده نمونه»; v5.1 bidi/8px bars/month switcher unchanged; sw v5.2.",
+    "movies-list-fa v3.2: first-run compact single-row hero strip (58px) so suggested posters sit above the fold at 390x844; full hero-card + Up Next return once >=1 item is tracked; optional TMDB/Worker transport moved to tmdb-optional.js (app.js has no fetch); sw v3.2.",
+    "scripts/offline-audit.mjs: a reviewed user-triggered network helper is a note (not warning) only if the file is *-optional.js and line 1 declares `offline-audit: optional-network — <reason>`; every other fetch/XHR still warns and all external-request/relative-path rules are unchanged.",
+    "pmbok8-offline visual v2 (7 files) and arshad-it-offline visual v3 (6 files) were delivered after ready-to-push-v2 and are included here (already part of the QA tree); no other app changed between v2 and v3."
+  ],
+  "verification": {
+    "offline_audit": {
+      "tool": "scripts/offline-audit.mjs (Node v20.18.1)",
+      "units": 34,
+      "apps": 32,
+      "errors": 0,
+      "warnings": 0,
+      "notes": [
+        "apps/movies-list-fa/tmdb-optional.js: optional network helper (declared on line 1)"
+      ],
+      "result": "PASS"
+    },
+    "playwright_audit": {
+      "script": "work_ready_to_push_v3/qa_audit.py",
+      "units": 34,
+      "passed": 34,
+      "screens": [
+        "390x844 mobile",
+        "1280x900 desktop",
+        "offline reload from SW cache",
+        "party-rooms-online-v2 ?demo=1"
+      ],
+      "result": "34/34 green: 0 console.error, 0 pageerror, 0 HTTP>=400, 0 external requests, 0 overflow, SW active"
+    },
+    "playwright_v3_probes": {
+      "script": "work_ready_to_push_v3/v3_probes.py",
+      "checks": 53,
+      "passed": 53,
+      "failed": 0,
+      "covers": [
+        "hub #pills edge-fade light/dark/scrolled + scroll-snap + desktop wrap",
+        "expense-ledger-fa v5.2 empty state -> add sheet -> sample data (donut + budget bars) -> clear sample + v5.1 regression",
+        "movies-list-fa v3.2 compact first-run strip above-the-fold posters -> after-mark full hero -> Up Next +1 ep -> discover grid -> mocked optional TMDB transport flow",
+        "music-board-fa non-offline click: 0 HTTP>=400, audio.error null, no preview/ request, toast + Apple link hot; all 4 offline mp3 tracks play; next skips to offline track"
+      ]
+    },
+    "showcase": "work_ready_to_push_v3/v3-fixes-side-by-side.png",
+    "screenshots": "work_ready_to_push_v3/shots_v3/ (12 PNG) + work_full_qa_32 shots baseline",
+    "not_verified": [
+      "real iOS / Android devices",
+      "file:// mode in this round",
+      "live TMDB API with a real key (mocked JSON only)",
+      "the actual git push (owner)"
+    ]
+  },
+  "package_totals": {
+    "file_count": 154,
+    "size_bytes": 7065092,
+    "file_count_excluding_manifest": 153,
+    "size_bytes_excluding_manifest": 7065092,
+    "sha256_excluding_manifest": "3f12ec5ab699f60d26a8ebb2d64487e7fac35fb0782bb378da080744b71e3286"
+  }
+}

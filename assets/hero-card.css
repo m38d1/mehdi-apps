@@ -1,0 +1,177 @@
+/* ==========================================================================
+   mehdi-apps · Editorial 3D Matte Hero Cards
+   کارت کاورِ ۳بعدی مات برای اپ‌های mehdi-apps — دو تم آماده:
+     ۱) Obsidian Calm (تیره، پیش‌فرض)        ۲) Swiss Paper (روشن: data-theme="light")
+   ساختار پیشنهادی:
+     <article class="hero-card" style="--acc:#059669">
+       <img class="hero-card__bg" src="covers/<slug>.webp" alt="" width="1280" height="720">
+       <div class="hero-card__scrim" aria-hidden="true"></div>
+       <div class="hero-card__content">
+         <span class="hero-card__pill">دسته‌بندی</span>
+         <h2 class="hero-card__title">عنوان اپ</h2>
+         <p class="hero-card__sub">یک خط توضیح</p>
+         <a class="hero-card__cta" href="./apps/<slug>/">باز کردن ←</a>
+       </div>
+     </article>
+   متغیرها: --acc (رنگ اصلی)، --acc2 (رنگ دوم اختیاری)، --hc-height، --hc-radius
+   ========================================================================== */
+
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("fonts/Vazirmatn-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("fonts/Vazirmatn-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+
+/* ---------- تم تیره: Obsidian Calm ---------- */
+:root {
+  --hc-surface: #0B0E13;
+  --hc-card-border: rgba(255, 255, 255, 0.10);
+  --hc-text: #F3F5F8;
+  --hc-text-soft: rgba(243, 245, 248, 0.78);
+  --hc-muted: #94A3B8;
+  --hc-cta-bg: #F8FAFC;
+  --hc-cta-fg: #0B0E13;
+  --hc-pill-mix: rgba(15, 23, 42, 0.75);
+  --hc-pill-text: #FFFFFF;
+  --hc-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  --hc-scrim: linear-gradient(90deg, rgba(11, 14, 19, 0) 0%, rgba(11, 14, 19, 0.50) 46%, rgba(11, 14, 19, 0.90) 100%);
+  --hc-radius: 28px;
+  --hc-height: 310px;
+}
+
+/* ---------- تم روشن: Swiss Paper ---------- */
+[data-theme="light"],
+.theme-swiss-paper {
+  --hc-surface: #F6F4EE;
+  --hc-card-border: rgba(15, 23, 42, 0.10);
+  --hc-text: #12161F;
+  --hc-text-soft: rgba(18, 22, 31, 0.74);
+  --hc-muted: #5B6474;
+  --hc-cta-bg: #12161F;
+  --hc-cta-fg: #F6F4EE;
+  --hc-pill-mix: rgba(246, 244, 238, 0.88);
+  --hc-pill-text: #12161F;
+  --hc-shadow: 0 18px 44px rgba(15, 23, 42, 0.16);
+  --hc-scrim: linear-gradient(90deg, rgba(246, 244, 238, 0) 0%, rgba(246, 244, 238, 0.82) 44%, rgba(246, 244, 238, 0.98) 100%);
+}
+
+/* ---------- کارت ---------- */
+.hero-card {
+  position: relative;
+  height: var(--hc-height);
+  border-radius: var(--hc-radius);
+  overflow: hidden;
+  border: 1px solid var(--hc-card-border);
+  box-shadow: var(--hc-shadow);
+  background: var(--hc-surface);
+  isolation: isolate;
+}
+
+.hero-card__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+/* پردهٔ گرادیانی: در RTL متن سمت راست است، پس سمت راستِ تصویر تیره/کاغذی می‌شود */
+.hero-card__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--hc-scrim);
+  pointer-events: none;
+}
+
+.hero-card__content {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  padding: 36px 42px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  max-width: 64%;
+}
+
+.hero-card__pill {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--hc-pill-text);
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--acc) 30%, var(--hc-pill-mix)),
+    color-mix(in srgb, var(--acc2, var(--acc)) 30%, var(--hc-pill-mix))
+  );
+  border: 1px solid color-mix(in srgb, var(--acc2, var(--acc)) 65%, transparent);
+  padding: 6px 14px;
+  border-radius: 999px;
+  margin-bottom: 16px;
+  white-space: nowrap;
+}
+
+.hero-card__title {
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.5px;
+  color: var(--hc-text);
+  margin: 0 0 10px;
+}
+
+.hero-card__sub {
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--hc-text-soft);
+  margin: 0 0 22px;
+}
+
+.hero-card__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.5;
+  text-decoration: none;
+  background: var(--hc-cta-bg);
+  color: var(--hc-cta-fg);
+  padding: 10px 20px;
+  border-radius: 999px;
+  transition: transform 0.18s ease, opacity 0.18s ease;
+}
+.hero-card__cta:hover { transform: translateY(-1px); opacity: 0.92; }
+.hero-card__cta:focus-visible { outline: 2px solid var(--acc); outline-offset: 3px; }
+
+/* ---------- موبایل: تصویر بالا، متن پایین ---------- */
+@media (max-width: 720px) {
+  .hero-card { height: auto; border-radius: 22px; }
+  .hero-card__bg {
+    position: relative;
+    inset: auto;
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+  .hero-card__scrim { display: none; }
+  .hero-card__content {
+    height: auto;
+    max-width: none;
+    padding: 20px 22px 24px;
+    background: var(--hc-surface);
+  }
+  .hero-card__title { font-size: 26px; }
+  .hero-card__sub { font-size: 15px; margin-bottom: 18px; }
+}

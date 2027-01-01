@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>کیت کارت استوری ۱۰۸۰×۱۹۲۰ · mehdi-apps</title>
+<style>
+@font-face { font-family: 'VazirmatnUI'; src: url('fonts/Vazirmatn-Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'VazirmatnUI'; src: url('fonts/Vazirmatn-Bold.ttf') format('truetype'); font-weight: 700; font-style: normal; font-display: swap; }
+
+* { box-sizing: border-box; }
+:root {
+  --bg: #EFEDE6;
+  --panel: #FFFFFF;
+  --panel-2: #F7F5EF;
+  --ink: #14161B;
+  --muted: #5A6270;
+  --faint: #8A9099;
+  --line: rgba(20,22,27,0.10);
+  --field: #FFFFFF;
+  --field-border: rgba(20,22,27,0.15);
+  --accent: #4F46E5;
+  --accent-text: #4338CA;
+  --accent-soft: rgba(79,70,229,0.10);
+  --ok: #047857;
+  --warn: #B45309;
+  --shadow: 0 22px 60px -28px rgba(20,22,27,0.40);
+  --radius: 20px;
+}
+html[data-theme="dark"] {
+  --bg: #07090D;
+  --panel: #0E1218;
+  --panel-2: #12161C;
+  --ink: #F3F5F8;
+  --muted: #A2ABBA;
+  --faint: #6F7987;
+  --line: rgba(255,255,255,0.09);
+  --field: #12161C;
+  --field-border: rgba(255,255,255,0.14);
+  --accent-text: #A5B4FC;
+  --accent-soft: rgba(129,140,248,0.14);
+  --ok: #34D399;
+  --warn: #FBBF24;
+  --shadow: 0 28px 70px -24px rgba(0,0,0,0.85);
+}
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'VazirmatnUI', 'Vazirmatn', 'Segoe UI', Tahoma, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  transition: background 0.25s ease, color 0.25s ease;
+}
+button, input { font-family: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.shell { max-width: 1120px; margin: 0 auto; padding: 26px 22px 44px; }
+
+/* ---------- top bar ---------- */
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 22px; }
+.brand { display: flex; align-items: center; gap: 14px; }
+.brand-mark {
+  width: 44px; height: 44px; border-radius: 13px; flex: none;
+  background: linear-gradient(145deg, #4F46E5 0%, #413BB7 52%, #312E81 100%);
+  display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 19px;
+  box-shadow: 0 12px 22px -10px rgba(79,70,229,0.65);
+}
+.brand h1 { margin: 0; font-size: 19px; line-height: 1.5; font-weight: 700; }
+.brand p { margin: 2px 0 0; font-size: 12.5px; color: var(--muted); }
+.seg {
+  display: inline-flex; padding: 4px; gap: 4px; border-radius: 999px;
+  background: var(--panel); border: 1px solid var(--line);
+}
+.seg button {
+  border: 0; background: transparent; color: var(--muted);
+  padding: 8px 16px; border-radius: 999px; font-size: 13px; font-weight: 700;
+  transition: background 0.15s, color 0.15s;
+}
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+
+/* ---------- layout ---------- */
+.layout { display: grid; grid-template-columns: minmax(300px, 392px) minmax(0, 1fr); gap: 26px; align-items: start; }
+@media (max-width: 880px) {
+  .layout { grid-template-columns: 1fr; }
+  .stage { max-width: 380px; margin: 0 auto; width: 100%; }
+}
+
+/* ---------- stage / preview ---------- */
+.stage { position: sticky; top: 20px; }
+@media (max-width: 880px) { .stage { position: static; } }
+.canvas-wrap {
+  border-radius: 26px; overflow: hidden; background: var(--panel);
+  box-shadow: var(--shadow); border: 1px solid var(--line);
+  line-height: 0;
+}
+#card { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; }
+.stage-meta { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 12px 4px 0; font-size: 12px; }
+.status { color: var(--muted); display: inline-flex; align-items: center; gap: 7px; }
+.status::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--faint); flex: none; }
+.status.ok::before { background: var(--ok); }
+.status.warn::before { background: var(--warn); }
+.dims { color: var(--faint); letter-spacing: 0.04em; font-size: 11.5px; }
+.actions { display: flex; gap: 10px; margin-top: 14px; }
+.btn {
+  flex: 1; height: 50px; border-radius: 14px; font-size: 14.5px; font-weight: 700;
+  border: 1px solid transparent; transition: transform 0.08s ease, filter 0.15s ease, background 0.15s;
+}
+.btn:active { transform: scale(0.985); }
+.btn.primary { background: var(--accent); color: #fff; box-shadow: 0 14px 26px -14px rgba(79,70,229,0.7); }
+html[data-theme="dark"] .btn.primary { background: #818CF8; color: #1E1B4B; }
+.btn.primary:hover { filter: brightness(1.06); }
+.btn.ghost { flex: 0 0 auto; padding: 0 18px; background: var(--panel); color: var(--ink); border-color: var(--line); }
+.btn.ghost:hover { background: var(--panel-2); }
+.btn[disabled] { opacity: 0.5; cursor: default; }
+.mini-hint { margin: 10px 4px 0; font-size: 12px; line-height: 1.8; color: var(--muted); }
+.toast {
+  margin: 10px 4px 0; font-size: 12.5px; color: var(--ok); min-height: 18px; line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+.toast.warn { color: var(--warn); }
+
+/* ---------- control panel ---------- */
+.panel {
+  background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 22px; display: flex; flex-direction: column; gap: 22px;
+  box-shadow: 0 18px 44px -34px rgba(20,22,27,0.35);
+}
+.group h2 { margin: 0 0 10px; font-size: 14px; font-weight: 700; color: var(--ink); }
+.group-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.group-head h2 { margin: 0; }
+.link { border: 0; background: transparent; color: var(--accent-text); font-size: 12.5px; font-weight: 700; padding: 4px 6px; border-radius: 8px; }
+.link:hover { background: var(--accent-soft); }
+
+.app-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+@media (max-width: 480px) { .app-tabs { grid-template-columns: 1fr; } }
+.app-tab {
+  --dot: #4F46E5;
+  display: flex; align-items: center; gap: 10px; text-align: right;
+  padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line);
+  background: var(--panel-2); color: var(--muted); font-size: 13.5px; font-weight: 700;
+  transition: border-color 0.15s, background 0.15s, color 0.15s;
+}
+.app-tab .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--dot); flex: none; }
+.app-tab small { display: block; font-weight: 400; font-size: 11px; color: var(--faint); margin-top: 1px; }
+.app-tab[aria-selected="true"] {
+  border-color: var(--dot); color: var(--ink);
+  background: color-mix(in srgb, var(--dot) 10%, var(--panel-2));
+  box-shadow: inset 0 0 0 1px var(--dot);
+}
+.app-tab:hover { border-color: var(--dot); }
+
+.privacy-row {
+  display: flex; align-items: center; gap: 12px; padding: 13px 14px; border-radius: 14px;
+  background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+  font-size: 13.5px; font-weight: 700; cursor: pointer; user-select: none;
+}
+.privacy-row input { position: absolute; opacity: 0; pointer-events: none; }
+.switch { width: 42px; height: 24px; border-radius: 999px; background: var(--field-border); position: relative; flex: none; transition: background 0.18s; }
+.switch::after { content: ''; position: absolute; top: 3px; right: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.25); transition: transform 0.18s; }
+.privacy-row input:checked + .switch { background: var(--accent); }
+.privacy-row input:checked + .switch::after { transform: translateX(-18px); }
+.privacy-row input:focus-visible + .switch { outline: 2px solid var(--accent); outline-offset: 2px; }
+.privacy-row small { display: block; font-weight: 400; font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+
+.hint { margin: 0 0 12px; font-size: 12px; line-height: 1.8; color: var(--muted); }
+.fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 480px) { .fields { grid-template-columns: 1fr; } }
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field span { font-size: 12px; color: var(--muted); font-weight: 600; }
+.field input {
+  height: 44px; border-radius: 12px; border: 1px solid var(--field-border);
+  background: var(--field); color: var(--ink); padding: 0 13px; font-size: 14px; font-weight: 700;
+  direction: ltr; text-align: right; font-variant-numeric: tabular-nums; width: 100%;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.field input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+
+details.code { border-top: 1px solid var(--line); padding-top: 16px; }
+details.code summary { cursor: pointer; font-size: 13px; font-weight: 700; color: var(--ink); }
+details.code pre {
+  margin: 12px 0 0; padding: 14px 16px; border-radius: 14px; overflow-x: auto;
+  background: var(--panel-2); border: 1px solid var(--line);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; line-height: 1.9; text-align: left;
+  color: var(--ink);
+}
+.foot { margin-top: 22px; text-align: center; font-size: 12px; color: var(--faint); line-height: 1.9; }
+.foot a { color: var(--muted); text-decoration: none; border-bottom: 1px dotted var(--faint); }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">ش</div>
+      <div>
+        <h1>کیت کارت استوری ۱۰۸۰×۱۹۲۰</h1>
+        <p>۴ اپ mehdi-apps · آفلاین · بدون وابستگی · فونت Vazirmatn</p>
+      </div>
+    </div>
+    <div class="seg" role="group" aria-label="پوستهٔ کارت">
+      <button type="button" id="themeLight" data-theme-btn="light" aria-pressed="true">Swiss Paper</button>
+      <button type="button" id="themeDark" data-theme-btn="dark" aria-pressed="false">Obsidian Calm</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="stage" aria-label="پیش‌نمایش زندهٔ کارت">
+      <div class="canvas-wrap">
+        <canvas id="card" width="1080" height="1920" aria-label="پیش‌نمایش کارت استوری ۱۰۸۰ در ۱۹۲۰"></canvas>
+      </div>
+      <div class="stage-meta">
+        <span id="status" class="status" role="status">آماده</span>
+        <span class="dims" dir="ltr">1080 × 1920 · PNG</span>
+      </div>
+      <div class="actions">
+        <button type="button" id="btnDownload" class="btn primary">دانلود PNG</button>
+        <button type="button" id="btnShare" class="btn ghost">اشتراک‌گذاری</button>
+      </div>
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+      <p class="mini-hint" id="shareHint"></p>
+    </section>
+
+    <section class="panel" aria-label="کنترل‌های کارت">
+      <div class="group">
+        <h2>اپ</h2>
+        <div class="app-tabs" id="appTabs" role="tablist" aria-label="انتخاب اپ"></div>
+      </div>
+
+      <div class="group" id="privacyGroup" hidden>
+        <label class="privacy-row">
+          <input type="checkbox" id="privacyToggle">
+          <span class="switch" aria-hidden="true"></span>
+          <span>حالت خصوصی — فقط درصد، بدون مبلغ
+            <small>در کارت‌های اشتراکی، عددهای مالی با •••••• پوشیده می‌شوند.</small>
+          </span>
+        </label>
+      </div>
+
+      <div class="group">
+        <div class="group-head">
+          <h2>دادهٔ نمونه</h2>
+          <button type="button" id="btnReset" class="link">بازنشانی نمونه</button>
+        </div>
+        <p class="hint">عددها کاملاً خیالی‌اند؛ هر مقدار را عوض کنی، کارت زنده دوباره رندر می‌شود.</p>
+        <div class="fields" id="fields"></div>
+      </div>
+
+      <details class="group code">
+        <summary>یک‌خطی برای داخل اپ</summary>
+        <pre dir="ltr"><code id="snippet">ShareCard.share({ template: 'movies-list-fa', theme: 'dark' });</code></pre>
+      </details>
+    </section>
+  </main>
+
+  <div class="foot">
+    دادهٔ نمونه صرفاً خیالی است · <span dir="ltr">mehdiaskari.ir</span> · کیت آفلاین برای مخزن <span dir="ltr">m38d1/mehdi-apps</span>
+  </div>
+</div>
+
+<script src="share-card.js"></script>
+<script src="templates/movies-list-fa.js"></script>
+<script src="templates/expense-ledger-fa.js"></script>
+<script src="templates/pmbok8-offline.js"></script>
+<script src="templates/arshad-it-offline.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var APPS = [
+    { id: 'movies-list-fa', label: 'فیلم و سریال', sub: 'کارنامهٔ سال', dot: '#9333EA' },
+    { id: 'expense-ledger-fa', label: 'دخل‌وخرج ماهانه', sub: 'خلاصهٔ ماه · خصوصی', dot: '#2563EB' },
+    { id: 'pmbok8-offline', label: 'PMBOK ۸ آفلاین', sub: 'تسلط بر ۴۰ فرآیند', dot: '#4F46E5' },
+    { id: 'arshad-it-offline', label: 'ارشد IT ۱۲۷۶', sub: 'توالی و تسلط', dot: '#6D28D9' }
+  ];
+
+  var $ = function (id) { return document.getElementById(id); };
+  var card = $('card');
+  var statusEl = $('status');
+  var toastEl = $('toast');
+  var fieldsEl = $('fields');
+  var tabsEl = $('appTabs');
+  var privacyGroup = $('privacyGroup');
+  var privacyToggle = $('privacyToggle');
+
+  var state = {
+    app: APPS[0].id,
+    theme: 'light',
+    privacy: false,
+    data: {}
+  };
+
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+  function tplOf(id) { return ShareCard.getTemplate(id); }
+  function initData(id) {
+    if (!state.data[id]) state.data[id] = clone(tplOf(id).sample || {});
+  }
+
+  function buildTabs() {
+    tabsEl.innerHTML = '';
+    APPS.forEach(function (a) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'app-tab';
+      b.setAttribute('role', 'tab');
+      b.setAttribute('data-app', a.id);
+      b.style.setProperty('--dot', a.dot);
+      b.setAttribute('aria-selected', state.app === a.id ? 'true' : 'false');
+      b.innerHTML = '<span class="dot" aria-hidden="true"></span><span>' + a.label + '<small>' + a.sub + '</small></span>';
+      b.addEventListener('click', function () { selectApp(a.id); });
+      tabsEl.appendChild(b);
+    });
+  }
+
+  function buildFields() {
+    var tpl = tplOf(state.app);
+    var data = state.data[state.app];
+    fieldsEl.innerHTML = '';
+    (tpl.fields || []).forEach(function (f) {
+      var lab = document.createElement('label');
+      lab.className = 'field';
+      var span = document.createElement('span');
+      span.textContent = f.label;
+      var input = document.createElement('input');
+      input.type = 'text';
+      input.setAttribute('inputmode', f.type === 'number' ? 'decimal' : 'text');
+      input.setAttribute('autocomplete', 'off');
+      input.setAttribute('spellcheck', 'false');
+      input.setAttribute('data-key', f.key);
+      input.setAttribute('dir', f.type === 'number' ? 'ltr' : 'rtl');
+      if (f.type === 'number') input.style.textAlign = 'right';
+      var v = data[f.key];
+      input.value = v == null ? '' : v;
+      input.addEventListener('input', function () {
+        state.data[state.app][f.key] = input.value;
+        scheduleRender();
+      });
+      lab.appendChild(span);
+      lab.appendChild(input);
+      fieldsEl.appendChild(lab);
+    });
+  }
+
+  var renderSeq = 0;
+  var renderTimer = null;
+
+  function scheduleRender() {
+    if (renderTimer) clearTimeout(renderTimer);
+    renderTimer = setTimeout(rerender, 110);
+  }
+
+  function rerender() {
+    var seq = ++renderSeq;
+    var tpl = tplOf(state.app);
+    var opts = {
+      template: tpl,
+      theme: state.theme,
+      privacy: state.privacy && state.app === 'expense-ledger-fa',
+      data: state.data[state.app]
+    };
+    statusEl.className = 'status';
+    statusEl.textContent = 'در حال رندر…';
+    return ShareCard.render(card, opts).then(function (m) {
+      if (seq !== renderSeq) return m;
+      var ok = m.warnings.length === 0 && !m.overflow;
+      var parts = [];
+      parts.push(m.fontLoaded ? 'Vazirmatn بارگذاری شد' : 'فونت جایگزین سیستم');
+      parts.push(ok ? 'بدون برش متن' : (m.warnings.length + ' هشدار چیدمان'));
+      if (m.k < 0.999) parts.push('مقیاس ' + Math.round(m.k * 100) + '٪');
+      statusEl.textContent = parts.join(' · ');
+      statusEl.className = 'status ' + (ok ? 'ok' : 'warn');
+      statusEl.setAttribute('data-font', m.fontLoaded ? '1' : '0');
+      return m;
+    }).catch(function (err) {
+      if (seq !== renderSeq) return null;
+      statusEl.className = 'status warn';
+      statusEl.textContent = 'خطا: ' + (err && err.message ? err.message : err);
+      return null;
+    });
+  }
+
+  function selectApp(id) {
+    state.app = id;
+    initData(id);
+    Array.prototype.forEach.call(tabsEl.children, function (b) {
+      b.setAttribute('aria-selected', b.getAttribute('data-app') === id ? 'true' : 'false');
+    });
+    privacyGroup.hidden = id !== 'expense-ledger-fa';
+    buildFields();
+    updateSnippet();
+    toast('');
+    rerender();
+  }
+
+  function setTheme(theme) {
+    state.theme = theme === 'dark' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', state.theme);
+    Array.prototype.forEach.call(document.querySelectorAll('[data-theme-btn]'), function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-theme-btn') === state.theme ? 'true' : 'false');
+    });
+    rerender();
+  }
+
+  function updateSnippet() {
+    var p = state.privacy && state.app === 'expense-ledger-fa' ? ', privacy: true' : '';
+    $('snippet').textContent = "ShareCard.share({ template: '" + state.app + "', theme: '" + state.theme + "'" + p + " });";
+  }
+
+  function toast(msg, warn) {
+    toastEl.textContent = msg || '';
+    toastEl.className = 'toast' + (warn ? ' warn' : '');
+  }
+
+  function currentOpts() {
+    return {
+      template: tplOf(state.app),
+      theme: state.theme,
+      privacy: state.privacy && state.app === 'expense-ledger-fa',
+      data: state.data[state.app]
+    };
+  }
+
+  $('btnDownload').addEventListener('click', function () {
+    toast('در حال ساخت PNG…');
+    ShareCard.download(currentOpts()).then(function (res) {
+      toast('PNG ذخیره شد: ' + res.fileName);
+    }).catch(function (err) {
+      toast('خطا در ساخت PNG: ' + (err && err.message ? err.message : err), true);
+    });
+  });
+
+  $('btnShare').addEventListener('click', function () {
+    toast('در حال آماده‌سازی اشتراک…');
+    ShareCard.share(currentOpts()).then(function (res) {
+      if (res.method === 'share' && res.shared) toast('کارت با اشتراک‌گذاری ارسال شد.');
+      else if (res.method === 'share' && res.aborted) toast('اشتراک‌گذاری لغو شد.', true);
+      else toast('اشتراک فایلی در این مرورگر نبود؛ PNG دانلود شد: ' + res.fileName, true);
+    }).catch(function (err) {
+      toast('خطا در اشتراک‌گذاری: ' + (err && err.message ? err.message : err), true);
+    });
+  });
+
+  $('btnReset').addEventListener('click', function () {
+    state.data[state.app] = clone(tplOf(state.app).sample || {});
+    buildFields();
+    toast('دادهٔ نمونه بازنشانی شد.');
+    rerender();
+  });
+
+  privacyToggle.addEventListener('change', function () {
+    state.privacy = privacyToggle.checked;
+    updateSnippet();
+    rerender();
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-theme-btn]'), function (b) {
+    b.addEventListener('click', function () { setTheme(b.getAttribute('data-theme-btn')); });
+  });
+
+  // share hint
+  (function () {
+    var canShareFiles = false;
+    try {
+      if (navigator.share && navigator.canShare && window.File) {
+        canShareFiles = navigator.canShare({ files: [new File([new Blob(['x'], { type: 'image/png' })], 't.png', { type: 'image/png' })] });
+      }
+    } catch (e) { canShareFiles = false; }
+    $('shareHint').textContent = canShareFiles
+      ? 'اشتراک‌گذاری فایلی در این مرورگر فعال است (نوار اشتراک سیستمی).'
+      : 'اشتراک فایلی در این مرورگر پشتیبانی نمی‌شود؛ دکمهٔ اشتراک‌گذاری، PNG را دانلود می‌کند.';
+  })();
+
+  // boot
+  APPS.forEach(function (a) { initData(a.id); });
+  buildTabs();
+  buildFields();
+  updateSnippet();
+  privacyGroup.hidden = state.app !== 'expense-ledger-fa';
+
+  // expose a tiny hook for automated verification
+  window.__demo = {
+    state: state,
+    selectApp: selectApp,
+    setTheme: setTheme,
+    rerender: rerender
+  };
+
+  rerender().then(function (m) {
+    if (m) document.documentElement.setAttribute('data-ready', '1');
+  });
+})();
+</script>
+</body>
+</html>

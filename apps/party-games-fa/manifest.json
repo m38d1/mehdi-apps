@@ -1,0 +1,35 @@
+{
+  "id": "./",
+  "name": "بازی‌های دورهمی",
+  "short_name": "دورهمی",
+  "description": "۶ بازی آفلاین شب‌های دورهمی: مافیا، جاسوس، اسم‌فامیل، حکم، شلم و پانتومیم — با کارت‌های تصویری نقش.",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#FAF9F6",
+  "theme_color": "#9333EA",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

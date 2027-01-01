@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- mehdi-widget-receivers: pmbok8-offline — محتوای <widget-receivers> را پیش از </application> در AndroidManifest.xml بگذارید (پوشش widget-receivers فقط برای معتبر بودن همین فایل به‌عنوان XML است و در منیفست قرار نمی‌گیرد) -->
+<widget-receivers xmlns:android="http://schemas.android.com/apk/res/android">
+    <receiver
+        android:name="{{APP_ID}}.widgets.PmbokWidgetProvider"
+        android:exported="true"
+        android:label="@string/widget_pmb_title">
+        <intent-filter>
+            <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+        </intent-filter>
+        <meta-data
+            android:name="android.appwidget.provider"
+            android:resource="@xml/widget_pmbok8_offline_medium_info" />
+        <meta-data
+            android:name="ir.mehdiaskari.widget.slug"
+            android:value="pmbok8-offline" />
+    </receiver>
+</widget-receivers>

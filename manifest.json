@@ -1,16 +1,16 @@
 {
   "id": "./",
-  "name": "مهدی‌اپس — ۲۷ اپ آفلاین در یک صفحه",
+  "name": "مهدی‌اپس — هاب تصویری اپ‌های آفلاین",
   "short_name": "مهدی‌اپس",
-  "description": "صفحهٔ راه‌اندازی ۲۷ اپلیکیشن آفلاین مهدی عسکری؛ آموزش، ابزار و بهره‌وری، مالی و روزمره، رسانه و سرگرمی — در چهار زبان و بدون اینترنت.",
+  "description": "هاب تصویری اپ‌های آفلاین مهدی عسکری: ۳۲ اپ در یک نگاه، جست‌وجوی فوری، چهار زبان و پوستهٔ روشن/تیره — کاملاً آفلاین.",
   "lang": "fa",
   "dir": "rtl",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#F3F5FA",
-  "theme_color": "#4F46E5",
+  "background_color": "#FAF9F6",
+  "theme_color": "#141413",
   "categories": [
     "productivity",
     "utilities"

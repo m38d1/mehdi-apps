@@ -10,7 +10,7 @@
 
 const SLUG = 'music-board-fa';
 const IS_HUB = false;
-const VERSION = 'v1';
+const VERSION = 'v1.1';
 const CACHE_PREFIX = 'mehdi-apps-' + SLUG + '-';
 const CACHE_NAME = CACHE_PREFIX + VERSION;
 const SCOPE = new URL(self.registration.scope);

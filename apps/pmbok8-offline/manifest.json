@@ -1,0 +1,35 @@
+{
+  "id": "./",
+  "name": "راهنمای تعاملی آفلاین PMBOK® ویرایش هشتم",
+  "short_name": "PMBOK 8 آفلاین",
+  "description": "راهنمای تعاملی و ۱۰۰٪ آفلاین PMBOK® ویرایش هشتم: ۶ اصل کلیدی، ۵ حوزهٔ تمرکز، ۷ دامنهٔ عملکردی و ۴۰ فرآیند در ماتریس تعاملی، فلش‌کارت لایتنر، آزمون، بانک غلط‌ها، دانش‌نامه، نمای چاپ و اینفوگرافیک‌های SVG: نقشهٔ شش اصل، خط زمانی ۶→۷→۸، نقشهٔ حرارتی ۷×۵ و نمودار جریان ۴۰ فرآیند.",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F5F6F8",
+  "theme_color": "#4F46E5",
+  "categories": ["education", "productivity"],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

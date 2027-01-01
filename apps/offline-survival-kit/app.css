@@ -1,0 +1,851 @@
+/* ==========================================================================
+   جعبۀ نجات آفلاین — استایل اختصاصی (app.css)
+   بر پایهٔ سیستم طراحی مینیمال فارسی (tokens.css + components.css)
+   فقط توکن‌های معنایی/سیستمی و خصوصیت‌های منطقی CSS.
+   ========================================================================== */
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  min-block-size: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main.container {
+  flex: 1;
+  padding-block-end: var(--space-8);
+}
+
+main.container:focus {
+  outline: none;
+}
+
+section[id] {
+  scroll-margin-block-start: calc(var(--header-height) + 16px);
+}
+
+@media (max-width: 860px) {
+  section[id] {
+    scroll-margin-block-start: 210px;
+  }
+}
+
+.svg-sprite {
+  position: absolute;
+  inline-size: 0;
+  block-size: 0;
+  overflow: hidden;
+}
+
+svg.icon {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.brand-mark svg.icon {
+  inline-size: 20px;
+  block-size: 20px;
+}
+
+.brand-title {
+  display: block;
+}
+
+.brand {
+  text-decoration: none;
+}
+
+.print-btn-label {
+  display: inline;
+}
+
+@media (max-width: 560px) {
+  .print-btn-label {
+    display: none;
+  }
+}
+
+/* ---------- سرصفحهٔ بخش‌ها با دکمه ---------- */
+.section-head--row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+  max-inline-size: none;
+}
+
+.section-head--row > div {
+  max-inline-size: 68ch;
+}
+
+/* ---------- ۱) امتیاز آمادگی ---------- */
+.readiness-grid {
+  display: grid;
+  gap: var(--space-5);
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  align-items: start;
+}
+
+@media (max-width: 860px) {
+  .readiness-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.score-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.score-card__label {
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-bold);
+}
+
+.score {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-1);
+  margin-block-start: var(--space-1);
+  font-size: var(--fs-display);
+  font-weight: var(--fw-bold);
+  line-height: 1.15;
+  color: var(--text);
+}
+
+.score__unit {
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-medium);
+  color: var(--text-muted);
+}
+
+.progress {
+  block-size: 12px;
+  margin-block-start: var(--space-5);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  background: var(--surface-sunken);
+  overflow: hidden;
+}
+
+.progress__bar {
+  inline-size: 0;
+  block-size: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--accent), var(--success));
+  transition: inline-size var(--dur-slow) var(--ease-out);
+}
+
+.score-card__summary {
+  margin-block-start: var(--space-3);
+  color: var(--text-secondary);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+}
+
+.score-card__date {
+  margin-block-start: var(--space-1);
+  font-size: var(--fs-xs);
+}
+
+/* ---------- چک‌لیست ---------- */
+.checklist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding-block: var(--space-2);
+  padding-inline: var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  transition: background-color var(--dur-fast) var(--ease-standard),
+    border-color var(--dur-fast) var(--ease-standard);
+}
+
+.check-item:hover {
+  border-color: var(--border-strong);
+}
+
+.check-item.is-done {
+  background: var(--success-soft);
+  border-color: transparent;
+}
+
+.check-item__main {
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  min-inline-size: 0;
+  cursor: pointer;
+}
+
+.check-item__main input[type="checkbox"] {
+  flex: none;
+  inline-size: 20px;
+  block-size: 20px;
+  margin-block-start: 3px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.check-item__text {
+  font-size: var(--fs-base);
+  line-height: var(--lh-snug);
+  overflow-wrap: anywhere;
+}
+
+.check-item.is-done .check-item__text {
+  color: var(--text-secondary);
+  text-decoration: line-through;
+  text-decoration-color: var(--text-faint);
+}
+
+.check-item__remove {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  inline-size: 32px;
+  block-size: 32px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-muted);
+}
+
+.check-item__remove:hover {
+  background: var(--surface-hover);
+  color: var(--danger-text);
+}
+
+.add-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-block-start: var(--space-4);
+}
+
+.add-row .input {
+  flex: 1 1 200px;
+  min-inline-size: 0;
+}
+
+/* ---------- پشتیبان‌گیری ---------- */
+.backup-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-block-start: var(--space-5);
+  padding: var(--space-5) var(--space-6);
+}
+
+.backup-card__text {
+  flex: 1 1 320px;
+  min-inline-size: 0;
+}
+
+.backup-card__actions {
+  flex: 1 1 auto;
+  justify-content: flex-end;
+}
+
+@media (max-width: 520px) {
+  .backup-card__actions {
+    justify-content: flex-start;
+  }
+}
+
+/* ---------- ۲) سرویس‌ها ---------- */
+.cards-grid {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  align-items: stretch;
+}
+
+.svc-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  min-inline-size: 0;
+}
+
+.svc-card__head {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  min-inline-size: 0;
+}
+
+.svc-card__icon {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  inline-size: 38px;
+  block-size: 38px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+.svc-card__heading {
+  min-inline-size: 0;
+}
+
+.svc-card__title {
+  font-size: var(--fs-base);
+  line-height: var(--lh-heading);
+  overflow-wrap: anywhere;
+}
+
+.svc-card__url {
+  display: block;
+  margin-block-start: 2px;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
+  unicode-bidi: isolate;
+}
+
+.svc-card__note {
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-snug);
+  overflow-wrap: anywhere;
+}
+
+.svc-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-block-start: auto;
+  padding-block-start: var(--space-1);
+}
+
+.svc-card__actions .btn--icon {
+  inline-size: var(--control-md);
+  padding-inline: 0;
+}
+
+.svc-card__actions .js-open {
+  text-decoration: none;
+}
+
+/* ---------- ۳) راهنمای بحران ---------- */
+.playbook-card {
+  padding-block-start: var(--space-4);
+}
+
+.playbook-desc {
+  margin-block-start: var(--space-1);
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-body);
+}
+
+.playbook-warning {
+  margin-block-end: var(--space-4);
+}
+
+.callout {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding-block: var(--space-3);
+  padding-inline: var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--warning-soft);
+  color: var(--warning-text);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-snug);
+}
+
+.callout .icon {
+  margin-block-start: 2px;
+}
+
+.callout--info {
+  background: var(--info-soft);
+  color: var(--info-text);
+}
+
+.steps {
+  list-style: none;
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.step {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.step__num {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  inline-size: 28px;
+  block-size: 28px;
+  margin-block-start: 1px;
+  border-radius: var(--radius-full);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+  line-height: 1;
+}
+
+.step__body {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.step__title {
+  font-size: var(--fs-base);
+  line-height: var(--lh-heading);
+}
+
+.step__text {
+  margin-block-start: 2px;
+  color: var(--text-secondary);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-body);
+}
+
+.cmd-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-block-start: var(--space-2);
+}
+
+.cmd-row {
+  display: flex;
+  align-items: stretch;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.cmd {
+  flex: 1 1 200px;
+  display: flex;
+  align-items: center;
+  min-block-size: 38px;
+  min-inline-size: 0;
+  margin: 0;
+  padding-block: 6px;
+  padding-inline: var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-sunken);
+  color: var(--text);
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.cmd bdi {
+  display: inline-block;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+}
+
+.cmd-copy {
+  flex: none;
+}
+
+.diag-title {
+  margin-block-start: var(--space-6);
+  font-size: var(--fs-base);
+}
+
+.diag-table {
+  margin-block-start: var(--space-3);
+  box-shadow: none;
+}
+
+.diag-table .table__code {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- ۴) اپ‌های آفلاین ---------- */
+.app-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-5);
+  min-inline-size: 0;
+}
+
+.app-card__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-inline-size: 0;
+}
+
+.app-card__icon {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  inline-size: 40px;
+  block-size: 40px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-sunken);
+  border: 1px solid var(--border);
+  font-size: 20px;
+  line-height: 1;
+}
+
+.app-card__title {
+  font-size: var(--fs-base);
+  line-height: var(--lh-heading);
+  overflow-wrap: anywhere;
+}
+
+.app-card__desc {
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-snug);
+}
+
+.app-card__path {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+  unicode-bidi: isolate;
+  direction: ltr;
+  text-align: end;
+  padding-block: 4px;
+  padding-inline: var(--space-2);
+  border-radius: var(--radius-xs);
+  background: var(--surface-sunken);
+}
+
+.app-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-block-start: auto;
+  padding-block-start: var(--space-2);
+}
+
+.app-card__actions .btn {
+  text-decoration: none;
+}
+
+/* ---------- پابرگ ---------- */
+.site-footer {
+  border-block-start: 1px solid var(--border);
+  background: var(--surface);
+  padding-block: var(--space-5);
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+}
+
+.site-footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.site-footer__link a {
+  font-weight: var(--fw-bold);
+}
+
+.noscript-note {
+  padding-block: var(--space-4);
+  color: var(--danger-text);
+}
+
+/* ---------- دیالوگ‌ها ---------- */
+.modal--wide {
+  inline-size: min(620px, calc(100vw - 32px));
+}
+
+.modal form {
+  display: flex;
+  flex-direction: column;
+  min-block-size: 0;
+  max-block-size: calc(100dvh - 32px);
+}
+
+.modal__footer--split {
+  justify-content: space-between;
+}
+
+.modal__footer-actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.field-error[hidden] {
+  display: none;
+}
+
+.input[aria-invalid="true"] {
+  border-color: var(--danger);
+}
+
+/* ردیف مسیر اپ‌ها در دیالوگ */
+.app-path-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.app-path-row .label {
+  font-size: var(--fs-sm);
+}
+
+/* ==========================================================================
+   حالت چاپ — برگهٔ اضطراری تک‌صفحه‌ای
+   ========================================================================== */
+.print-sheet {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 9mm 11mm;
+  }
+
+  html,
+  body {
+    background: #FFFFFF !important;
+    color: #0F172A !important;
+    min-block-size: 0;
+    display: block;
+    font-size: 8.6pt;
+    line-height: 1.55;
+  }
+
+  body > *:not(.print-sheet) {
+    display: none !important;
+  }
+
+  .print-sheet {
+    display: block !important;
+    color: #0F172A;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .print-sheet * {
+    color: #0F172A !important;
+    box-shadow: none !important;
+  }
+
+  .ps-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 8mm;
+    padding-block-end: 2.2mm;
+    border-block-end: 1.4pt solid #0F172A;
+  }
+
+  .ps-title {
+    font-size: 15pt;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .ps-sub {
+    font-size: 8.5pt;
+    color: #475569 !important;
+  }
+
+  .ps-date {
+    font-size: 9pt;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .ps-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3mm 6mm;
+    margin-block-start: 3mm;
+  }
+
+  .ps-box {
+    break-inside: avoid;
+    padding: 2.4mm 3mm;
+    border: .8pt solid #94A3B8;
+    border-radius: 2.2mm;
+  }
+
+  .ps-box--wide {
+    grid-column: 1 / -1;
+  }
+
+  .ps-box h2 {
+    margin: 0 0 1.4mm;
+    padding-block-end: 1mm;
+    border-block-end: .6pt solid #CBD5E1;
+    font-size: 9.6pt;
+    line-height: 1.4;
+  }
+
+  .ps-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .ps-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 2mm;
+    padding-block: .5mm;
+    font-size: 8.4pt;
+    line-height: 1.5;
+    break-inside: avoid;
+  }
+
+  .ps-mark {
+    flex: none;
+    inline-size: 3.4mm;
+    block-size: 3.4mm;
+    margin-block-start: .7mm;
+    border: .8pt solid #0F172A;
+    border-radius: .8mm;
+    font-size: 7pt;
+    font-weight: 700;
+    line-height: 3.2mm;
+    text-align: center;
+  }
+
+  .ps-mark--done {
+    background: #0F172A;
+    color: #FFFFFF !important;
+  }
+
+  .ps-list--done .ps-mark--done {
+    color: #FFFFFF !important;
+  }
+
+  .ps-pair {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 1.5mm;
+    min-inline-size: 0;
+  }
+
+  .ps-name {
+    font-weight: 700;
+  }
+
+  .ps-url {
+    font-family: var(--font-mono);
+    font-size: 7.8pt;
+    direction: ltr;
+    unicode-bidi: isolate;
+    overflow-wrap: anywhere;
+  }
+
+  .ps-table {
+    inline-size: 100%;
+    border-collapse: collapse;
+    font-size: 8.2pt;
+  }
+
+  .ps-table th,
+  .ps-table td {
+    padding: 0.9mm 1.2mm;
+    border-block-end: .5pt solid #CBD5E1;
+    text-align: start;
+    vertical-align: top;
+  }
+
+  .ps-table th {
+    font-size: 7.6pt;
+    color: #475569 !important;
+  }
+
+  .ps-table tr:last-child td {
+    border-block-end: 0;
+  }
+
+  .ps-cmds {
+    columns: 2;
+    column-gap: 6mm;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .ps-cmds li {
+    display: flex;
+    align-items: baseline;
+    gap: 1.6mm;
+    padding-block: .55mm;
+    font-size: 8.2pt;
+    break-inside: avoid;
+  }
+
+  .ps-cmds .ps-cmd-label {
+    flex: none;
+    min-inline-size: 22mm;
+    font-weight: 700;
+  }
+
+  .ps-cmds .ps-url {
+    font-size: 7.8pt;
+  }
+
+  .ps-foot {
+    display: flex;
+    justify-content: space-between;
+    gap: 4mm;
+    margin-block-start: 3mm;
+    padding-block-start: 1.6mm;
+    border-block-start: .8pt solid #0F172A;
+    font-size: 7.8pt;
+    color: #475569 !important;
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "mehdi-apps-apk-factory",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Zero-key, offline-first Capacitor 8 Android APK factory for the 31 mehdi-apps (Cafe Bazaar & Myket)",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "prepare-app": "node scripts/prepare-app.mjs",
+    "build:android": "node scripts/build-android.mjs",
+    "validate": "node scripts/validate-factory.mjs",
+    "test:sync": "node tests/sync.test.mjs",
+    "test:store": "python3 tests/store.playwright.py"
+  }
+}
