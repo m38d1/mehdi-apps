@@ -35,7 +35,7 @@
   var I18N = {
     fa: {
       docTitle: 'مهدی‌اپس — هاب تصویری اپ‌های آفلاین',
-      metaDesc: 'هاب تصویری اپ‌های آفلاین مهدی عسکری: ۳۲ اپ در یک نگاه، جست‌وجوی فوری، چهار زبان و پوستهٔ روشن/تیره — کاملاً آفلاین.',
+      metaDesc: 'هاب تصویری اپ‌های آفلاین مهدی عسکری: ۳۳ اپ در یک نگاه، جست‌وجوی فوری، چهار زبان و پوستهٔ روشن/تیره — کاملاً آفلاین.',
       skip: 'پرش به محتوای اصلی',
       brand: 'مهدی‌اپس',
       brandSub: '{n} اپ آفلاین',
@@ -81,7 +81,7 @@
     },
     en: {
       docTitle: 'Mehdi Apps — Visual Offline App Hub',
-      metaDesc: 'Visual hub of Mehdi Askari’s offline apps: 32 apps at a glance, instant search, four languages and light/dark themes — fully offline.',
+      metaDesc: 'Visual hub of Mehdi Askari’s offline apps: 33 apps at a glance, instant search, four languages and light/dark themes — fully offline.',
       skip: 'Skip to main content',
       brand: 'Mehdi Apps',
       brandSub: '{n} offline apps',
@@ -173,7 +173,7 @@
     },
     zh: {
       docTitle: '迈赫迪应用 — 离线应用视觉中心',
-      metaDesc: '迈赫迪·阿斯卡里离线应用的视觉中心：32 个应用一目了然，即时搜索，四种语言，浅色/深色主题——完全离线。',
+      metaDesc: '迈赫迪·阿斯卡里离线应用的视觉中心：33 个应用一目了然，即时搜索，四种语言，浅色/深色主题——完全离线。',
       skip: '跳到主要内容',
       brand: '迈赫迪应用',
       brandSub: '{n} 个离线应用',
